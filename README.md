@@ -1,18 +1,32 @@
+<p align="center">
+  <a href="https://tmhsdigital.github.io/Button-Bank/"><img src=".github/assets/banner.png" alt="Button Bank: buttons in plain HTML and CSS, each built around one idea. Shown: a rubber stamp, an emergency stop, a rotary knob and a D-pad, each tagged with its part number." width="100%"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/TMHSDigital/Button-Bank/actions/workflows/pages.yml"><img src="https://github.com/TMHSDigital/Button-Bank/actions/workflows/pages.yml/badge.svg" alt="Check and deploy site"></a>
+  <a href="https://tmhsdigital.github.io/Button-Bank/"><img src="https://img.shields.io/badge/buttons-120-f3b61f?labelColor=26292b" alt="120 buttons"></a>
+  <img src="https://img.shields.io/badge/dependencies-none-e2e5e1?labelColor=26292b" alt="No dependencies">
+</p>
+
 # Button Bank
 
-A library of buttons and button animations in plain HTML and CSS. Each one starts from a specific idea: a brass elevator call button, a strip of masking tape, an e-stop that latches, a verb that changes tense while it saves. None of them are colour swaps of a single template.
+Buttons and button animations in plain HTML and CSS. Each one starts from a specific idea: a brass elevator call button, a strip of masking tape, an e-stop that latches, a delete button with a five-second undo, a verb that changes tense while it saves. None of them are colour swaps of one template.
 
-**Browse and copy them at [tmhsdigital.github.io/Button-Bank](https://tmhsdigital.github.io/Button-Bank/).** The site has search, category filters, a larger preview of each button with its working states, and copy buttons for the HTML and CSS.
+**Browse the live catalog at [tmhsdigital.github.io/Button-Bank](https://tmhsdigital.github.io/Button-Bank/).** Search by name or tag, filter by category, open any button to try its states, and copy the HTML and CSS.
 
-## Using a button
+## Use a button
 
-Every button lives in one file under [`buttons/`](buttons). The file contains a short metadata comment, a `<style>` block and the markup. Copy the CSS into your stylesheet and the markup into your page, or copy both from the site.
+1. Find the button on the site and press **Open** to try its states. Every button has a part number, such as `MT-01`, and `…/Button-Bank/#MT-01` links straight to it.
+2. Press **Copy CSS** and paste it into your stylesheet. Press **Copy HTML** and paste it where the button goes. You can also copy the source file from [`buttons/`](buttons), which holds both.
+3. If the button shows a state only your app knows, such as busy, pressed or done, set the attribute listed under [States your code sets](#states-your-code-sets).
 
-- **No dependencies.** No framework, icon font or web font. Icons are inline SVG and fonts are system stacks.
-- **Scoped class names.** Every class starts with `bb-`, so nothing collides with your styles.
-- **Keyboard focus.** Every button has a `:focus-visible` style designed for its own surface.
-- **Reduced motion.** Anything that moves has a `prefers-reduced-motion` rule that stops or softens the motion.
-- **Real semantics.** Toggles use `aria-pressed` or `role="switch"`, menus use `aria-expanded` or `<details>`, and icon-only buttons have accessible names. The segmented control, filter chip, split menu, console fader, type-to-confirm form, safety cover, share menu, paperclip attach and back-to-top progress ring work without JavaScript.
+### What every button guarantees
+
+- **No clashes.** Every class starts with `bb-`, so pasting a button never restyles anything else on your page.
+- **No dependencies.** No framework, icon font or web font. Icons are inline SVG and fonts are system stacks, so a button looks the same wherever it lands.
+- **Visible keyboard focus.** Each button has its own `:focus-visible` style, drawn to show up on the surface it was designed for.
+- **Reduced motion respected.** Anything that moves has a `prefers-reduced-motion` rule that stops or softens the motion. Where the motion carries information, such as a timer bar, it steps instead of disappearing.
+- **Real semantics.** Toggles use `aria-pressed` or `role="switch"`, choices use native radios and checkboxes, menus use `<details>`, and icon-only buttons have accessible names. Many need no JavaScript at all, including the segmented control, split menu, console fader, type-to-confirm form, safety cover, bulk selection count, composer send, week strip, time slots and star rating.
 
 ### States your code sets
 
@@ -20,22 +34,27 @@ Some buttons show state that only your application knows. The CSS reacts to an a
 
 | Attribute | Used by | Meaning |
 | --- | --- | --- |
-| `aria-pressed="true"` | Elevator call, Emergency stop, Burst, Bookmark, Push pin, Toolbar, Play, Push-pull knob, Caps lock key, Dashboard hazard switch, Record, Level mute | Toggle is on |
+| `aria-pressed="true"` | Elevator call, Emergency stop, Burst, Bookmark, Push pin, Toolbar, Play, Push-pull knob, Caps lock key, Dashboard hazard switch, Record, Level mute, Unread dot, Was this helpful | Toggle is on |
 | `aria-checked="true"` with `role="switch"` | Rocker switch, Slide switch | Switch is on |
 | `aria-expanded="true"` | Menu to close | Controlled menu is open |
+| `aria-selected="true"` with `role="tab"` | Folder tabs | Selected tab (your script also handles the arrow keys) |
+| `aria-sort` on the header cell | Sortable column | Sort direction |
 | `aria-busy="true"` | In-place spinner, Typing dots | Work in progress |
-| `aria-disabled="true"` | Disabled, with a reason; Retry countdown | Unavailable but still focusable, so the reason can be read |
+| `aria-disabled="true"` | Disabled, with a reason; Retry countdown; Bulk selection count | Unavailable but still focusable, so the reason can be read |
+| `style="--progress: 0..100"` | Progress fill, Upload chip | Percent complete |
 | `data-pos="0..3"` | Rotary selector | Knob position |
 | `data-speed` and the number | Playback speed | Current speed |
-| `aria-selected="true"` with `role="tab"` | Folder tabs | Selected tab (your script also handles arrow keys) |
-| `data-state="over"` | Drop zone | Something is being dragged over it |
-| `style="--progress: 0..100"` | Progress fill, Upload chip | Percent complete |
+| `data-bump` and the badge text | Bag counter | Item count, with the bump restarted on each add |
 | `data-state="working"` / `"done"` / `"error"` | Order states, Copy confirm, Wrong answer, Postmark, Link field | Result of an action |
 | `data-state="invalid"` / `"wait"` / `"armed"` / `"running"` | Fields need attention, Retry countdown, Click twice, Darkroom timer | Validation failed, rate limited, armed for a second click, timer running |
 | `data-state="pending"` / `"gone"` on the wrapper | Undo window | Undo window open, delete made permanent |
-| `data-bump` and the badge text | Bag counter | Item count, with the bump restarted on each add |
+| `data-state="sending"` / `"sent"` on the wrapper | Failed message, retry | Retry in progress, delivered |
+| `data-state="searching"` / `"found"` | Locate me | Finding the position, position shown |
+| `data-state="over"` | Drop zone | Something is being dragged over it |
 
 ## Catalog
+
+The catalog below is generated from the files in [`buttons/`](buttons). Each name links to the button on the live site.
 
 <!-- catalog:start -->
 <!-- Generated by scripts/build.mjs. 120 buttons. -->
@@ -365,14 +384,10 @@ Built to survive translation, zoom, contrast themes and print.
 
 <!-- catalog:end -->
 
-## Adding a button
+## Contributing
 
-1. Create `buttons/<category>/<nn>-<slug>.html`, copying the layout of an existing file. Give it a name, tags, a one-sentence note and a `surface` (the background it is previewed on).
-2. Run `node scripts/build.mjs`. It checks the new file and regenerates `website/catalog.js` and the catalog above. The build fails if a class is missing the `bb-` prefix, if there is no `:focus-visible` style, or if there is motion with no `prefers-reduced-motion` rule.
-3. Open `website/index.html` in a browser to check the button.
-
-CI runs `node scripts/build.mjs --check` and deploys `website/` to GitHub Pages from `main`.
+New buttons are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it covers the bar a button has to clear, the file format, and the rules the build checks automatically.
 
 ## Credits
 
-Made by TMHSDigital.
+Made by TMHSDigital. The site is set in [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL Open Font License, see [`website/fonts/OFL.txt`](website/fonts/OFL.txt)). The buttons themselves use system fonts only.
