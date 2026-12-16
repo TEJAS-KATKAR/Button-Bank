@@ -1,0 +1,33 @@
+<!--
+name: Checkout step
+tags: checkout, progress, steps, cta, wizard
+note: The continue button carries the checkout's progress along its bottom edge, two of three segments filled, and names the next step instead of a bare "Next". The step count is in the text too, not only in the bars.
+surface: #eef1ee
+-->
+<style>
+.bb-step-cta {
+  display: inline-grid;
+  gap: .3rem;
+  min-width: 15rem;
+  font: 600 1rem/1.15 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  text-align: left;
+  color: #fff;
+  background: #1d4a3a;
+  border: 0;
+  border-radius: 4px;
+  padding: .85em 1.1em .7em;
+  cursor: pointer;
+}
+.bb-step-cta:hover { background: #235a47; }
+.bb-step-cta small { font-weight: 400; font-size: .8125rem; color: #bcd6cb; }
+.bb-step-cta__bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: .35rem; }
+.bb-step-cta__bars i { height: 3px; border-radius: 1px; background: rgb(255 255 255 / .25); }
+.bb-step-cta__bars i:nth-child(-n + 2) { background: #e6f0eb; }
+.bb-step-cta:hover .bb-step-cta__bars i:nth-child(3) { background: rgb(255 255 255 / .5); }
+.bb-step-cta:focus-visible { outline: 3px solid #1d4a3a; outline-offset: 3px; }
+</style>
+<button class="bb-step-cta" type="submit">
+  Continue to payment
+  <small>Step 2 of 3, delivery details saved</small>
+  <span class="bb-step-cta__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+</button>

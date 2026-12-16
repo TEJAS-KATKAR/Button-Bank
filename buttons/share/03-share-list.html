@@ -1,0 +1,52 @@
+<!--
+name: Share, in words
+tags: share, menu, details, text links, no logos
+note: A share menu that names each destination in plain words instead of a row of brand logos in circles. It is a native details element, so it needs no script, and each destination is a real link.
+surface: #f3efe7
+-->
+<style>
+.bb-sharelist { position: relative; display: inline-block; font: 400 .9375rem/1.2 Georgia, "Times New Roman", serif; }
+.bb-sharelist summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  list-style: none;
+  color: #2c2620;
+  border-bottom: 1.5px solid #2c2620;
+  padding: .25em .1em;
+  cursor: pointer;
+}
+.bb-sharelist summary::-webkit-details-marker { display: none; }
+.bb-sharelist summary svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-sharelist ul {
+  position: absolute;
+  left: 0;
+  top: calc(100% + .5rem);
+  z-index: 10;
+  min-width: 11rem;
+  margin: 0;
+  padding: .5rem 0;
+  list-style: none;
+  background: #fffdf8;
+  border: 1px solid #cfc6b6;
+  box-shadow: 0 6px 14px rgb(40 30 20 / .15);
+}
+.bb-sharelist a {
+  display: block;
+  padding: .45em 1em;
+  color: #2c2620;
+  text-decoration: none;
+}
+.bb-sharelist a:hover { background: #f1eadc; text-decoration: underline; text-underline-offset: 3px; }
+.bb-sharelist summary:focus-visible,
+.bb-sharelist a:focus-visible { outline: 2px solid #2c2620; outline-offset: 2px; }
+</style>
+<details class="bb-sharelist">
+  <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg>Share this essay</summary>
+  <ul>
+    <li><a href="#">Mastodon</a></li>
+    <li><a href="#">Bluesky</a></li>
+    <li><a href="#">LinkedIn</a></li>
+    <li><a href="#">Email</a></li>
+  </ul>
+</details>

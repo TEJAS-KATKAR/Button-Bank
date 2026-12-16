@@ -1,0 +1,44 @@
+<!--
+name: Link field
+tags: share, copy link, url, input, data-state
+note: Shows the actual URL, selectable in a read-only field, with a Copy button fused to it. People can see what they are sharing before they share it. Set data-state="done" on the button after the clipboard write.
+surface: #e8ebe9
+demo: done
+-->
+<style>
+.bb-linkfield { display: inline-flex; width: min(19rem, 100%); font: 500 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-linkfield input {
+  flex: 1;
+  min-width: 0;
+  font: 400 .8125rem/1 "Cascadia Mono", Consolas, monospace;
+  color: #3a403d;
+  background: #fff;
+  border: 1px solid #9aa29e;
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+  padding: .7em .7em;
+  text-overflow: ellipsis;
+}
+.bb-linkfield input:focus-visible { outline: 2px solid #1f2a26; outline-offset: -2px; }
+.bb-linkfield button {
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #1f2a26;
+  border: 1px solid #1f2a26;
+  border-radius: 0 4px 4px 0;
+  padding: 0 1em;
+  min-width: 5rem;
+  cursor: pointer;
+}
+.bb-linkfield button:hover { background: #2d3c36; }
+.bb-linkfield__done { display: none; }
+.bb-linkfield button[data-state="done"] { background: #2d6a4f; border-color: #2d6a4f; }
+.bb-linkfield button[data-state="done"] .bb-linkfield__idle { display: none; }
+.bb-linkfield button[data-state="done"] .bb-linkfield__done { display: inline; }
+.bb-linkfield button:focus-visible { outline: 2px solid #1f2a26; outline-offset: 2px; }
+</style>
+<div class="bb-linkfield">
+  <input type="text" readonly value="https://example.com/notes/field-recording-guide" aria-label="Link to this page">
+  <button type="button"><span class="bb-linkfield__idle">Copy</span><span class="bb-linkfield__done" role="status">Copied</span></button>
+</div>

@@ -1,0 +1,40 @@
+<!--
+name: Price tag
+tags: buy, price, kraft, hang tag, swing
+note: A kraft-paper hang tag with a punched hole, and the price is the label. On hover it swings a little on its string. The price is in the accessible name, so "Buy for $48" is read out whole.
+surface: #f1ede6
+-->
+<style>
+.bb-tag {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: baseline;
+  gap: .45em;
+  padding: .8em 1.3em .8em 2.4em;
+  font: 500 .9375rem/1 Georgia, "Times New Roman", serif;
+  color: #3a2a18;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  transform-origin: 1rem 50%;
+  transition: rotate .5s cubic-bezier(.3, 2.2, .5, .8);
+}
+.bb-tag::before { /* the tag, cut to a point and punched */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #d4ae84, #c69b6c);
+  clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 1.1rem 100%, 0 50%);
+  -webkit-mask: radial-gradient(circle at 1.15rem 50%, transparent .28rem, #000 .32rem);
+  mask: radial-gradient(circle at 1.15rem 50%, transparent .28rem, #000 .32rem);
+  filter: drop-shadow(0 1px 0 rgb(0 0 0 / .2));
+}
+.bb-tag strong { font: 700 1.25rem/1 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums; }
+.bb-tag:hover { rotate: -4deg; }
+.bb-tag:active { rotate: -1deg; transition-duration: .1s; }
+.bb-tag:focus-visible { outline: 2px solid #3a2a18; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-tag { transition: none; } .bb-tag:hover { rotate: none; } }
+</style>
+<button class="bb-tag" type="button">Buy for <strong>$48</strong></button>

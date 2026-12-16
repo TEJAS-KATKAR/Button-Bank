@@ -1,0 +1,45 @@
+<!--
+name: Ticket stub
+tags: booking, ticket, perforation, seat, tear
+note: A ticket with notched sides and a perforated stub that carries the seat number. On hover the stub tips down along the perforation as if it is about to be torn off. The seat is in the accessible name.
+surface: #2d3a4a
+-->
+<style>
+.bb-ticket {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: stretch;
+  padding: 0;
+  font: 600 1rem/1 "Trebuchet MS", "Gill Sans", sans-serif;
+  color: #2a2116;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35));
+}
+.bb-ticket > span { display: grid; place-items: center; background: #f3e4c4; }
+.bb-ticket__main {
+  padding: 1em 1.4em 1em 1.6em;
+  -webkit-mask: radial-gradient(circle at 0 50%, transparent .5rem, #000 .55rem);
+  mask: radial-gradient(circle at 0 50%, transparent .5rem, #000 .55rem);
+}
+.bb-ticket__stub {
+  padding: .6em 1.1em .6em .9em;
+  font: 700 1.125rem/1 "Arial Narrow", Arial, sans-serif;
+  border-left: 2px dashed #b69c6c;
+  transform-origin: 0 0;
+  -webkit-mask: radial-gradient(circle at 100% 50%, transparent .5rem, #000 .55rem);
+  mask: radial-gradient(circle at 100% 50%, transparent .5rem, #000 .55rem);
+  transition: rotate .3s cubic-bezier(.3, 1.4, .5, 1);
+}
+.bb-ticket__stub small { display: block; font: 400 .625rem/1.4 "Trebuchet MS", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #7a6646; }
+.bb-ticket:hover .bb-ticket__stub,
+.bb-ticket:focus-visible .bb-ticket__stub { rotate: 9deg; }
+.bb-ticket:focus-visible { outline: 2px solid #f3e4c4; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .bb-ticket__stub { transition: none; } }
+</style>
+<button class="bb-ticket" type="button">
+  <span class="bb-ticket__main">Book seat</span>
+  <span class="bb-ticket__stub"><span><small>Seat</small>14C</span></span>
+</button>
