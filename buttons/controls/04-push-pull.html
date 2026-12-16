@@ -1,0 +1,45 @@
+<!--
+name: Push-pull knob
+tags: amplifier, knob, aria-pressed, pull, depth
+note: An amp's push-pull pot, seen from above. Pulled out, the knob rises toward you: it grows, its shadow lengthens and a red collar shows round the shaft. Pressed state is aria-pressed.
+surface: #1f1e1c
+-->
+<style>
+.bb-pull {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  font: 600 .875rem/1.2 "Helvetica Neue", Arial, sans-serif;
+  color: #ddd6c6;
+  background: none;
+  border: 0;
+  padding: .5rem;
+  cursor: pointer;
+  text-align: left;
+}
+.bb-pull__knob {
+  position: relative;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  flex: none;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 50%, #e9e4d6 0 8%, transparent 9%),
+    radial-gradient(circle at 40% 35%, #f6f2e8, #c9c2b0 70%, #9f9886);
+  box-shadow: 0 0 0 3px #111, 0 2px 2px rgb(0 0 0 / .6);
+  transition: scale .2s cubic-bezier(.3, 1.4, .5, 1), box-shadow .2s;
+}
+.bb-pull[aria-pressed="true"] .bb-pull__knob {
+  scale: 1.12;
+  box-shadow: 0 0 0 3px #111, 0 0 0 6px #c23a2b, 0 12px 14px rgb(0 0 0 / .7);
+}
+.bb-pull__state { display: block; font-weight: 400; color: #9b9484; }
+.bb-pull__state::after { content: "Pushed in"; }
+.bb-pull[aria-pressed="true"] .bb-pull__state::after { content: "Pulled out"; color: #e36b5c; }
+.bb-pull:focus-visible { outline: 2px solid #ddd6c6; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-pull__knob { transition: none; } }
+</style>
+<button class="bb-pull" type="button" aria-pressed="false">
+  <span class="bb-pull__knob" aria-hidden="true"></span>
+  <span>Bright boost <span class="bb-pull__state" aria-hidden="true"></span></span>
+</button>

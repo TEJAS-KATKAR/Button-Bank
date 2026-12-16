@@ -1,0 +1,29 @@
+<!--
+name: Dashboard hazard switch
+tags: dark, car, blink, aria-pressed, icon only
+note: The square push switch from a car dashboard. Pressed on, the red triangle blinks at the same rate as real hazard lights. With reduced motion it stays lit instead of blinking.
+surface: #1a1b1d
+-->
+<style>
+.bb-dash {
+  width: 3.5rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(180deg, #2c2e31, #202224);
+  border: 1px solid #0b0b0c;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 3px 0 #0b0b0c;
+  cursor: pointer;
+  transition: transform .05s, box-shadow .05s;
+}
+.bb-dash svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: #7d2a22; stroke-width: 2.6; stroke-linejoin: round; }
+.bb-dash:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 1px 0 #0b0b0c; }
+.bb-dash[aria-pressed="true"] svg { stroke: #ff4b37; filter: drop-shadow(0 0 4px rgb(255 75 55 / .7)); animation: bb-dash-blink .8s steps(1) infinite; }
+.bb-dash:focus-visible { outline: 2px solid #e9e6dc; outline-offset: 3px; }
+@keyframes bb-dash-blink { 50% { stroke: #7d2a22; filter: none; } }
+@media (prefers-reduced-motion: reduce) { .bb-dash { transition: none; } .bb-dash[aria-pressed="true"] svg { animation: none; } }
+</style>
+<button class="bb-dash" type="button" aria-pressed="false" aria-label="Hazard lights">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9l4.6 8H7.4z"/></svg>
+</button>

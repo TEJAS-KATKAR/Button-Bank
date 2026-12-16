@@ -1,0 +1,33 @@
+<!--
+name: Enamel on slate
+tags: dark, enamel, matte, raised, primary
+note: A primary action for dark interfaces that does not glow. It is a slab of off-white vitreous enamel with a thick chamfered edge, sitting proud of a slate panel. Contrast comes from value, not saturation.
+surface: #23272b
+-->
+<style>
+.bb-enamel {
+  font: 700 1rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .01em;
+  color: #1f2326;
+  background: linear-gradient(180deg, #f3efe6, #e1dbcf);
+  border: 0;
+  border-radius: 7px;
+  padding: .9em 1.6em;
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -2px 0 #c7bfb0,
+    0 0 0 1px #0f1113,
+    0 4px 0 #0f1113,
+    0 6px 10px rgb(0 0 0 / .5);
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+.bb-enamel:hover { background: linear-gradient(180deg, #fbf8f1, #e8e2d6); }
+.bb-enamel:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #c7bfb0, 0 0 0 1px #0f1113, 0 1px 0 #0f1113, 0 2px 4px rgb(0 0 0 / .5);
+}
+.bb-enamel:focus-visible { outline: 2px solid #f3efe6; outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .bb-enamel { transition: none; } }
+</style>
+<button class="bb-enamel" type="button">Start recording</button>

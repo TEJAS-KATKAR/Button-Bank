@@ -1,0 +1,57 @@
+<!--
+name: Rotary selector
+tags: dial, knob, detents, cycle, bakelite
+note: A knurled bakelite knob that clicks round four detents, Off to 3, one per press. The position is a data-pos attribute your code sets, and the setting is written out next to the knob so it is read and seen.
+surface: #e6dcc6
+demo: dial
+-->
+<style>
+.bb-rotary {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  font: 600 .9375rem/1.2 "Helvetica Neue", Arial, sans-serif;
+  color: #2b2620;
+  background: none;
+  border: 0;
+  padding: .25rem;
+  cursor: pointer;
+  text-align: left;
+}
+.bb-rotary__face { position: relative; width: 4.5rem; aspect-ratio: 1; flex: none; }
+.bb-rotary__face i { /* detent ticks at -60, -20, 20, 60 degrees */
+  position: absolute;
+  left: calc(50% - 1px);
+  top: 0;
+  width: 2px;
+  height: 50%;
+  transform-origin: 50% 100%;
+  background: linear-gradient(#2b2620 0 5px, transparent 5px);
+}
+.bb-rotary__face i:nth-child(1) { rotate: -60deg; }
+.bb-rotary__face i:nth-child(2) { rotate: -20deg; }
+.bb-rotary__face i:nth-child(3) { rotate: 20deg; }
+.bb-rotary__face i:nth-child(4) { rotate: 60deg; }
+.bb-rotary__knob {
+  position: absolute;
+  inset: 9px;
+  border-radius: 50%;
+  background:
+    linear-gradient(#f2ead8 0 0) 50% 4px / 3px 38% no-repeat, /* pointer line */
+    radial-gradient(circle, #3a3631 0 55%, transparent 56%),
+    repeating-conic-gradient(#1d1b18 0 6deg, #4a453e 6deg 12deg);
+  box-shadow: 0 3px 4px rgb(0 0 0 / .4), inset 0 1px 1px rgb(255 255 255 / .15);
+  rotate: -60deg;
+  transition: rotate .18s cubic-bezier(.3, 1.5, .5, 1);
+}
+.bb-rotary[data-pos="1"] .bb-rotary__knob { rotate: -20deg; }
+.bb-rotary[data-pos="2"] .bb-rotary__knob { rotate: 20deg; }
+.bb-rotary[data-pos="3"] .bb-rotary__knob { rotate: 60deg; }
+.bb-rotary__value { display: block; font: 400 1.25rem/1.1 Georgia, "Times New Roman", serif; }
+.bb-rotary:focus-visible { outline: 2px solid #2b2620; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-rotary__knob { transition: none; } }
+</style>
+<button class="bb-rotary" type="button" data-pos="0">
+  <span class="bb-rotary__face" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="bb-rotary__knob"></span></span>
+  <span>Fan speed <span class="bb-rotary__value">Off</span></span>
+</button>

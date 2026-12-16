@@ -1,0 +1,57 @@
+<!--
+name: Slide to pay
+tags: slider, range, confirm, payment, native input
+note: A deliberate gesture for paying. It is a native range input, so keyboard users press End or the arrow keys. Treat value 100 as confirmed and snap anything less back to 0 on release.
+surface: #e4e8e3
+demo: slide
+-->
+<style>
+.bb-slidepay {
+  position: relative;
+  display: inline-grid;
+  width: min(16rem, 100%);
+  font: 600 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+}
+.bb-slidepay__label {
+  grid-area: 1 / 1;
+  place-self: center;
+  padding-left: 2.5rem;
+  color: #2f5140;
+  pointer-events: none;
+}
+.bb-slidepay input {
+  grid-area: 1 / 1;
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3.25rem;
+  margin: 0;
+  padding: 0 4px;
+  background: #fff;
+  border: 1.5px solid #2f5140;
+  border-radius: 99px;
+  cursor: grab;
+}
+.bb-slidepay input:active { cursor: grabbing; }
+.bb-slidepay input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: #2f5140 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E") center / 55% no-repeat;
+}
+.bb-slidepay input::-moz-range-thumb {
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: #2f5140 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E") center / 55% no-repeat;
+}
+.bb-slidepay[data-state="done"] input { background: #2f5140; }
+.bb-slidepay[data-state="done"] .bb-slidepay__label { color: #fff; padding: 0 2.5rem 0 0; }
+.bb-slidepay input:focus-visible { outline: 2px solid #2f5140; outline-offset: 3px; }
+</style>
+<div class="bb-slidepay">
+  <input type="range" min="0" max="100" value="0" aria-label="Slide to pay $24.00">
+  <span class="bb-slidepay__label" aria-hidden="true">Slide to pay $24.00</span>
+</div>

@@ -1,0 +1,55 @@
+<!--
+name: Console fader
+tags: slider, range, mixer, native input, css only
+note: A native range input dressed as a mixing-desk fader, with a ridged cap riding in a dark slot over printed dB marks. Arrow keys, Page Up and Page Down, and Home and End all work because it is still a real input.
+surface: #2e3033
+-->
+<style>
+.bb-fader { display: inline-grid; gap: .5rem; font: 600 .75rem/1 "Helvetica Neue", Arial, sans-serif; color: #c9ccd0; }
+.bb-fader__scale {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: .6rem;
+  font: 500 .625rem/1 "Helvetica Neue", Arial, sans-serif;
+  color: #8a8f95;
+  font-variant-numeric: tabular-nums;
+}
+.bb-fader input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14rem;
+  height: 2.75rem;
+  margin: 0;
+  background:
+    linear-gradient(#0c0d0e 0 0) 50% 50% / calc(100% - 1.2rem) 6px no-repeat,
+    repeating-linear-gradient(90deg, #6d7278 0 1px, transparent 1px calc((100% - 1.2rem - 1px) / 10)) .6rem 85% / calc(100% - 1.2rem) 5px no-repeat;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bb-fader input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.2rem;
+  height: 2.6rem;
+  border-radius: 2px;
+  background:
+    linear-gradient(#f4f4f2 0 0) 50% 50% / 100% 2px no-repeat,
+    repeating-linear-gradient(180deg, #b9bcbf 0 2px, #8d9195 2px 4px);
+  box-shadow: 0 3px 4px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(0 0 0 / .35);
+}
+.bb-fader input::-moz-range-thumb {
+  width: 1.2rem;
+  height: 2.6rem;
+  border: 0;
+  border-radius: 2px;
+  background:
+    linear-gradient(#f4f4f2 0 0) 50% 50% / 100% 2px no-repeat,
+    repeating-linear-gradient(180deg, #b9bcbf 0 2px, #8d9195 2px 4px);
+  box-shadow: 0 3px 4px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(0 0 0 / .35);
+}
+.bb-fader input:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }
+</style>
+<label class="bb-fader">
+  Channel 3
+  <input type="range" min="0" max="10" value="7">
+  <span class="bb-fader__scale" aria-hidden="true"><span>-∞</span><span>-20</span><span>-10</span><span>0</span><span>+6</span></span>
+</label>

@@ -1,0 +1,39 @@
+<!--
+name: Darkroom timer
+tags: dark, safelight, timer, red, data-state
+note: Built for a room lit only by a red safelight. It is deep red on black with no white anywhere. While data-state="running", the exposure bar fills over the eight seconds. With reduced motion it fills in eight steps, because the bar carries information and should not just vanish.
+surface: #0d0807
+demo: run
+-->
+<style>
+.bb-darkroom {
+  position: relative;
+  overflow: hidden;
+  min-width: 11rem;
+  font: 600 .9375rem/1 "Cascadia Mono", Consolas, "Courier New", monospace;
+  color: #e0413a;
+  background: #1e0d0b;
+  border: 1px solid #6e1d17;
+  border-radius: 3px;
+  padding: .9em 1.3em 1.1em;
+  cursor: pointer;
+}
+.bb-darkroom::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  width: 100%;
+  background: #e0413a;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.bb-darkroom:hover { background: #2a110e; }
+.bb-darkroom[data-state="running"] { color: #1e0d0b; background: #b8322b; }
+.bb-darkroom[data-state="running"]::after { background: #1e0d0b; animation: bb-darkroom-expose 8s linear forwards; }
+.bb-darkroom:focus-visible { outline: 2px solid #e0413a; outline-offset: 3px; }
+@keyframes bb-darkroom-expose { to { transform: scaleX(1); } }
+@media (prefers-reduced-motion: reduce) { .bb-darkroom[data-state="running"]::after { animation-timing-function: steps(8, end); } }
+</style>
+<button class="bb-darkroom" type="button">Expose 8 s</button>
