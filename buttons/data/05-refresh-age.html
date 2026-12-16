@@ -1,0 +1,54 @@
+<!--
+name: Refresh, with its age
+tags: refresh, stale data, dashboard, timestamp, data-state
+note: A refresh button is only useful if people know how old the numbers are. The age sits beside it and is its description. Past ten minutes your code sets data-state="stale": an amber rule appears and the words "may be out of date" are added, so the warning is not colour alone. While loading, the arrows turn and the button reads "Refreshing", with aria-disabled set.
+surface: #edeff1
+demo: refresh
+-->
+<style>
+.bb-fresh {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem .9rem;
+  padding: .5rem .6rem .5rem .9rem;
+  font: 400 .8125rem/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #424a52;
+  background: #fff;
+  border: 1px solid #ccd2d8;
+  border-inline-start: 4px solid #ccd2d8;
+  border-radius: 4px;
+}
+.bb-fresh__age { margin: 0; }
+.bb-fresh__age b { font-weight: 600; color: #1d242b; }
+.bb-fresh__warn { display: none; }
+.bb-fresh button {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .5em .8em;
+  font: 600 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1d242b;
+  background: #f3f5f7;
+  border: 1px solid #aab3bc;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bb-fresh button:hover { background: #e7ebef; }
+.bb-fresh svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-fresh[data-state="stale"] { border-inline-start-color: #c98a12; }
+.bb-fresh[data-state="stale"] .bb-fresh__warn { display: inline; color: #7a5208; font-weight: 600; }
+.bb-fresh[data-state="loading"] button { cursor: default; }
+.bb-fresh[data-state="loading"] svg { animation: bb-fresh-turn .9s linear infinite; }
+.bb-fresh button:focus-visible { outline: 2px solid #1d242b; outline-offset: 2px; }
+@keyframes bb-fresh-turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .bb-fresh[data-state="loading"] svg { animation: none; opacity: .5; } }
+@media (forced-colors: active) {
+  .bb-fresh button { border-color: ButtonText; }
+  .bb-fresh[data-state="stale"] { border-inline-start-style: double; border-inline-start-width: 6px; }
+}
+</style>
+<div class="bb-fresh" data-state="stale">
+  <p class="bb-fresh__age" id="bb-fresh-age">Updated <b>14 minutes ago</b><span class="bb-fresh__warn">, may be out of date</span></p>
+  <button type="button" aria-describedby="bb-fresh-age"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></svg><span class="bb-fresh__label">Refresh</span></button>
+</div>

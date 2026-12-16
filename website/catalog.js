@@ -1067,6 +1067,25 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-hold\" type=\"button\">Hold to delete</button>"
   },
   {
+   "id": "LD-06",
+   "slug": "elapsed",
+   "category": "loading",
+   "name": "Elapsed, not a guess",
+   "tags": [
+    "long task",
+    "elapsed time",
+    "cancel",
+    "stopwatch",
+    "data-state"
+   ],
+   "note": "For work whose length nobody can know, such as an export, a progress bar is a guess. This shows what can be known: how long the work has been running, with a stopwatch hand going round, and a Cancel beside it. Set data-state=\"working\" on the wrapper and aria-disabled on the main button, write the elapsed time into the label each second, and announce only the start and the finish through the status line. With reduced motion the hand steps once a second, like a real stopwatch.",
+   "surface": "#e9ece6",
+   "demo": "elapsed",
+   "file": "buttons/loading/06-elapsed.html",
+   "css": ".bb-elapsed { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-elapsed__go {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  padding: .65em 1.1em .65em .8em;\n  font: inherit;\n  font-variant-numeric: tabular-nums;\n  color: #1f4434;\n  background: #fbfcf9;\n  border: 1.5px solid #1f4434;\n  border-radius: 5px;\n  cursor: pointer;\n}\n.bb-elapsed__go:hover { background: #fff; }\n.bb-elapsed__dial { /* a stopwatch face; the hand is ::after */\n  position: relative;\n  flex: none;\n  width: 1.2em;\n  aspect-ratio: 1;\n  border: 2px solid currentColor;\n  border-radius: 50%;\n}\n.bb-elapsed__dial::before { /* the crown */\n  content: \"\";\n  position: absolute;\n  inset-block-start: -.3em;\n  inset-inline-start: calc(50% - .15em);\n  width: .3em;\n  height: .2em;\n  background: currentColor;\n  border-radius: 1px;\n}\n.bb-elapsed__dial::after {\n  content: \"\";\n  position: absolute;\n  left: calc(50% - 1px);\n  bottom: 50%;\n  width: 2px;\n  height: 38%;\n  background: currentColor;\n  border-radius: 1px;\n  transform-origin: 50% 100%;\n}\n.bb-elapsed[data-state=\"working\"] .bb-elapsed__dial::after { animation: bb-elapsed-sweep 60s linear infinite; }\n.bb-elapsed__cancel {\n  display: none;\n  padding: .65em .3em;\n  font: inherit;\n  font-weight: 500;\n  color: #3b3f3a;\n  background: none;\n  border: 0;\n  text-decoration: underline;\n  text-underline-offset: .2em;\n  cursor: pointer;\n}\n.bb-elapsed[data-state=\"working\"] .bb-elapsed__go { cursor: default; background: #eef3ec; }\n.bb-elapsed[data-state=\"working\"] .bb-elapsed__cancel { display: inline-block; }\n.bb-elapsed__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-elapsed__go:focus-visible, .bb-elapsed__cancel:focus-visible { outline: 2px solid #1f4434; outline-offset: 3px; }\n@keyframes bb-elapsed-sweep { to { rotate: 1turn; } }\n@media (prefers-reduced-motion: reduce) { .bb-elapsed[data-state=\"working\"] .bb-elapsed__dial::after { animation-timing-function: steps(60, end); } }\n@media (forced-colors: active) {\n  .bb-elapsed__go { border-color: ButtonText; }\n  .bb-elapsed__dial::before, .bb-elapsed__dial::after { forced-color-adjust: none; background: ButtonText; }\n}",
+   "html": "<div class=\"bb-elapsed\">\n  <button class=\"bb-elapsed__go\" type=\"button\"><span class=\"bb-elapsed__dial\" aria-hidden=\"true\"></span><span class=\"bb-elapsed__label\">Export the 2026 ledger</span></button>\n  <button class=\"bb-elapsed__cancel\" type=\"button\">Cancel export</button>\n  <span class=\"bb-elapsed__live\" role=\"status\"></span>\n</div>"
+  },
+  {
    "id": "FM-01",
    "slug": "needs-attention",
    "category": "forms",
@@ -1141,6 +1160,25 @@ window.BUTTON_BANK = {
    "file": "buttons/forms/04-retry-countdown.html",
    "css": "@property --bb-retry-t {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 0;\n}\n.bb-retry {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #fff;\n  background: #22313f;\n  border: 0;\n  border-radius: 4px;\n  padding: .85em 1.3em;\n  cursor: pointer;\n}\n.bb-retry__ring { display: none; width: 1.1em; height: 1.1em; border-radius: 50%; }\n.bb-retry[data-state=\"wait\"] { color: #3b4753; background: #d5dbe1; cursor: not-allowed; }\n.bb-retry[data-state=\"wait\"] .bb-retry__ring {\n  display: block;\n  background: conic-gradient(#3b4753 calc((1 - var(--bb-retry-t)) * 360deg), transparent 0);\n  box-shadow: inset 0 0 0 1.5px #3b4753;\n  animation: bb-retry-drain 5s linear forwards;\n}\n.bb-retry:focus-visible { outline: 2px solid #22313f; outline-offset: 3px; }\n@keyframes bb-retry-drain { to { --bb-retry-t: 1; } }\n@media (prefers-reduced-motion: reduce) { .bb-retry[data-state=\"wait\"] .bb-retry__ring { animation-timing-function: steps(5, end); } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-retry { border: 2px solid ButtonText; }\n}",
    "html": "<button class=\"bb-retry\" type=\"button\">\n  <span class=\"bb-retry__ring\" aria-hidden=\"true\"></span>\n  <span class=\"bb-retry__label\">Try again</span>\n</button>"
+  },
+  {
+   "id": "FM-05",
+   "slug": "unsaved",
+   "category": "forms",
+   "name": "Unsaved changes",
+   "tags": [
+    "save",
+    "unsaved",
+    "editor",
+    "autosave",
+    "data-state"
+   ],
+   "note": "Save says what it would save. A filled dot and \"3 unsaved changes\" sit on the button while there is work to lose. Once saved, the dot becomes a tick, the label reads \"Saved\" with the time, and the button goes quiet with aria-disabled, because there is nothing left to save. The count is the button's description, not its name, so its name stays a plain \"Save\". Your code moves data-state between dirty, saving and saved, updates the count, and writes \"Saved at 14:02\" into the status line.",
+   "surface": "#eceae5",
+   "demo": "unsaved",
+   "file": "buttons/forms/05-unsaved.html",
+   "css": ".bb-unsaved { display: inline-flex; align-items: center; }\n.bb-unsaved button {\n  display: inline-grid;\n  grid-template-columns: auto auto;\n  align-items: center;\n  column-gap: .55em;\n  padding: .55em 1em .6em .8em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #26231f;\n  text-align: start;\n  background: #fff;\n  border: 1px solid #a9a296;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-unsaved button:hover { border-color: #26231f; }\n.bb-unsaved__mark { /* filled dot while dirty, tick once saved */\n  grid-row: span 2;\n  width: .6em;\n  aspect-ratio: 1;\n  background: #c46a14;\n  border-radius: 50%;\n}\n.bb-unsaved__count { font-size: .75rem; font-weight: 500; color: #7a4510; }\n.bb-unsaved__saved, .bb-unsaved__time { display: none; }\n.bb-unsaved[data-state=\"saving\"] .bb-unsaved__mark { background: none; border: 2px solid #8a8378; border-top-color: transparent; animation: bb-unsaved-turn .7s linear infinite; }\n.bb-unsaved[data-state=\"saved\"] button { color: #4b5a4f; border-color: #c9c4ba; cursor: default; }\n.bb-unsaved[data-state=\"saved\"] .bb-unsaved__mark { width: .75em; height: .4em; aspect-ratio: auto; background: none; border: solid #2f6b45; border-width: 0 0 2px 2px; border-radius: 0; rotate: -45deg; translate: 0 -.1em; }\n.bb-unsaved[data-state=\"saved\"] .bb-unsaved__label, .bb-unsaved[data-state=\"saved\"] .bb-unsaved__count { display: none; }\n.bb-unsaved[data-state=\"saved\"] .bb-unsaved__saved, .bb-unsaved[data-state=\"saved\"] .bb-unsaved__time { display: block; }\n.bb-unsaved__time { font-size: .75rem; font-weight: 500; color: #5d675f; }\n.bb-unsaved__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-unsaved button:focus-visible { outline: 2px solid #26231f; outline-offset: 3px; }\n@keyframes bb-unsaved-turn { to { rotate: 1turn; } }\n@media (prefers-reduced-motion: reduce) { .bb-unsaved[data-state=\"saving\"] .bb-unsaved__mark { animation: none; border-style: dotted; } }\n@media (forced-colors: active) {\n  .bb-unsaved button { border: 2px solid ButtonText; }\n  .bb-unsaved__mark { forced-color-adjust: none; background: ButtonText; }\n  .bb-unsaved[data-state=\"saved\"] .bb-unsaved__mark { background: none; border-color: ButtonText; }\n  .bb-unsaved[data-state=\"saved\"] button { border-color: GrayText; }\n}",
+   "html": "<div class=\"bb-unsaved\" data-state=\"dirty\">\n  <button type=\"button\" aria-describedby=\"bb-unsaved-count\">\n    <span class=\"bb-unsaved__mark\" aria-hidden=\"true\"></span>\n    <span class=\"bb-unsaved__label\">Save</span><span class=\"bb-unsaved__saved\">Saved</span>\n    <span class=\"bb-unsaved__count\" id=\"bb-unsaved-count\" aria-hidden=\"true\">3 unsaved changes</span><span class=\"bb-unsaved__time\" aria-hidden=\"true\">at 14:02</span>\n  </button>\n  <span class=\"bb-unsaved__live\" role=\"status\"></span>\n</div>"
   },
   {
    "id": "FL-01",
@@ -1932,6 +1970,25 @@ window.BUTTON_BANK = {
    "file": "buttons/data/04-dense-pager.html",
    "css": ".bb-dense {\n  display: inline-flex;\n  align-items: center;\n  gap: .9rem;\n  font: 400 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #3b4146;\n}\n.bb-dense select {\n  font: inherit;\n  padding: .3em .3em;\n  color: inherit;\n  background: #fff;\n  border: 1px solid #b3b9be;\n  border-radius: 3px;\n}\n.bb-dense__range { min-width: 9.5em; text-align: end; }\n.bb-dense__range b { color: #1d2124; font-weight: 600; }\n.bb-dense__nav { display: inline-flex; }\n.bb-dense__nav button {\n  width: 2rem;\n  height: 2rem;\n  display: grid;\n  place-items: center;\n  color: #1d2124;\n  background: #fff;\n  border: 1px solid #b3b9be;\n  cursor: pointer;\n}\n.bb-dense__nav button:first-child { border-radius: 3px 0 0 3px; }\n.bb-dense__nav button:last-child { border-radius: 0 3px 3px 0; border-left: 0; }\n.bb-dense__nav button:hover { background: #eceeef; }\n.bb-dense__nav button:disabled { color: #b0b5ba; cursor: not-allowed; background: #fff; }\n.bb-dense svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }\n.bb-dense button:focus-visible, .bb-dense select:focus-visible { outline: 2px solid #1d2124; outline-offset: 1px; position: relative; }",
    "html": "<div class=\"bb-dense\">\n  <label>Rows <select><option>25</option><option selected>50</option><option>100</option></select></label>\n  <span class=\"bb-dense__range\" aria-live=\"polite\"><b>1–50</b> of 1,284</span>\n  <span class=\"bb-dense__nav\">\n    <button type=\"button\" aria-label=\"Previous 50\" disabled><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg></button>\n    <button type=\"button\" aria-label=\"Next 50\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>\n  </span>\n</div>"
+  },
+  {
+   "id": "DT-05",
+   "slug": "refresh-age",
+   "category": "data",
+   "name": "Refresh, with its age",
+   "tags": [
+    "refresh",
+    "stale data",
+    "dashboard",
+    "timestamp",
+    "data-state"
+   ],
+   "note": "A refresh button is only useful if people know how old the numbers are. The age sits beside it and is its description. Past ten minutes your code sets data-state=\"stale\": an amber rule appears and the words \"may be out of date\" are added, so the warning is not colour alone. While loading, the arrows turn and the button reads \"Refreshing\", with aria-disabled set.",
+   "surface": "#edeff1",
+   "demo": "refresh",
+   "file": "buttons/data/05-refresh-age.html",
+   "css": ".bb-fresh {\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: .5rem .9rem;\n  padding: .5rem .6rem .5rem .9rem;\n  font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #424a52;\n  background: #fff;\n  border: 1px solid #ccd2d8;\n  border-inline-start: 4px solid #ccd2d8;\n  border-radius: 4px;\n}\n.bb-fresh__age { margin: 0; }\n.bb-fresh__age b { font-weight: 600; color: #1d242b; }\n.bb-fresh__warn { display: none; }\n.bb-fresh button {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  padding: .5em .8em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1d242b;\n  background: #f3f5f7;\n  border: 1px solid #aab3bc;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-fresh button:hover { background: #e7ebef; }\n.bb-fresh svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-fresh[data-state=\"stale\"] { border-inline-start-color: #c98a12; }\n.bb-fresh[data-state=\"stale\"] .bb-fresh__warn { display: inline; color: #7a5208; font-weight: 600; }\n.bb-fresh[data-state=\"loading\"] button { cursor: default; }\n.bb-fresh[data-state=\"loading\"] svg { animation: bb-fresh-turn .9s linear infinite; }\n.bb-fresh button:focus-visible { outline: 2px solid #1d242b; outline-offset: 2px; }\n@keyframes bb-fresh-turn { to { rotate: 1turn; } }\n@media (prefers-reduced-motion: reduce) { .bb-fresh[data-state=\"loading\"] svg { animation: none; opacity: .5; } }\n@media (forced-colors: active) {\n  .bb-fresh button { border-color: ButtonText; }\n  .bb-fresh[data-state=\"stale\"] { border-inline-start-style: double; border-inline-start-width: 6px; }\n}",
+   "html": "<div class=\"bb-fresh\" data-state=\"stale\">\n  <p class=\"bb-fresh__age\" id=\"bb-fresh-age\">Updated <b>14 minutes ago</b><span class=\"bb-fresh__warn\">, may be out of date</span></p>\n  <button type=\"button\" aria-describedby=\"bb-fresh-age\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4\"/></svg><span class=\"bb-fresh__label\">Refresh</span></button>\n</div>"
   },
   {
    "id": "NV-01",

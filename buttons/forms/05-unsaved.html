@@ -1,0 +1,58 @@
+<!--
+name: Unsaved changes
+tags: save, unsaved, editor, autosave, data-state
+note: Save says what it would save. A filled dot and "3 unsaved changes" sit on the button while there is work to lose. Once saved, the dot becomes a tick, the label reads "Saved" with the time, and the button goes quiet with aria-disabled, because there is nothing left to save. The count is the button's description, not its name, so its name stays a plain "Save". Your code moves data-state between dirty, saving and saved, updates the count, and writes "Saved at 14:02" into the status line.
+surface: #eceae5
+demo: unsaved
+-->
+<style>
+.bb-unsaved { display: inline-flex; align-items: center; }
+.bb-unsaved button {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: .55em;
+  padding: .55em 1em .6em .8em;
+  font: 600 .9375rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #26231f;
+  text-align: start;
+  background: #fff;
+  border: 1px solid #a9a296;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-unsaved button:hover { border-color: #26231f; }
+.bb-unsaved__mark { /* filled dot while dirty, tick once saved */
+  grid-row: span 2;
+  width: .6em;
+  aspect-ratio: 1;
+  background: #c46a14;
+  border-radius: 50%;
+}
+.bb-unsaved__count { font-size: .75rem; font-weight: 500; color: #7a4510; }
+.bb-unsaved__saved, .bb-unsaved__time { display: none; }
+.bb-unsaved[data-state="saving"] .bb-unsaved__mark { background: none; border: 2px solid #8a8378; border-top-color: transparent; animation: bb-unsaved-turn .7s linear infinite; }
+.bb-unsaved[data-state="saved"] button { color: #4b5a4f; border-color: #c9c4ba; cursor: default; }
+.bb-unsaved[data-state="saved"] .bb-unsaved__mark { width: .75em; height: .4em; aspect-ratio: auto; background: none; border: solid #2f6b45; border-width: 0 0 2px 2px; border-radius: 0; rotate: -45deg; translate: 0 -.1em; }
+.bb-unsaved[data-state="saved"] .bb-unsaved__label, .bb-unsaved[data-state="saved"] .bb-unsaved__count { display: none; }
+.bb-unsaved[data-state="saved"] .bb-unsaved__saved, .bb-unsaved[data-state="saved"] .bb-unsaved__time { display: block; }
+.bb-unsaved__time { font-size: .75rem; font-weight: 500; color: #5d675f; }
+.bb-unsaved__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-unsaved button:focus-visible { outline: 2px solid #26231f; outline-offset: 3px; }
+@keyframes bb-unsaved-turn { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .bb-unsaved[data-state="saving"] .bb-unsaved__mark { animation: none; border-style: dotted; } }
+@media (forced-colors: active) {
+  .bb-unsaved button { border: 2px solid ButtonText; }
+  .bb-unsaved__mark { forced-color-adjust: none; background: ButtonText; }
+  .bb-unsaved[data-state="saved"] .bb-unsaved__mark { background: none; border-color: ButtonText; }
+  .bb-unsaved[data-state="saved"] button { border-color: GrayText; }
+}
+</style>
+<div class="bb-unsaved" data-state="dirty">
+  <button type="button" aria-describedby="bb-unsaved-count">
+    <span class="bb-unsaved__mark" aria-hidden="true"></span>
+    <span class="bb-unsaved__label">Save</span><span class="bb-unsaved__saved">Saved</span>
+    <span class="bb-unsaved__count" id="bb-unsaved-count" aria-hidden="true">3 unsaved changes</span><span class="bb-unsaved__time" aria-hidden="true">at 14:02</span>
+  </button>
+  <span class="bb-unsaved__live" role="status"></span>
+</div>

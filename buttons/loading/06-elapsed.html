@@ -1,0 +1,81 @@
+<!--
+name: Elapsed, not a guess
+tags: long task, elapsed time, cancel, stopwatch, data-state
+note: For work whose length nobody can know, such as an export, a progress bar is a guess. This shows what can be known: how long the work has been running, with a stopwatch hand going round, and a Cancel beside it. Set data-state="working" on the wrapper and aria-disabled on the main button, write the elapsed time into the label each second, and announce only the start and the finish through the status line. With reduced motion the hand steps once a second, like a real stopwatch.
+surface: #e9ece6
+demo: elapsed
+-->
+<style>
+.bb-elapsed { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; font: 600 .9375rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-elapsed__go {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  padding: .65em 1.1em .65em .8em;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: #1f4434;
+  background: #fbfcf9;
+  border: 1.5px solid #1f4434;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.bb-elapsed__go:hover { background: #fff; }
+.bb-elapsed__dial { /* a stopwatch face; the hand is ::after */
+  position: relative;
+  flex: none;
+  width: 1.2em;
+  aspect-ratio: 1;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+.bb-elapsed__dial::before { /* the crown */
+  content: "";
+  position: absolute;
+  inset-block-start: -.3em;
+  inset-inline-start: calc(50% - .15em);
+  width: .3em;
+  height: .2em;
+  background: currentColor;
+  border-radius: 1px;
+}
+.bb-elapsed__dial::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1px);
+  bottom: 50%;
+  width: 2px;
+  height: 38%;
+  background: currentColor;
+  border-radius: 1px;
+  transform-origin: 50% 100%;
+}
+.bb-elapsed[data-state="working"] .bb-elapsed__dial::after { animation: bb-elapsed-sweep 60s linear infinite; }
+.bb-elapsed__cancel {
+  display: none;
+  padding: .65em .3em;
+  font: inherit;
+  font-weight: 500;
+  color: #3b3f3a;
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.bb-elapsed[data-state="working"] .bb-elapsed__go { cursor: default; background: #eef3ec; }
+.bb-elapsed[data-state="working"] .bb-elapsed__cancel { display: inline-block; }
+.bb-elapsed__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-elapsed__go:focus-visible, .bb-elapsed__cancel:focus-visible { outline: 2px solid #1f4434; outline-offset: 3px; }
+@keyframes bb-elapsed-sweep { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .bb-elapsed[data-state="working"] .bb-elapsed__dial::after { animation-timing-function: steps(60, end); } }
+@media (forced-colors: active) {
+  .bb-elapsed__go { border-color: ButtonText; }
+  .bb-elapsed__dial::before, .bb-elapsed__dial::after { forced-color-adjust: none; background: ButtonText; }
+}
+</style>
+<div class="bb-elapsed">
+  <button class="bb-elapsed__go" type="button"><span class="bb-elapsed__dial" aria-hidden="true"></span><span class="bb-elapsed__label">Export the 2026 ledger</span></button>
+  <button class="bb-elapsed__cancel" type="button">Cancel export</button>
+  <span class="bb-elapsed__live" role="status"></span>
+</div>
