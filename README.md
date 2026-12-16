@@ -26,19 +26,20 @@ Buttons and button animations in plain HTML and CSS. Each one starts from a spec
 - **No clashes.** Every class starts with `bb-`, so pasting a button never restyles anything else on your page.
 - **No dependencies.** No framework, icon font or web font. Icons are inline SVG and fonts are system stacks, so a button looks the same wherever it lands.
 - **Visible keyboard focus.** Each button has its own `:focus-visible` style, drawn to show up on the surface it was designed for.
+- **Works in contrast themes.** Under Windows contrast themes every button keeps a visible edge, and its pressed, checked or selected state stays visible in system colours.
 - **Reduced motion respected.** Anything that moves has a `prefers-reduced-motion` rule that stops or softens the motion. Where the motion carries information, such as a timer bar, it steps instead of disappearing.
 - **Real semantics.** Toggles use `aria-pressed` or `role="switch"`, choices use native radios and checkboxes, menus use `<details>`, and icon-only buttons have accessible names. Many need no JavaScript at all, including the segmented control, split menu, console fader, type-to-confirm form, safety cover, bulk selection count, composer send, week strip, time slots and star rating.
 
 ### States your code sets
 
-Some buttons show state that only your application knows. The CSS reacts to an attribute, and your script sets it:
+Some buttons show state that only your application knows. The CSS reacts to an attribute, and your code sets it:
 
 | Attribute | Used by | Meaning |
 | --- | --- | --- |
 | `aria-pressed="true"` | Elevator call, Emergency stop, Burst, Bookmark, Push pin, Toolbar, Play, Push-pull knob, Caps lock key, Dashboard hazard switch, Record, Level mute, Unread dot, Was this helpful | Toggle is on |
 | `aria-checked="true"` with `role="switch"` | Rocker switch, Slide switch | Switch is on |
 | `aria-expanded="true"` | Menu to close | Controlled menu is open |
-| `aria-selected="true"` with `role="tab"` | Folder tabs | Selected tab (your script also handles the arrow keys) |
+| `aria-selected="true"` with `role="tab"` | Folder tabs | Selected tab (your code also handles the arrow keys) |
 | `aria-sort` on the header cell | Sortable column | Sort direction |
 | `aria-busy="true"` | In-place spinner, Typing dots | Work in progress |
 | `aria-disabled="true"` | Disabled, with a reason; Retry countdown; Bulk selection count | Unavailable but still focusable, so the reason can be read |
@@ -66,7 +67,7 @@ Borrowed from objects: paper, ink, brass, tape.
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
-| MT-01 | [Arcade push](https://tmhsdigital.github.io/Button-Bank/#MT-01) | A cabinet button on a dark bezel. The cap sinks 8px into the housing while the housing stays put. Rebuilt from the original Button Bank 3D button. | [`material/01-arcade.html`](buttons/material/01-arcade.html) |
+| MT-01 | [Arcade push](https://tmhsdigital.github.io/Button-Bank/#MT-01) | A cabinet button on a dark bezel. The cap sinks 8px into the housing while the housing stays put. In contrast themes, which drop all those shadows, it draws a plain edge instead. | [`material/01-arcade.html`](buttons/material/01-arcade.html) |
 | MT-02 | [Keycap](https://tmhsdigital.github.io/Button-Bank/#MT-02) | A sculpted keycap with a dished top and the legend in the corner, the way it is printed on a real board. Bottoms out 3px on press. | [`material/02-keycap.html`](buttons/material/02-keycap.html) |
 | MT-03 | [Elevator call](https://tmhsdigital.github.io/Button-Bank/#MT-03) | A brushed steel call button in a brass ring. Pressing it latches the amber lamp until your code sets aria-pressed back to false. | [`material/03-elevator.html`](buttons/material/03-elevator.html) |
 | MT-04 | [Rubber stamp](https://tmhsdigital.github.io/Button-Bank/#MT-04) | A double-ruled stamp set a few degrees off true. It thumps down on press, and the ink multiplies into whatever paper it sits on. | [`material/04-rubber-stamp.html`](buttons/material/04-rubber-stamp.html) |
@@ -122,7 +123,7 @@ Printers, folders and carbon copies.
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
 | PR-01 | [Printer feed](https://tmhsdigital.github.io/Button-Bank/#PR-01) | A print button whose icon feeds a sheet out of the printer on hover, with three lines of type already on it. It names what is printed, here the invoice. | [`paper/01-printer-feed.html`](buttons/paper/01-printer-feed.html) |
-| PR-02 | [Folder tabs](https://tmhsdigital.github.io/Button-Bank/#PR-02) | Manila file-folder tabs with real tablist roles. The selected tab joins the folder body with no seam under it, which is the reason folder tabs read so clearly. Unselected tabs sit a shade darker, further back. Your script moves aria-selected and handles the arrow keys, as the ARIA tabs pattern asks. | [`paper/02-folder-tabs.html`](buttons/paper/02-folder-tabs.html) |
+| PR-02 | [Folder tabs](https://tmhsdigital.github.io/Button-Bank/#PR-02) | Manila file-folder tabs with real tablist roles. The selected tab joins the folder body with no seam under it, which is the reason folder tabs read so clearly. Unselected tabs sit a shade darker, further back. Your code moves aria-selected and handles the arrow keys, as the ARIA tabs pattern asks. | [`paper/02-folder-tabs.html`](buttons/paper/02-folder-tabs.html) |
 | PR-03 | [Carbon copy](https://tmhsdigital.github.io/Button-Bank/#PR-03) | A "Make a copy" button with a faint blue carbon duplicate sitting behind it, slightly off-register. On hover the carbon slides further out, showing what the action makes before you click. | [`paper/03-carbon-copy.html`](buttons/paper/03-carbon-copy.html) |
 
 ### Game and retro UI
@@ -155,7 +156,7 @@ Hard edges, plain fonts, instant state changes.
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
 | BR-01 | [Offset slab](https://tmhsdigital.github.io/Button-Bank/#BR-01) | A thick black border and a solid offset shadow, with no blur and no gradient. On press the button closes the gap and the shadow disappears. | [`brutalist/01-slab.html`](buttons/brutalist/01-slab.html) |
-| BR-02 | [Hazard tape](https://tmhsdigital.github.io/Button-Bank/#BR-02) | For destructive actions. The border turns to yellow and black hazard stripes that crawl while the pointer is over it. With reduced motion on, the stripes stay but hold still. | [`brutalist/02-hazard.html`](buttons/brutalist/02-hazard.html) |
+| BR-02 | [Hazard tape](https://tmhsdigital.github.io/Button-Bank/#BR-02) | For destructive actions. The border turns to yellow and black hazard stripes that crawl while the pointer is over it. With reduced motion on, the stripes stay but hold still. Contrast themes erase the stripes; Hazard tape, contrast theme (RB-06) keeps the warning. | [`brutalist/02-hazard.html`](buttons/brutalist/02-hazard.html) |
 | BR-03 | [Raw](https://tmhsdigital.github.io/Button-Bank/#BR-03) | Times, a 2px rule and no transitions. Hover inverts it instantly. The point is that nothing about it looks designed. | [`brutalist/03-raw.html`](buttons/brutalist/03-raw.html) |
 | BR-04 | [Poster word](https://tmhsdigital.github.io/Button-Bank/#BR-04) | One very large word in condensed type, with no padding to speak of. The red block cuts in instantly on hover. Use it once per page, and only when the page is about that one action. | [`brutalist/04-poster.html`](buttons/brutalist/04-poster.html) |
 
@@ -198,7 +199,7 @@ Passkeys, passwords and knowing which account you are in.
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
 | AC-01 | [Passkey sign-in](https://tmhsdigital.github.io/Button-Bank/#AC-01) | Signing in with a passkey hands off to the device, so the button says so. While it waits (data-state="waiting") the label changes to "Check your device" and a fingerprint glyph traces itself. A password link stays beside it for people without a passkey. | [`account/01-passkey.html`](buttons/account/01-passkey.html) |
-| AC-02 | [Show password](https://tmhsdigital.github.io/Button-Bank/#AC-02) | The reveal toggle sits inside the password field. Its accessible name, "Show password", stays the same while aria-pressed reports the state, and the eye gets a slash when the text is visible. Your script switches the input between type="password" and type="text". | [`account/02-show-password.html`](buttons/account/02-show-password.html) |
+| AC-02 | [Show password](https://tmhsdigital.github.io/Button-Bank/#AC-02) | The reveal toggle sits inside the password field. Its accessible name, "Show password", stays the same while aria-pressed reports the state, and the eye gets a slash when the text is visible. Your code switches the input between type="password" and type="text". | [`account/02-show-password.html`](buttons/account/02-show-password.html) |
 | AC-03 | [Sign out of this account](https://tmhsdigital.github.io/Button-Bank/#AC-03) | For people with more than one account, "Sign out" alone is a guess. This button shows which account it signs out of, with the initials and address, and the door icon sits on the trailing side so the account is read first. The address wraps instead of being cut short, because it is the part people check. | [`account/03-sign-out-named.html`](buttons/account/03-sign-out-named.html) |
 
 ### Calendar and dates
@@ -250,7 +251,7 @@ Small, specific replies to a press or a hover.
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
-| MI-01 | [Burst](https://tmhsdigital.github.io/Button-Bank/#MI-01) | Eight short strokes fly out of the heart each time it is pressed. There is no JS in the effect. The rays snap to the centre on :active and transition back out on release, so they never play on page load. Reworked from the original Button Bank shape button. | [`micro/01-burst.html`](buttons/micro/01-burst.html) |
+| MI-01 | [Burst](https://tmhsdigital.github.io/Button-Bank/#MI-01) | Eight short strokes fly out of the heart each time it is pressed. There is no JS in the effect. The rays snap to the centre on :active and transition back out on release, so they never play on page load. | [`micro/01-burst.html`](buttons/micro/01-burst.html) |
 | MI-05 | [Wrong answer](https://tmhsdigital.github.io/Button-Bank/#MI-05) | Set data-state="error" when an answer is rejected. The button shakes "no" twice and its rule turns red. With reduced motion on, it keeps the colour change and skips the shake. | [`micro/05-shake.html`](buttons/micro/05-shake.html) |
 | MI-06 | [Swinging bell](https://tmhsdigital.github.io/Button-Bank/#MI-06) | The bell swings from its top on hover, like it is hanging from something. The unread count is part of the accessible name, not only a dot. | [`micro/06-bell.html`](buttons/micro/06-bell.html) |
 
@@ -297,7 +298,7 @@ Row actions, sorting, bulk selection and dense paging.
 | --- | --- | --- | --- |
 | DT-01 | [Row actions](https://tmhsdigital.github.io/Button-Bank/#DT-01) | Edit, duplicate and delete for a dense table row. They wait quietly until the row is hovered or anything in it has focus, so a long table stays readable. On touch screens, which have no hover, they are always shown. Each button names its row: "Delete INV-2041", not just "Delete". | [`data/01-row-actions.html`](buttons/data/01-row-actions.html) |
 | DT-02 | [Sortable column](https://tmhsdigital.github.io/Button-Bank/#DT-02) | A column header button for sorting. The arrow points the way the column is sorted, and aria-sort lives on the header cell, where screen readers look for it. Unsorted columns show a faint double arrow, so you can tell they are sortable. | [`data/02-sort-header.html`](buttons/data/02-sort-header.html) |
-| DT-03 | [Bulk selection count](https://tmhsdigital.github.io/Button-Bank/#DT-03) | Tick rows and the action bar counts them, with no script. A CSS counter adds up every checked box, and :has() wakes the bar once at least one row is picked. Until then the buttons only look inactive, so your code should set aria-disabled on them and announce the count. | [`data/03-bulk-bar.html`](buttons/data/03-bulk-bar.html) |
+| DT-03 | [Bulk selection count](https://tmhsdigital.github.io/Button-Bank/#DT-03) | Tick rows and the action bar counts them. A CSS counter adds up every checked box and :has() wakes the bar, with no script. The buttons ship with aria-disabled="true", drawn with a dashed edge, and wake only when your code clears it. Your code also writes the count into the hidden status, so screen readers hear it. | [`data/03-bulk-bar.html`](buttons/data/03-bulk-bar.html) |
 | DT-04 | [Dense pager](https://tmhsdigital.github.io/Button-Bank/#DT-04) | Pagination for a data table, where page numbers matter less than where you are: the visible range out of the total, page size, and two compact arrows. The arrows say which range they load next, and the first one disables at the start. | [`data/04-dense-pager.html`](buttons/data/04-dense-pager.html) |
 
 ### Navigation

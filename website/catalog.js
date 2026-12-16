@@ -951,7 +951,7 @@ window.BUTTON_BANK = {
     "warning",
     "danger"
    ],
-   "note": "For destructive actions. The border turns to yellow and black hazard stripes that crawl while the pointer is over it. With reduced motion on, the stripes stay but hold still.",
+   "note": "For destructive actions. The border turns to yellow and black hazard stripes that crawl while the pointer is over it. With reduced motion on, the stripes stay but hold still. Contrast themes erase the stripes; Hazard tape, contrast theme (RB-06) keeps the warning.",
    "surface": "#ececec",
    "demo": null,
    "file": "buttons/brutalist/02-hazard.html",
@@ -1230,7 +1230,7 @@ window.BUTTON_BANK = {
     "eye",
     "field"
    ],
-   "note": "The reveal toggle sits inside the password field. Its accessible name, \"Show password\", stays the same while aria-pressed reports the state, and the eye gets a slash when the text is visible. Your script switches the input between type=\"password\" and type=\"text\".",
+   "note": "The reveal toggle sits inside the password field. Its accessible name, \"Show password\", stays the same while aria-pressed reports the state, and the eye gets a slash when the text is visible. Your code switches the input between type=\"password\" and type=\"text\".",
    "surface": "#f2f3f5",
    "demo": "reveal",
    "file": "buttons/account/02-show-password.html",
@@ -1554,7 +1554,7 @@ window.BUTTON_BANK = {
     "aria-pressed",
     "css only"
    ],
-   "note": "Eight short strokes fly out of the heart each time it is pressed. There is no JS in the effect. The rays snap to the centre on :active and transition back out on release, so they never play on page load. Reworked from the original Button Bank shape button.",
+   "note": "Eight short strokes fly out of the heart each time it is pressed. There is no JS in the effect. The rays snap to the centre on :active and transition back out on release, so they never play on page load.",
    "surface": "#fbeeee",
    "demo": null,
    "file": "buttons/micro/01-burst.html",

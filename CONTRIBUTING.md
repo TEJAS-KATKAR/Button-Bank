@@ -70,13 +70,13 @@ The build also regenerates `website/catalog.js`, the pre-rendered tiles in `webs
 These are not automated, but a pull request will be asked to meet them:
 
 - **Semantics first.** Use a `<button>` for actions and an `<a>` for navigation. Use native radios and checkboxes for choices, and `<details>` for disclosures. State lives in ARIA attributes (`aria-pressed`, `aria-checked`, `aria-expanded`, `aria-selected`, `aria-sort`, `aria-busy`, `aria-disabled`) or a `data-state` your code sets.
-- **Accessible names.** Icon-only buttons get an `aria-label`. If a button has visible text, its accessible name contains that text. Decorative SVG gets `aria-hidden="true"`.
+- **Accessible names.** Icon-only buttons get an `aria-label`. If a button has visible text, its accessible name contains that text: when the name needs more than the visible words, add visually hidden text inside the button rather than an `aria-label` that replaces them. Decorative SVG and decorative characters (brackets, prompts) stay out of the name.
 - **Contrast.** Text meets 4.5:1 against its own background, or 3:1 for large text. The site's Lighthouse accessibility score is 100 and should stay there.
 - **State is not colour alone.** Pair a colour change with a shape, a word or an icon change.
 - **System fonts and inline SVG only.** No web fonts, icon fonts or images, so the button looks the same wherever it is pasted.
 - **Fits a tile.** Previews are about 17.5rem wide on a phone. Wide components use `width: min(…, 100%)` with `box-sizing: border-box`, because the default `content-box` adds the padding on top of 100%.
 - **Direction and zoom.** Directional details (padding beside an icon, arrows) use logical properties and flip under `:dir(rtl)`. Sizes in `em` survive 200% text.
-- **Contrast themes.** If the button's edge is drawn only with `box-shadow` or a background, it disappears under Windows contrast themes. Keep a transparent border in reserve and colour it with `ButtonText` under `@media (forced-colors: active)`.
+- **Contrast themes.** Windows contrast themes drop shadows, gradients and background colours. Under `@media (forced-colors: active)` the button still needs a visible edge (a `ButtonText` border), anything drawn with a gradient or a filled pseudo-element (knobs, icon bars, dots) needs a system-colour fill with `forced-color-adjust: none`, and a pressed, checked or selected part uses `Highlight` and `HighlightText`.
 
 ## Check it before you open a pull request
 
@@ -91,6 +91,8 @@ On the local site:
 - Tab to it and check the focus style.
 - Open it and try every state.
 - Tick **Preview with reduced motion**, and **Preview print styles** if it has any.
+- Turn on a contrast theme, or in Chrome DevTools use Rendering, then Emulate CSS media feature forced-colors, and check the edge and every state.
+- Set the browser's text size to 200% and check that nothing is cut off.
 
 Run Lighthouse on the page if you changed anything outside `buttons/`.
 
