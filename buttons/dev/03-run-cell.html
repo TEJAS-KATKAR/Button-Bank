@@ -1,0 +1,43 @@
+<!--
+name: Run cell
+tags: notebook, run, execution count, shortcut, data-state
+note: A notebook cell's run control. It shows the execution count in brackets, the way notebooks number their runs, and a spinner square while running. The shortcut, Shift Enter, is printed on the button and declared with aria-keyshortcuts.
+surface: #f4f4f1
+demo: run-cell
+-->
+<style>
+.bb-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  font: 400 .8125rem/1 "Cascadia Mono", Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  color: #5b5e58;
+}
+.bb-cell__count { min-width: 2.6em; text-align: end; }
+.bb-cell button {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .45em .8em .45em .55em;
+  font: 600 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1e211d;
+  background: #fff;
+  border: 1px solid #b3b6ae;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-cell button:hover { border-color: #1e211d; }
+.bb-cell__icon { width: 1rem; height: 1rem; display: grid; place-items: center; }
+.bb-cell__icon::before { content: ""; width: 0; height: 0; border-block: .32rem solid transparent; border-inline-start: .55rem solid #2d6a4f; margin-inline-start: .15rem; }
+.bb-cell kbd { padding: .15em .35em; font: 600 .6875rem/1 "Segoe UI", Arial, sans-serif; color: #5b5e58; border: 1px solid #c9cbc4; border-radius: 3px; }
+.bb-cell[data-state="running"] .bb-cell__icon::before { margin: 0; border: 2px solid #2d6a4f; border-right-color: transparent; width: .7rem; height: .7rem; border-radius: 50%; animation: bb-cell-spin .7s linear infinite; }
+.bb-cell[data-state="running"] button { cursor: progress; }
+.bb-cell button:focus-visible { outline: 2px solid #1e211d; outline-offset: 2px; }
+@keyframes bb-cell-spin { to { rotate: 1turn; } }
+@media (prefers-reduced-motion: reduce) { .bb-cell[data-state="running"] .bb-cell__icon::before { animation: none; border-right-color: #2d6a4f; opacity: .6; } }
+</style>
+<div class="bb-cell">
+  <span class="bb-cell__count">[3]</span>
+  <button type="button" aria-keyshortcuts="Shift+Enter"><span class="bb-cell__icon" aria-hidden="true"></span>Run cell <kbd aria-hidden="true">Shift Enter</kbd></button>
+</div>

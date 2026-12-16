@@ -1,0 +1,50 @@
+<!--
+name: Accept or reject change
+tags: code review, diff, accept, reject, data-state
+note: The pair for reviewing one suggested change. Each button carries its own sign (+ to keep, − to drop) as well as a colour, and the label names the action. Once decided, the hunk shows the outcome in words, with an Undo.
+surface: #f3f4f2
+demo: hunk
+-->
+<style>
+.bb-hunk { width: min(17.5rem, 100%); font: 400 .8125rem/1.4 "Cascadia Mono", Consolas, monospace; border: 1px solid #c9cdc8; border-radius: 5px; overflow: hidden; background: #fff; }
+.bb-hunk pre { margin: 0; padding: .5rem .7rem; font: inherit; white-space: pre-wrap; }
+.bb-hunk del { display: block; text-decoration: none; color: #7a1f1a; background: #fbe9e7; }
+.bb-hunk ins { display: block; text-decoration: none; color: #1d5a32; background: #e5f4ea; }
+.bb-hunk__bar { display: flex; gap: .4rem; align-items: center; padding: .45rem .5rem; background: #f3f4f2; border-top: 1px solid #dfe2de; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-hunk__bar button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  padding: .4em .75em;
+  font: 600 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  background: #fff;
+  border: 1px solid;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bb-hunk__bar b { font: 700 1rem/1 "Cascadia Mono", Consolas, monospace; }
+.bb-hunk__yes { color: #1d5a32; border-color: #8cbf9c; }
+.bb-hunk__no { color: #7a1f1a; border-color: #d29a94; }
+.bb-hunk__yes:hover { background: #e5f4ea; }
+.bb-hunk__no:hover { background: #fbe9e7; }
+.bb-hunk__result, .bb-hunk__bar .bb-hunk__undo { display: none; } /* beats .bb-hunk__bar button */
+.bb-hunk__result { flex: 1; color: #3d443f; }
+.bb-hunk[data-state] .bb-hunk__bar .bb-hunk__yes, .bb-hunk[data-state] .bb-hunk__bar .bb-hunk__no { display: none; }
+.bb-hunk[data-state] .bb-hunk__result, .bb-hunk[data-state] .bb-hunk__bar .bb-hunk__undo { display: inline-flex; }
+.bb-hunk[data-state="accepted"] del, .bb-hunk[data-state="rejected"] ins { display: none; }
+.bb-hunk[data-state="accepted"] ins, .bb-hunk[data-state="rejected"] del { color: #2a2f2b; background: none; }
+.bb-hunk__kept, .bb-hunk__dropped { display: none; }
+.bb-hunk[data-state="accepted"] .bb-hunk__kept,
+.bb-hunk[data-state="rejected"] .bb-hunk__dropped { display: inline; }
+.bb-hunk__undo { color: #2a2f2b; border-color: #a9afaa; }
+.bb-hunk__bar button:focus-visible { outline: 2px solid #2a2f2b; outline-offset: 2px; }
+</style>
+<div class="bb-hunk">
+<pre><del>  timeout: 30,</del><ins>  timeout: 60,</ins></pre>
+  <div class="bb-hunk__bar">
+    <button type="button" class="bb-hunk__yes"><b aria-hidden="true">+</b>Keep</button>
+    <button type="button" class="bb-hunk__no"><b aria-hidden="true">−</b>Drop</button>
+    <span class="bb-hunk__result" role="status"><span class="bb-hunk__kept">Change kept.</span><span class="bb-hunk__dropped">Change dropped.</span></span>
+    <button type="button" class="bb-hunk__undo">Undo</button>
+  </div>
+</div>

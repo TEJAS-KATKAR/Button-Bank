@@ -1,0 +1,35 @@
+<!--
+name: Sign out of this account
+tags: account, sign out, avatar, multiple accounts, menu item
+note: For people with more than one account, "Sign out" alone is a guess. This button shows which account it signs out of, with the initials and address, and the door icon sits on the trailing side so the account is read first.
+surface: #ecebe7
+-->
+<style>
+.bb-signout {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: min(17rem, 100%);
+  box-sizing: border-box;
+  padding: .6rem .8rem;
+  font: 400 .8125rem/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #55524b;
+  text-align: start;
+  background: #fff;
+  border: 1px solid #c9c5bc;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bb-signout:hover { border-color: #2a2824; background: #faf9f6; }
+.bb-signout__avatar { flex: none; width: 2.2rem; aspect-ratio: 1; display: grid; place-items: center; font: 700 .8125rem/1 "Segoe UI", Arial, sans-serif; color: #fff; background: #6a4c93; border-radius: 50%; }
+.bb-signout__text { flex: 1; min-width: 0; }
+.bb-signout__text b { display: block; font-weight: 600; font-size: .9375rem; color: #2a2824; }
+.bb-signout__text span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-signout svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: #2a2824; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-signout:focus-visible { outline: 2px solid #2a2824; outline-offset: 2px; }
+</style>
+<button class="bb-signout" type="button">
+  <span class="bb-signout__avatar" aria-hidden="true">RA</span>
+  <span class="bb-signout__text"><b>Sign out</b><span>r.adeyemi@workmail.example</span></span>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>
+</button>
