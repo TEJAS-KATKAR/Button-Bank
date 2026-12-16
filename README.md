@@ -6,6 +6,7 @@
   <a href="https://github.com/TMHSDigital/Button-Bank/actions/workflows/pages.yml"><img src="https://github.com/TMHSDigital/Button-Bank/actions/workflows/pages.yml/badge.svg" alt="Check and deploy site"></a>
   <a href="https://tmhsdigital.github.io/Button-Bank/"><img src="https://img.shields.io/badge/buttons-120-f3b61f?labelColor=26292b" alt="120 buttons"></a>
   <img src="https://img.shields.io/badge/dependencies-none-e2e5e1?labelColor=26292b" alt="No dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e2e5e1?labelColor=26292b" alt="MIT license"></a>
 </p>
 
 # Button Bank
@@ -387,6 +388,10 @@ Built to survive translation, zoom, contrast themes and print.
 ## Contributing
 
 New buttons are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it covers the bar a button has to clear, the file format, and the rules the build checks automatically.
+
+## License
+
+[MIT](LICENSE), copyright 2026 TMHSDigital. Copy any button into your own project, commercial or not; keep the license notice if you redistribute the library itself.
 
 ## Credits
 
