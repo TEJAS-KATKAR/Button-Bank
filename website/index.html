@@ -1,42 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Button Bank</title>
-    <link rel="stylesheet" href="https://fOuttaMyPaint.github.io/Button-Bank/website/styles.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Button Bank: buttons in plain HTML and CSS</title>
+  <meta name="description" content="A catalog of 50 buttons and button animations in plain HTML and CSS. Search, preview every state, and copy the code.">
+  <meta property="og:title" content="Button Bank">
+  <meta property="og:description" content="Buttons and button animations in plain HTML and CSS. Search, preview every state, and copy the code.">
+  <meta name="theme-color" content="#e2e5e1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='17' rx='3' fill='%23463a0a'/%3E%3Crect x='3' y='6' width='26' height='17' rx='3' fill='%23f3b61f'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Button Bank</h1>
-        <p>A collection of static and animated buttons</p>
-    </header>
-    <main>
-        <section id="css-buttons">
-            <h2>CSS Buttons</h2>
-            <section id="static-buttons">
-                <h3>Static Buttons</h3>
-                <button class="btn-simple">Simple Button</button>
-                <button class="btn btn--promo">Promo Button</button>
-                <!-- Add more static buttons here -->
-            </section>
-            <section id="animated-buttons">
-                <h3>Animated Buttons</h3>
-                <button class="btn-animated-gradient">Animated Gradient</button>
-                <button class="btn btn--doar">Doar Button</button>
-                <button class="btn btn--action"><span>Action Button</span></button>
-                <div class="grow-container"><button class="circle-button to-red">Red</button></div>
-                <div class="grow-container"><button class="circle-button to-twitter">Twitter</button></div>
-                <div class="grow-container"><button class="circle-button to-facebook">Facebook</button></div>
-                <div class="grow-container"><button class="circle-button to-linkedin">LinkedIn</button></div>
-                <div class="grow-container"><button class="circle-button to-reddit">Reddit</button></div>
-                <button class="animated-shape"><a href="#">Shape Button</a><span class="shape"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></button>
-                <!-- Add more animated buttons here -->
-            </section>
-        </section>
-    </main>
-    <footer>
-        <p>Created by fOuttaMyPaint</p>
-    </footer>
+  <a class="skip" href="#catalog">Skip to the catalog</a>
+
+  <header class="masthead">
+    <h1 class="wordmark">Button Bank</h1>
+    <p class="lede">
+      <span id="total-count">50</span> buttons in plain HTML and CSS. Each one is built around a single idea, from brass and rubber to type and state. Every button has a keyboard focus style and respects reduced motion. Click any button to try it, open it to see its states, and copy the code.
+    </p>
+  </header>
+
+  <div class="controls" role="search">
+    <div class="search">
+      <label for="q">Search buttons</label>
+      <input id="q" type="search" placeholder="Try switch, paper, loading, aria-pressed" autocomplete="off" spellcheck="false">
+    </div>
+    <div class="filters" role="group" aria-label="Category">
+      <!-- filled by app.js -->
+    </div>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+  </div>
+
+  <main id="catalog" class="catalog" tabindex="-1">
+    <!-- filled by app.js; the noscript block covers the rare case without JS -->
+    <noscript><p class="empty">The catalog needs JavaScript to render previews. Every button is also in the <a href="https://github.com/TMHSDigital/Button-Bank/tree/main/buttons">buttons folder on GitHub</a>.</p></noscript>
+  </main>
+
+  <div class="empty" id="empty" hidden>
+    <p>No buttons match <strong id="empty-term"></strong>.</p>
+    <button type="button" class="action" id="clear">Clear search and filters</button>
+  </div>
+
+  <footer class="colophon">
+    <p>Made by TMHSDigital. Source, issues and the full catalog are on <a href="https://github.com/TMHSDigital/Button-Bank">GitHub</a>.</p>
+    <p>Set in Archivo. The buttons use system fonts only, so they look the same wherever you paste them.</p>
+  </footer>
+
+  <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+    <div class="sheet__head">
+      <p class="tag" id="sheet-id"></p>
+      <h2 id="sheet-title"></h2>
+      <button type="button" class="action action--quiet sheet__close" id="sheet-close">Close</button>
+    </div>
+    <div class="sheet__body">
+      <div class="sheet__preview">
+        <div class="stage stage--large" id="sheet-stage"></div>
+        <label class="check">
+          <input type="checkbox" id="sheet-rm">
+          Preview with reduced motion
+        </label>
+      </div>
+      <div class="sheet__info">
+        <p class="sheet__note" id="sheet-note"></p>
+        <p class="sheet__hint" id="sheet-hint"></p>
+        <ul class="tags" id="sheet-tags" aria-label="Tags"></ul>
+        <div class="code">
+          <div class="code__bar">
+            <h3>HTML</h3>
+            <button type="button" class="action" data-copy="html">Copy HTML</button>
+          </div>
+          <pre><code id="sheet-html"></code></pre>
+        </div>
+        <div class="code">
+          <div class="code__bar">
+            <h3>CSS</h3>
+            <button type="button" class="action" data-copy="css">Copy CSS</button>
+          </div>
+          <pre><code id="sheet-css"></code></pre>
+        </div>
+        <p class="sheet__file"><a id="sheet-file" href="#">View the source file on GitHub</a></p>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
