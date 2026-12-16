@@ -1349,7 +1349,7 @@
           <div class="stage" role="group" aria-label="Bulk selection count preview" style="background: #eef0f2"></div>
           <div class="item__caption">
             <div class="item__title"><p class="tag">DT-03</p><h3 id="name-DT-03">Bulk selection count</h3></div>
-            <p class="item__note">Tick rows and the action bar counts them, with no script. A CSS counter adds up every checked box, and :has() wakes the bar once at least one row is picked. Until then the buttons only look inactive, so your code should set aria-disabled on them and announce the count.</p>
+            <p class="item__note">Tick rows and the action bar counts them. A CSS counter adds up every checked box and :has() wakes the bar, with no script. The buttons ship with aria-disabled=&quot;true&quot;, drawn with a dashed edge, and wake only when your code clears it. Your code also writes the count into the hidden status, so screen readers hear it.</p>
             <div class="item__actions">
               <button type="button" class="action action--primary" data-open="DT-03" aria-describedby="name-DT-03">Open</button>
               <button type="button" class="action" data-copy="html" data-id="DT-03" aria-describedby="name-DT-03">Copy HTML</button>

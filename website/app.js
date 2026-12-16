@@ -39,7 +39,10 @@
     root.__button = b; // the sheet stage is reused, so look the button up at click time
     if (!root.__wired) {
       root.addEventListener("click", (e) => demo(e, root, root.__button));
-      root.addEventListener("change", (e) => root.__button.demo === "slide" && slide(e.target));
+      root.addEventListener("change", (e) => {
+        if (root.__button.demo === "slide") slide(e.target);
+        if (root.__button.demo === "bulk") bulk(e.target);
+      });
       root.addEventListener("submit", (e) => {
         e.preventDefault(); // previews never navigate
         const form = e.target;
@@ -404,6 +407,14 @@
     panel.textContent = { Receipts: "14 receipts this quarter", Contracts: "3 contracts up for renewal", Tax: "Return filed 9 April" }[tab.textContent] || "";
   }
 
+  function bulk(input) {
+    const box = input.closest(".bb-bulk");
+    if (!box) return;
+    const n = box.querySelectorAll("input:checked").length;
+    box.querySelectorAll(".bb-bulk__bar button").forEach((b) => b.setAttribute("aria-disabled", String(n === 0)));
+    box.querySelector(".bb-bulk__live").textContent = n ? `${n} selected` : "Nothing selected";
+  }
+
   function slide(input) {
     const box = input.closest(".bb-slidepay");
     if (!box) return;
@@ -507,6 +518,7 @@
     if (b.demo === "ticket") return "Each press takes the next ticket.";
     if (b.demo === "coupon") return "Apply SPRING10 to see the applied chip, or type anything else to see the error.";
     if (b.demo === "cooldown") return "Use the ability to start its six-second cooldown. Your code sets data-state and aria-disabled.";
+    if (b.demo === "bulk") return "Tick a row or two. The CSS counts them, and the demo clears aria-disabled and announces the count, as your code would.";
     if (b.demo === "listen")return "Click it to play and pause. The state lives in aria-pressed.";
     if (b.demo === "sort") return "Click a column header to sort it. Your code sets aria-sort on the header cell.";
     if (b.demo === "range") return "Step through the pages. The arrows disable at either end.";

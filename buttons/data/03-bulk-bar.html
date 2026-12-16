@@ -1,8 +1,9 @@
 <!--
 name: Bulk selection count
 tags: bulk actions, checkbox, css counters, :has, css only
-note: Tick rows and the action bar counts them, with no script. A CSS counter adds up every checked box, and :has() wakes the bar once at least one row is picked. Until then the buttons only look inactive, so your code should set aria-disabled on them and announce the count.
+note: Tick rows and the action bar counts them. A CSS counter adds up every checked box and :has() wakes the bar, with no script. The buttons ship with aria-disabled="true", drawn with a dashed edge, and wake only when your code clears it. Your code also writes the count into the hidden status, so screen readers hear it.
 surface: #eef0f2
+demo: bulk
 -->
 <style>
 .bb-bulk { counter-reset: bb-bulk; width: min(17rem, 100%); font: 400 .875rem/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #23282d; }
@@ -25,19 +26,23 @@ surface: #eef0f2
 .bb-bulk__bar button {
   padding: .45em .8em;
   font: 600 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  color: #8a9098;
+  color: #4f5760;
   background: none;
-  border: 1px solid #b8c0c8;
+  border: 1px dashed #8a939c;
   border-radius: 3px;
 }
 .bb-bulk:has(input:checked) .bb-bulk__bar { color: #fff; background: #2a4a7a; }
-.bb-bulk:has(input:checked) .bb-bulk__bar button { color: #fff; border-color: rgb(255 255 255 / .5); cursor: pointer; }
-.bb-bulk:has(input:checked) .bb-bulk__bar button:hover { background: rgb(255 255 255 / .12); }
-.bb-bulk__bar button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.bb-bulk:has(input:checked) .bb-bulk__bar button { color: #fff; border-color: rgb(255 255 255 / .6); }
+.bb-bulk__bar button:not([aria-disabled="true"]) { border-style: solid; cursor: pointer; }
+.bb-bulk__bar button:not([aria-disabled="true"]):hover { background: rgb(255 255 255 / .12); }
+.bb-bulk__bar button:focus-visible { outline: 2px solid #2a4a7a; outline-offset: 2px; }
+.bb-bulk:has(input:checked) .bb-bulk__bar button:focus-visible { outline-color: #fff; }
+.bb-bulk__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 <div class="bb-bulk">
   <label><input type="checkbox" name="row" value="1"> Quarterly report.pdf</label>
   <label><input type="checkbox" name="row" value="2"> Site photos.zip</label>
   <label><input type="checkbox" name="row" value="3"> Notes.txt</label>
-  <div class="bb-bulk__bar"><button type="button">Move</button><button type="button">Delete</button></div>
+  <div class="bb-bulk__bar"><button type="button" aria-disabled="true">Move</button><button type="button" aria-disabled="true">Delete</button></div>
+  <span class="bb-bulk__live" role="status"></span>
 </div>
