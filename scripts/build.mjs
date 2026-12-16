@@ -202,7 +202,7 @@ const drawers = categories
     </section>`)
   .join("");
 const filterBtn = (key, label, n) =>
-  `\n      <button type="button" class="filter" data-filter="${key}" aria-pressed="${key === "all"}">${esc(label)}<span>${n}</span></button>`;
+  `\n      <button type="button" class="filter" data-filter="${key}" aria-pressed="${key === "all"}">${esc(label)} <span>${n}</span></button>`;
 const filterHtml =
   filterBtn("all", "All", buttons.length) +
   categories.map((c) => filterBtn(c.dir, c.title, buttons.filter((b) => b.category === c.dir).length)).join("") +

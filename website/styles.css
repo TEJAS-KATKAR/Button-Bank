@@ -142,7 +142,7 @@ a:hover { text-decoration-thickness: 2px; }
 .filter:hover { background: #fff; }
 .filter:focus-visible { outline-offset: 1px; }
 .filter[aria-pressed="true"] { color: #fff; background: var(--graphite); border-color: var(--graphite); }
-.filter span { font-variant-numeric: tabular-nums; opacity: .7; margin-left: .3em; }
+.filter span { font-variant-numeric: tabular-nums; opacity: .7; margin-left: .05em; } /* a real space comes first, so screen readers say "Material 11", not "Material11" */
 
 .search kbd {
   margin-left: .3rem;
