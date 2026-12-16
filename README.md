@@ -391,7 +391,7 @@ New buttons are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it cover
 
 ## License
 
-[MIT](LICENSE), copyright 2026 TMHSDigital. Copy any button into your own project, commercial or not; keep the license notice if you redistribute the library itself.
+[MIT](LICENSE), copyright 2026 TMHSDigital. You can use, copy and modify the buttons in any project, commercial or not. The license asks that its copyright and permission notice go along with copies or substantial portions of the code.
 
 ## Credits
 
