@@ -4,15 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Button Bank: buttons in plain HTML and CSS</title>
-  <meta name="description" content="A catalog of buttons and button animations in plain HTML and CSS. Search, preview every state, and copy the code.">
-  <meta property="og:title" content="Button Bank">
-  <meta property="og:description" content="Buttons and button animations in plain HTML and CSS. Search, preview every state, and copy the code.">
+  <meta name="description" content="A catalog of buttons and button animations in plain HTML and CSS, each built around one idea. Search, preview every state, and copy the code.">
+  <link rel="canonical" href="https://tmhsdigital.github.io/Button-Bank/">
   <meta name="theme-color" content="#e2e5e1">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='17' rx='3' fill='%23463a0a'/%3E%3Crect x='3' y='6' width='26' height='17' rx='3' fill='%23f3b61f'/%3E%3C/svg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Button Bank">
+  <meta property="og:title" content="Button Bank: buttons in plain HTML and CSS">
+  <meta property="og:description" content="Buttons and button animations in plain HTML and CSS, each built around one idea. Preview every state and copy the code.">
+  <meta property="og:url" content="https://tmhsdigital.github.io/Button-Bank/">
+  <meta property="og:image" content="https://tmhsdigital.github.io/Button-Bank/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="The Button Bank wordmark above a row of buttons from the catalog: an arcade button, a rubber stamp, a brass elevator call button and a keycap.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#catalog">Skip to the catalog</a>
@@ -26,24 +41,1040 @@
 
   <div class="controls" role="search">
     <div class="search">
-      <label for="q">Search buttons</label>
-      <input id="q" type="search" placeholder="Try switch, paper, loading, aria-pressed" autocomplete="off" spellcheck="false">
+      <label for="q">Search buttons <kbd>/</kbd></label>
+      <input id="q" type="search" placeholder="Try switch, paper, loading, aria-pressed" autocomplete="off" spellcheck="false" aria-keyshortcuts="/">
     </div>
     <div class="filters" role="group" aria-label="Category">
-      <!-- filled by app.js -->
+<!-- filters:start -->
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All<span>73</span></button>
+      <button type="button" class="filter" data-filter="material" aria-pressed="false">Material<span>8</span></button>
+      <button type="button" class="filter" data-filter="hardware" aria-pressed="false">Hardware<span>8</span></button>
+      <button type="button" class="filter" data-filter="controls" aria-pressed="false">Dials and sliders<span>4</span></button>
+      <button type="button" class="filter" data-filter="dark" aria-pressed="false">Dark surfaces<span>4</span></button>
+      <button type="button" class="filter" data-filter="type" aria-pressed="false">Typographic<span>5</span></button>
+      <button type="button" class="filter" data-filter="brutalist" aria-pressed="false">Brutalist<span>4</span></button>
+      <button type="button" class="filter" data-filter="loading" aria-pressed="false">Loading and progress<span>5</span></button>
+      <button type="button" class="filter" data-filter="forms" aria-pressed="false">Form submit<span>4</span></button>
+      <button type="button" class="filter" data-filter="destructive" aria-pressed="false">Destructive confirm<span>4</span></button>
+      <button type="button" class="filter" data-filter="commerce" aria-pressed="false">Pricing and checkout<span>4</span></button>
+      <button type="button" class="filter" data-filter="micro" aria-pressed="false">Micro-interactions<span>6</span></button>
+      <button type="button" class="filter" data-filter="toggle" aria-pressed="false">Toggles<span>5</span></button>
+      <button type="button" class="filter" data-filter="group" aria-pressed="false">Groups and split<span>4</span></button>
+      <button type="button" class="filter" data-filter="share" aria-pressed="false">Share<span>3</span></button>
+      <button type="button" class="filter" data-filter="icon" aria-pressed="false">Icon buttons<span>5</span></button>
+    <!-- filters:end -->
     </div>
-    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <p class="result-count" id="result-count" aria-live="polite"><!-- count:start -->73 buttons<!-- count:end --></p>
   </div>
 
   <main id="catalog" class="catalog" tabindex="-1">
-    <!-- filled by app.js; the noscript block covers the rare case without JS -->
-    <noscript><p class="empty">The catalog needs JavaScript to render previews. Every button is also in the <a href="https://github.com/TMHSDigital/Button-Bank/tree/main/buttons">buttons folder on GitHub</a>.</p></noscript>
+    <noscript><p class="noscript">Live previews and copy buttons need JavaScript. Every button is also in the <a href="https://github.com/TMHSDigital/Button-Bank/tree/main/buttons">buttons folder on GitHub</a>.</p></noscript>
+<!-- catalog:start -->
+    <section class="drawer" data-category="material" aria-labelledby="drawer-material">
+      <div class="drawer__head">
+        <h2 id="drawer-material">Material</h2>
+        <p>Borrowed from objects: paper, ink, brass, tape.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="MT-01">
+          <div class="stage" role="group" aria-label="Arcade push preview" style="background: #3a3532"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MT-01</p><h3 id="name-MT-01">Arcade push</h3></div>
+            <p class="item__note">A cabinet button on a dark bezel. The cap sinks 8px into the housing while the housing stays put. Rebuilt from the original Button Bank 3D button.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MT-01" aria-describedby="name-MT-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MT-01" aria-describedby="name-MT-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MT-01" aria-describedby="name-MT-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MT-02">
+          <div class="stage" role="group" aria-label="Keycap preview" style="background: #6f7377"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MT-02</p><h3 id="name-MT-02">Keycap</h3></div>
+            <p class="item__note">A sculpted keycap with a dished top and the legend in the corner, the way it is printed on a real board. Bottoms out 3px on press.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MT-02" aria-describedby="name-MT-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MT-02" aria-describedby="name-MT-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MT-02" aria-describedby="name-MT-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MT-03">
+          <div class="stage" role="group" aria-label="Elevator call preview" style="background: linear-gradient(90deg, #b9bcbe, #d7d9da 30%, #aeb1b3 60%, #cfd1d2)"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MT-03</p><h3 id="name-MT-03">Elevator call</h3></div>
+            <p class="item__note">A brushed steel call button in a brass ring. Pressing it latches the amber lamp until your code sets aria-pressed back to false.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MT-03" aria-describedby="name-MT-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MT-03" aria-describedby="name-MT-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MT-03" aria-describedby="name-MT-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MT-04">
+          <div class="stage" role="group" aria-label="Rubber stamp preview" style="background: #efe9dc"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MT-04</p><h3 id="name-MT-04">Rubber stamp</h3></div>
+            <p class="item__note">A double-ruled stamp set a few degrees off true. It thumps down on press, and the ink multiplies into whatever paper it sits on.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MT-04" aria-describedby="name-MT-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MT-04" aria-describedby="name-MT-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MT-04" aria-describedby="name-MT-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MT-05">
+          <div class="stage" role="group" aria-label="Letterpress preview" style="background: #f2f0ea"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MT-05</p><h3 id="name-MT-05">Letterpress</h3></div>
+            <p class="item__note">Type pressed blind into thick cotton paper. On hover the impression takes ink. Good for a quiet secondary action.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MT-05" aria-describedby="name-MT-05">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MT-05" aria-describedby="name-MT-05">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MT-05" aria-describedby="name-MT-05">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MT-06">
+          <div class="stage" role="group" aria-label="Label maker preview" style="background: #8d8a84"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MT-06</p><h3 id="name-MT-06">Label maker</h3></div>
+            <p class="item__note">Embossed plastic tape with raised white letters and notched ends. The tape squeezes a little when pressed, like the real thing under a thumb.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MT-06" aria-describedby="name-MT-06">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MT-06" aria-describedby="name-MT-06">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MT-06" aria-describedby="name-MT-06">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MT-07">
+          <div class="stage" role="group" aria-label="Masking tape preview" style="background: #dfe3e6"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MT-07</p><h3 id="name-MT-07">Masking tape</h3></div>
+            <p class="item__note">A strip of masking tape with torn ends and a marker label. On hover one end peels up from the page.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MT-07" aria-describedby="name-MT-07">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MT-07" aria-describedby="name-MT-07">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MT-07" aria-describedby="name-MT-07">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MT-08">
+          <div class="stage" role="group" aria-label="Receipt preview" style="background: #4b5560"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MT-08</p><h3 id="name-MT-08">Receipt</h3></div>
+            <p class="item__note">A thermal paper slip with a dotted leader and a torn bottom edge. It tears up a few pixels when pressed. A checkout button that shows the total.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MT-08" aria-describedby="name-MT-08">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MT-08" aria-describedby="name-MT-08">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MT-08" aria-describedby="name-MT-08">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="hardware" aria-labelledby="drawer-hardware">
+      <div class="drawer__head">
+        <h2 id="drawer-hardware">Hardware</h2>
+        <p>Switches, keys and controls from machines and old desktops.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="HW-01">
+          <div class="stage" role="group" aria-label="Emergency stop preview" style="background: #5d6166"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">HW-01</p><h3 id="name-HW-01">Emergency stop</h3></div>
+            <p class="item__note">A red mushroom head on a yellow collar. It latches down when struck, the way a real e-stop does, until your code clears aria-pressed. Use it for one irreversible action.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="HW-01" aria-describedby="name-HW-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="HW-01" aria-describedby="name-HW-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="HW-01" aria-describedby="name-HW-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="HW-02">
+          <div class="stage" role="group" aria-label="Rocker switch preview" style="background: #2f3236"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">HW-02</p><h3 id="name-HW-02">Rocker switch</h3></div>
+            <p class="item__note">A power rocker with I and O stamped on the paddle. The paddle tilts toward whichever side is down. It uses role=&quot;switch&quot; with aria-checked, so screen readers announce on or off.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="HW-02" aria-describedby="name-HW-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="HW-02" aria-describedby="name-HW-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="HW-02" aria-describedby="name-HW-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="HW-03">
+          <div class="stage" role="group" aria-label="Tape deck keys preview" style="background: #23211f"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">HW-03</p><h3 id="name-HW-03">Tape deck keys</h3></div>
+            <p class="item__note">Chrome transport keys from a cassette deck. Play latches down and Stop releases it. Each key is a real button with an accessible label.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="HW-03" aria-describedby="name-HW-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="HW-03" aria-describedby="name-HW-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="HW-03" aria-describedby="name-HW-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="HW-04">
+          <div class="stage" role="group" aria-label="Calculator key preview" style="background: #b9ad97"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">HW-04</p><h3 id="name-HW-04">Calculator key</h3></div>
+            <p class="item__note">Soft rubber keys from a desk calculator, with cream legends on brown and a brick-red equals key. Each one squashes on press instead of moving down.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="HW-04" aria-describedby="name-HW-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="HW-04" aria-describedby="name-HW-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="HW-04" aria-describedby="name-HW-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="HW-05">
+          <div class="stage" role="group" aria-label="Platinum dialog preview" style="background: #dddddd"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">HW-05</p><h3 id="name-HW-05">Platinum dialog</h3></div>
+            <p class="item__note">Late-90s desktop dialog buttons. The default action carries a thick outer ring so Return has an obvious target, and the button inverts to dark while pressed.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="HW-05" aria-describedby="name-HW-05">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="HW-05" aria-describedby="name-HW-05">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="HW-05" aria-describedby="name-HW-05">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="HW-06">
+          <div class="stage" role="group" aria-label="Bevel preview" style="background: #008080"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">HW-06</p><h3 id="name-HW-06">Bevel</h3></div>
+            <p class="item__note">A two-pixel outset bevel that flips to inset while held. It uses the dotted focus rectangle inside the face that desktop software used for keyboard focus.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="HW-06" aria-describedby="name-HW-06">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="HW-06" aria-describedby="name-HW-06">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="HW-06" aria-describedby="name-HW-06">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="HW-07">
+          <div class="stage" role="group" aria-label="Phosphor terminal preview" style="background: #1a120a"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">HW-07</p><h3 id="name-HW-07">Phosphor terminal</h3></div>
+            <p class="item__note">An amber phosphor prompt behind scanlines. A block cursor blinks when you hover or focus it, and holds still when reduced motion is on.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="HW-07" aria-describedby="name-HW-07">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="HW-07" aria-describedby="name-HW-07">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="HW-07" aria-describedby="name-HW-07">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="HW-08">
+          <div class="stage" role="group" aria-label="Pixel preview" style="background: #2c2a4a"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">HW-08</p><h3 id="name-HW-08">Pixel</h3></div>
+            <p class="item__note">Stepped pixel corners drawn with box-shadow, with no border-radius anywhere. The button drops four pixels on press, a whole step of the grid.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="HW-08" aria-describedby="name-HW-08">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="HW-08" aria-describedby="name-HW-08">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="HW-08" aria-describedby="name-HW-08">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="controls" aria-labelledby="drawer-controls">
+      <div class="drawer__head">
+        <h2 id="drawer-controls">Dials and sliders</h2>
+        <p>Knobs, faders and slides that act like buttons.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="CT-01">
+          <div class="stage" role="group" aria-label="Rotary selector preview" style="background: #e6dcc6"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CT-01</p><h3 id="name-CT-01">Rotary selector</h3></div>
+            <p class="item__note">A knurled bakelite knob that clicks round four detents, Off to 3, one per press. The position is a data-pos attribute your code sets, and the setting is written out next to the knob so it is read and seen.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CT-01" aria-describedby="name-CT-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CT-01" aria-describedby="name-CT-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CT-01" aria-describedby="name-CT-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CT-02">
+          <div class="stage" role="group" aria-label="Console fader preview" style="background: #2e3033"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CT-02</p><h3 id="name-CT-02">Console fader</h3></div>
+            <p class="item__note">A native range input dressed as a mixing-desk fader, with a ridged cap riding in a dark slot over printed dB marks. Arrow keys, Page Up and Page Down, and Home and End all work because it is still a real input.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CT-02" aria-describedby="name-CT-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CT-02" aria-describedby="name-CT-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CT-02" aria-describedby="name-CT-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CT-03">
+          <div class="stage" role="group" aria-label="Slide to pay preview" style="background: #e4e8e3"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CT-03</p><h3 id="name-CT-03">Slide to pay</h3></div>
+            <p class="item__note">A deliberate gesture for paying. It is a native range input, so keyboard users press End or the arrow keys. Treat value 100 as confirmed and snap anything less back to 0 on release.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CT-03" aria-describedby="name-CT-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CT-03" aria-describedby="name-CT-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CT-03" aria-describedby="name-CT-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CT-04">
+          <div class="stage" role="group" aria-label="Push-pull knob preview" style="background: #1f1e1c"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CT-04</p><h3 id="name-CT-04">Push-pull knob</h3></div>
+            <p class="item__note">An amp's push-pull pot, seen from above. Pulled out, the knob rises toward you: it grows, its shadow lengthens and a red collar shows round the shaft. Pressed state is aria-pressed.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CT-04" aria-describedby="name-CT-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CT-04" aria-describedby="name-CT-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CT-04" aria-describedby="name-CT-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="dark" aria-labelledby="drawer-dark">
+      <div class="drawer__head">
+        <h2 id="drawer-dark">Dark surfaces</h2>
+        <p>Made for dark interfaces, with no neon.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="DK-01">
+          <div class="stage" role="group" aria-label="Enamel on slate preview" style="background: #23272b"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DK-01</p><h3 id="name-DK-01">Enamel on slate</h3></div>
+            <p class="item__note">A primary action for dark interfaces that does not glow. It is a slab of off-white vitreous enamel with a thick chamfered edge, sitting proud of a slate panel. Contrast comes from value, not saturation.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DK-01" aria-describedby="name-DK-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DK-01" aria-describedby="name-DK-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DK-01" aria-describedby="name-DK-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DK-02">
+          <div class="stage" role="group" aria-label="Caps lock key preview" style="background: #141517"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DK-02</p><h3 id="name-DK-02">Caps lock key</h3></div>
+            <p class="item__note">A dark keycap with a pinhole LED above the legend, the way caps lock shows on a real board. The LED is the state, with aria-pressed behind it. The legend is backlit just enough to read in a dark room.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DK-02" aria-describedby="name-DK-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DK-02" aria-describedby="name-DK-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DK-02" aria-describedby="name-DK-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DK-03">
+          <div class="stage" role="group" aria-label="Dashboard hazard switch preview" style="background: #1a1b1d"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DK-03</p><h3 id="name-DK-03">Dashboard hazard switch</h3></div>
+            <p class="item__note">The square push switch from a car dashboard. Pressed on, the red triangle blinks at the same rate as real hazard lights. With reduced motion it stays lit instead of blinking.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DK-03" aria-describedby="name-DK-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DK-03" aria-describedby="name-DK-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DK-03" aria-describedby="name-DK-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DK-04">
+          <div class="stage" role="group" aria-label="Darkroom timer preview" style="background: #0d0807"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DK-04</p><h3 id="name-DK-04">Darkroom timer</h3></div>
+            <p class="item__note">Built for a room lit only by a red safelight. It is deep red on black with no white anywhere. While data-state=&quot;running&quot;, the exposure bar fills over the eight seconds. With reduced motion it fills in eight steps, because the bar carries information and should not just vanish.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DK-04" aria-describedby="name-DK-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DK-04" aria-describedby="name-DK-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DK-04" aria-describedby="name-DK-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="type" aria-labelledby="drawer-type">
+      <div class="drawer__head">
+        <h2 id="drawer-type">Typographic</h2>
+        <p>No fill. The type does the work.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="TY-01">
+          <div class="stage" role="group" aria-label="Ink underline preview" style="background: #f6f4ef"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TY-01</p><h3 id="name-TY-01">Ink underline</h3></div>
+            <p class="item__note">A serif text button with a hairline rule that grows to full width and full weight on hover and focus. Use it inside running copy, where a filled button would shout.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TY-01" aria-describedby="name-TY-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TY-01" aria-describedby="name-TY-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TY-01" aria-describedby="name-TY-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="TY-02">
+          <div class="stage" role="group" aria-label="Brackets preview" style="background: #e9ecef"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TY-02</p><h3 id="name-TY-02">Brackets</h3></div>
+            <p class="item__note">The label sits loosely between square brackets that close in on hover. Works as plain text in a nav bar or a footer.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TY-02" aria-describedby="name-TY-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TY-02" aria-describedby="name-TY-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TY-02" aria-describedby="name-TY-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="TY-03">
+          <div class="stage" role="group" aria-label="Roman to italic preview" style="background: #1f2421"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TY-03</p><h3 id="name-TY-03">Roman to italic</h3></div>
+            <p class="item__note">The label rolls up to reveal the same words in italic. The copy underneath is aria-hidden, so screen readers hear the label once.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TY-03" aria-describedby="name-TY-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TY-03" aria-describedby="name-TY-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TY-03" aria-describedby="name-TY-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="TY-04">
+          <div class="stage" role="group" aria-label="Hollow type preview" style="background: #ddd6c8"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TY-04</p><h3 id="name-TY-04">Hollow type</h3></div>
+            <p class="item__note">Condensed display type drawn as an outline. Ink rises from the baseline to fill the letters on hover. Meant for one big action on a poster-like page.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TY-04" aria-describedby="name-TY-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TY-04" aria-describedby="name-TY-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TY-04" aria-describedby="name-TY-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="TY-05">
+          <div class="stage" role="group" aria-label="Highlighter preview" style="background: #fbfbf8"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TY-05</p><h3 id="name-TY-05">Highlighter</h3></div>
+            <p class="item__note">A marker swipe runs in behind the label on hover. It is skewed and a little ragged, like a pen stroke, not a box.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TY-05" aria-describedby="name-TY-05">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TY-05" aria-describedby="name-TY-05">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TY-05" aria-describedby="name-TY-05">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="brutalist" aria-labelledby="drawer-brutalist">
+      <div class="drawer__head">
+        <h2 id="drawer-brutalist">Brutalist</h2>
+        <p>Hard edges, plain fonts, instant state changes.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="BR-01">
+          <div class="stage" role="group" aria-label="Offset slab preview" style="background: #f1efe9"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">BR-01</p><h3 id="name-BR-01">Offset slab</h3></div>
+            <p class="item__note">A thick black border and a solid offset shadow, with no blur and no gradient. On press the button closes the gap and the shadow disappears.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="BR-01" aria-describedby="name-BR-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="BR-01" aria-describedby="name-BR-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="BR-01" aria-describedby="name-BR-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="BR-02">
+          <div class="stage" role="group" aria-label="Hazard tape preview" style="background: #ececec"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">BR-02</p><h3 id="name-BR-02">Hazard tape</h3></div>
+            <p class="item__note">For destructive actions. The border turns to yellow and black hazard stripes that crawl while the pointer is over it. With reduced motion on, the stripes stay but hold still.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="BR-02" aria-describedby="name-BR-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="BR-02" aria-describedby="name-BR-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="BR-02" aria-describedby="name-BR-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="BR-03">
+          <div class="stage" role="group" aria-label="Raw preview" style="background: #ffffff"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">BR-03</p><h3 id="name-BR-03">Raw</h3></div>
+            <p class="item__note">Times, a 2px rule and no transitions. Hover inverts it instantly. The point is that nothing about it looks designed.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="BR-03" aria-describedby="name-BR-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="BR-03" aria-describedby="name-BR-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="BR-03" aria-describedby="name-BR-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="BR-04">
+          <div class="stage" role="group" aria-label="Poster word preview" style="background: #e8e4da"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">BR-04</p><h3 id="name-BR-04">Poster word</h3></div>
+            <p class="item__note">One very large word in condensed type, with no padding to speak of. The red block cuts in instantly on hover. Use it once per page, and only when the page is about that one action.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="BR-04" aria-describedby="name-BR-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="BR-04" aria-describedby="name-BR-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="BR-04" aria-describedby="name-BR-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="loading" aria-labelledby="drawer-loading">
+      <div class="drawer__head">
+        <h2 id="drawer-loading">Loading and progress</h2>
+        <p>Busy, progress and done, shown on the button itself.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="LD-01">
+          <div class="stage" role="group" aria-label="Progress fill preview" style="background: #e3e7e4"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">LD-01</p><h3 id="name-LD-01">Progress fill</h3></div>
+            <p class="item__note">The button becomes its own progress bar. Set --progress from 0 to 100 as the work advances, and update the label with it so the number is read out as well as shown.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="LD-01" aria-describedby="name-LD-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="LD-01" aria-describedby="name-LD-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="LD-01" aria-describedby="name-LD-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="LD-02">
+          <div class="stage" role="group" aria-label="In-place spinner preview" style="background: #26303a"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">LD-02</p><h3 id="name-LD-02">In-place spinner</h3></div>
+            <p class="item__note">Set aria-busy=&quot;true&quot; while the request runs. The label hides but still holds its space, so the button keeps its width, and a ring turns where the label was.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="LD-02" aria-describedby="name-LD-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="LD-02" aria-describedby="name-LD-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="LD-02" aria-describedby="name-LD-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="LD-03">
+          <div class="stage" role="group" aria-label="Typing dots preview" style="background: #f4efe6"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">LD-03</p><h3 id="name-LD-03">Typing dots</h3></div>
+            <p class="item__note">The verb changes tense while it works, from &quot;Save draft&quot; to &quot;Saving&quot;, and three dots rise in turn. Toggle aria-busy and the CSS swaps the label.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="LD-03" aria-describedby="name-LD-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="LD-03" aria-describedby="name-LD-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="LD-03" aria-describedby="name-LD-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="LD-04">
+          <div class="stage" role="group" aria-label="Hold to confirm preview" style="background: #2a2423"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">LD-04</p><h3 id="name-LD-04">Hold to confirm</h3></div>
+            <p class="item__note">A fill creeps across while the pointer or Space is held down and snaps back on release. It is CSS only; listen for transitionend on the fill to know the hold went the full length.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="LD-04" aria-describedby="name-LD-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="LD-04" aria-describedby="name-LD-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="LD-04" aria-describedby="name-LD-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="LD-05">
+          <div class="stage" role="group" aria-label="Order states preview" style="background: #eef0f2"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">LD-05</p><h3 id="name-LD-05">Order states</h3></div>
+            <p class="item__note">Three states on one button, set through data-state. Idle shows the action. Working runs a thin bar along the bottom edge. Done draws a check and changes the label to the past tense of the same verb.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="LD-05" aria-describedby="name-LD-05">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="LD-05" aria-describedby="name-LD-05">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="LD-05" aria-describedby="name-LD-05">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="forms" aria-labelledby="drawer-forms">
+      <div class="drawer__head">
+        <h2 id="drawer-forms">Form submit</h2>
+        <p>Errors, success and disabled states that say what happened.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="FM-01">
+          <div class="stage" role="group" aria-label="Fields need attention preview" style="background: #f3f1ec"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">FM-01</p><h3 id="name-FM-01">Fields need attention</h3></div>
+            <p class="item__note">When the submit fails validation, the button says how many fields need fixing instead of shaking or turning red with no words. Set data-state=&quot;invalid&quot; and write the count into the label, then move focus to the first bad field.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="FM-01" aria-describedby="name-FM-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="FM-01" aria-describedby="name-FM-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="FM-01" aria-describedby="name-FM-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="FM-02">
+          <div class="stage" role="group" aria-label="Disabled, with a reason preview" style="background: #f4f4f1"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">FM-02</p><h3 id="name-FM-02">Disabled, with a reason</h3></div>
+            <p class="item__note">It looks unavailable, with hatching and no fill, and it says why. It uses aria-disabled instead of disabled so it stays focusable, and the reason under it is wired up with aria-describedby. Your click handler must ignore it while aria-disabled is true.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="FM-02" aria-describedby="name-FM-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="FM-02" aria-describedby="name-FM-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="FM-02" aria-describedby="name-FM-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="FM-03">
+          <div class="stage" role="group" aria-label="Postmark preview" style="background: #ece6d8"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">FM-03</p><h3 id="name-FM-03">Postmark</h3></div>
+            <p class="item__note">When the message is sent, a round postmark with the date lands across the corner of the button and the label changes to &quot;Sent&quot;. Set data-state=&quot;done&quot;, and fill in the date when you render it.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="FM-03" aria-describedby="name-FM-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="FM-03" aria-describedby="name-FM-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="FM-03" aria-describedby="name-FM-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="FM-04">
+          <div class="stage" role="group" aria-label="Retry countdown preview" style="background: #e9ecef"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">FM-04</p><h3 id="name-FM-04">Retry countdown</h3></div>
+            <p class="item__note">After a failed or rate-limited request, the button says exactly when it will work again and a ring drains to show it. Set data-state=&quot;wait&quot; and aria-disabled while it counts, update the seconds in the label, and clear both when the wait is over.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="FM-04" aria-describedby="name-FM-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="FM-04" aria-describedby="name-FM-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="FM-04" aria-describedby="name-FM-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="destructive" aria-labelledby="drawer-destructive">
+      <div class="drawer__head">
+        <h2 id="drawer-destructive">Destructive confirm</h2>
+        <p>Ways to make deleting hard to do by accident.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="DX-01">
+          <div class="stage" role="group" aria-label="Undo window preview" style="background: #f1efea"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DX-01</p><h3 id="name-DX-01">Undo window</h3></div>
+            <p class="item__note">Delete runs at once, with no confirm dialog, and offers five seconds to take it back. A bar drains under the Undo button, and when it runs out your code makes the delete permanent. The wrapper's data-state goes idle, then pending, then gone.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DX-01" aria-describedby="name-DX-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DX-01" aria-describedby="name-DX-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DX-01" aria-describedby="name-DX-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DX-02">
+          <div class="stage" role="group" aria-label="Type to confirm preview" style="background: #f5f3f0"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DX-02</p><h3 id="name-DX-02">Type to confirm</h3></div>
+            <p class="item__note">The delete button arms only when the project name is typed exactly. A pattern attribute does the matching, so the browser refuses the submit without JS, and :has(:valid) is what changes the button's look.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DX-02" aria-describedby="name-DX-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DX-02" aria-describedby="name-DX-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DX-02" aria-describedby="name-DX-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DX-03">
+          <div class="stage" role="group" aria-label="Click twice preview" style="background: #eeeeec"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DX-03</p><h3 id="name-DX-03">Click twice</h3></div>
+            <p class="item__note">The first click arms it: it turns red, says &quot;Click again to delete&quot; and starts a three-second fuse. A second click inside the window deletes. If the fuse runs out, it disarms, so nobody is caught by a stray double press later.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DX-03" aria-describedby="name-DX-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DX-03" aria-describedby="name-DX-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DX-03" aria-describedby="name-DX-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DX-04">
+          <div class="stage" role="group" aria-label="Safety cover preview" style="background: #3b3f3a"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DX-04</p><h3 id="name-DX-04">Safety cover</h3></div>
+            <p class="item__note">A hinged guard over the real button, like the cover on an aircraft switch. The cover is a summary element, so lifting it is a native disclosure with Enter or Space and no script. The button under it can only be reached once the cover is up.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DX-04" aria-describedby="name-DX-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DX-04" aria-describedby="name-DX-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DX-04" aria-describedby="name-DX-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="commerce" aria-labelledby="drawer-commerce">
+      <div class="drawer__head">
+        <h2 id="drawer-commerce">Pricing and checkout</h2>
+        <p>Buying buttons that show the price and the progress.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="CM-01">
+          <div class="stage" role="group" aria-label="Price tag preview" style="background: #f1ede6"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CM-01</p><h3 id="name-CM-01">Price tag</h3></div>
+            <p class="item__note">A kraft-paper hang tag with a punched hole, and the price is the label. On hover it swings a little on its string. The price is in the accessible name, so &quot;Buy for $48&quot; is read out whole.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CM-01" aria-describedby="name-CM-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CM-01" aria-describedby="name-CM-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CM-01" aria-describedby="name-CM-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CM-02">
+          <div class="stage" role="group" aria-label="Checkout step preview" style="background: #eef1ee"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CM-02</p><h3 id="name-CM-02">Checkout step</h3></div>
+            <p class="item__note">The continue button carries the checkout's progress along its bottom edge, two of three segments filled, and names the next step instead of a bare &quot;Next&quot;. The step count is in the text too, not only in the bars.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CM-02" aria-describedby="name-CM-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CM-02" aria-describedby="name-CM-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CM-02" aria-describedby="name-CM-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CM-03">
+          <div class="stage" role="group" aria-label="Bag counter preview" style="background: #f6f2ee"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CM-03</p><h3 id="name-CM-03">Bag counter</h3></div>
+            <p class="item__note">Each add bumps the count badge on the bag, so the result shows where it will be needed later. Restart the bump by removing and re-adding data-bump. The live region tells screen readers how many items are in the bag.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CM-03" aria-describedby="name-CM-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CM-03" aria-describedby="name-CM-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CM-03" aria-describedby="name-CM-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CM-04">
+          <div class="stage" role="group" aria-label="Ticket stub preview" style="background: #2d3a4a"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CM-04</p><h3 id="name-CM-04">Ticket stub</h3></div>
+            <p class="item__note">A ticket with notched sides and a perforated stub that carries the seat number. On hover the stub tips down along the perforation as if it is about to be torn off. The seat is in the accessible name.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CM-04" aria-describedby="name-CM-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CM-04" aria-describedby="name-CM-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CM-04" aria-describedby="name-CM-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="micro" aria-labelledby="drawer-micro">
+      <div class="drawer__head">
+        <h2 id="drawer-micro">Micro-interactions</h2>
+        <p>Small, specific replies to a press or a hover.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="MI-01">
+          <div class="stage" role="group" aria-label="Burst preview" style="background: #fbeeee"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MI-01</p><h3 id="name-MI-01">Burst</h3></div>
+            <p class="item__note">Eight short strokes fly out of the heart each time it is pressed. There is no JS in the effect. The rays snap to the centre on :active and transition back out on release, so they never play on page load. Reworked from the original Button Bank shape button.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MI-01" aria-describedby="name-MI-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MI-01" aria-describedby="name-MI-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MI-01" aria-describedby="name-MI-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MI-02">
+          <div class="stage" role="group" aria-label="Rubber squash preview" style="background: #dfe5dc"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MI-02</p><h3 id="name-MI-02">Rubber squash</h3></div>
+            <p class="item__note">A matte rubber button that flattens under the press and springs back past its resting shape when you let go. The overshoot comes from the release curve, not from keyframes.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MI-02" aria-describedby="name-MI-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MI-02" aria-describedby="name-MI-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MI-02" aria-describedby="name-MI-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MI-03">
+          <div class="stage" role="group" aria-label="Chevron nudge preview" style="background: #f0ede7"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MI-03</p><h3 id="name-MI-03">Chevron nudge</h3></div>
+            <p class="item__note">The chevron steps forward on hover and a second one slides in behind it. That is enough motion to say &quot;forward&quot; without a full arrow.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MI-03" aria-describedby="name-MI-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MI-03" aria-describedby="name-MI-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MI-03" aria-describedby="name-MI-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MI-04">
+          <div class="stage" role="group" aria-label="Copy confirm preview" style="background: #e6e9ee"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MI-04</p><h3 id="name-MI-04">Copy confirm</h3></div>
+            <p class="item__note">The clipboard icon flips to a check and the label changes from &quot;Copy link&quot; to &quot;Copied&quot;. Set data-state=&quot;done&quot; after the clipboard write succeeds, and clear it after a second or two.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MI-04" aria-describedby="name-MI-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MI-04" aria-describedby="name-MI-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MI-04" aria-describedby="name-MI-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MI-05">
+          <div class="stage" role="group" aria-label="Wrong answer preview" style="background: #f3f1ee"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MI-05</p><h3 id="name-MI-05">Wrong answer</h3></div>
+            <p class="item__note">Set data-state=&quot;error&quot; when an answer is rejected. The button shakes &quot;no&quot; twice and its rule turns red. With reduced motion on, it keeps the colour change and skips the shake.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MI-05" aria-describedby="name-MI-05">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MI-05" aria-describedby="name-MI-05">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MI-05" aria-describedby="name-MI-05">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MI-06">
+          <div class="stage" role="group" aria-label="Swinging bell preview" style="background: #2b2f3a"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MI-06</p><h3 id="name-MI-06">Swinging bell</h3></div>
+            <p class="item__note">The bell swings from its top on hover, like it is hanging from something. The unread count is part of the accessible name, not only a dot.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MI-06" aria-describedby="name-MI-06">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MI-06" aria-describedby="name-MI-06">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MI-06" aria-describedby="name-MI-06">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="toggle" aria-labelledby="drawer-toggle">
+      <div class="drawer__head">
+        <h2 id="drawer-toggle">Toggles</h2>
+        <p>On and off, with the state shown in more than colour.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="TG-01">
+          <div class="stage" role="group" aria-label="Slide switch preview" style="background: #e4e2dc"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TG-01</p><h3 id="name-TG-01">Slide switch</h3></div>
+            <p class="item__note">A recessed track with a square, ridged slider, closer to a hardware slide switch than a phone pill. The state is written out as On or Off, so it doesn't rely on colour alone.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TG-01" aria-describedby="name-TG-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TG-01" aria-describedby="name-TG-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TG-01" aria-describedby="name-TG-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="TG-02">
+          <div class="stage" role="group" aria-label="Segmented control preview" style="background: #f2f2ef"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TG-02</p><h3 id="name-TG-02">Segmented control</h3></div>
+            <p class="item__note">Native radio buttons inside a fieldset, so arrow keys and form submission work with no JS. The checked segment rises out of the tray.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TG-02" aria-describedby="name-TG-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TG-02" aria-describedby="name-TG-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TG-02" aria-describedby="name-TG-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="TG-03">
+          <div class="stage" role="group" aria-label="Bookmark ribbon preview" style="background: #f7f3ec"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TG-03</p><h3 id="name-TG-03">Bookmark ribbon</h3></div>
+            <p class="item__note">An outlined ribbon that fills and drops a few pixels when saved, like a ribbon marker pulled down into a book.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TG-03" aria-describedby="name-TG-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TG-03" aria-describedby="name-TG-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TG-03" aria-describedby="name-TG-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="TG-04">
+          <div class="stage" role="group" aria-label="Push pin preview" style="background: #c9a77c"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TG-04</p><h3 id="name-TG-04">Push pin</h3></div>
+            <p class="item__note">The pin leans at 45 degrees and stands up straight when pinned, with its shadow tightening underneath. Icon only, named &quot;Pin note&quot; for screen readers.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TG-04" aria-describedby="name-TG-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TG-04" aria-describedby="name-TG-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TG-04" aria-describedby="name-TG-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="TG-05">
+          <div class="stage" role="group" aria-label="Filter chip preview" style="background: #fafaf8"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">TG-05</p><h3 id="name-TG-05">Filter chip</h3></div>
+            <p class="item__note">A real checkbox dressed as a chip. A tick slides in when it is on, so the state is not carried by colour alone. Works in a form with no JS.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="TG-05" aria-describedby="name-TG-05">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="TG-05" aria-describedby="name-TG-05">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="TG-05" aria-describedby="name-TG-05">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="group" aria-labelledby="drawer-group">
+      <div class="drawer__head">
+        <h2 id="drawer-group">Groups and split</h2>
+        <p>Buttons that work as a set.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="GR-01">
+          <div class="stage" role="group" aria-label="Split button preview" style="background: #eceff1"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">GR-01</p><h3 id="name-GR-01">Split button</h3></div>
+            <p class="item__note">A main action with a caret that opens related actions. The menu is a native details element, so it opens with Enter or Space and needs no script.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="GR-01" aria-describedby="name-GR-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="GR-01" aria-describedby="name-GR-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="GR-01" aria-describedby="name-GR-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="GR-02">
+          <div class="stage" role="group" aria-label="Quantity stepper preview" style="background: #f5f3ef"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">GR-02</p><h3 id="name-GR-02">Quantity stepper</h3></div>
+            <p class="item__note">Minus and plus around a live number. The buttons are named &quot;Decrease&quot; and &quot;Increase&quot;, and the count is an output element, so changes are announced.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="GR-02" aria-describedby="name-GR-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="GR-02" aria-describedby="name-GR-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="GR-02" aria-describedby="name-GR-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="GR-03">
+          <div class="stage" role="group" aria-label="Format toolbar preview" style="background: #e9e7e2"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">GR-03</p><h3 id="name-GR-03">Format toolbar</h3></div>
+            <p class="item__note">Bold, italic and underline toggles in a toolbar. Each letter is set in the style it applies, and a pressed button sinks into the strip.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="GR-03" aria-describedby="name-GR-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="GR-03" aria-describedby="name-GR-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="GR-03" aria-describedby="name-GR-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="GR-04">
+          <div class="stage" role="group" aria-label="Ledger pager preview" style="background: #f6f2e9"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">GR-04</p><h3 id="name-GR-04">Ledger pager</h3></div>
+            <p class="item__note">Page numbers set in old-style serif figures. The current page is marked with aria-current and a rule underneath rather than a filled box. It's a nav of links, because pages are places.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="GR-04" aria-describedby="name-GR-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="GR-04" aria-describedby="name-GR-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="GR-04" aria-describedby="name-GR-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="share" aria-labelledby="drawer-share">
+      <div class="drawer__head">
+        <h2 id="drawer-share">Share</h2>
+        <p>Sharing without a row of logo circles.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="SH-01">
+          <div class="stage" role="group" aria-label="Link field preview" style="background: #e8ebe9"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">SH-01</p><h3 id="name-SH-01">Link field</h3></div>
+            <p class="item__note">Shows the actual URL, selectable in a read-only field, with a Copy button fused to it. People can see what they are sharing before they share it. Set data-state=&quot;done&quot; on the button after the clipboard write.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="SH-01" aria-describedby="name-SH-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="SH-01" aria-describedby="name-SH-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="SH-01" aria-describedby="name-SH-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="SH-02">
+          <div class="stage" role="group" aria-label="Postcard preview" style="background: #d9dfe3"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">SH-02</p><h3 id="name-SH-02">Postcard</h3></div>
+            <p class="item__note">Sharing by email, shown as the thing it is: a postcard with a perforated stamp and ruled address lines. It is a mailto link, not a button, because it goes somewhere. On hover the card tilts as if it is being picked up.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="SH-02" aria-describedby="name-SH-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="SH-02" aria-describedby="name-SH-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="SH-02" aria-describedby="name-SH-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="SH-03">
+          <div class="stage" role="group" aria-label="Share, in words preview" style="background: #f3efe7"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">SH-03</p><h3 id="name-SH-03">Share, in words</h3></div>
+            <p class="item__note">A share menu that names each destination in plain words instead of a row of brand logos in circles. It is a native details element, so it needs no script, and each destination is a real link.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="SH-03" aria-describedby="name-SH-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="SH-03" aria-describedby="name-SH-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="SH-03" aria-describedby="name-SH-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="icon" aria-labelledby="drawer-icon">
+      <div class="drawer__head">
+        <h2 id="drawer-icon">Icon buttons</h2>
+        <p>Icon first, with a real accessible name.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="IC-01">
+          <div class="stage" role="group" aria-label="Menu to close preview" style="background: #e7e5df"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">IC-01</p><h3 id="name-IC-01">Menu to close</h3></div>
+            <p class="item__note">Three bars fold into a cross when the menu opens. The motion is tied to aria-expanded, so the icon can never disagree with what screen readers are told.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="IC-01" aria-describedby="name-IC-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="IC-01" aria-describedby="name-IC-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="IC-01" aria-describedby="name-IC-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="IC-02">
+          <div class="stage" role="group" aria-label="Play and pause preview" style="background: #1d1f24"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">IC-02</p><h3 id="name-IC-02">Play and pause</h3></div>
+            <p class="item__note">Two halves morph between a triangle and two bars with clip-path. The name stays &quot;Play&quot; and aria-pressed carries the state, which is the pattern WAI-ARIA recommends for toggles.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="IC-02" aria-describedby="name-IC-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="IC-02" aria-describedby="name-IC-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="IC-02" aria-describedby="name-IC-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="IC-03">
+          <div class="stage" role="group" aria-label="Labelled icon preview" style="background: #e8eaec"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">IC-03</p><h3 id="name-IC-03">Labelled icon</h3></div>
+            <p class="item__note">An icon button whose tooltip is its accessible name, through aria-labelledby. The label appears on hover and on keyboard focus, so sighted keyboard users get it too.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="IC-03" aria-describedby="name-IC-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="IC-03" aria-describedby="name-IC-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="IC-03" aria-describedby="name-IC-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="IC-04">
+          <div class="stage" role="group" aria-label="Lifting lid preview" style="background: #f3eeee"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">IC-04</p><h3 id="name-IC-04">Lifting lid</h3></div>
+            <p class="item__note">The bin lid tips open on hover, as a warning that something is about to go in. It is drawn as two SVG groups so only the lid moves.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="IC-04" aria-describedby="name-IC-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="IC-04" aria-describedby="name-IC-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="IC-04" aria-describedby="name-IC-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="IC-05">
+          <div class="stage" role="group" aria-label="Drop in tray preview" style="background: #e5ebe8"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">IC-05</p><h3 id="name-IC-05">Drop in tray</h3></div>
+            <p class="item__note">The arrow drops into the tray and a fresh one comes down from above, one loop per hover. The label says what you get, here a PDF.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="IC-05" aria-describedby="name-IC-05">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="IC-05" aria-describedby="name-IC-05">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="IC-05" aria-describedby="name-IC-05">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+  <!-- catalog:end -->
   </main>
 
   <div class="empty" id="empty" hidden>
     <p>No buttons match <strong id="empty-term"></strong>.</p>
     <button type="button" class="action" id="clear">Clear search and filters</button>
   </div>
+
+  <p class="sr-only" id="announcer" aria-live="polite"></p>
 
   <footer class="colophon">
     <p>Made by TMHSDigital. Source, issues and the full catalog are on <a href="https://github.com/TMHSDigital/Button-Bank">GitHub</a>.</p>
@@ -87,7 +1118,5 @@
     </div>
   </dialog>
 
-  <script src="catalog.js"></script>
-  <script src="app.js"></script>
 </body>
 </html>

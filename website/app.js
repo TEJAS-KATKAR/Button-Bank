@@ -290,6 +290,9 @@
     }
     const label = trigger.dataset.label || (trigger.dataset.label = trigger.textContent);
     trigger.textContent = "Copied";
+    const what = trigger.dataset.copy === "css" ? "CSS" : "HTML";
+    const b = trigger.dataset.id ? byId.get(trigger.dataset.id) : current;
+    $("#announcer").textContent = b ? `${what} for ${b.name} copied` : `${what} copied`;
     trigger.dataset.done = "";
     clearTimeout(trigger.__t);
     trigger.__t = setTimeout(() => {
@@ -300,62 +303,39 @@
 
   /* ---------- Catalog ---------- */
 
+  // The tiles are pre-rendered into index.html by scripts/build.mjs, so the page
+  // has its full layout and content before any script runs. Here we only hydrate.
   const catalog = $("#catalog");
-  const items = [];
+  const items = [...catalog.querySelectorAll(".item")].map((li) => {
+    const b = byId.get(li.dataset.id);
+    const cat = categories.find((c) => c.dir === b.category);
+    return { b, li, hay: [b.id, b.name, b.note, b.tags.join(" "), cat.title, cat.dir].join(" ").toLowerCase() };
+  });
 
-  for (const cat of categories) {
-    const list = buttons.filter((b) => b.category === cat.dir);
-    const section = document.createElement("section");
-    section.className = "drawer";
-    section.dataset.category = cat.dir;
-    section.setAttribute("aria-labelledby", `drawer-${cat.dir}`);
-    section.innerHTML = `
-      <div class="drawer__head">
-        <h2 id="drawer-${cat.dir}">${cat.title}</h2>
-        <p>${cat.blurb}</p>
-      </div>
-      <ul class="grid"></ul>`;
-    const grid = $(".grid", section);
-
-    for (const b of list) {
-      const li = document.createElement("li");
-      li.className = "item";
-      li.innerHTML = `
-        <div class="stage"></div>
-        <div class="item__caption">
-          <div class="item__title"><p class="tag">${b.id}</p><h3 id="name-${b.id}">${b.name}</h3></div>
-          <p class="item__note">${escapeHtml(b.note)}</p>
-          <div class="item__actions">
-            <button type="button" class="action action--primary" data-open="${b.id}" aria-describedby="name-${b.id}">Open</button>
-            <button type="button" class="action" data-copy="html" data-id="${b.id}" aria-describedby="name-${b.id}">Copy HTML</button>
-            <button type="button" class="action" data-copy="css" data-id="${b.id}" aria-describedby="name-${b.id}">Copy CSS</button>
-          </div>
-        </div>`;
-      mount($(".stage", li), b);
-      grid.append(li);
-      items.push({
-        b,
-        li,
-        section,
-        hay: [b.id, b.name, b.note, b.tags.join(" "), cat.title, cat.dir].join(" ").toLowerCase(),
-      });
-    }
-    catalog.append(section);
+  // Previews are the heaviest part of the page (a shadow root and live CSS each),
+  // so mount them only as they come near the viewport.
+  const stageOf = new Map(items.map((it) => [$(".stage", it.li), it.b]));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (!e.isIntersecting) continue;
+          io.unobserve(e.target);
+          mount(e.target, stageOf.get(e.target));
+        }
+      },
+      { rootMargin: "800px 0px" }
+    );
+    stageOf.forEach((_, el) => io.observe(el));
+  } else {
+    stageOf.forEach((b, el) => mount(el, b));
   }
-
-  $("#total-count").textContent = buttons.length;
 
   /* ---------- Search and filters ---------- */
 
   const q = $("#q");
   const filters = $(".filters");
   let active = "all";
-
-  const filterBtn = (key, label, n) =>
-    `<button type="button" class="filter" data-filter="${key}" aria-pressed="${key === active}">${label}<span>${n}</span></button>`;
-  filters.innerHTML =
-    filterBtn("all", "All", buttons.length) +
-    categories.map((c) => filterBtn(c.dir, c.title, buttons.filter((b) => b.category === c.dir).length)).join("");
 
   function apply() {
     const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);

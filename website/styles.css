@@ -1,6 +1,15 @@
 /* Button Bank showcase. Site styles only: the buttons live in shadow roots and
    never see these rules, and these rules never see the buttons. */
 
+/* Archivo, self-hosted: variable width and weight, subset to Latin (SIL OFL, see fonts/OFL.txt). */
+@font-face {
+  font-family: Archivo;
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
 :root {
   --plate: #e2e5e1;      /* page: cool catalogue stock */
   --card: #f4f5f2;       /* caption panels, sheet */
@@ -29,6 +38,8 @@ a { color: var(--blueline); text-underline-offset: .18em; text-decoration-thickn
 a:hover { text-decoration-thickness: 2px; }
 
 :focus-visible { outline: 2px solid var(--blueline); outline-offset: 2px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .skip {
   position: absolute;
@@ -107,6 +118,17 @@ a:hover { text-decoration-thickness: 2px; }
 .filter:hover { background: #fff; }
 .filter[aria-pressed="true"] { color: #fff; background: var(--graphite); border-color: var(--graphite); }
 .filter span { font-variant-numeric: tabular-nums; opacity: .7; margin-left: .3em; }
+
+.search kbd {
+  margin-left: .3rem;
+  padding: 0 .35rem;
+  font: 600 .75rem/1.4 ui-monospace, "Cascadia Mono", Consolas, monospace;
+  border: 1px solid #9aa09b;
+  border-bottom-width: 2px;
+  border-radius: 3px;
+  background: #fff;
+}
+.noscript { margin: 1rem 0 0; padding: .75rem 1rem; background: var(--card); border-left: 3px solid var(--tag); }
 
 .result-count { margin: 0; font-size: .875rem; color: var(--steel); font-variant-numeric: tabular-nums; white-space: nowrap; }
 

@@ -120,9 +120,61 @@ const nextReadme =
   "\n" +
   readme.slice(readme.indexOf(end));
 
+// Pre-render the catalog into the page, so it has its content and final
+// layout before any script runs (no layout shift, readable without JS,
+// indexable). app.js only hydrates these tiles and mounts the previews.
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const tile = (b) => `
+        <li class="item" data-id="${b.id}">
+          <div class="stage" role="group" aria-label="${esc(b.name)} preview" style="background: ${esc(b.surface)}"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">${b.id}</p><h3 id="name-${b.id}">${esc(b.name)}</h3></div>
+            <p class="item__note">${esc(b.note)}</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="${b.id}" aria-describedby="name-${b.id}">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="${b.id}" aria-describedby="name-${b.id}">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="${b.id}" aria-describedby="name-${b.id}">Copy CSS</button>
+            </div>
+          </div>
+        </li>`;
+const drawers = categories
+  .map((cat) => `
+    <section class="drawer" data-category="${cat.dir}" aria-labelledby="drawer-${cat.dir}">
+      <div class="drawer__head">
+        <h2 id="drawer-${cat.dir}">${esc(cat.title)}</h2>
+        <p>${esc(cat.blurb)}</p>
+      </div>
+      <ul class="grid">${buttons.filter((b) => b.category === cat.dir).map(tile).join("")}
+      </ul>
+    </section>`)
+  .join("");
+const filterBtn = (key, label, n) =>
+  `\n      <button type="button" class="filter" data-filter="${key}" aria-pressed="${key === "all"}">${esc(label)}<span>${n}</span></button>`;
+const filterHtml =
+  filterBtn("all", "All", buttons.length) +
+  categories.map((c) => filterBtn(c.dir, c.title, buttons.filter((b) => b.category === c.dir).length)).join("") +
+  "\n    ";
+
+const between = (text, name, body, file) => {
+  const a = `<!-- ${name}:start -->`;
+  const z = `<!-- ${name}:end -->`;
+  if (!text.includes(a) || !text.includes(z)) {
+    console.error(`${file} is missing the ${name} markers`);
+    process.exit(1);
+  }
+  return text.slice(0, text.indexOf(a) + a.length) + body + text.slice(text.indexOf(z));
+};
+const pagePath = join(root, "website", "index.html");
+let page = readFileSync(pagePath, "utf8").replace(/\r\n/g, "\n");
+page = between(page, "filters", filterHtml, "index.html");
+page = between(page, "count", `${buttons.length} buttons`, "index.html");
+page = between(page, "catalog", drawers + "\n  ", "index.html");
+page = page.replace(/<span id="total-count">\d+<\/span>/, `<span id="total-count">${buttons.length}</span>`);
+
 const outputs = [
   [join(root, "website", "catalog.js"), catalog],
   [readmePath, nextReadme],
+  [pagePath, page],
 ];
 
 if (check) {
