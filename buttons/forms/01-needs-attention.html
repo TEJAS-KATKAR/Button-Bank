@@ -1,0 +1,34 @@
+<!--
+name: Fields need attention
+tags: form, validation, error, submit, data-state
+note: When the submit fails validation, the button says how many fields need fixing instead of shaking or turning red with no words. Set data-state="invalid" and write the count into the label, then move focus to the first bad field.
+surface: #f3f1ec
+demo: invalid
+-->
+<style>
+.bb-attn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  font: 600 1rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  background: #2c3e5c;
+  border: 2px solid #2c3e5c;
+  border-radius: 4px;
+  padding: .85em 1.4em;
+  cursor: pointer;
+}
+.bb-attn:hover { background: #34496b; }
+.bb-attn svg { display: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.bb-attn__error { display: none; }
+.bb-attn[data-state="invalid"] { color: #8c1d18; background: #fff; border-color: #b3261e; }
+.bb-attn[data-state="invalid"] svg { display: block; }
+.bb-attn[data-state="invalid"] .bb-attn__idle { display: none; }
+.bb-attn[data-state="invalid"] .bb-attn__error { display: inline; }
+.bb-attn:focus-visible { outline: 3px solid #2c3e5c; outline-offset: 3px; }
+</style>
+<button class="bb-attn" type="submit">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.01"/></svg>
+  <span class="bb-attn__idle">Send application</span>
+  <span class="bb-attn__error">2 fields need attention</span>
+</button>

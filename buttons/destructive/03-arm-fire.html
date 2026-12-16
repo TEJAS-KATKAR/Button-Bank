@@ -1,0 +1,48 @@
+<!--
+name: Click twice
+tags: delete, two step, armed, timeout, data-state
+note: The first click arms it: it turns red, says "Click again to delete" and starts a three-second fuse. A second click inside the window deletes. If the fuse runs out, it disarms, so nobody is caught by a stray double press later.
+surface: #eeeeec
+demo: armed
+-->
+<style>
+.bb-arm {
+  position: relative;
+  overflow: hidden;
+  min-width: 12rem;
+  font: 600 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #2b2a27;
+  background: #fff;
+  border: 1.5px solid #2b2a27;
+  border-radius: 4px;
+  padding: .85em 1.2em;
+  cursor: pointer;
+}
+.bb-arm::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.bb-arm__armed, .bb-arm__done { display: none; }
+.bb-arm[data-state="armed"] { color: #fff; background: #b3261e; border-color: #b3261e; }
+.bb-arm[data-state="armed"]::after { transform: scaleX(1); animation: bb-arm-fuse 3s linear forwards; }
+.bb-arm[data-state="armed"] .bb-arm__idle,
+.bb-arm[data-state="done"] .bb-arm__idle { display: none; }
+.bb-arm[data-state="armed"] .bb-arm__armed { display: inline; }
+.bb-arm[data-state="done"] .bb-arm__done { display: inline; }
+.bb-arm[data-state="done"] { color: #6b6a64; border-color: #b9b7af; }
+.bb-arm:focus-visible { outline: 2px solid #2b2a27; outline-offset: 3px; }
+@keyframes bb-arm-fuse { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .bb-arm[data-state="armed"]::after { animation-timing-function: steps(3, end); } }
+</style>
+<button class="bb-arm" type="button">
+  <span class="bb-arm__idle">Delete branch</span>
+  <span class="bb-arm__armed" role="status">Click again to delete</span>
+  <span class="bb-arm__done" role="status">Branch deleted</span>
+</button>

@@ -1,0 +1,42 @@
+<!--
+name: Retry countdown
+tags: form, rate limit, countdown, aria-disabled, conic
+note: After a failed or rate-limited request, the button says exactly when it will work again and a ring drains to show it. Set data-state="wait" and aria-disabled while it counts, update the seconds in the label, and clear both when the wait is over.
+surface: #e9ecef
+demo: countdown
+-->
+<style>
+@property --bb-retry-t {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.bb-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  font: 600 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: #22313f;
+  border: 0;
+  border-radius: 4px;
+  padding: .85em 1.3em;
+  cursor: pointer;
+}
+.bb-retry__ring { display: none; width: 1.1em; height: 1.1em; border-radius: 50%; }
+.bb-retry[data-state="wait"] { color: #3b4753; background: #d5dbe1; cursor: not-allowed; }
+.bb-retry[data-state="wait"] .bb-retry__ring {
+  display: block;
+  background: conic-gradient(#3b4753 calc((1 - var(--bb-retry-t)) * 360deg), transparent 0);
+  box-shadow: inset 0 0 0 1.5px #3b4753;
+  animation: bb-retry-drain 5s linear forwards;
+}
+.bb-retry:focus-visible { outline: 2px solid #22313f; outline-offset: 3px; }
+@keyframes bb-retry-drain { to { --bb-retry-t: 1; } }
+@media (prefers-reduced-motion: reduce) { .bb-retry[data-state="wait"] .bb-retry__ring { animation-timing-function: steps(5, end); } }
+</style>
+<button class="bb-retry" type="button">
+  <span class="bb-retry__ring" aria-hidden="true"></span>
+  <span class="bb-retry__label">Try again</span>
+</button>

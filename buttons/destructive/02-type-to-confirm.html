@@ -1,0 +1,37 @@
+<!--
+name: Type to confirm
+tags: delete, confirm, pattern, form, css only
+note: The delete button arms only when the project name is typed exactly. A pattern attribute does the matching, so the browser refuses the submit without JS, and :has(:valid) is what changes the button's look.
+surface: #f5f3f0
+demo: form
+-->
+<style>
+.bb-typeok { display: inline-grid; gap: .55rem; width: min(17rem, 100%); font: 400 .875rem/1.4 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #2b2a27; }
+.bb-typeok label code { font: 600 .8125rem/1 "Cascadia Mono", Consolas, monospace; padding: .1em .3em; background: #e7e3dc; border-radius: 2px; }
+.bb-typeok input {
+  font: 500 .9375rem/1 "Cascadia Mono", Consolas, monospace;
+  padding: .6em .7em;
+  color: #2b2a27;
+  background: #fff;
+  border: 1px solid #a9a59c;
+  border-radius: 3px;
+}
+.bb-typeok input:focus-visible { outline: 2px solid #2b2a27; outline-offset: 1px; }
+.bb-typeok button {
+  font: 600 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  padding: .8em 1em;
+  color: #8e8a82;
+  background: #ebe8e2;
+  border: 1px solid #cfcac1;
+  border-radius: 3px;
+  cursor: not-allowed;
+}
+.bb-typeok:has(input:valid) button { color: #fff; background: #a3231b; border-color: #a3231b; cursor: pointer; }
+.bb-typeok:has(input:valid) button:hover { background: #8a1c15; }
+.bb-typeok button:focus-visible { outline: 2px solid #2b2a27; outline-offset: 2px; }
+</style>
+<form class="bb-typeok">
+  <label for="bb-typeok-name">Type <code>field-notes</code> to delete this project.</label>
+  <input id="bb-typeok-name" name="confirm" required pattern="field-notes" autocomplete="off" spellcheck="false">
+  <button type="submit">Delete field-notes</button>
+</form>

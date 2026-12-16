@@ -1,0 +1,27 @@
+<!--
+name: Disabled, with a reason
+tags: form, disabled, aria-disabled, explanation, hatch
+note: It looks unavailable, with hatching and no fill, and it says why. It uses aria-disabled instead of disabled so it stays focusable, and the reason under it is wired up with aria-describedby. Your click handler must ignore it while aria-disabled is true.
+surface: #f4f4f1
+-->
+<style>
+.bb-why { display: inline-grid; gap: .55rem; justify-items: start; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-why button {
+  font: 600 1rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #6b6a64;
+  background: repeating-linear-gradient(-45deg, #ebeae5 0 6px, #f7f7f4 6px 12px);
+  border: 1.5px dashed #9c9a91;
+  border-radius: 4px;
+  padding: .85em 1.4em;
+  cursor: not-allowed;
+}
+.bb-why p { display: flex; gap: .4em; align-items: center; margin: 0; font-size: .875rem; color: #57564f; }
+.bb-why svg { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.bb-why button:hover + p,
+.bb-why button:focus-visible + p { color: #1e1e1b; text-decoration: underline; text-underline-offset: 3px; }
+.bb-why button:focus-visible { outline: 2px solid #1e1e1b; outline-offset: 3px; }
+</style>
+<div class="bb-why">
+  <button type="button" aria-disabled="true" aria-describedby="bb-why-reason">Publish site</button>
+  <p id="bb-why-reason"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Add a custom domain to publish.</p>
+</div>

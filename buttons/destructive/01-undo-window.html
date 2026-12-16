@@ -1,0 +1,72 @@
+<!--
+name: Undo window
+tags: delete, undo, toast, timer, data-state
+note: Delete runs at once, with no confirm dialog, and offers five seconds to take it back. A bar drains under the Undo button, and when it runs out your code makes the delete permanent. The wrapper's data-state goes idle, then pending, then gone.
+surface: #f1efea
+demo: undo
+-->
+<style>
+.bb-undo { display: inline-block; font: 500 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-undo button { font: inherit; cursor: pointer; }
+.bb-undo__delete {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  color: #8f1d1d;
+  background: #fff;
+  border: 1px solid #d9b8b4;
+  border-radius: 4px;
+  padding: .75em 1.1em;
+}
+.bb-undo__delete:hover { border-color: #8f1d1d; }
+.bb-undo__delete svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-undo__toast {
+  position: relative;
+  display: none;
+  align-items: center;
+  gap: 1.1em;
+  margin: 0;
+  padding: .55em .55em .55em 1em;
+  color: #f3f1ec;
+  background: #2b2a27;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.bb-undo__toast::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 3px;
+  background: #e5b94f;
+  transform-origin: left;
+}
+.bb-undo__undo {
+  color: #2b2a27;
+  background: #e5b94f;
+  border: 0;
+  border-radius: 3px;
+  padding: .55em .9em;
+  font-weight: 700 !important;
+}
+.bb-undo__undo:hover { background: #f0c860; }
+.bb-undo__gone { display: none; color: #6b6964; }
+.bb-undo[data-state="pending"] .bb-undo__delete { display: none; }
+.bb-undo[data-state="pending"] .bb-undo__toast { display: inline-flex; }
+.bb-undo[data-state="pending"] .bb-undo__toast::after { animation: bb-undo-drain 5s linear forwards; }
+.bb-undo[data-state="gone"] .bb-undo__delete { display: none; }
+.bb-undo[data-state="gone"] .bb-undo__gone { display: inline; }
+.bb-undo button:focus-visible { outline: 2px solid #2b2a27; outline-offset: 3px; }
+.bb-undo__undo:focus-visible { outline-color: #e5b94f !important; }
+@keyframes bb-undo-drain { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .bb-undo[data-state="pending"] .bb-undo__toast::after { animation-timing-function: steps(5, end); } }
+</style>
+<div class="bb-undo" data-state="idle">
+  <button type="button" class="bb-undo__delete">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 9l1 11h10l1-11"/></svg>
+    Delete message
+  </button>
+  <p class="bb-undo__toast" role="status"><span>Message deleted.</span><button type="button" class="bb-undo__undo">Undo</button></p>
+  <span class="bb-undo__gone" role="status">Deleted for good.</span>
+</div>
