@@ -1,0 +1,35 @@
+<!--
+name: Vertical Japanese
+tags: writing-mode, vertical text, japanese, logical properties, i18n
+note: One set of rules, used in horizontal English and in vertical Japanese, the way a Japanese menu or book sets its text top to bottom. Every size is a logical property, so the padding and the heavy edge follow the reading direction: the edge sits where reading starts, on the left in English and along the top in Japanese. Images do not turn with the text, so the arrow in the vertical button is rotated to point down the line.
+surface: #efede6
+-->
+<style>
+.bb-vert { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }
+.bb-vert__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding-block: .7em;
+  padding-inline: 1.1em .9em;
+  font: 600 1rem/1.3 "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, "Noto Sans JP", sans-serif;
+  color: #1f2622;
+  background: #faf9f5;
+  border: 1.5px solid #1f2622;
+  border-inline-start-width: 6px;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bb-vert__btn--tate { writing-mode: vertical-rl; letter-spacing: .1em; }
+.bb-vert__btn svg { flex: none; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate .15s; }
+.bb-vert__btn--tate svg { rotate: 90deg; }
+.bb-vert__btn:hover { background: #fff; }
+.bb-vert__btn:hover svg { translate: .15em 0; }
+.bb-vert__btn--tate:hover svg { translate: 0 .15em; } /* down the line, not across it */
+.bb-vert__btn:focus-visible { outline: 2px solid #1f2622; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-vert__btn svg { transition: none; } }
+</style>
+<div class="bb-vert">
+  <button class="bb-vert__btn" type="button" lang="en">Book a table<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  <button class="bb-vert__btn bb-vert__btn--tate" type="button" lang="ja">席を予約する<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+</div>

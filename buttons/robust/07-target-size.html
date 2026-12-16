@@ -1,0 +1,49 @@
+<!--
+name: Small icon, full-size target
+tags: target size, touch, icon, wcag 2.5.8, pseudo-element
+note: Dense rows want small icons, and fingers want big targets. Each icon here is drawn at 20px, while an invisible 44px circle around it takes the click, so the row stays quiet and every button is easy to hit. The gap is set so neighbouring circles never overlap. Hover shows the circle, and in contrast themes it is drawn as a ring.
+surface: #eceeea
+demo: target
+-->
+<style>
+.bb-target { display: inline-flex; gap: 1.5rem; padding: .75rem 1.25rem; } /* 20px icon + 24px gap = 44px between centres */
+.bb-target button {
+  position: relative;
+  width: 1.25rem;
+  height: 1.25rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #3d4246;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.bb-target button::before { /* the real target, centred on the icon */
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  width: 2.75rem;
+  height: 2.75rem;
+  translate: -50% -50%;
+  border-radius: 50%;
+  transition: background .12s;
+}
+.bb-target button:hover { color: #15181a; }
+.bb-target button:hover::before { background: rgb(21 24 26 / .08); }
+.bb-target button:active::before { background: rgb(21 24 26 / .16); }
+.bb-target svg { position: relative; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-target button:focus-visible { outline: none; }
+.bb-target button:focus-visible::before { outline: 2px solid #15181a; outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .bb-target button::before { transition: none; } }
+@media (forced-colors: active) {
+  .bb-target button::before { border: 1px solid ButtonText; }
+  .bb-target button:focus-visible::before { outline-color: Highlight; }
+}
+</style>
+<div class="bb-target" role="group" aria-label="Comment actions">
+  <button type="button" aria-label="Reply"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 8V4l-7 7 7 7v-4c5 0 8 1.5 11 5-1-6-4-10-11-11z"/></svg></button>
+  <button type="button" aria-label="Edit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16zM14 6l4 4"/></svg></button>
+  <button type="button" aria-label="Delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg></button>
+</div>

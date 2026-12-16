@@ -1990,6 +1990,25 @@ window.BUTTON_BANK = {
    "html": "<a class=\"bb-top\" href=\"#top\"><span class=\"bb-top__ring\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 19V5M6 11l6-6 6 6\"/></svg></span>Back to top</a>"
   },
   {
+   "id": "NV-04",
+   "slug": "skip-link",
+   "category": "navigation",
+   "name": "Skip link",
+   "tags": [
+    "skip link",
+    "keyboard",
+    "bypass blocks",
+    "focus",
+    "link"
+   ],
+   "note": "The first link on the page, for keyboard users who would otherwise tab through the whole header on every page. It stays out of sight until it has focus, then drops from the top edge as a yellow tag that names where it goes. The grey bars stand in for your header: paste the link and its rules, and give your main content the id it points to.",
+   "surface": "#e4e6e2",
+   "demo": "skip",
+   "file": "buttons/navigation/04-skip-link.html",
+   "css": ".bb-skiphost {\n  position: relative;\n  width: min(17rem, 100%);\n  box-sizing: border-box;\n  padding: 2.4rem .9rem 1rem;\n  background: #fff;\n  border: 1px solid #c3c7c2;\n  border-radius: 4px;\n}\n.bb-skiphost__bars { display: grid; gap: .45rem; } /* stands in for your header */\n.bb-skiphost__bars i { display: block; height: .5rem; background: #dfe2de; border-radius: 2px; }\n.bb-skiphost__bars i:nth-child(1) { width: 40%; background: #b9beb8; }\n.bb-skiphost__bars i:nth-child(2) { width: 85%; }\n.bb-skiphost__bars i:nth-child(3) { width: 65%; }\n.bb-skip {\n  position: absolute;\n  inset-block-start: 0;\n  inset-inline-start: .9rem;\n  z-index: 10;\n  padding: .5em .85em .55em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1b1d1c;\n  text-decoration: underline;\n  text-underline-offset: .2em;\n  background: #f3c623;\n  border: 2px solid #1b1d1c;\n  border-block-start: 0;\n  border-radius: 0 0 4px 4px;\n}\n.bb-skip:not(:focus) { /* out of sight, but still first in the tab order */\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n.bb-skip:focus { animation: bb-skip-drop .16s ease-out; }\n.bb-skip:focus-visible { outline: 3px solid #1b1d1c; outline-offset: 2px; }\n@keyframes bb-skip-drop { from { translate: 0 -100%; } }\n@media (prefers-reduced-motion: reduce) { .bb-skip:focus { animation: none; } }",
+   "html": "<div class=\"bb-skiphost\">\n  <a class=\"bb-skip\" href=\"#bb-main\">Skip to main content</a>\n  <div class=\"bb-skiphost__bars\" aria-hidden=\"true\"><i></i><i></i><i></i></div>\n</div>"
+  },
+  {
    "id": "OB-01",
    "slug": "skip-continue",
    "category": "onboarding",
@@ -2632,6 +2651,44 @@ window.BUTTON_BANK = {
    "file": "buttons/robust/06-hazard-contrast.html",
    "css": ".bb-hazard2 {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  font: 800 1rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #111;\n  background: linear-gradient(#fff 0 0) padding-box, #111;\n  border: 6px solid transparent;\n  padding: .8em 1.3em;\n  cursor: pointer;\n}\n.bb-hazard2 svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n.bb-hazard2:hover,\n.bb-hazard2:focus-visible {\n  background:\n    linear-gradient(#fff 0 0) padding-box,\n    repeating-linear-gradient(-45deg, #ffcc00 0 10px, #111 10px 20px) border-box;\n}\n.bb-hazard2:active { background: linear-gradient(#ffcc00 0 0) padding-box, #111; }\n.bb-hazard2:focus-visible { outline: 2px solid #111; outline-offset: 3px; }\n@media (forced-colors: active) {\n  .bb-hazard2 { border: 4px dashed ButtonText; }\n  .bb-hazard2:hover { border-color: Highlight; }\n  .bb-hazard2:focus-visible { outline-color: Highlight; }\n}",
    "html": "<button class=\"bb-hazard2\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5L21.5 20h-19z\"/><path d=\"M12 10v4.5M12 17v.01\"/></svg>Delete project</button>"
+  },
+  {
+   "id": "RB-07",
+   "slug": "target-size",
+   "category": "robust",
+   "name": "Small icon, full-size target",
+   "tags": [
+    "target size",
+    "touch",
+    "icon",
+    "wcag 2.5.8",
+    "pseudo-element"
+   ],
+   "note": "Dense rows want small icons, and fingers want big targets. Each icon here is drawn at 20px, while an invisible 44px circle around it takes the click, so the row stays quiet and every button is easy to hit. The gap is set so neighbouring circles never overlap. Hover shows the circle, and in contrast themes it is drawn as a ring.",
+   "surface": "#eceeea",
+   "demo": "target",
+   "file": "buttons/robust/07-target-size.html",
+   "css": ".bb-target { display: inline-flex; gap: 1.5rem; padding: .75rem 1.25rem; } /* 20px icon + 24px gap = 44px between centres */\n.bb-target button {\n  position: relative;\n  width: 1.25rem;\n  height: 1.25rem;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  color: #3d4246;\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n.bb-target button::before { /* the real target, centred on the icon */\n  content: \"\";\n  position: absolute;\n  inset-block-start: 50%;\n  inset-inline-start: 50%;\n  width: 2.75rem;\n  height: 2.75rem;\n  translate: -50% -50%;\n  border-radius: 50%;\n  transition: background .12s;\n}\n.bb-target button:hover { color: #15181a; }\n.bb-target button:hover::before { background: rgb(21 24 26 / .08); }\n.bb-target button:active::before { background: rgb(21 24 26 / .16); }\n.bb-target svg { position: relative; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-target button:focus-visible { outline: none; }\n.bb-target button:focus-visible::before { outline: 2px solid #15181a; outline-offset: -2px; }\n@media (prefers-reduced-motion: reduce) { .bb-target button::before { transition: none; } }\n@media (forced-colors: active) {\n  .bb-target button::before { border: 1px solid ButtonText; }\n  .bb-target button:focus-visible::before { outline-color: Highlight; }\n}",
+   "html": "<div class=\"bb-target\" role=\"group\" aria-label=\"Comment actions\">\n  <button type=\"button\" aria-label=\"Reply\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8V4l-7 7 7 7v-4c5 0 8 1.5 11 5-1-6-4-10-11-11z\"/></svg></button>\n  <button type=\"button\" aria-label=\"Edit\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM14 6l4 4\"/></svg></button>\n  <button type=\"button\" aria-label=\"Delete\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6\"/></svg></button>\n</div>"
+  },
+  {
+   "id": "RB-08",
+   "slug": "vertical-text",
+   "category": "robust",
+   "name": "Vertical Japanese",
+   "tags": [
+    "writing-mode",
+    "vertical text",
+    "japanese",
+    "logical properties",
+    "i18n"
+   ],
+   "note": "One set of rules, used in horizontal English and in vertical Japanese, the way a Japanese menu or book sets its text top to bottom. Every size is a logical property, so the padding and the heavy edge follow the reading direction: the edge sits where reading starts, on the left in English and along the top in Japanese. Images do not turn with the text, so the arrow in the vertical button is rotated to point down the line.",
+   "surface": "#efede6",
+   "demo": null,
+   "file": "buttons/robust/08-vertical-text.html",
+   "css": ".bb-vert { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }\n.bb-vert__btn {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding-block: .7em;\n  padding-inline: 1.1em .9em;\n  font: 600 1rem/1.3 \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic UI\", Meiryo, \"Noto Sans JP\", sans-serif;\n  color: #1f2622;\n  background: #faf9f5;\n  border: 1.5px solid #1f2622;\n  border-inline-start-width: 6px;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-vert__btn--tate { writing-mode: vertical-rl; letter-spacing: .1em; }\n.bb-vert__btn svg { flex: none; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate .15s; }\n.bb-vert__btn--tate svg { rotate: 90deg; }\n.bb-vert__btn:hover { background: #fff; }\n.bb-vert__btn:hover svg { translate: .15em 0; }\n.bb-vert__btn--tate:hover svg { translate: 0 .15em; } /* down the line, not across it */\n.bb-vert__btn:focus-visible { outline: 2px solid #1f2622; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-vert__btn svg { transition: none; } }",
+   "html": "<div class=\"bb-vert\">\n  <button class=\"bb-vert__btn\" type=\"button\" lang=\"en\">Book a table<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>\n  <button class=\"bb-vert__btn bb-vert__btn--tate\" type=\"button\" lang=\"ja\">席を予約する<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>\n</div>"
   }
  ],
  "retired": [
