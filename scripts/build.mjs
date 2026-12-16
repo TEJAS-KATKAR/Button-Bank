@@ -45,7 +45,7 @@ const categories = [
   { dir: "dev", code: "DV", title: "Developer tools", blurb: "Commands, code review and notebooks." },
   { dir: "icon", code: "IC", title: "Icon buttons", blurb: "Icon first, with a real accessible name." },
   { dir: "reading", code: "RD", title: "Reading and language", blurb: "Text size, listening and switching language." },
-  { dir: "robust", code: "RB", title: "Robust variants", blurb: "Built to survive translation, zoom, contrast themes and print." },
+  { dir: "robust", code: "RB", title: "Hard conditions", blurb: "Translation, 200% text, right-to-left, contrast themes and print." },
 ];
 
 // Part numbers are permalinks, so a button that is cut keeps its number

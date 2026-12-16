@@ -412,9 +412,9 @@ Text size, listening and switching language.
 | RD-02 | [Read aloud](https://tmhsdigital.github.io/Button-Bank/#RD-02) | "Listen to this article" with its length in minutes, so people know what they are starting. While playing, the speaker's three bars move like a level meter, and pressing again pauses. With reduced motion the bars stand still at different heights. | [`reading/02-read-aloud.html`](buttons/reading/02-read-aloud.html) |
 | RD-03 | [Read in your language](https://tmhsdigital.github.io/Button-Bank/#RD-03) | An offer to switch language should be written in the language it offers, since that is the one the reader understands. Each label carries its own lang attribute, so screen readers pronounce it correctly, and the current language is marked with aria-current. | [`reading/03-translate-offer.html`](buttons/reading/03-translate-offer.html) |
 
-### Robust variants
+### Hard conditions
 
-Built to survive translation, zoom, contrast themes and print.
+Translation, 200% text, right-to-left, contrast themes and print.
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |

@@ -190,8 +190,8 @@ window.BUTTON_BANK = {
   {
    "dir": "robust",
    "code": "RB",
-   "title": "Robust variants",
-   "blurb": "Built to survive translation, zoom, contrast themes and print."
+   "title": "Hard conditions",
+   "blurb": "Translation, 200% text, right-to-left, contrast themes and print."
   }
  ],
  "buttons": [
