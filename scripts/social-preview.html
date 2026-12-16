@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<!-- Source for website/social-preview.png and the PNG icons.
-     Serve the repo root over HTTP, open this page at 1280x640, and screenshot
-     #card (social preview) or #icon (favicon PNGs). -->
+<!-- Source for website/social-preview.png, .github/assets/banner.png and the PNG icons.
+     Serve the repo root over HTTP, open this page at 1400px wide, and screenshot
+     #card (social preview, 1280x640), #banner (README hero, 1280x420) or #icon (icons). -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -19,6 +19,15 @@ p { margin: 28px 0 0; font-size: 34px; font-weight: 500; max-width: 30ch; line-h
 .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
 .tile { position: relative; height: 190px; display: grid; place-items: center; border-radius: 3px; border: 1px solid #c3c8c3; }
 .tile b { position: absolute; left: 10px; bottom: 10px; font: 700 15px/1 Archivo; font-variation-settings: "wdth" 72; padding: 3px 7px; border-radius: 2px; background: #f3b61f; color: #3a2e05; }
+#banner {
+  width: 1280px; height: 420px; box-sizing: border-box; margin-top: 20px;
+  padding: 48px 56px; display: grid; grid-template-columns: 1fr 520px; gap: 48px; align-items: center;
+  background: #e2e5e1; color: #26292b; font-family: Archivo, sans-serif;
+}
+#banner h1 { font-size: 104px; }
+#banner p { font-size: 28px; margin-top: 24px; max-width: 24ch; }
+#banner .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+#banner .tile { height: 150px; }
 #icon { width: 180px; height: 180px; display: grid; place-items: center; background: #e2e5e1; margin-top: 20px; }
 #icon svg { width: 150px; height: 150px; }
 </style>
@@ -31,12 +40,17 @@ p { margin: 28px 0 0; font-size: 34px; font-weight: 500; max-width: 30ch; line-h
   </div>
   <div class="row" id="row"></div>
 </div>
+<div id="banner">
+  <div>
+    <h1>Button Bank</h1>
+    <p>Buttons in plain HTML and CSS, each built around one idea.</p>
+  </div>
+  <div class="grid2" id="grid2"></div>
+</div>
 <div id="icon"></div>
 <script src="../website/catalog.js"></script>
 <script>
-  const pick = ["MT-01", "MT-04", "MT-03", "HW-01", "DK-02"];
-  const row = document.getElementById("row");
-  for (const id of pick) {
+  const place = (ids, into) => { for (const id of ids) {
     const b = BUTTON_BANK.buttons.find((x) => x.id === id);
     const tile = document.createElement("div");
     tile.className = "tile";
@@ -45,8 +59,10 @@ p { margin: 28px 0 0; font-size: 34px; font-weight: 500; max-width: 30ch; line-h
     host.attachShadow({ mode: "open" }).innerHTML = `<style>:host{all:initial}${b.css}</style>${b.html}`;
     tile.append(host);
     tile.insertAdjacentHTML("beforeend", `<b>${b.id}</b>`);
-    row.append(tile);
-  }
+    into.append(tile);
+  } };
+  place(["MT-01", "MT-04", "MT-03", "HW-01", "DK-02"], document.getElementById("row"));
+  place(["MT-04", "HW-01", "CT-01", "GM-02"], document.getElementById("grid2"));
   fetch("../website/favicon.svg").then((r) => r.text()).then((t) => (document.getElementById("icon").innerHTML = t));
 </script>
 </body>
