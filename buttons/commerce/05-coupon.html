@@ -1,0 +1,53 @@
+<!--
+name: Coupon code
+tags: checkout, coupon, discount, apply, data-state
+note: A coupon field that shows its result where the code was typed. Applied, it becomes a chip with the code, the amount saved and a Remove button, so the discount is checkable at a glance. A bad code gets a reason, not a red border alone; point the field's aria-describedby at the reason only while it shows, because screen readers read a description even when it is hidden.
+surface: #f0ede7
+demo: coupon
+-->
+<style>
+.bb-coupon { width: min(17rem, 100%); font: 400 .875rem/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #2d2a25; }
+.bb-coupon__field { display: flex; }
+.bb-coupon input {
+  flex: 1;
+  min-width: 0;
+  padding: .6em .7em;
+  font: 600 .875rem/1 "Cascadia Mono", Consolas, monospace;
+  text-transform: uppercase;
+  color: #2d2a25;
+  background: #fff;
+  border: 1px solid #a9a296;
+  border-right: 0;
+  border-radius: 4px 0 0 4px;
+}
+.bb-coupon input:focus-visible { outline: 2px solid #2d2a25; outline-offset: -2px; }
+.bb-coupon button {
+  padding: 0 1em;
+  font: 600 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  background: #2d2a25;
+  border: 1px solid #2d2a25;
+  border-radius: 0 4px 4px 0;
+  cursor: pointer;
+}
+.bb-coupon button:hover { background: #45413a; }
+.bb-coupon__chip { display: none; align-items: center; gap: .6rem; padding: .45rem .45rem .45rem .7rem; background: #e3efe6; border: 1px dashed #3b7a52; border-radius: 4px; }
+.bb-coupon__chip code { font: 700 .8125rem/1 "Cascadia Mono", Consolas, monospace; color: #1f5134; }
+.bb-coupon__chip span { flex: 1; color: #1f5134; font-variant-numeric: tabular-nums; }
+.bb-coupon__chip button { padding: .4em .7em; color: #1f5134; background: #fff; border: 1px solid #8ab79a; border-radius: 3px; }
+.bb-coupon__chip button:hover { background: #f4faf6; }
+.bb-coupon__error { display: none; margin: .4rem 0 0; color: #8c1d18; }
+.bb-coupon[data-state="applied"] .bb-coupon__field { display: none; }
+.bb-coupon[data-state="applied"] .bb-coupon__chip { display: flex; }
+.bb-coupon[data-state="invalid"] input { border-color: #b3261e; }
+.bb-coupon[data-state="invalid"] .bb-coupon__error { display: block; }
+.bb-coupon button:focus-visible { outline: 2px solid #2d2a25; outline-offset: 2px; }
+</style>
+<div class="bb-coupon">
+  <div class="bb-coupon__field">
+    <input type="text" value="SPRING10" aria-label="Coupon code" autocomplete="off" spellcheck="false">
+    <button type="button" class="bb-coupon__apply">Apply</button>
+  </div>
+  <div class="bb-coupon__chip" role="status"><code>SPRING10</code><span>−$4.80 applied</span><button type="button" class="bb-coupon__remove">Remove</button></div>
+  <p class="bb-coupon__error" id="bb-coupon-error">That code expired on 1 March.</p>
+</div>

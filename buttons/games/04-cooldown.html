@@ -1,0 +1,56 @@
+<!--
+name: Cooldown ability
+tags: game, ability, cooldown, conic, cost
+note: An ability button from a game's action bar. It shows its key and its energy cost, and after use a dark sweep runs round the icon clockwise until it is ready again, with the seconds left in the middle. It uses aria-disabled while it recharges. With reduced motion the sweep steps once a second.
+surface: #1c1e24
+demo: cooldown
+-->
+<style>
+@property --bb-cd {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.bb-ability {
+  position: relative;
+  width: 4rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: 800 1.125rem/1 "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: radial-gradient(circle at 50% 35%, #5d8ad6, #2b4c8c 70%);
+  border: 2px solid #c9a84a;
+  border-radius: 8px;
+  box-shadow: 0 0 0 2px #0b0c10, inset 0 0 0 1px rgb(255 255 255 / .2);
+  cursor: pointer;
+  overflow: hidden;
+}
+.bb-ability svg { width: 2rem; height: 2rem; fill: none; stroke: #eaf1ff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.bb-ability__key, .bb-ability__cost { position: absolute; font: 700 .625rem/1 "Segoe UI", Arial, sans-serif; text-shadow: 0 1px 1px #000; }
+.bb-ability__key { top: .25rem; left: .3rem; color: #f3e3a8; }
+.bb-ability__cost { bottom: .25rem; right: .3rem; color: #9fd3ff; }
+.bb-ability__left { position: absolute; z-index: 1; display: none; text-shadow: 0 1px 2px #000; }
+.bb-ability::after { /* the cooldown sweep */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(transparent calc(var(--bb-cd) * 360deg), rgb(5 6 10 / .72) 0);
+  opacity: 0;
+}
+.bb-ability:active { scale: .95; }
+.bb-ability[data-state="cooldown"] { cursor: not-allowed; }
+.bb-ability[data-state="cooldown"]::after { opacity: 1; animation: bb-ability-sweep 6s linear forwards; }
+.bb-ability[data-state="cooldown"] .bb-ability__left { display: block; }
+.bb-ability:focus-visible { outline: 2px solid #f3e3a8; outline-offset: 3px; }
+@keyframes bb-ability-sweep { to { --bb-cd: 1; } }
+@media (prefers-reduced-motion: reduce) { .bb-ability[data-state="cooldown"]::after { animation-timing-function: steps(6, end); } }
+</style>
+<button class="bb-ability" type="button" aria-keyshortcuts="Q" aria-label="Frost shield, costs 30 energy">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4"/></svg>
+  <span class="bb-ability__key" aria-hidden="true">Q</span>
+  <span class="bb-ability__cost" aria-hidden="true">30</span>
+  <span class="bb-ability__left" aria-hidden="true"></span>
+</button>

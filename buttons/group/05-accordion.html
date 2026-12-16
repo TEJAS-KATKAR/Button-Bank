@@ -1,0 +1,35 @@
+<!--
+name: Accordion row
+tags: disclosure, details, accordion, faq, count
+note: A disclosure header that says how much is inside ("4 answers") before you open it. It is a native details element, so it needs no script. The chevron turns to point at the open content, and the header keeps a hairline under it so the open panel reads as its child.
+surface: #f3f2ee
+-->
+<style>
+.bb-acc { width: min(17.5rem, 100%); font: 400 .875rem/1.45 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #3a3832; background: #fff; border: 1px solid #cfcbc1; border-radius: 6px; }
+.bb-acc summary {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .75rem .9rem;
+  list-style: none;
+  font-weight: 600;
+  font-size: .9375rem;
+  color: #22201c;
+  cursor: pointer;
+}
+.bb-acc summary::-webkit-details-marker { display: none; }
+.bb-acc summary span { flex: 1; }
+.bb-acc summary small { font-weight: 400; font-size: .8125rem; color: #6a665d; font-variant-numeric: tabular-nums; }
+.bb-acc svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s; }
+.bb-acc[open] svg { rotate: 90deg; }
+.bb-acc[open] summary { border-bottom: 1px solid #e3e0d8; }
+.bb-acc summary:hover { background: #faf9f6; }
+.bb-acc p { margin: 0; padding: .7rem .9rem .8rem; }
+.bb-acc summary:focus-visible { outline: 2px solid #22201c; outline-offset: -2px; border-radius: 5px; }
+.bb-acc:dir(rtl) svg { scale: -1 1; }
+@media (prefers-reduced-motion: reduce) { .bb-acc svg { transition: none; } }
+</style>
+<details class="bb-acc">
+  <summary><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg><span>Returns and refunds</span><small>4 answers</small></summary>
+  <p>Return anything within 30 days. Refunds reach your card 3 to 5 working days after we receive the item.</p>
+</details>
