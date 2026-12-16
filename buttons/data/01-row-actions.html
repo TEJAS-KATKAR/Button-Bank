@@ -9,7 +9,8 @@ surface: #f4f5f3
   display: flex;
   align-items: center;
   gap: 1rem;
-  width: min(17.5rem, 100%);
+  width: 17.5rem;
+  max-width: 100%; /* a plain width keeps the long cell text from sizing the container */
   box-sizing: border-box;
   padding: .45rem .5rem .45rem .8rem;
   font: 400 .875rem/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
