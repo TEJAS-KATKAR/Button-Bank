@@ -1,0 +1,38 @@
+<!--
+name: Sortable column
+tags: table, sort, aria-sort, column header, data
+note: A column header button for sorting. The arrow points the way the column is sorted, and aria-sort lives on the header cell, where screen readers look for it. Unsorted columns show a faint double arrow, so you can tell they are sortable.
+surface: #f2f3f1
+demo: sort
+-->
+<style>
+.bb-sort { border-collapse: collapse; font: 600 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-sort th { padding: 0; border-bottom: 2px solid #2a2f33; }
+.bb-sort button {
+  display: inline-flex;
+  align-items: center;
+  gap: .35em;
+  padding: .7em .8em;
+  font: inherit;
+  color: #2a2f33;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.bb-sort button:hover { background: #e4e7e3; }
+.bb-sort svg { width: .9em; height: 1.1em; fill: currentColor; }
+.bb-sort svg path { opacity: .3; }
+.bb-sort th[aria-sort="ascending"] svg .bb-sort__up,
+.bb-sort th[aria-sort="descending"] svg .bb-sort__down { opacity: 1; }
+.bb-sort th[aria-sort="ascending"] svg .bb-sort__down,
+.bb-sort th[aria-sort="descending"] svg .bb-sort__up { opacity: 0; }
+.bb-sort button:focus-visible { outline: 2px solid #2a2f33; outline-offset: -2px; }
+</style>
+<table class="bb-sort">
+  <thead>
+    <tr>
+      <th aria-sort="descending"><button type="button">Amount<svg viewBox="0 0 10 14" aria-hidden="true"><path class="bb-sort__up" d="M5 1l4 5H1z"/><path class="bb-sort__down" d="M5 13L1 8h8z"/></svg></button></th>
+      <th><button type="button">Due date<svg viewBox="0 0 10 14" aria-hidden="true"><path class="bb-sort__up" d="M5 1l4 5H1z"/><path class="bb-sort__down" d="M5 13L1 8h8z"/></svg></button></th>
+    </tr>
+  </thead>
+</table>

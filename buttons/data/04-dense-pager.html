@@ -1,0 +1,52 @@
+<!--
+name: Dense pager
+tags: pagination, data, compact, range, page size
+note: Pagination for a data table, where page numbers matter less than where you are: the visible range out of the total, page size, and two compact arrows. The arrows say which range they load next, and the first one disables at the start.
+surface: #f3f4f2
+demo: range
+-->
+<style>
+.bb-dense {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  font: 400 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #3b4146;
+}
+.bb-dense select {
+  font: inherit;
+  padding: .3em .3em;
+  color: inherit;
+  background: #fff;
+  border: 1px solid #b3b9be;
+  border-radius: 3px;
+}
+.bb-dense__range { min-width: 9.5em; text-align: end; }
+.bb-dense__range b { color: #1d2124; font-weight: 600; }
+.bb-dense__nav { display: inline-flex; }
+.bb-dense__nav button {
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  color: #1d2124;
+  background: #fff;
+  border: 1px solid #b3b9be;
+  cursor: pointer;
+}
+.bb-dense__nav button:first-child { border-radius: 3px 0 0 3px; }
+.bb-dense__nav button:last-child { border-radius: 0 3px 3px 0; border-left: 0; }
+.bb-dense__nav button:hover { background: #eceeef; }
+.bb-dense__nav button:disabled { color: #b0b5ba; cursor: not-allowed; background: #fff; }
+.bb-dense svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.bb-dense button:focus-visible, .bb-dense select:focus-visible { outline: 2px solid #1d2124; outline-offset: 1px; position: relative; }
+</style>
+<div class="bb-dense">
+  <label>Rows <select><option>25</option><option selected>50</option><option>100</option></select></label>
+  <span class="bb-dense__range" aria-live="polite"><b>1–50</b> of 1,284</span>
+  <span class="bb-dense__nav">
+    <button type="button" aria-label="Previous 50" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" aria-label="Next 50"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </span>
+</div>

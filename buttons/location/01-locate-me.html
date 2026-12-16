@@ -1,0 +1,33 @@
+<!--
+name: Locate me
+tags: map, geolocation, crosshair, data-state, searching
+note: The map's "show my location" control. The crosshair is hollow at rest. While the position is being found (data-state="searching") it pulses slowly, and once found it fills in. A denied permission should get its own message from your code.
+surface: #dfe6dc
+demo: locate
+-->
+<style>
+.bb-locate {
+  width: 2.75rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #2b3a46;
+  background: #fff;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .3);
+  cursor: pointer;
+}
+.bb-locate:hover { background: #f3f5f7; }
+.bb-locate svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.bb-locate__dot { fill: none; transition: fill .2s; }
+.bb-locate[data-state="searching"] svg { animation: bb-locate-seek 1.2s ease-in-out infinite; }
+.bb-locate[data-state="found"] { color: #1a6fd1; }
+.bb-locate[data-state="found"] .bb-locate__dot { fill: currentColor; }
+.bb-locate:focus-visible { outline: 2px solid #2b3a46; outline-offset: 3px; }
+@keyframes bb-locate-seek { 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .bb-locate[data-state="searching"] svg { animation: none; opacity: .5; } .bb-locate__dot { transition: none; } }
+</style>
+<button class="bb-locate" type="button" aria-label="Show my location">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle class="bb-locate__dot" cx="12" cy="12" r="2.6"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>
+</button>

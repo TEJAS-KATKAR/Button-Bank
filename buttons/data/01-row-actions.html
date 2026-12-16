@@ -1,0 +1,52 @@
+<!--
+name: Row actions
+tags: table, data, hover, focus-within, compact, touch
+note: Edit, duplicate and delete for a dense table row. They wait quietly until the row is hovered or anything in it has focus, so a long table stays readable. On touch screens, which have no hover, they are always shown. Each button names its row: "Delete INV-2041", not just "Delete".
+surface: #f4f5f3
+-->
+<style>
+.bb-rowact {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: min(17.5rem, 100%);
+  box-sizing: border-box;
+  padding: .45rem .5rem .45rem .8rem;
+  font: 400 .875rem/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #23272b;
+  background: #fff;
+  border-block: 1px solid #d8dcd6;
+}
+.bb-rowact__cell { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-rowact__cell small { color: #5d646a; }
+.bb-rowact__tools { display: flex; gap: 2px; opacity: 0; }
+.bb-rowact:hover,
+.bb-rowact:focus-within { background: #f1f4f8; }
+.bb-rowact:hover .bb-rowact__tools,
+.bb-rowact:focus-within .bb-rowact__tools { opacity: 1; }
+@media (hover: none) { .bb-rowact__tools { opacity: 1; } }
+.bb-rowact button {
+  width: 1.9rem;
+  height: 1.9rem;
+  display: grid;
+  place-items: center;
+  color: #3a4148;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bb-rowact button:hover { background: #dfe5ec; color: #12171c; }
+.bb-rowact .bb-rowact__danger:hover { background: #f6dedb; color: #8f1d1d; }
+.bb-rowact svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-rowact button:focus-visible { outline: 2px solid #12171c; outline-offset: -2px; }
+</style>
+<div class="bb-rowact">
+  <span class="bb-rowact__cell">INV-2041 <small>Harbour Supply, $1,284.00</small></span>
+  <span class="bb-rowact__tools">
+    <button type="button" aria-label="Edit INV-2041"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button>
+    <button type="button" aria-label="Duplicate INV-2041"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="1.5"/><path d="M16 8V4H4v12h4"/></svg></button>
+    <button type="button" class="bb-rowact__danger" aria-label="Delete INV-2041"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M9 6V4h6v2M6 9l1 11h10l1-11"/></svg></button>
+  </span>
+</div>

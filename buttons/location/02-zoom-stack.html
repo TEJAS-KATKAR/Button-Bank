@@ -1,0 +1,39 @@
+<!--
+name: Zoom stack
+tags: map, zoom, plus minus, group, level
+note: The zoom pair stacked as one control, with the current level printed between the buttons. You can see how far in you are, and each button disables at its limit instead of silently doing nothing.
+surface: #d9e3e8
+demo: zoom
+-->
+<style>
+.bb-zoom {
+  display: inline-grid;
+  width: 2.75rem;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .3);
+  font: 600 .6875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.bb-zoom button {
+  height: 2.6rem;
+  display: grid;
+  place-items: center;
+  color: #23303a;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.bb-zoom button:first-child { border-radius: 4px 4px 0 0; }
+.bb-zoom button:last-of-type { border-radius: 0 0 4px 4px; }
+.bb-zoom button:hover { background: #eef2f5; }
+.bb-zoom button:disabled { color: #b4bdc4; cursor: not-allowed; background: none; }
+.bb-zoom svg { width: 1.1rem; height: 1.1rem; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.bb-zoom output { padding: .3em 0; text-align: center; color: #53616c; border-block: 1px solid #dde3e8; }
+.bb-zoom button:focus-visible { outline: 2px solid #23303a; outline-offset: -3px; }
+</style>
+<div class="bb-zoom" role="group" aria-label="Zoom">
+  <button type="button" aria-label="Zoom in" data-zoom="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></button>
+  <output aria-live="polite" aria-label="Zoom level">14</output>
+  <button type="button" aria-label="Zoom out" data-zoom="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+</div>

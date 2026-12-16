@@ -1,0 +1,30 @@
+<!--
+name: Directions, with the cost
+tags: map, directions, travel time, distance, cta
+note: Before people commit to "Directions", they want to know how far it is. The button carries the travel time and distance from where they are, with the mode of travel as its icon.
+surface: #ecefe8
+-->
+<style>
+.bb-route {
+  display: inline-flex;
+  align-items: center;
+  gap: .75em;
+  padding: .6em 1.1em .6em .7em;
+  font: 600 .9375rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  text-align: start;
+  background: #22533f;
+  border: 0;
+  border-radius: 99px 6px 6px 99px;
+  cursor: pointer;
+}
+.bb-route:hover { background: #2a6550; }
+.bb-route__icon { display: grid; place-items: center; width: 2.2em; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .16); }
+.bb-route svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-route small { display: block; font-weight: 400; font-size: .8125rem; color: #cfe3d9; font-variant-numeric: tabular-nums; }
+.bb-route:focus-visible { outline: 2px solid #22533f; outline-offset: 3px; }
+</style>
+<button class="bb-route" type="button">
+  <span class="bb-route__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="13" cy="4" r="1.8"/><path d="M9 21l2.5-6.5L14 17v4M11.5 14.5L10 10l4-2 2.5 4H19M10 10l-3 3"/></svg></span>
+  <span>Walking directions <small>18 min, 1.4 km</small></span>
+</button>
