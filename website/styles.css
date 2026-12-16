@@ -160,7 +160,14 @@ a:hover { text-decoration-thickness: 2px; }
 .catalog { max-width: 90rem; margin: 0 auto; padding: 1rem var(--gutter) 4rem; }
 .catalog:focus { outline: none; }
 
-.drawer { margin-top: 3rem; }
+.drawer {
+  margin-top: 3rem;
+  /* Skip style, layout and paint for drawers far off screen ("auto" remembers each
+     one's real height). Paint containment is safe here: every popover in a preview
+     opens downward from mid-stage and ends inside its own tile. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 900px;
+}
 .drawer[hidden] { display: none; }
 .drawer__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.25rem; margin-bottom: 1.1rem; }
 /* the heading sits in a label holder, like the front of a parts drawer */

@@ -588,13 +588,33 @@
   // Previews are the heaviest part of the page (a shadow root and live CSS each),
   // so mount them only as they come near the viewport.
   const stageOf = new Map(items.map((it) => [$(".stage", it.li), it.b]));
+  // Mount from a queue in small time slices, so a screenful of previews never
+  // becomes one long task (and one huge style recalculation).
+  const queue = [];
+  let flushing = false;
+  const flush = () => {
+    const until = performance.now() + 6;
+    while (queue.length && performance.now() < until) {
+      const el = queue.shift();
+      mount(el, stageOf.get(el));
+    }
+    if (queue.length) setTimeout(flush, 0);
+    else flushing = false;
+  };
+  const enqueue = (el) => {
+    queue.push(el);
+    if (!flushing) {
+      flushing = true;
+      requestAnimationFrame(flush);
+    }
+  };
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue;
           io.unobserve(e.target);
-          mount(e.target, stageOf.get(e.target));
+          enqueue(e.target);
         }
       },
       { rootMargin: "800px 0px" }
