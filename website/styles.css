@@ -120,8 +120,9 @@ a:hover { text-decoration-thickness: 2px; }
   gap: .35rem;
   min-width: 0;
   overflow-x: auto;
-  padding: 4px 3px .35rem; /* room for focus outlines inside the scroller */
+  padding: 4px 3px .45rem; /* room for focus outlines inside the scroller */
   scrollbar-width: thin;
+  scrollbar-color: #9aa09b transparent; /* a thin graphite bar, not the grey browser track with arrows */
   -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
   mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
 }
@@ -154,7 +155,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .noscript { margin: 1rem 0 0; padding: .75rem 1rem; background: var(--card); border-left: 3px solid var(--tag); }
 
-.result-count { margin: 0; font-size: .875rem; color: var(--steel); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.result-count { align-self: center; margin: 0; padding-top: 1.35rem; font-size: .875rem; color: var(--steel); font-variant-numeric: tabular-nums; white-space: nowrap; } /* level with the search box, below its label */
 
 /* Catalog */
 .catalog { max-width: 90rem; margin: 0 auto; padding: 1rem var(--gutter) 4rem; }
@@ -241,9 +242,10 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .action:hover { border-color: var(--graphite); }
 .action:active { background: #e8ebe7; }
-.action--primary { color: #fff; background: var(--blueline); border-color: var(--blueline); }
-.action--primary:hover { background: #1b3283; }
-.action--primary:active { background: #152a70; }
+/* Open leads the row by colour, not by fill: the buttons on show stay the brightest things on the page */
+.action--primary { color: var(--blueline); border-color: var(--blueline); }
+.action--primary:hover { background: #edf0f9; border-color: var(--blueline); }
+.action--primary:active { background: #dfe4f4; }
 .action--quiet { background: transparent; }
 .action[data-done] { color: #1c5a3a; border-color: #1c5a3a; }
 
@@ -322,7 +324,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 @media (max-width: 36rem) {
   .controls { position: static; grid-template-columns: 1fr; }
-  .result-count { grid-row: 3; }
+  .result-count { grid-row: 3; padding-top: 0; }
   .sheet { width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
   .sheet__body { padding: 1rem; }
 }
