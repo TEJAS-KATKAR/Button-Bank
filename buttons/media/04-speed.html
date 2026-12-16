@@ -1,0 +1,25 @@
+<!--
+name: Playback speed
+tags: speed, cycle, podcast, tabular numbers, data-speed
+note: One small key, named "Playback speed" for screen readers, that cycles 1×, 1.25×, 1.5× and 2× on each press, like the speed control in a podcast player. The figures are tabular, so the key never changes width as the number changes.
+surface: #1b1d21
+demo: speed
+-->
+<style>
+.bb-speed {
+  min-width: 4.25rem;
+  padding: .55em .7em;
+  font: 700 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #f1ede4;
+  background: none;
+  border: 1.5px solid #8b8679;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bb-speed:hover { border-color: #f1ede4; }
+.bb-speed:not([data-speed="1"]) { color: #1b1d21; background: #f1c75b; border-color: #f1c75b; }
+.bb-speed__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-speed:focus-visible { outline: 2px solid #f1ede4; outline-offset: 3px; }
+</style>
+<button class="bb-speed" type="button" data-speed="1"><span class="bb-speed__sr">Playback speed </span><span class="bb-speed__val">1×</span></button>

@@ -1,0 +1,33 @@
+<!--
+name: Next chapter
+tags: next, pagination, link, book, two line
+note: The end-of-page link names what comes next: chapter number in old-style figures, then the title in italic. Readers can decide whether to go on before they click, which a bare "Next" can't offer.
+surface: #f5f0e6
+-->
+<style>
+.bb-chapter {
+  display: inline-grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  column-gap: .8em;
+  max-width: 18rem;
+  padding: .8em 1.1em .9em;
+  font: 400 1rem/1.3 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  color: #2e2519;
+  text-decoration: none;
+  border-top: 2px solid #2e2519;
+}
+.bb-chapter b {
+  grid-row: span 2;
+  font-size: 2.25rem;
+  line-height: 1;
+  font-weight: 400;
+  font-variant-numeric: oldstyle-nums;
+  color: #8a6b3f;
+}
+.bb-chapter small { font: 500 .8125rem/1.3 "Segoe UI", Arial, sans-serif; color: #6d5d47; }
+.bb-chapter i { font-size: 1.1875rem; }
+.bb-chapter:hover i { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.bb-chapter:focus-visible { outline: 2px solid #2e2519; outline-offset: 3px; }
+</style>
+<a class="bb-chapter" href="#"><b aria-hidden="true">4</b><small>Next, chapter 4</small><i>The harbour at low tide</i></a>

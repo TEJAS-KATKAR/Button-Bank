@@ -1,0 +1,40 @@
+<!--
+name: Drop zone
+tags: upload, drag and drop, file input, label, dashed
+note: A drop target that is a real file input inside its label, so click, keyboard and drag all work. It states the accepted types and the size limit up front. Set data-state="over" on dragenter to raise the tray, and clear it on dragleave and drop.
+surface: #f1f3f0
+demo: drop
+-->
+<style>
+.bb-drop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .35rem;
+  box-sizing: border-box;
+  width: min(18rem, 100%);
+  padding: 1.4rem 1rem;
+  font: 400 .875rem/1.35 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #4b5650;
+  text-align: center;
+  background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(36 67 58 / .04) 8px 16px), #fff;
+  border: 2px dashed #8b9890;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform .15s, border-color .15s, background-color .15s;
+}
+.bb-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.bb-drop svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: #24433a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bb-drop strong { font-size: 1rem; color: #1d2b25; }
+.bb-drop u { text-underline-offset: .15em; color: #24433a; }
+.bb-drop:hover { border-color: #24433a; }
+.bb-drop[data-state="over"] { border-style: solid; border-color: #24433a; background-color: #e3efe8; transform: scale(1.02); }
+.bb-drop:has(input:focus-visible) { outline: 2px solid #24433a; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-drop { transition: none; } .bb-drop[data-state="over"] { transform: none; } }
+</style>
+<label class="bb-drop">
+  <input type="file" accept=".pdf,.png" multiple>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v4h16v-4"/></svg>
+  <strong>Drop files here, or <u>browse</u></strong>
+  <span>PDF or PNG, up to 10 MB each</span>
+</label>

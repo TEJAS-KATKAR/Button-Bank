@@ -1,0 +1,39 @@
+<!--
+name: Level mute
+tags: volume, mute, aria-pressed, level bars, icon
+note: The speaker shows its level as three bars. Muting drops the bars flat and crosses the speaker, so the state is in the shape as well as the colour. The bars rise one after another when sound comes back.
+surface: #e6e9ec
+-->
+<style>
+.bb-mute {
+  width: 3rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #1f262d;
+  background: #fff;
+  border: 1px solid #b5bec7;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bb-mute:hover { border-color: #1f262d; }
+.bb-mute svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }
+.bb-mute__bar { transform-box: fill-box; transform-origin: 50% 100%; transition: scale .2s ease-out; }
+.bb-mute__bar:nth-of-type(3) { transition-delay: .05s; } /* path 1 is the speaker */
+.bb-mute__bar:nth-of-type(4) { transition-delay: .1s; }
+.bb-mute__x { opacity: 0; transition: opacity .15s; }
+.bb-mute[aria-pressed="true"] { color: #8f2a1f; }
+.bb-mute[aria-pressed="true"] .bb-mute__bar { scale: 1 .08; transition-delay: 0s; }
+.bb-mute[aria-pressed="true"] .bb-mute__x { opacity: 1; }
+.bb-mute:focus-visible { outline: 2px solid #1f262d; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-mute__bar, .bb-mute__x { transition: none; } }
+</style>
+<button class="bb-mute" type="button" aria-pressed="false" aria-label="Mute">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M3 9.5h3.5L11 6v12l-4.5-3.5H3z"/>
+    <path class="bb-mute__bar" d="M14.5 14.5v-5"/>
+    <path class="bb-mute__bar" d="M17.5 16v-8"/>
+    <path class="bb-mute__bar" d="M20.5 17.5v-11"/>
+    <path class="bb-mute__x" d="M2 4l12 16"/>
+  </svg>
+</button>

@@ -1,0 +1,63 @@
+<!--
+name: Upload chip
+tags: upload, progress, cancel, file, custom property
+note: One file in flight: its name and size, a hairline progress rule along the bottom, and a cancel button that names what it cancels. Set --progress from 0 to 100, and data-state="done" swaps the cancel for a check.
+surface: #e9ebee
+demo: upload
+-->
+<style>
+.bb-chipfile {
+  --progress: 0;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  box-sizing: border-box;
+  width: min(17rem, 100%);
+  padding: .6rem .5rem .7rem .8rem;
+  font: 400 .875rem/1.25 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #2a3038;
+  background: #fff;
+  border: 1px solid #c3c9d1;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.bb-chipfile::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: calc(var(--progress) * 1%);
+  background: #2f5aa8;
+}
+.bb-chipfile__type { flex: none; padding: .3em .35em; font: 700 .625rem/1 "Segoe UI", Arial, sans-serif; color: #fff; background: #a8402f; border-radius: 2px; }
+.bb-chipfile__name { flex: 1; min-width: 0; }
+.bb-chipfile__name b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-chipfile__name span { color: #5c6570; font-variant-numeric: tabular-nums; }
+.bb-chipfile button {
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  display: grid;
+  place-items: center;
+  color: #2a3038;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.bb-chipfile button:hover { background: #eef0f3; }
+.bb-chipfile svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bb-chipfile__ok { display: none; color: #1d7a4a; }
+.bb-chipfile[data-state="done"]::after { background: #1d7a4a; }
+.bb-chipfile[data-state="done"] button { display: none; }
+.bb-chipfile[data-state="done"] .bb-chipfile__ok { display: block; margin-inline-end: .5rem; }
+.bb-chipfile button:focus-visible { outline: 2px solid #2a3038; outline-offset: 1px; }
+</style>
+<div class="bb-chipfile" style="--progress: 35">
+  <span class="bb-chipfile__type" aria-hidden="true">PDF</span>
+  <span class="bb-chipfile__name"><b>site-survey-march.pdf</b><span class="bb-chipfile__status">0.8 of 2.4 MB</span></span>
+  <button type="button" aria-label="Cancel upload of site-survey-march.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <svg class="bb-chipfile__ok" viewBox="0 0 24 24" role="img" aria-label="Uploaded"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+</div>

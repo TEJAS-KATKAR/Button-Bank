@@ -1,0 +1,51 @@
+<!--
+name: Record
+tags: record, aria-pressed, timer, morph, voice memo
+note: The red dot squares off into a stop shape while recording, and a running time appears beside it, so it's clear that something is being captured and for how long. The pulse ring stops under reduced motion, and the timer stays.
+surface: #f2efea
+demo: record
+-->
+<style>
+.bb-rec {
+  display: inline-flex;
+  align-items: center;
+  gap: .7rem;
+  padding: .45rem 1rem .45rem .45rem;
+  font: 600 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #2a2724;
+  background: #fff;
+  border: 1px solid #c9c1b7;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.bb-rec__dot {
+  position: relative;
+  width: 2.25rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px #c9c1b7;
+}
+.bb-rec__dot::before {
+  content: "";
+  width: 1rem;
+  height: 1rem;
+  background: #d42f1f;
+  border-radius: 50%;
+  transition: border-radius .2s, scale .2s;
+}
+.bb-rec__time { display: none; color: #b3261e; }
+.bb-rec[aria-pressed="true"] { border-color: #d42f1f; }
+.bb-rec[aria-pressed="true"] .bb-rec__dot::before { border-radius: 3px; scale: .8; }
+.bb-rec[aria-pressed="true"] .bb-rec__dot { animation: bb-rec-pulse 1.4s ease-out infinite; }
+.bb-rec[aria-pressed="true"] .bb-rec__time { display: inline; }
+.bb-rec:focus-visible { outline: 2px solid #2a2724; outline-offset: 3px; }
+@keyframes bb-rec-pulse { from { box-shadow: inset 0 0 0 2px #d42f1f, 0 0 0 0 rgb(212 47 31 / .45); } to { box-shadow: inset 0 0 0 2px #d42f1f, 0 0 0 10px rgb(212 47 31 / 0); } }
+@media (prefers-reduced-motion: reduce) { .bb-rec__dot::before { transition: none; } .bb-rec[aria-pressed="true"] .bb-rec__dot { animation: none; box-shadow: inset 0 0 0 2px #d42f1f; } }
+</style>
+<button class="bb-rec" type="button" aria-pressed="false">
+  <span class="bb-rec__dot" aria-hidden="true"></span>
+  Record <span class="bb-rec__time">0:00</span>
+</button>

@@ -1,0 +1,34 @@
+<!--
+name: Paperclip attach
+tags: upload, file input, required, :valid, css only
+note: An attach button that knows when it is holding something, with no script. A required file input becomes :valid once a file is picked, and :has() switches the clip for a "File attached" tag.
+surface: #f3efe9
+-->
+<style>
+.bb-clip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .6em 1em .6em .8em;
+  font: 500 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #3a3128;
+  background: #fff;
+  border: 1px solid #b8ab9b;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-clip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.bb-clip svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; rotate: -20deg; }
+.bb-clip__done { display: none; }
+.bb-clip:hover { border-color: #3a3128; }
+.bb-clip:has(input:valid) { color: #fff; background: #4a5d3f; border-color: #4a5d3f; }
+.bb-clip:has(input:valid) .bb-clip__idle { display: none; }
+.bb-clip:has(input:valid) .bb-clip__done { display: inline; }
+.bb-clip:has(input:focus-visible) { outline: 2px solid #3a3128; outline-offset: 3px; }
+</style>
+<label class="bb-clip">
+  <input type="file" required>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 7.5l-7.8 7.8a2 2 0 0 0 2.8 2.8l8.2-8.2a4 4 0 0 0-5.7-5.7L5.8 12.4a6 6 0 0 0 8.5 8.5l6.2-6.2"/></svg>
+  <span class="bb-clip__idle">Attach a file</span><span class="bb-clip__done">File attached</span>
+</label>
