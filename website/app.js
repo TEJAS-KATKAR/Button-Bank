@@ -13,7 +13,21 @@
 
   // Each preview gets its own shadow root, so the button's CSS sees exactly
   // what it would see pasted into an empty page, and the site's CSS can't leak in.
+  // Browsers ignore @property inside shadow roots, but registrations made in the
+  // document apply everywhere. Lift each button's @property rules out once.
+  const registered = new Set();
+  function liftProperties(css) {
+    for (const [rule, name] of css.matchAll(/@property\s+(--[\w-]+)\s*\{[^}]*\}/g)) {
+      if (registered.has(name)) continue;
+      registered.add(name);
+      const style = document.createElement("style");
+      style.textContent = rule;
+      document.head.append(style);
+    }
+  }
+
   function mount(host, b, { reducedMotion = false, print = false } = {}) {
+    liftProperties(b.css);
     const root = host.shadowRoot || host.attachShadow({ mode: "open" });
     let css = b.css;
     if (reducedMotion) css = css.replace(/@media\s*\(prefers-reduced-motion:\s*reduce\)/g, "@media all");
@@ -118,6 +132,13 @@
       case "zoom": return zoom(btn);
       case "resend": return resend(btn);
       case "helpful": return helpful(btn);
+      case "passkey": return passkey(btn);
+      case "reveal": return reveal(btn);
+      case "hunk": return hunk(btn);
+      case "run-cell": return runCell(btn);
+      case "ticket": return ticket(btn, root);
+      case "coupon": return coupon(btn);
+      case "cooldown": return cooldown(btn);
     }
   }
 
@@ -292,6 +313,87 @@
     btn.closest('[role="group"]').querySelectorAll("[aria-pressed]").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
   }
 
+  function passkey(btn) {
+    if (btn.dataset.state === "waiting") return;
+    btn.dataset.state = "waiting";
+    later(btn, "__t", () => delete btn.dataset.state, 2600);
+  }
+
+  function reveal(btn) {
+    // aria-pressed was flipped by the generic toggle; mirror it onto the input
+    btn.closest(".bb-reveal").querySelector("input").type = btn.getAttribute("aria-pressed") === "true" ? "text" : "password";
+  }
+
+  function hunk(btn) {
+    const box = btn.closest(".bb-hunk");
+    if (btn.matches(".bb-hunk__yes")) box.dataset.state = "accepted";
+    else if (btn.matches(".bb-hunk__no")) box.dataset.state = "rejected";
+    else if (btn.matches(".bb-hunk__undo")) delete box.dataset.state;
+    (box.querySelector(box.dataset.state ? ".bb-hunk__undo" : ".bb-hunk__yes")).focus();
+  }
+
+  function runCell(btn) {
+    const cell = btn.closest(".bb-cell");
+    if (cell.dataset.state === "running") return;
+    cell.dataset.state = "running";
+    later(cell, "__t", () => {
+      delete cell.dataset.state;
+      const count = cell.querySelector(".bb-cell__count");
+      count.textContent = `[${Number(count.textContent.replace(/\D/g, "")) + 1}]`;
+    }, 1300);
+  }
+
+  function ticket(btn, root) {
+    const b = btn.querySelector(".bb-queue__ticket b");
+    const ahead = btn.querySelector(".bb-queue__ahead");
+    const n = Number(b.textContent) + 1;
+    const a = (n % 5) + 1;
+    b.textContent = n;
+    ahead.textContent = `${a} ahead of you`;
+    root.querySelector(".bb-queue__status").textContent = `Your number is ${n}, with ${a} ahead of you.`;
+    btn.removeAttribute("data-bump");
+    void btn.offsetWidth;
+    btn.setAttribute("data-bump", "");
+  }
+
+  function coupon(btn) {
+    const box = btn.closest(".bb-coupon");
+    const input = box.querySelector("input");
+    if (btn.matches(".bb-coupon__remove")) {
+      delete box.dataset.state;
+      input.value = "";
+      return input.focus();
+    }
+    if (input.value.trim().toUpperCase() === "SPRING10") {
+      box.dataset.state = "applied";
+      input.removeAttribute("aria-describedby");
+      box.querySelector(".bb-coupon__remove").focus();
+    } else {
+      box.dataset.state = "invalid";
+      box.querySelector(".bb-coupon__error").textContent = input.value.trim() ? `${input.value.trim().toUpperCase()} isn't a code we recognise. Check the spelling.` : "Type a code first.";
+      input.setAttribute("aria-describedby", "bb-coupon-error");
+      input.focus();
+    }
+  }
+
+  function cooldown(btn) {
+    if (btn.dataset.state === "cooldown") return;
+    const left = btn.querySelector(".bb-ability__left");
+    let s = 6;
+    btn.dataset.state = "cooldown";
+    btn.setAttribute("aria-disabled", "true");
+    const tick = () => {
+      if (s === 0) {
+        delete btn.dataset.state;
+        btn.removeAttribute("aria-disabled");
+        return;
+      }
+      left.textContent = s--;
+      setTimeout(tick, 1000);
+    };
+    tick();
+  }
+
   function selectTab(tab) {
     const tabs = tab.parentElement.querySelectorAll('[role="tab"]');
     tabs.forEach((t) => {
@@ -409,6 +511,14 @@
     if (b.demo === "done-long") return "Click it to send. Your code sets data-state=\"done\".";
     if (b.demo === "run") return "Click it to start an eight-second exposure. Your code sets data-state=\"running\".";
     if (b.demo === "form") return "Type field-notes in the box. The button arms only on an exact match.";
+    if (b.demo === "passkey") return "Click it to see the waiting state. Your code sets data-state=\"waiting\" while the device prompt is open.";
+    if (b.demo === "reveal") return "Click the eye to show and hide the password. Your code switches the input type to match aria-pressed.";
+    if (b.demo === "hunk") return "Keep or drop the change, then Undo. Your code sets data-state on the wrapper.";
+    if (b.demo === "run-cell") return "Run the cell. The count goes up by one when it finishes.";
+    if (b.demo === "ticket") return "Each press takes the next ticket.";
+    if (b.demo === "coupon") return "Apply SPRING10 to see the applied chip, or type anything else to see the error.";
+    if (b.demo === "cooldown") return "Use the ability to start its six-second cooldown. Your code sets data-state and aria-disabled.";
+    if (b.demo === "listen") return "Click it to play and pause. The state lives in aria-pressed.";
     if (b.demo === "sort") return "Click a column header to sort it. Your code sets aria-sort on the header cell.";
     if (b.demo === "range") return "Step through the pages. The arrows disable at either end.";
     if (b.demo === "locate") return "Click it to see searching and then found. Your code sets data-state.";

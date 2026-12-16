@@ -68,6 +68,12 @@ window.BUTTON_BANK = {
    "blurb": "Picking, dropping and uploading files."
   },
   {
+   "dir": "account",
+   "code": "AC",
+   "title": "Account and sign-in",
+   "blurb": "Passkeys, passwords and knowing which account you are in."
+  },
+  {
    "dir": "calendar",
    "code": "CL",
    "title": "Calendar and dates",
@@ -164,10 +170,22 @@ window.BUTTON_BANK = {
    "blurb": "Buttons that teach their own shortcut."
   },
   {
+   "dir": "dev",
+   "code": "DV",
+   "title": "Developer tools",
+   "blurb": "Commands, code review and notebooks."
+  },
+  {
    "dir": "icon",
    "code": "IC",
    "title": "Icon buttons",
    "blurb": "Icon first, with a real accessible name."
+  },
+  {
+   "dir": "reading",
+   "code": "RD",
+   "title": "Reading and language",
+   "blurb": "Text size, listening and switching language."
   },
   {
    "dir": "robust",
@@ -320,6 +338,63 @@ window.BUTTON_BANK = {
    "file": "buttons/material/08-receipt.html",
    "css": ".bb-receipt {\n  --tooth: 8px;\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  gap: .5em;\n  align-items: baseline;\n  min-width: 14rem;\n  font: 600 .9375rem/1 \"Courier New\", Courier, monospace;\n  color: #2b2b2b;\n  background: none;\n  border: 0;\n  padding: .9em 1.1em 1.3em;\n  cursor: pointer;\n  transition: transform .1s;\n}\n.bb-receipt::before { /* the paper, torn along the bottom */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: #faf9f6;\n  -webkit-mask:\n    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,\n    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;\n  mask:\n    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,\n    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;\n}\n.bb-receipt__leader { flex: 1; border-bottom: 2px dotted #9a9a96; transform: translateY(-.2em); }\n.bb-receipt:hover::before { background: #fff; }\n.bb-receipt:active { transform: translateY(-3px); }\n.bb-receipt:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-receipt { transition: none; } }",
    "html": "<button class=\"bb-receipt\" type=\"button\"><span>Pay</span><span class=\"bb-receipt__leader\" aria-hidden=\"true\"></span><span>$24.00</span></button>"
+  },
+  {
+   "id": "MT-09",
+   "slug": "wax-seal",
+   "category": "material",
+   "name": "Wax seal",
+   "tags": [
+    "send",
+    "seal",
+    "wax",
+    "envelope",
+    "press"
+   ],
+   "note": "\"Seal and send\" set beside a disc of red sealing wax with an embossed monogram. On press the wax squashes and spreads under the stamp, and springs back a little on release. The wax is drawn with radial gradients, with no image.",
+   "surface": "#e9e1d0",
+   "demo": null,
+   "file": "buttons/material/09-wax-seal.html",
+   "css": ".bb-seal {\n  display: inline-flex;\n  align-items: center;\n  gap: .9rem;\n  padding: .4rem 1.2rem .4rem .4rem;\n  font: italic 400 1.125rem/1 Georgia, \"Times New Roman\", serif;\n  color: #3b2a1e;\n  background: #f6efe0;\n  border: 1px solid #cbbda2;\n  border-radius: 99px;\n  cursor: pointer;\n}\n.bb-seal:hover { background: #fbf6ea; }\n.bb-seal__wax {\n  width: 3rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  font: 700 1.125rem/1 Georgia, \"Times New Roman\", serif;\n  font-style: normal;\n  color: #6b1410;\n  text-shadow: 0 1px 0 rgb(255 150 140 / .45), 0 -1px 0 rgb(0 0 0 / .35);\n  background:\n    radial-gradient(circle at 50% 50%, transparent 52%, rgb(0 0 0 / .18) 55%, transparent 60%),\n    radial-gradient(circle at 38% 32%, #d3473a, #a3231a 55%, #7a150f);\n  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; /* wax is never quite round */\n  box-shadow: 0 2px 3px rgb(60 20 10 / .4);\n  transition: scale .3s cubic-bezier(.3, 1.6, .5, 1), border-radius .3s;\n}\n.bb-seal:active .bb-seal__wax { scale: 1.12 .9; border-radius: 55% 45% 52% 48% / 48% 52% 46% 54%; transition-duration: .08s; }\n.bb-seal:focus-visible { outline: 2px solid #3b2a1e; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-seal__wax { transition: none; } .bb-seal:active .bb-seal__wax { scale: none; } }",
+   "html": "<button class=\"bb-seal\" type=\"button\"><span class=\"bb-seal__wax\" aria-hidden=\"true\">M</span>Seal and send</button>"
+  },
+  {
+   "id": "MT-10",
+   "slug": "take-a-number",
+   "category": "material",
+   "name": "Take a number",
+   "tags": [
+    "queue",
+    "ticket",
+    "dispenser",
+    "waitlist",
+    "counter"
+   ],
+   "note": "A deli-counter ticket dispenser for joining a queue. The ticket shows your number and how many people are ahead. Each press tears off a ticket and the next number feeds out. The ticket is drawn for sighted users; the same news goes to a status region, so the button's name stays \"Take a number\". Your code sets the numbers.",
+   "surface": "#c9372c",
+   "demo": "ticket",
+   "file": "buttons/material/10-take-a-number.html",
+   "css": ".bb-queue {\n  position: relative;\n  display: inline-grid;\n  justify-items: center;\n  width: 9rem;\n  padding: .9rem .6rem 0;\n  font: 600 .8125rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: linear-gradient(180deg, #e9e6df, #cfcbc2);\n  border: 0;\n  border-radius: 1.4rem 1.4rem .5rem .5rem;\n  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .15), 0 3px 6px rgb(0 0 0 / .35);\n  cursor: pointer;\n  overflow: hidden;\n}\n.bb-queue__slot { width: 80%; height: .45rem; background: #2a2622; border-radius: 99px; }\n.bb-queue__ticket {\n  display: grid;\n  justify-items: center;\n  gap: .15rem;\n  width: 74%;\n  margin-top: -.2rem;\n  padding: .55rem 0 .8rem;\n  color: #3a2a1e;\n  background: #fff6d8;\n  border-inline: 1px solid #e1d4a8;\n  /* perforated bottom edge */\n  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 3px, #000 3.5px) 0 0 / 8px 100%;\n  mask: radial-gradient(circle at 50% 100%, transparent 3px, #000 3.5px) 0 0 / 8px 100%;\n  transition: translate .25s cubic-bezier(.3, 1.4, .5, 1);\n}\n.bb-queue__ticket b { font: 800 1.75rem/1 \"Arial Black\", Arial, sans-serif; font-variant-numeric: tabular-nums; color: #b3261e; }\n.bb-queue__ticket small { font-weight: 400; color: #6a5a40; }\n.bb-queue__label { padding: .55rem 0 .65rem; color: #2a2622; }\n.bb-queue[data-bump] .bb-queue__ticket { animation: bb-queue-feed .45s cubic-bezier(.3, 1.3, .5, 1); }\n.bb-queue:hover .bb-queue__ticket { translate: 0 2px; }\n.bb-queue__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }\n.bb-queue:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }\n@keyframes bb-queue-feed { from { translate: 0 -100%; } }\n@media (prefers-reduced-motion: reduce) { .bb-queue__ticket { transition: none; } .bb-queue[data-bump] .bb-queue__ticket { animation: none; } }",
+   "html": "<button class=\"bb-queue\" type=\"button\">\n  <span class=\"bb-queue__slot\" aria-hidden=\"true\"></span>\n  <span class=\"bb-queue__ticket\" aria-hidden=\"true\"><small>Your number</small><b>47</b><small class=\"bb-queue__ahead\">3 ahead of you</small></span>\n  <span class=\"bb-queue__label\">Take a number</span>\n</button>\n<p class=\"bb-queue__status\" role=\"status\">Your number is 47, with 3 ahead of you.</p>"
+  },
+  {
+   "id": "MT-11",
+   "slug": "chalk",
+   "category": "material",
+   "name": "Chalk",
+   "tags": [
+    "chalkboard",
+    "chalk",
+    "hand-drawn",
+    "slate",
+    "dark"
+   ],
+   "note": "A label written in chalk on slate, with a hand-drawn chalk box around it. The box is masked with a fine diagonal grain so it reads as chalk, not a border. On hover a duster wipe brightens the box, as if it has just been redrawn.",
+   "surface": "#2f3a35",
+   "demo": null,
+   "file": "buttons/material/11-chalk.html",
+   "css": ".bb-chalk {\n  position: relative;\n  padding: .8em 1.5em;\n  font: 400 1.25rem/1 \"Segoe Print\", \"Bradley Hand\", \"Comic Sans MS\", cursive;\n  color: #f1efe6;\n  background: none;\n  border: 0;\n  cursor: pointer;\n  text-shadow: 0 0 1px rgb(241 239 230 / .6);\n}\n.bb-chalk::before { /* the hand-drawn box: two offset outlines, slightly skewed */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border: 2px solid rgb(241 239 230 / .7);\n  border-radius: 6px 12px 5px 14px / 12px 5px 14px 6px;\n  box-shadow: 2px -1px 0 -1px rgb(241 239 230 / .35);\n  rotate: -1deg;\n  -webkit-mask: repeating-linear-gradient(115deg, #000 0 2px, rgb(0 0 0 / .55) 2px 3px);\n  mask: repeating-linear-gradient(115deg, #000 0 2px, rgb(0 0 0 / .55) 2px 3px);\n  transition: border-color .3s, rotate .3s;\n}\n.bb-chalk:hover::before { border-color: #fff; rotate: .5deg; }\n.bb-chalk:active { color: #fff; }\n.bb-chalk:focus-visible { outline: 2px dashed #f1efe6; outline-offset: 6px; }\n@media (prefers-reduced-motion: reduce) { .bb-chalk::before { transition: none; } }",
+   "html": "<button class=\"bb-chalk\" type=\"button\">Today's specials</button>"
   },
   {
    "id": "HW-01",
@@ -737,6 +812,25 @@ window.BUTTON_BANK = {
    "html": "<div class=\"bb-face\" role=\"group\" aria-label=\"Actions\">\n  <button type=\"button\" aria-label=\"B, run\">B</button>\n  <button type=\"button\" aria-label=\"A, jump\">A</button>\n</div>"
   },
   {
+   "id": "GM-04",
+   "slug": "cooldown",
+   "category": "games",
+   "name": "Cooldown ability",
+   "tags": [
+    "game",
+    "ability",
+    "cooldown",
+    "conic",
+    "cost"
+   ],
+   "note": "An ability button from a game's action bar. It shows its key and its energy cost, and after use a dark sweep runs round the icon clockwise until it is ready again, with the seconds left in the middle. It uses aria-disabled while it recharges. With reduced motion the sweep steps once a second.",
+   "surface": "#1c1e24",
+   "demo": "cooldown",
+   "file": "buttons/games/04-cooldown.html",
+   "css": "@property --bb-cd {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 0;\n}\n.bb-ability {\n  position: relative;\n  width: 4rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  font: 800 1.125rem/1 \"Segoe UI\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #fff;\n  background: radial-gradient(circle at 50% 35%, #5d8ad6, #2b4c8c 70%);\n  border: 2px solid #c9a84a;\n  border-radius: 8px;\n  box-shadow: 0 0 0 2px #0b0c10, inset 0 0 0 1px rgb(255 255 255 / .2);\n  cursor: pointer;\n  overflow: hidden;\n}\n.bb-ability svg { width: 2rem; height: 2rem; fill: none; stroke: #eaf1ff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }\n.bb-ability__key, .bb-ability__cost { position: absolute; font: 700 .625rem/1 \"Segoe UI\", Arial, sans-serif; text-shadow: 0 1px 1px #000; }\n.bb-ability__key { top: .25rem; left: .3rem; color: #f3e3a8; }\n.bb-ability__cost { bottom: .25rem; right: .3rem; color: #9fd3ff; }\n.bb-ability__left { position: absolute; z-index: 1; display: none; text-shadow: 0 1px 2px #000; }\n.bb-ability::after { /* the cooldown sweep */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: conic-gradient(transparent calc(var(--bb-cd) * 360deg), rgb(5 6 10 / .72) 0);\n  opacity: 0;\n}\n.bb-ability:active { scale: .95; }\n.bb-ability[data-state=\"cooldown\"] { cursor: not-allowed; }\n.bb-ability[data-state=\"cooldown\"]::after { opacity: 1; animation: bb-ability-sweep 6s linear forwards; }\n.bb-ability[data-state=\"cooldown\"] .bb-ability__left { display: block; }\n.bb-ability:focus-visible { outline: 2px solid #f3e3a8; outline-offset: 3px; }\n@keyframes bb-ability-sweep { to { --bb-cd: 1; } }\n@media (prefers-reduced-motion: reduce) { .bb-ability[data-state=\"cooldown\"]::after { animation-timing-function: steps(6, end); } }",
+   "html": "<button class=\"bb-ability\" type=\"button\" aria-keyshortcuts=\"Q\" aria-label=\"Frost shield, costs 30 energy\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z\"/><path d=\"M12 8v8M8.5 10l7 4M15.5 10l-7 4\"/></svg>\n  <span class=\"bb-ability__key\" aria-hidden=\"true\">Q</span>\n  <span class=\"bb-ability__cost\" aria-hidden=\"true\">30</span>\n  <span class=\"bb-ability__left\" aria-hidden=\"true\"></span>\n</button>"
+  },
+  {
    "id": "TY-01",
    "slug": "ink-underline",
    "category": "type",
@@ -1124,6 +1218,63 @@ window.BUTTON_BANK = {
    "html": "<label class=\"bb-clip\">\n  <input type=\"file\" required>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16.5 7.5l-7.8 7.8a2 2 0 0 0 2.8 2.8l8.2-8.2a4 4 0 0 0-5.7-5.7L5.8 12.4a6 6 0 0 0 8.5 8.5l6.2-6.2\"/></svg>\n  <span class=\"bb-clip__idle\">Attach a file</span><span class=\"bb-clip__done\">File attached</span>\n</label>"
   },
   {
+   "id": "AC-01",
+   "slug": "passkey",
+   "category": "account",
+   "name": "Passkey sign-in",
+   "tags": [
+    "auth",
+    "passkey",
+    "webauthn",
+    "sign in",
+    "data-state"
+   ],
+   "note": "Signing in with a passkey hands off to the device, so the button says so. While it waits (data-state=\"waiting\") the label changes to \"Check your device\" and a fingerprint glyph traces itself. A password link stays beside it for people without a passkey.",
+   "surface": "#eef0ec",
+   "demo": "passkey",
+   "file": "buttons/account/01-passkey.html",
+   "css": ".bb-passkey { display: inline-grid; justify-items: center; gap: .6rem; font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #4a514c; }\n.bb-passkey button {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  min-width: 15rem;\n  justify-content: center;\n  padding: .8em 1.2em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #1d2b24;\n  border: 0;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-passkey button:hover { background: #2a3c33; }\n.bb-passkey svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }\n.bb-passkey svg path { stroke-dasharray: 60; stroke-dashoffset: 0; }\n.bb-passkey__wait { display: none; }\n.bb-passkey button[data-state=\"waiting\"] { background: #3d4b44; cursor: progress; }\n.bb-passkey button[data-state=\"waiting\"] .bb-passkey__idle { display: none; }\n.bb-passkey button[data-state=\"waiting\"] .bb-passkey__wait { display: inline; }\n.bb-passkey button[data-state=\"waiting\"] svg path { animation: bb-passkey-trace 1.6s ease-in-out infinite; }\n.bb-passkey a { color: #2c3a33; text-underline-offset: .2em; }\n.bb-passkey button:focus-visible, .bb-passkey a:focus-visible { outline: 2px solid #1d2b24; outline-offset: 3px; }\n@keyframes bb-passkey-trace { from { stroke-dashoffset: 60; } to { stroke-dashoffset: -60; } }\n@media (prefers-reduced-motion: reduce) { .bb-passkey button[data-state=\"waiting\"] svg path { animation: none; } }",
+   "html": "<div class=\"bb-passkey\">\n  <button type=\"button\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 19c1-2 1.5-4.5 1.5-7a3.5 3.5 0 0 1 7 0c0 2.5-.3 4.5-1 6.5M12 12c0 3.5-.7 6.3-2 8.5M5.5 15.5c.4-1.2.6-2.4.6-3.5a5.9 5.9 0 0 1 11.8 0c0 1.3-.1 2.6-.3 3.8M18.5 18.5c.2-.7.4-1.4.5-2.2\"/></svg>\n    <span class=\"bb-passkey__idle\">Sign in with a passkey</span><span class=\"bb-passkey__wait\" role=\"status\">Check your device</span>\n  </button>\n  <a href=\"#\">Use a password instead</a>\n</div>"
+  },
+  {
+   "id": "AC-02",
+   "slug": "show-password",
+   "category": "account",
+   "name": "Show password",
+   "tags": [
+    "password",
+    "reveal",
+    "aria-pressed",
+    "eye",
+    "field"
+   ],
+   "note": "The reveal toggle sits inside the password field. Its accessible name, \"Show password\", stays the same while aria-pressed reports the state, and the eye gets a slash when the text is visible. Your script switches the input between type=\"password\" and type=\"text\".",
+   "surface": "#f2f3f5",
+   "demo": "reveal",
+   "file": "buttons/account/02-show-password.html",
+   "css": ".bb-reveal {\n  display: flex;\n  align-items: center;\n  width: min(16rem, 100%);\n  box-sizing: border-box;\n  padding-inline-start: .8rem;\n  background: #fff;\n  border: 1px solid #a8b0ba;\n  border-radius: 5px;\n}\n.bb-reveal:focus-within { border-color: #1f2833; box-shadow: 0 0 0 1px #1f2833; }\n.bb-reveal input { flex: 1; min-width: 0; padding: .7em 0; font: 400 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #1f2833; background: none; border: 0; outline: none; }\n.bb-reveal button {\n  flex: none;\n  width: 2.6rem;\n  height: 2.6rem;\n  display: grid;\n  place-items: center;\n  color: #46505c;\n  background: none;\n  border: 0;\n  border-radius: 0 4px 4px 0;\n  cursor: pointer;\n}\n.bb-reveal button:hover { color: #1f2833; background: #eef0f3; }\n.bb-reveal svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-reveal__slash { opacity: 0; }\n.bb-reveal button[aria-pressed=\"true\"] .bb-reveal__slash { opacity: 1; }\n.bb-reveal button:focus-visible { outline: 2px solid #1f2833; outline-offset: -3px; }",
+   "html": "<div class=\"bb-reveal\">\n  <input type=\"password\" value=\"correct horse\" aria-label=\"Password\" autocomplete=\"current-password\">\n  <button type=\"button\" aria-pressed=\"false\" aria-label=\"Show password\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path class=\"bb-reveal__slash\" d=\"M4 4l16 16\"/></svg></button>\n</div>"
+  },
+  {
+   "id": "AC-03",
+   "slug": "sign-out-named",
+   "category": "account",
+   "name": "Sign out of this account",
+   "tags": [
+    "account",
+    "sign out",
+    "avatar",
+    "multiple accounts",
+    "menu item"
+   ],
+   "note": "For people with more than one account, \"Sign out\" alone is a guess. This button shows which account it signs out of, with the initials and address, and the door icon sits on the trailing side so the account is read first.",
+   "surface": "#ecebe7",
+   "demo": null,
+   "file": "buttons/account/03-sign-out-named.html",
+   "css": ".bb-signout {\n  display: flex;\n  align-items: center;\n  gap: .75rem;\n  width: min(17rem, 100%);\n  box-sizing: border-box;\n  padding: .6rem .8rem;\n  font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #55524b;\n  text-align: start;\n  background: #fff;\n  border: 1px solid #c9c5bc;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-signout:hover { border-color: #2a2824; background: #faf9f6; }\n.bb-signout__avatar { flex: none; width: 2.2rem; aspect-ratio: 1; display: grid; place-items: center; font: 700 .8125rem/1 \"Segoe UI\", Arial, sans-serif; color: #fff; background: #6a4c93; border-radius: 50%; }\n.bb-signout__text { flex: 1; min-width: 0; }\n.bb-signout__text b { display: block; font-weight: 600; font-size: .9375rem; color: #2a2824; }\n.bb-signout__text span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.bb-signout svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: #2a2824; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-signout:focus-visible { outline: 2px solid #2a2824; outline-offset: 2px; }",
+   "html": "<button class=\"bb-signout\" type=\"button\">\n  <span class=\"bb-signout__avatar\" aria-hidden=\"true\">RA</span>\n  <span class=\"bb-signout__text\"><b>Sign out</b><span>r.adeyemi@workmail.example</span></span>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10\"/></svg>\n</button>"
+  },
+  {
    "id": "CL-01",
    "slug": "date-chip",
    "category": "calendar",
@@ -1332,6 +1483,25 @@ window.BUTTON_BANK = {
    "file": "buttons/commerce/04-ticket-stub.html",
    "css": ".bb-ticket {\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  align-items: stretch;\n  padding: 0;\n  font: 600 1rem/1 \"Trebuchet MS\", \"Gill Sans\", sans-serif;\n  color: #2a2116;\n  background: none;\n  border: 0;\n  cursor: pointer;\n  filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35));\n}\n.bb-ticket > span { display: grid; place-items: center; background: #f3e4c4; }\n.bb-ticket__main {\n  padding: 1em 1.4em 1em 1.6em;\n  -webkit-mask: radial-gradient(circle at 0 50%, transparent .5rem, #000 .55rem);\n  mask: radial-gradient(circle at 0 50%, transparent .5rem, #000 .55rem);\n}\n.bb-ticket__stub {\n  padding: .6em 1.1em .6em .9em;\n  font: 700 1.125rem/1 \"Arial Narrow\", Arial, sans-serif;\n  border-left: 2px dashed #b69c6c;\n  transform-origin: 0 0;\n  -webkit-mask: radial-gradient(circle at 100% 50%, transparent .5rem, #000 .55rem);\n  mask: radial-gradient(circle at 100% 50%, transparent .5rem, #000 .55rem);\n  transition: rotate .3s cubic-bezier(.3, 1.4, .5, 1);\n}\n.bb-ticket__stub small { display: block; font: 400 .625rem/1.4 \"Trebuchet MS\", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #5f4c2f; }\n.bb-ticket:hover .bb-ticket__stub,\n.bb-ticket:focus-visible .bb-ticket__stub { rotate: 9deg; }\n.bb-ticket:focus-visible { outline: 2px solid #f3e4c4; outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { .bb-ticket__stub { transition: none; } }",
    "html": "<button class=\"bb-ticket\" type=\"button\">\n  <span class=\"bb-ticket__main\">Book seat</span>\n  <span class=\"bb-ticket__stub\"><span><small>Seat</small>14C</span></span>\n</button>"
+  },
+  {
+   "id": "CM-05",
+   "slug": "coupon",
+   "category": "commerce",
+   "name": "Coupon code",
+   "tags": [
+    "checkout",
+    "coupon",
+    "discount",
+    "apply",
+    "data-state"
+   ],
+   "note": "A coupon field that shows its result where the code was typed. Applied, it becomes a chip with the code, the amount saved and a Remove button, so the discount is checkable at a glance. A bad code gets a reason, not a red border alone; point the field's aria-describedby at the reason only while it shows, because screen readers read a description even when it is hidden.",
+   "surface": "#f0ede7",
+   "demo": "coupon",
+   "file": "buttons/commerce/05-coupon.html",
+   "css": ".bb-coupon { width: min(17rem, 100%); font: 400 .875rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #2d2a25; }\n.bb-coupon__field { display: flex; }\n.bb-coupon input {\n  flex: 1;\n  min-width: 0;\n  padding: .6em .7em;\n  font: 600 .875rem/1 \"Cascadia Mono\", Consolas, monospace;\n  text-transform: uppercase;\n  color: #2d2a25;\n  background: #fff;\n  border: 1px solid #a9a296;\n  border-right: 0;\n  border-radius: 4px 0 0 4px;\n}\n.bb-coupon input:focus-visible { outline: 2px solid #2d2a25; outline-offset: -2px; }\n.bb-coupon button {\n  padding: 0 1em;\n  font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #2d2a25;\n  border: 1px solid #2d2a25;\n  border-radius: 0 4px 4px 0;\n  cursor: pointer;\n}\n.bb-coupon button:hover { background: #45413a; }\n.bb-coupon__chip { display: none; align-items: center; gap: .6rem; padding: .45rem .45rem .45rem .7rem; background: #e3efe6; border: 1px dashed #3b7a52; border-radius: 4px; }\n.bb-coupon__chip code { font: 700 .8125rem/1 \"Cascadia Mono\", Consolas, monospace; color: #1f5134; }\n.bb-coupon__chip span { flex: 1; color: #1f5134; font-variant-numeric: tabular-nums; }\n.bb-coupon__chip button { padding: .4em .7em; color: #1f5134; background: #fff; border: 1px solid #8ab79a; border-radius: 3px; }\n.bb-coupon__chip button:hover { background: #f4faf6; }\n.bb-coupon__error { display: none; margin: .4rem 0 0; color: #8c1d18; }\n.bb-coupon[data-state=\"applied\"] .bb-coupon__field { display: none; }\n.bb-coupon[data-state=\"applied\"] .bb-coupon__chip { display: flex; }\n.bb-coupon[data-state=\"invalid\"] input { border-color: #b3261e; }\n.bb-coupon[data-state=\"invalid\"] .bb-coupon__error { display: block; }\n.bb-coupon button:focus-visible { outline: 2px solid #2d2a25; outline-offset: 2px; }",
+   "html": "<div class=\"bb-coupon\">\n  <div class=\"bb-coupon__field\">\n    <input type=\"text\" value=\"SPRING10\" aria-label=\"Coupon code\" autocomplete=\"off\" spellcheck=\"false\">\n    <button type=\"button\" class=\"bb-coupon__apply\">Apply</button>\n  </div>\n  <div class=\"bb-coupon__chip\" role=\"status\"><code>SPRING10</code><span>−$4.80 applied</span><button type=\"button\" class=\"bb-coupon__remove\">Remove</button></div>\n  <p class=\"bb-coupon__error\" id=\"bb-coupon-error\">That code expired on 1 March.</p>\n</div>"
   },
   {
    "id": "RT-01",
@@ -1647,6 +1817,25 @@ window.BUTTON_BANK = {
    "html": "<label class=\"bb-chip\">\n  <input type=\"checkbox\" name=\"diet\" value=\"vegetarian\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>\n  Vegetarian\n</label>"
   },
   {
+   "id": "TG-06",
+   "slug": "theme-switch",
+   "category": "toggle",
+   "name": "Light, dark, system",
+   "tags": [
+    "theme",
+    "dark mode",
+    "three-way",
+    "radio",
+    "css only"
+   ],
+   "note": "Theme pickers usually need three settings, because \"follow my system\" is a real choice, not a missing one. This is a three-position slide on native radios, with an icon and a word in each position. The thumb moves with :has(), with no script.",
+   "surface": "#e4e6e9",
+   "demo": null,
+   "file": "buttons/toggle/06-theme-switch.html",
+   "css": ".bb-theme {\n  position: relative;\n  display: inline-grid;\n  grid-template-columns: repeat(3, 5.2rem);\n  margin: 0;\n  padding: 3px;\n  background: #cfd3d8;\n  border: 0;\n  border-radius: 8px;\n  box-shadow: inset 0 1px 2px rgb(0 0 0 / .18);\n}\n.bb-theme legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-theme::before { /* the thumb */\n  content: \"\";\n  position: absolute;\n  top: 3px;\n  left: 3px;\n  width: 5.2rem;\n  height: calc(100% - 6px);\n  background: #fff;\n  border-radius: 6px;\n  box-shadow: 0 1px 3px rgb(0 0 0 / .25);\n  transition: translate .25s cubic-bezier(.4, 0, .2, 1);\n}\n.bb-theme:has([value=\"dark\"]:checked)::before { translate: 5.2rem 0; }\n.bb-theme:has([value=\"system\"]:checked)::before { translate: 10.4rem 0; }\n.bb-theme label {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: .25rem;\n  padding: .5rem 0;\n  font: 500 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #4d555f;\n  cursor: pointer;\n}\n.bb-theme input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.bb-theme svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-theme label:has(:checked) { color: #1b2129; font-weight: 700; }\n.bb-theme label:has(:focus-visible) { outline: 2px solid #1b2129; outline-offset: -2px; border-radius: 6px; }\n@media (prefers-reduced-motion: reduce) { .bb-theme::before { transition: none; } }\n@media (forced-colors: active) { .bb-theme label:has(:checked) { outline: 2px solid Highlight; outline-offset: -2px; } }",
+   "html": "<fieldset class=\"bb-theme\">\n  <legend>Theme</legend>\n  <label><input type=\"radio\" name=\"bb-theme\" value=\"light\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4\"/></svg>Light</label>\n  <label><input type=\"radio\" name=\"bb-theme\" value=\"dark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"/></svg>Dark</label>\n  <label><input type=\"radio\" name=\"bb-theme\" value=\"system\" checked><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4\"/></svg>System</label>\n</fieldset>"
+  },
+  {
    "id": "GR-01",
    "slug": "split",
    "category": "group",
@@ -1721,6 +1910,25 @@ window.BUTTON_BANK = {
    "html": "<nav class=\"bb-pager\" aria-label=\"Pages\">\n  <ol>\n    <li><a class=\"bb-pager__step\" href=\"#\">Previous</a></li>\n    <li><a href=\"#\">1</a></li>\n    <li><a href=\"#\">2</a></li>\n    <li><a href=\"#\" aria-current=\"page\">3</a></li>\n    <li><a href=\"#\">4</a></li>\n    <li><a class=\"bb-pager__step\" href=\"#\">Next</a></li>\n  </ol>\n</nav>"
   },
   {
+   "id": "GR-05",
+   "slug": "accordion",
+   "category": "group",
+   "name": "Accordion row",
+   "tags": [
+    "disclosure",
+    "details",
+    "accordion",
+    "faq",
+    "count"
+   ],
+   "note": "A disclosure header that says how much is inside (\"4 answers\") before you open it. It is a native details element, so it needs no script. The chevron turns to point at the open content, and the header keeps a hairline under it so the open panel reads as its child.",
+   "surface": "#f3f2ee",
+   "demo": null,
+   "file": "buttons/group/05-accordion.html",
+   "css": ".bb-acc { width: min(17.5rem, 100%); font: 400 .875rem/1.45 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #3a3832; background: #fff; border: 1px solid #cfcbc1; border-radius: 6px; }\n.bb-acc summary {\n  display: flex;\n  align-items: center;\n  gap: .6rem;\n  padding: .75rem .9rem;\n  list-style: none;\n  font-weight: 600;\n  font-size: .9375rem;\n  color: #22201c;\n  cursor: pointer;\n}\n.bb-acc summary::-webkit-details-marker { display: none; }\n.bb-acc summary span { flex: 1; }\n.bb-acc summary small { font-weight: 400; font-size: .8125rem; color: #6a665d; font-variant-numeric: tabular-nums; }\n.bb-acc svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s; }\n.bb-acc[open] svg { rotate: 90deg; }\n.bb-acc[open] summary { border-bottom: 1px solid #e3e0d8; }\n.bb-acc summary:hover { background: #faf9f6; }\n.bb-acc p { margin: 0; padding: .7rem .9rem .8rem; }\n.bb-acc summary:focus-visible { outline: 2px solid #22201c; outline-offset: -2px; border-radius: 5px; }\n.bb-acc:dir(rtl) svg { scale: -1 1; }\n@media (prefers-reduced-motion: reduce) { .bb-acc svg { transition: none; } }",
+   "html": "<details class=\"bb-acc\">\n  <summary><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg><span>Returns and refunds</span><small>4 answers</small></summary>\n  <p>Return anything within 30 days. Refunds reach your card 3 to 5 working days after we receive the item.</p>\n</details>"
+  },
+  {
    "id": "DT-01",
    "slug": "row-actions",
    "category": "data",
@@ -1737,7 +1945,7 @@ window.BUTTON_BANK = {
    "surface": "#f4f5f3",
    "demo": null,
    "file": "buttons/data/01-row-actions.html",
-   "css": ".bb-rowact {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  width: min(17.5rem, 100%);\n  box-sizing: border-box;\n  padding: .45rem .5rem .45rem .8rem;\n  font: 400 .875rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #23272b;\n  background: #fff;\n  border-block: 1px solid #d8dcd6;\n}\n.bb-rowact__cell { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.bb-rowact__cell small { color: #5d646a; }\n.bb-rowact__tools { display: flex; gap: 2px; opacity: 0; }\n.bb-rowact:hover,\n.bb-rowact:focus-within { background: #f1f4f8; }\n.bb-rowact:hover .bb-rowact__tools,\n.bb-rowact:focus-within .bb-rowact__tools { opacity: 1; }\n@media (hover: none) { .bb-rowact__tools { opacity: 1; } }\n.bb-rowact button {\n  width: 1.9rem;\n  height: 1.9rem;\n  display: grid;\n  place-items: center;\n  color: #3a4148;\n  background: none;\n  border: 0;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-rowact button:hover { background: #dfe5ec; color: #12171c; }\n.bb-rowact .bb-rowact__danger:hover { background: #f6dedb; color: #8f1d1d; }\n.bb-rowact svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-rowact button:focus-visible { outline: 2px solid #12171c; outline-offset: -2px; }",
+   "css": ".bb-rowact {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  width: 17.5rem;\n  max-width: 100%; /* a plain width keeps the long cell text from sizing the container */\n  box-sizing: border-box;\n  padding: .45rem .5rem .45rem .8rem;\n  font: 400 .875rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #23272b;\n  background: #fff;\n  border-block: 1px solid #d8dcd6;\n}\n.bb-rowact__cell { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.bb-rowact__cell small { color: #5d646a; }\n.bb-rowact__tools { display: flex; gap: 2px; opacity: 0; }\n.bb-rowact:hover,\n.bb-rowact:focus-within { background: #f1f4f8; }\n.bb-rowact:hover .bb-rowact__tools,\n.bb-rowact:focus-within .bb-rowact__tools { opacity: 1; }\n@media (hover: none) { .bb-rowact__tools { opacity: 1; } }\n.bb-rowact button {\n  width: 1.9rem;\n  height: 1.9rem;\n  display: grid;\n  place-items: center;\n  color: #3a4148;\n  background: none;\n  border: 0;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-rowact button:hover { background: #dfe5ec; color: #12171c; }\n.bb-rowact .bb-rowact__danger:hover { background: #f6dedb; color: #8f1d1d; }\n.bb-rowact svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-rowact button:focus-visible { outline: 2px solid #12171c; outline-offset: -2px; }",
    "html": "<div class=\"bb-rowact\">\n  <span class=\"bb-rowact__cell\">INV-2041 <small>Harbour Supply, $1,284.00</small></span>\n  <span class=\"bb-rowact__tools\">\n    <button type=\"button\" aria-label=\"Edit INV-2041\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/></svg></button>\n    <button type=\"button\" aria-label=\"Duplicate INV-2041\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"1.5\"/><path d=\"M16 8V4H4v12h4\"/></svg></button>\n    <button type=\"button\" class=\"bb-rowact__danger\" aria-label=\"Delete INV-2041\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 6h16M9 6V4h6v2M6 9l1 11h10l1-11\"/></svg></button>\n  </span>\n</div>"
   },
   {
@@ -2215,6 +2423,63 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-mnemonic\" type=\"button\" aria-keyshortcuts=\"Alt+E\"><u>E</u>xport as CSV</button>"
   },
   {
+   "id": "DV-01",
+   "slug": "copy-command",
+   "category": "dev",
+   "name": "Copy command",
+   "tags": [
+    "developer",
+    "terminal",
+    "copy",
+    "install",
+    "data-state"
+   ],
+   "note": "An install command shown as it would appear in a terminal, with the $ prompt left out of what gets copied, so the pasted line runs as-is. The copy button sits inside the bar and changes to \"Copied\" once the clipboard write succeeds.",
+   "surface": "#e6e8e4",
+   "demo": "done",
+   "file": "buttons/dev/01-copy-command.html",
+   "css": ".bb-cmd {\n  display: flex;\n  align-items: center;\n  width: min(17.5rem, 100%);\n  box-sizing: border-box;\n  padding: .35rem .35rem .35rem .8rem;\n  font: 400 .8125rem/1.3 \"Cascadia Mono\", Consolas, \"Courier New\", monospace;\n  color: #e8ece6;\n  background: #1f2420;\n  border-radius: 5px;\n}\n.bb-cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: inherit; }\n.bb-cmd code::before { content: \"$ \"; color: #8fa293; user-select: none; }\n.bb-cmd button {\n  flex: none;\n  margin-inline-start: .5rem;\n  padding: .45em .7em;\n  font: 600 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1f2420;\n  background: #cfe3d3;\n  border: 0;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-cmd button:hover { background: #e2f0e5; }\n.bb-cmd__done { display: none; }\n.bb-cmd button[data-state=\"done\"] { background: #9be3ad; }\n.bb-cmd button[data-state=\"done\"] .bb-cmd__idle { display: none; }\n.bb-cmd button[data-state=\"done\"] .bb-cmd__done { display: inline; }\n.bb-cmd button:focus-visible { outline: 2px solid #cfe3d3; outline-offset: 2px; }",
+   "html": "<div class=\"bb-cmd\">\n  <code>npm install field-notes</code>\n  <button type=\"button\" aria-label=\"Copy command: npm install field-notes\"><span class=\"bb-cmd__idle\">Copy</span><span class=\"bb-cmd__done\" role=\"status\">Copied</span></button>\n</div>"
+  },
+  {
+   "id": "DV-02",
+   "slug": "hunk-review",
+   "category": "dev",
+   "name": "Accept or reject change",
+   "tags": [
+    "code review",
+    "diff",
+    "accept",
+    "reject",
+    "data-state"
+   ],
+   "note": "The pair for reviewing one suggested change. Each button carries its own sign (+ to keep, − to drop) as well as a colour, and the label names the action. Once decided, the hunk shows the outcome in words, with an Undo.",
+   "surface": "#f3f4f2",
+   "demo": "hunk",
+   "file": "buttons/dev/02-hunk-review.html",
+   "css": ".bb-hunk { width: min(17.5rem, 100%); font: 400 .8125rem/1.4 \"Cascadia Mono\", Consolas, monospace; border: 1px solid #c9cdc8; border-radius: 5px; overflow: hidden; background: #fff; }\n.bb-hunk pre { margin: 0; padding: .5rem .7rem; font: inherit; white-space: pre-wrap; }\n.bb-hunk del { display: block; text-decoration: none; color: #7a1f1a; background: #fbe9e7; }\n.bb-hunk ins { display: block; text-decoration: none; color: #1d5a32; background: #e5f4ea; }\n.bb-hunk__bar { display: flex; gap: .4rem; align-items: center; padding: .45rem .5rem; background: #f3f4f2; border-top: 1px solid #dfe2de; font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-hunk__bar button {\n  display: inline-flex;\n  align-items: center;\n  gap: .35em;\n  padding: .4em .75em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  background: #fff;\n  border: 1px solid;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-hunk__bar b { font: 700 1rem/1 \"Cascadia Mono\", Consolas, monospace; }\n.bb-hunk__yes { color: #1d5a32; border-color: #8cbf9c; }\n.bb-hunk__no { color: #7a1f1a; border-color: #d29a94; }\n.bb-hunk__yes:hover { background: #e5f4ea; }\n.bb-hunk__no:hover { background: #fbe9e7; }\n.bb-hunk__result, .bb-hunk__bar .bb-hunk__undo { display: none; } /* beats .bb-hunk__bar button */\n.bb-hunk__result { flex: 1; color: #3d443f; }\n.bb-hunk[data-state] .bb-hunk__bar .bb-hunk__yes, .bb-hunk[data-state] .bb-hunk__bar .bb-hunk__no { display: none; }\n.bb-hunk[data-state] .bb-hunk__result, .bb-hunk[data-state] .bb-hunk__bar .bb-hunk__undo { display: inline-flex; }\n.bb-hunk[data-state=\"accepted\"] del, .bb-hunk[data-state=\"rejected\"] ins { display: none; }\n.bb-hunk[data-state=\"accepted\"] ins, .bb-hunk[data-state=\"rejected\"] del { color: #2a2f2b; background: none; }\n.bb-hunk__kept, .bb-hunk__dropped { display: none; }\n.bb-hunk[data-state=\"accepted\"] .bb-hunk__kept,\n.bb-hunk[data-state=\"rejected\"] .bb-hunk__dropped { display: inline; }\n.bb-hunk__undo { color: #2a2f2b; border-color: #a9afaa; }\n.bb-hunk__bar button:focus-visible { outline: 2px solid #2a2f2b; outline-offset: 2px; }",
+   "html": "<div class=\"bb-hunk\">\n<pre><del>  timeout: 30,</del><ins>  timeout: 60,</ins></pre>\n  <div class=\"bb-hunk__bar\">\n    <button type=\"button\" class=\"bb-hunk__yes\"><b aria-hidden=\"true\">+</b>Keep</button>\n    <button type=\"button\" class=\"bb-hunk__no\"><b aria-hidden=\"true\">−</b>Drop</button>\n    <span class=\"bb-hunk__result\" role=\"status\"><span class=\"bb-hunk__kept\">Change kept.</span><span class=\"bb-hunk__dropped\">Change dropped.</span></span>\n    <button type=\"button\" class=\"bb-hunk__undo\">Undo</button>\n  </div>\n</div>"
+  },
+  {
+   "id": "DV-03",
+   "slug": "run-cell",
+   "category": "dev",
+   "name": "Run cell",
+   "tags": [
+    "notebook",
+    "run",
+    "execution count",
+    "shortcut",
+    "data-state"
+   ],
+   "note": "A notebook cell's run control. It shows the execution count in brackets, the way notebooks number their runs, and a spinner square while running. The shortcut, Shift Enter, is printed on the button and declared with aria-keyshortcuts.",
+   "surface": "#f4f4f1",
+   "demo": "run-cell",
+   "file": "buttons/dev/03-run-cell.html",
+   "css": ".bb-cell {\n  display: inline-flex;\n  align-items: center;\n  gap: .6rem;\n  font: 400 .8125rem/1 \"Cascadia Mono\", Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n  color: #5b5e58;\n}\n.bb-cell__count { min-width: 2.6em; text-align: end; }\n.bb-cell button {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding: .45em .8em .45em .55em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1e211d;\n  background: #fff;\n  border: 1px solid #b3b6ae;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-cell button:hover { border-color: #1e211d; }\n.bb-cell__icon { width: 1rem; height: 1rem; display: grid; place-items: center; }\n.bb-cell__icon::before { content: \"\"; width: 0; height: 0; border-block: .32rem solid transparent; border-inline-start: .55rem solid #2d6a4f; margin-inline-start: .15rem; }\n.bb-cell kbd { padding: .15em .35em; font: 600 .6875rem/1 \"Segoe UI\", Arial, sans-serif; color: #5b5e58; border: 1px solid #c9cbc4; border-radius: 3px; }\n.bb-cell[data-state=\"running\"] .bb-cell__icon::before { margin: 0; border: 2px solid #2d6a4f; border-right-color: transparent; width: .7rem; height: .7rem; border-radius: 50%; animation: bb-cell-spin .7s linear infinite; }\n.bb-cell[data-state=\"running\"] button { cursor: progress; }\n.bb-cell button:focus-visible { outline: 2px solid #1e211d; outline-offset: 2px; }\n@keyframes bb-cell-spin { to { rotate: 1turn; } }\n@media (prefers-reduced-motion: reduce) { .bb-cell[data-state=\"running\"] .bb-cell__icon::before { animation: none; border-right-color: #2d6a4f; opacity: .6; } }",
+   "html": "<div class=\"bb-cell\">\n  <span class=\"bb-cell__count\">[3]</span>\n  <button type=\"button\" aria-keyshortcuts=\"Shift+Enter\"><span class=\"bb-cell__icon\" aria-hidden=\"true\"></span>Run cell <kbd aria-hidden=\"true\">Shift Enter</kbd></button>\n</div>"
+  },
+  {
    "id": "IC-01",
    "slug": "menu",
    "category": "icon",
@@ -2304,6 +2569,64 @@ window.BUTTON_BANK = {
    "file": "buttons/icon/05-download.html",
    "css": ".bb-dl {\n  display: inline-flex;\n  align-items: center;\n  gap: .55em;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #f2f6f4;\n  background: #24443a;\n  border: 0;\n  border-radius: 4px;\n  padding: .8em 1.2em .8em 1em;\n  cursor: pointer;\n}\n.bb-dl:hover { background: #2c5347; }\n.bb-dl > svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-dl:hover .bb-dl__arrow,\n.bb-dl:focus-visible .bb-dl__arrow { animation: bb-dl-drop .6s cubic-bezier(.5, 0, .5, 1); }\n.bb-dl small { font-weight: 400; opacity: .75; }\n.bb-dl:focus-visible { outline: 2px solid #24443a; outline-offset: 3px; }\n@keyframes bb-dl-drop {\n  49% { transform: translateY(12px); }\n  50% { transform: translateY(-14px); }\n}\n@media (prefers-reduced-motion: reduce) { .bb-dl:hover .bb-dl__arrow, .bb-dl:focus-visible .bb-dl__arrow { animation: none; } }",
    "html": "<button class=\"bb-dl\" type=\"button\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <svg width=\"24\" height=\"16\" viewBox=\"0 0 24 16\" overflow=\"hidden\"><g class=\"bb-dl__arrow\"><path d=\"M12 3v11M7.5 9.5L12 14l4.5-4.5\"/></g></svg>\n    <path d=\"M4 15v4h16v-4\"/>\n  </svg>\n  Download <small>PDF, 2.4 MB</small>\n</button>"
+  },
+  {
+   "id": "RD-01",
+   "slug": "text-size",
+   "category": "reading",
+   "name": "Text size",
+   "tags": [
+    "reading",
+    "font size",
+    "radio",
+    "accessibility",
+    "css only"
+   ],
+   "note": "Three sizes of the letter A, each set at the size it will produce, so the choice shows its own result. They are native radios, and :has() resizes the sample paragraph live with no script. In a real page, apply the choice to the root font size.",
+   "surface": "#f5f2ea",
+   "demo": null,
+   "file": "buttons/reading/01-text-size.html",
+   "css": ".bb-size { display: inline-grid; gap: .7rem; width: min(16rem, 100%); font-family: Georgia, \"Times New Roman\", serif; color: #2b2720; }\n.bb-size fieldset { display: flex; align-items: flex-end; gap: .3rem; margin: 0; padding: 0; border: 0; }\n.bb-size legend { padding: 0 0 .4rem; font: 600 .8125rem/1 \"Segoe UI\", Arial, sans-serif; }\n.bb-size label {\n  position: relative;\n  min-width: 2.6rem;\n  min-height: 2.6rem;\n  display: grid;\n  place-items: end center;\n  padding-bottom: .35rem;\n  line-height: 1;\n  background: #fff;\n  border: 1px solid #c8bfae;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-size input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.bb-size label:nth-of-type(1) { font-size: .875rem; }\n.bb-size label:nth-of-type(2) { font-size: 1.125rem; }\n.bb-size label:nth-of-type(3) { font-size: 1.5rem; }\n.bb-size label:hover { border-color: #2b2720; }\n.bb-size label:has(:checked) { color: #fff; background: #2b2720; border-color: #2b2720; }\n.bb-size label:has(:focus-visible) { outline: 2px solid #2b2720; outline-offset: 2px; }\n.bb-size p { margin: 0; font-size: 1rem; line-height: 1.45; }\n.bb-size:has([value=\"s\"]:checked) p { font-size: .875rem; }\n.bb-size:has([value=\"l\"]:checked) p { font-size: 1.25rem; }",
+   "html": "<div class=\"bb-size\">\n  <fieldset>\n    <legend>Text size</legend>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"s\" aria-label=\"Small\">A</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"m\" checked aria-label=\"Medium\">A</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"l\" aria-label=\"Large\">A</label>\n  </fieldset>\n  <p>The tide was out, and the harbour smelled of rope.</p>\n</div>"
+  },
+  {
+   "id": "RD-02",
+   "slug": "read-aloud",
+   "category": "reading",
+   "name": "Read aloud",
+   "tags": [
+    "reading",
+    "speech",
+    "listen",
+    "aria-pressed",
+    "waveform",
+    "duration"
+   ],
+   "note": "\"Listen to this article\" with its length in minutes, so people know what they are starting. While playing, the speaker's three bars move like a level meter, and pressing again pauses. With reduced motion the bars stand still at different heights.",
+   "surface": "#eceef2",
+   "demo": "listen",
+   "file": "buttons/reading/02-read-aloud.html",
+   "css": ".bb-listen {\n  display: inline-flex;\n  align-items: center;\n  gap: .7em;\n  padding: .55em 1.1em .55em .6em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1f2533;\n  text-align: start;\n  background: #fff;\n  border: 1px solid #b7bdca;\n  border-radius: 99px;\n  cursor: pointer;\n}\n.bb-listen:hover { border-color: #1f2533; }\n.bb-listen__bars { display: flex; align-items: flex-end; gap: 3px; width: 2.2rem; height: 2.2rem; padding: .55rem .6rem; box-sizing: border-box; color: #fff; background: #3a4a7a; border-radius: 50%; }\n.bb-listen__bars i { flex: 1; height: 40%; background: currentColor; border-radius: 1px; }\n.bb-listen__bars i:nth-child(2) { height: 80%; }\n.bb-listen__bars i:nth-child(3) { height: 55%; }\n.bb-listen small { display: block; font-weight: 400; font-size: .8125rem; color: #535b6b; }\n.bb-listen .bb-listen__pause { display: none; } /* beats .bb-listen small */\n.bb-listen[aria-pressed=\"true\"] .bb-listen__bars i { animation: bb-listen-level .9s ease-in-out infinite alternate; }\n.bb-listen[aria-pressed=\"true\"] .bb-listen__bars i:nth-child(2) { animation-delay: -.3s; }\n.bb-listen[aria-pressed=\"true\"] .bb-listen__bars i:nth-child(3) { animation-delay: -.6s; }\n.bb-listen[aria-pressed=\"true\"] .bb-listen__play { display: none; }\n.bb-listen[aria-pressed=\"true\"] .bb-listen__pause { display: block; }\n.bb-listen:focus-visible { outline: 2px solid #1f2533; outline-offset: 3px; }\n@keyframes bb-listen-level { from { height: 25%; } to { height: 95%; } }\n@media (prefers-reduced-motion: reduce) { .bb-listen[aria-pressed=\"true\"] .bb-listen__bars i { animation: none; } }",
+   "html": "<button class=\"bb-listen\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-listen__bars\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n  <span>Listen to this article <small class=\"bb-listen__play\">7 minutes</small><small class=\"bb-listen__pause\">Playing, press to pause</small></span>\n</button>"
+  },
+  {
+   "id": "RD-03",
+   "slug": "translate-offer",
+   "category": "reading",
+   "name": "Read in your language",
+   "tags": [
+    "translation",
+    "language",
+    "lang attribute",
+    "i18n",
+    "offer"
+   ],
+   "note": "An offer to switch language should be written in the language it offers, since that is the one the reader understands. Each label carries its own lang attribute, so screen readers pronounce it correctly, and the current language is marked with aria-current.",
+   "surface": "#eef0ea",
+   "demo": null,
+   "file": "buttons/reading/03-translate-offer.html",
+   "css": ".bb-lang { display: inline-flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; font: 500 .875rem/1 \"Segoe UI\", Tahoma, \"Noto Sans\", Arial, sans-serif; }\n.bb-lang a {\n  display: inline-flex;\n  align-items: baseline;\n  gap: .4em;\n  padding: .55em .8em;\n  color: #24302a;\n  text-decoration: none;\n  background: #fff;\n  border: 1px solid #b4bfb8;\n  border-radius: 4px;\n}\n.bb-lang a small { font-size: .6875rem; font-weight: 700; letter-spacing: .04em; color: #5b675f; }\n.bb-lang a:hover { border-color: #24302a; }\n.bb-lang a[aria-current=\"true\"] { color: #fff; background: #24302a; border-color: #24302a; }\n.bb-lang a[aria-current=\"true\"] small { color: #c9d6ce; }\n.bb-lang a:focus-visible { outline: 2px solid #24302a; outline-offset: 2px; }",
+   "html": "<ul class=\"bb-lang\" aria-label=\"Language\">\n  <li><a href=\"#\" lang=\"en\" hreflang=\"en\" aria-current=\"true\">English <small aria-hidden=\"true\">EN</small></a></li>\n  <li><a href=\"#\" lang=\"es\" hreflang=\"es\">Leer en español <small aria-hidden=\"true\">ES</small></a></li>\n  <li><a href=\"#\" lang=\"pl\" hreflang=\"pl\">Czytaj po polsku <small aria-hidden=\"true\">PL</small></a></li>\n</ul>"
   },
   {
    "id": "RB-01",

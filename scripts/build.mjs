@@ -25,6 +25,7 @@ const categories = [
   { dir: "loading", code: "LD", title: "Loading and progress", blurb: "Busy, progress and done, shown on the button itself." },
   { dir: "forms", code: "FM", title: "Form submit", blurb: "Errors, success and disabled states that say what happened." },
   { dir: "files", code: "FL", title: "Files and upload", blurb: "Picking, dropping and uploading files." },
+  { dir: "account", code: "AC", title: "Account and sign-in", blurb: "Passkeys, passwords and knowing which account you are in." },
   { dir: "calendar", code: "CL", title: "Calendar and dates", blurb: "Picking a day and a time." },
   { dir: "destructive", code: "DX", title: "Destructive confirm", blurb: "Ways to make deleting hard to do by accident." },
   { dir: "commerce", code: "CM", title: "Pricing and checkout", blurb: "Buying buttons that show the price and the progress." },
@@ -41,7 +42,9 @@ const categories = [
   { dir: "share", code: "SH", title: "Share", blurb: "Sharing without a row of logo circles." },
   { dir: "chat", code: "CH", title: "Chat and compose", blurb: "Sending, retrying and catching up." },
   { dir: "shortcuts", code: "KB", title: "Keyboard shortcuts", blurb: "Buttons that teach their own shortcut." },
+  { dir: "dev", code: "DV", title: "Developer tools", blurb: "Commands, code review and notebooks." },
   { dir: "icon", code: "IC", title: "Icon buttons", blurb: "Icon first, with a real accessible name." },
+  { dir: "reading", code: "RD", title: "Reading and language", blurb: "Text size, listening and switching language." },
   { dir: "robust", code: "RB", title: "Robust variants", blurb: "Built to survive translation, zoom, contrast themes and print." },
 ];
 
