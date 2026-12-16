@@ -1,0 +1,43 @@
+<!--
+name: Text size
+tags: reading, font size, radio, accessibility, css only
+note: Three sizes of the letter A, each set at the size it will produce, so the choice shows its own result. They are native radios, and :has() resizes the sample paragraph live with no script. In a real page, apply the choice to the root font size.
+surface: #f5f2ea
+-->
+<style>
+.bb-size { display: inline-grid; gap: .7rem; width: min(16rem, 100%); font-family: Georgia, "Times New Roman", serif; color: #2b2720; }
+.bb-size fieldset { display: flex; align-items: flex-end; gap: .3rem; margin: 0; padding: 0; border: 0; }
+.bb-size legend { padding: 0 0 .4rem; font: 600 .8125rem/1 "Segoe UI", Arial, sans-serif; }
+.bb-size label {
+  position: relative;
+  min-width: 2.6rem;
+  min-height: 2.6rem;
+  display: grid;
+  place-items: end center;
+  padding-bottom: .35rem;
+  line-height: 1;
+  background: #fff;
+  border: 1px solid #c8bfae;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-size input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.bb-size label:nth-of-type(1) { font-size: .875rem; }
+.bb-size label:nth-of-type(2) { font-size: 1.125rem; }
+.bb-size label:nth-of-type(3) { font-size: 1.5rem; }
+.bb-size label:hover { border-color: #2b2720; }
+.bb-size label:has(:checked) { color: #fff; background: #2b2720; border-color: #2b2720; }
+.bb-size label:has(:focus-visible) { outline: 2px solid #2b2720; outline-offset: 2px; }
+.bb-size p { margin: 0; font-size: 1rem; line-height: 1.45; }
+.bb-size:has([value="s"]:checked) p { font-size: .875rem; }
+.bb-size:has([value="l"]:checked) p { font-size: 1.25rem; }
+</style>
+<div class="bb-size">
+  <fieldset>
+    <legend>Text size</legend>
+    <label><input type="radio" name="bb-size" value="s" aria-label="Small">A</label>
+    <label><input type="radio" name="bb-size" value="m" checked aria-label="Medium">A</label>
+    <label><input type="radio" name="bb-size" value="l" aria-label="Large">A</label>
+  </fieldset>
+  <p>The tide was out, and the harbour smelled of rope.</p>
+</div>

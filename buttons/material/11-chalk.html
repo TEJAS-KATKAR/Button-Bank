@@ -1,0 +1,35 @@
+<!--
+name: Chalk
+tags: chalkboard, chalk, hand-drawn, slate, dark
+note: A label written in chalk on slate, with a hand-drawn chalk box around it. The box is masked with a fine diagonal grain so it reads as chalk, not a border. On hover a duster wipe brightens the box, as if it has just been redrawn.
+surface: #2f3a35
+-->
+<style>
+.bb-chalk {
+  position: relative;
+  padding: .8em 1.5em;
+  font: 400 1.25rem/1 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  color: #f1efe6;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  text-shadow: 0 0 1px rgb(241 239 230 / .6);
+}
+.bb-chalk::before { /* the hand-drawn box: two offset outlines, slightly skewed */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid rgb(241 239 230 / .7);
+  border-radius: 6px 12px 5px 14px / 12px 5px 14px 6px;
+  box-shadow: 2px -1px 0 -1px rgb(241 239 230 / .35);
+  rotate: -1deg;
+  -webkit-mask: repeating-linear-gradient(115deg, #000 0 2px, rgb(0 0 0 / .55) 2px 3px);
+  mask: repeating-linear-gradient(115deg, #000 0 2px, rgb(0 0 0 / .55) 2px 3px);
+  transition: border-color .3s, rotate .3s;
+}
+.bb-chalk:hover::before { border-color: #fff; rotate: .5deg; }
+.bb-chalk:active { color: #fff; }
+.bb-chalk:focus-visible { outline: 2px dashed #f1efe6; outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .bb-chalk::before { transition: none; } }
+</style>
+<button class="bb-chalk" type="button">Today's specials</button>

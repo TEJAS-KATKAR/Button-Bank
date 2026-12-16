@@ -1,0 +1,30 @@
+<!--
+name: Read in your language
+tags: translation, language, lang attribute, i18n, offer
+note: An offer to switch language should be written in the language it offers, since that is the one the reader understands. Each label carries its own lang attribute, so screen readers pronounce it correctly, and the current language is marked with aria-current.
+surface: #eef0ea
+-->
+<style>
+.bb-lang { display: inline-flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; font: 500 .875rem/1 "Segoe UI", Tahoma, "Noto Sans", Arial, sans-serif; }
+.bb-lang a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .4em;
+  padding: .55em .8em;
+  color: #24302a;
+  text-decoration: none;
+  background: #fff;
+  border: 1px solid #b4bfb8;
+  border-radius: 4px;
+}
+.bb-lang a small { font-size: .6875rem; font-weight: 700; letter-spacing: .04em; color: #5b675f; }
+.bb-lang a:hover { border-color: #24302a; }
+.bb-lang a[aria-current="true"] { color: #fff; background: #24302a; border-color: #24302a; }
+.bb-lang a[aria-current="true"] small { color: #c9d6ce; }
+.bb-lang a:focus-visible { outline: 2px solid #24302a; outline-offset: 2px; }
+</style>
+<ul class="bb-lang" aria-label="Language">
+  <li><a href="#" lang="en" hreflang="en" aria-current="true">English <small aria-hidden="true">EN</small></a></li>
+  <li><a href="#" lang="es" hreflang="es">Leer en español <small aria-hidden="true">ES</small></a></li>
+  <li><a href="#" lang="pl" hreflang="pl">Czytaj po polsku <small aria-hidden="true">PL</small></a></li>
+</ul>

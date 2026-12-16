@@ -1,0 +1,41 @@
+<!--
+name: Read aloud
+tags: reading, speech, listen, aria-pressed, waveform, duration
+note: "Listen to this article" with its length in minutes, so people know what they are starting. While playing, the speaker's three bars move like a level meter, and pressing again pauses. With reduced motion the bars stand still at different heights.
+surface: #eceef2
+demo: listen
+-->
+<style>
+.bb-listen {
+  display: inline-flex;
+  align-items: center;
+  gap: .7em;
+  padding: .55em 1.1em .55em .6em;
+  font: 600 .9375rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1f2533;
+  text-align: start;
+  background: #fff;
+  border: 1px solid #b7bdca;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.bb-listen:hover { border-color: #1f2533; }
+.bb-listen__bars { display: flex; align-items: flex-end; gap: 3px; width: 2.2rem; height: 2.2rem; padding: .55rem .6rem; box-sizing: border-box; color: #fff; background: #3a4a7a; border-radius: 50%; }
+.bb-listen__bars i { flex: 1; height: 40%; background: currentColor; border-radius: 1px; }
+.bb-listen__bars i:nth-child(2) { height: 80%; }
+.bb-listen__bars i:nth-child(3) { height: 55%; }
+.bb-listen small { display: block; font-weight: 400; font-size: .8125rem; color: #535b6b; }
+.bb-listen .bb-listen__pause { display: none; } /* beats .bb-listen small */
+.bb-listen[aria-pressed="true"] .bb-listen__bars i { animation: bb-listen-level .9s ease-in-out infinite alternate; }
+.bb-listen[aria-pressed="true"] .bb-listen__bars i:nth-child(2) { animation-delay: -.3s; }
+.bb-listen[aria-pressed="true"] .bb-listen__bars i:nth-child(3) { animation-delay: -.6s; }
+.bb-listen[aria-pressed="true"] .bb-listen__play { display: none; }
+.bb-listen[aria-pressed="true"] .bb-listen__pause { display: block; }
+.bb-listen:focus-visible { outline: 2px solid #1f2533; outline-offset: 3px; }
+@keyframes bb-listen-level { from { height: 25%; } to { height: 95%; } }
+@media (prefers-reduced-motion: reduce) { .bb-listen[aria-pressed="true"] .bb-listen__bars i { animation: none; } }
+</style>
+<button class="bb-listen" type="button" aria-pressed="false">
+  <span class="bb-listen__bars" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span>Listen to this article <small class="bb-listen__play">7 minutes</small><small class="bb-listen__pause">Playing, press to pause</small></span>
+</button>

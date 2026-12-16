@@ -1,0 +1,41 @@
+<!--
+name: Wax seal
+tags: send, seal, wax, envelope, press
+note: "Seal and send" set beside a disc of red sealing wax with an embossed monogram. On press the wax squashes and spreads under the stamp, and springs back a little on release. The wax is drawn with radial gradients, with no image.
+surface: #e9e1d0
+-->
+<style>
+.bb-seal {
+  display: inline-flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .4rem 1.2rem .4rem .4rem;
+  font: italic 400 1.125rem/1 Georgia, "Times New Roman", serif;
+  color: #3b2a1e;
+  background: #f6efe0;
+  border: 1px solid #cbbda2;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.bb-seal:hover { background: #fbf6ea; }
+.bb-seal__wax {
+  width: 3rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font: 700 1.125rem/1 Georgia, "Times New Roman", serif;
+  font-style: normal;
+  color: #6b1410;
+  text-shadow: 0 1px 0 rgb(255 150 140 / .45), 0 -1px 0 rgb(0 0 0 / .35);
+  background:
+    radial-gradient(circle at 50% 50%, transparent 52%, rgb(0 0 0 / .18) 55%, transparent 60%),
+    radial-gradient(circle at 38% 32%, #d3473a, #a3231a 55%, #7a150f);
+  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; /* wax is never quite round */
+  box-shadow: 0 2px 3px rgb(60 20 10 / .4);
+  transition: scale .3s cubic-bezier(.3, 1.6, .5, 1), border-radius .3s;
+}
+.bb-seal:active .bb-seal__wax { scale: 1.12 .9; border-radius: 55% 45% 52% 48% / 48% 52% 46% 54%; transition-duration: .08s; }
+.bb-seal:focus-visible { outline: 2px solid #3b2a1e; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-seal__wax { transition: none; } .bb-seal:active .bb-seal__wax { scale: none; } }
+</style>
+<button class="bb-seal" type="button"><span class="bb-seal__wax" aria-hidden="true">M</span>Seal and send</button>
