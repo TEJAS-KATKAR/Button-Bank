@@ -23,7 +23,8 @@ surface: #edeff2
 .bb-snooze svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bb-snooze ul {
   position: absolute;
-  left: 0;
+  left: 50%;
+  translate: -50% 0; /* centred under the button, so it fits narrow screens */
   top: calc(100% + 4px);
   z-index: 10;
   min-width: 13rem;
