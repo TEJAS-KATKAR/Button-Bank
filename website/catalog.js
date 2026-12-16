@@ -14,6 +14,18 @@ window.BUTTON_BANK = {
    "blurb": "Switches, keys and controls from machines and old desktops."
   },
   {
+   "dir": "controls",
+   "code": "CT",
+   "title": "Dials and sliders",
+   "blurb": "Knobs, faders and slides that act like buttons."
+  },
+  {
+   "dir": "dark",
+   "code": "DK",
+   "title": "Dark surfaces",
+   "blurb": "Made for dark interfaces, with no neon."
+  },
+  {
    "dir": "type",
    "code": "TY",
    "title": "Typographic",
@@ -32,6 +44,24 @@ window.BUTTON_BANK = {
    "blurb": "Busy, progress and done, shown on the button itself."
   },
   {
+   "dir": "forms",
+   "code": "FM",
+   "title": "Form submit",
+   "blurb": "Errors, success and disabled states that say what happened."
+  },
+  {
+   "dir": "destructive",
+   "code": "DX",
+   "title": "Destructive confirm",
+   "blurb": "Ways to make deleting hard to do by accident."
+  },
+  {
+   "dir": "commerce",
+   "code": "CM",
+   "title": "Pricing and checkout",
+   "blurb": "Buying buttons that show the price and the progress."
+  },
+  {
    "dir": "micro",
    "code": "MI",
    "title": "Micro-interactions",
@@ -48,6 +78,12 @@ window.BUTTON_BANK = {
    "code": "GR",
    "title": "Groups and split",
    "blurb": "Buttons that work as a set."
+  },
+  {
+   "dir": "share",
+   "code": "SH",
+   "title": "Share",
+   "blurb": "Sharing without a row of logo circles."
   },
   {
    "dir": "icon",
@@ -351,6 +387,158 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-pixel\" type=\"button\">Continue</button>"
   },
   {
+   "id": "CT-01",
+   "slug": "rotary",
+   "category": "controls",
+   "name": "Rotary selector",
+   "tags": [
+    "dial",
+    "knob",
+    "detents",
+    "cycle",
+    "bakelite"
+   ],
+   "note": "A knurled bakelite knob that clicks round four detents, Off to 3, one per press. The position is a data-pos attribute your code sets, and the setting is written out next to the knob so it is read and seen.",
+   "surface": "#e6dcc6",
+   "demo": "dial",
+   "file": "buttons/controls/01-rotary.html",
+   "css": ".bb-rotary {\n  display: inline-flex;\n  align-items: center;\n  gap: .9rem;\n  font: 600 .9375rem/1.2 \"Helvetica Neue\", Arial, sans-serif;\n  color: #2b2620;\n  background: none;\n  border: 0;\n  padding: .25rem;\n  cursor: pointer;\n  text-align: left;\n}\n.bb-rotary__face { position: relative; width: 4.5rem; aspect-ratio: 1; flex: none; }\n.bb-rotary__face i { /* detent ticks at -60, -20, 20, 60 degrees */\n  position: absolute;\n  left: calc(50% - 1px);\n  top: 0;\n  width: 2px;\n  height: 50%;\n  transform-origin: 50% 100%;\n  background: linear-gradient(#2b2620 0 5px, transparent 5px);\n}\n.bb-rotary__face i:nth-child(1) { rotate: -60deg; }\n.bb-rotary__face i:nth-child(2) { rotate: -20deg; }\n.bb-rotary__face i:nth-child(3) { rotate: 20deg; }\n.bb-rotary__face i:nth-child(4) { rotate: 60deg; }\n.bb-rotary__knob {\n  position: absolute;\n  inset: 9px;\n  border-radius: 50%;\n  background:\n    linear-gradient(#f2ead8 0 0) 50% 4px / 3px 38% no-repeat, /* pointer line */\n    radial-gradient(circle, #3a3631 0 55%, transparent 56%),\n    repeating-conic-gradient(#1d1b18 0 6deg, #4a453e 6deg 12deg);\n  box-shadow: 0 3px 4px rgb(0 0 0 / .4), inset 0 1px 1px rgb(255 255 255 / .15);\n  rotate: -60deg;\n  transition: rotate .18s cubic-bezier(.3, 1.5, .5, 1);\n}\n.bb-rotary[data-pos=\"1\"] .bb-rotary__knob { rotate: -20deg; }\n.bb-rotary[data-pos=\"2\"] .bb-rotary__knob { rotate: 20deg; }\n.bb-rotary[data-pos=\"3\"] .bb-rotary__knob { rotate: 60deg; }\n.bb-rotary__value { display: block; font: 400 1.25rem/1.1 Georgia, \"Times New Roman\", serif; }\n.bb-rotary:focus-visible { outline: 2px solid #2b2620; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-rotary__knob { transition: none; } }",
+   "html": "<button class=\"bb-rotary\" type=\"button\" data-pos=\"0\">\n  <span class=\"bb-rotary__face\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><span class=\"bb-rotary__knob\"></span></span>\n  <span>Fan speed <span class=\"bb-rotary__value\">Off</span></span>\n</button>"
+  },
+  {
+   "id": "CT-02",
+   "slug": "fader",
+   "category": "controls",
+   "name": "Console fader",
+   "tags": [
+    "slider",
+    "range",
+    "mixer",
+    "native input",
+    "css only"
+   ],
+   "note": "A native range input dressed as a mixing-desk fader, with a ridged cap riding in a dark slot over printed dB marks. Arrow keys, Page Up and Page Down, and Home and End all work because it is still a real input.",
+   "surface": "#2e3033",
+   "demo": null,
+   "file": "buttons/controls/02-fader.html",
+   "css": ".bb-fader { display: inline-grid; gap: .5rem; font: 600 .75rem/1 \"Helvetica Neue\", Arial, sans-serif; color: #c9ccd0; }\n.bb-fader__scale {\n  display: flex;\n  justify-content: space-between;\n  padding-inline: .6rem;\n  font: 500 .625rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #8a8f95;\n  font-variant-numeric: tabular-nums;\n}\n.bb-fader input {\n  -webkit-appearance: none;\n  appearance: none;\n  width: 14rem;\n  height: 2.75rem;\n  margin: 0;\n  background:\n    linear-gradient(#0c0d0e 0 0) 50% 50% / calc(100% - 1.2rem) 6px no-repeat,\n    repeating-linear-gradient(90deg, #6d7278 0 1px, transparent 1px calc((100% - 1.2rem - 1px) / 10)) .6rem 85% / calc(100% - 1.2rem) 5px no-repeat;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-fader input::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 1.2rem;\n  height: 2.6rem;\n  border-radius: 2px;\n  background:\n    linear-gradient(#f4f4f2 0 0) 50% 50% / 100% 2px no-repeat,\n    repeating-linear-gradient(180deg, #b9bcbf 0 2px, #8d9195 2px 4px);\n  box-shadow: 0 3px 4px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(0 0 0 / .35);\n}\n.bb-fader input::-moz-range-thumb {\n  width: 1.2rem;\n  height: 2.6rem;\n  border: 0;\n  border-radius: 2px;\n  background:\n    linear-gradient(#f4f4f2 0 0) 50% 50% / 100% 2px no-repeat,\n    repeating-linear-gradient(180deg, #b9bcbf 0 2px, #8d9195 2px 4px);\n  box-shadow: 0 3px 4px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(0 0 0 / .35);\n}\n.bb-fader input:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }",
+   "html": "<label class=\"bb-fader\">\n  Channel 3\n  <input type=\"range\" min=\"0\" max=\"10\" value=\"7\">\n  <span class=\"bb-fader__scale\" aria-hidden=\"true\"><span>-∞</span><span>-20</span><span>-10</span><span>0</span><span>+6</span></span>\n</label>"
+  },
+  {
+   "id": "CT-03",
+   "slug": "slide-confirm",
+   "category": "controls",
+   "name": "Slide to pay",
+   "tags": [
+    "slider",
+    "range",
+    "confirm",
+    "payment",
+    "native input"
+   ],
+   "note": "A deliberate gesture for paying. It is a native range input, so keyboard users press End or the arrow keys. Treat value 100 as confirmed and snap anything less back to 0 on release.",
+   "surface": "#e4e8e3",
+   "demo": "slide",
+   "file": "buttons/controls/03-slide-confirm.html",
+   "css": ".bb-slidepay {\n  position: relative;\n  display: inline-grid;\n  width: min(16rem, 100%);\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n}\n.bb-slidepay__label {\n  grid-area: 1 / 1;\n  place-self: center;\n  padding-left: 2.5rem;\n  color: #2f5140;\n  pointer-events: none;\n}\n.bb-slidepay input {\n  grid-area: 1 / 1;\n  -webkit-appearance: none;\n  appearance: none;\n  width: 100%;\n  height: 3.25rem;\n  margin: 0;\n  padding: 0 4px;\n  background: #fff;\n  border: 1.5px solid #2f5140;\n  border-radius: 99px;\n  cursor: grab;\n}\n.bb-slidepay input:active { cursor: grabbing; }\n.bb-slidepay input::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 2.6rem;\n  height: 2.6rem;\n  border-radius: 50%;\n  background: #2f5140 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E\") center / 55% no-repeat;\n}\n.bb-slidepay input::-moz-range-thumb {\n  width: 2.6rem;\n  height: 2.6rem;\n  border: 0;\n  border-radius: 50%;\n  background: #2f5140 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E\") center / 55% no-repeat;\n}\n.bb-slidepay[data-state=\"done\"] input { background: #2f5140; }\n.bb-slidepay[data-state=\"done\"] .bb-slidepay__label { color: #fff; padding: 0 2.5rem 0 0; }\n.bb-slidepay input:focus-visible { outline: 2px solid #2f5140; outline-offset: 3px; }",
+   "html": "<div class=\"bb-slidepay\">\n  <input type=\"range\" min=\"0\" max=\"100\" value=\"0\" aria-label=\"Slide to pay $24.00\">\n  <span class=\"bb-slidepay__label\" aria-hidden=\"true\">Slide to pay $24.00</span>\n</div>"
+  },
+  {
+   "id": "CT-04",
+   "slug": "push-pull",
+   "category": "controls",
+   "name": "Push-pull knob",
+   "tags": [
+    "amplifier",
+    "knob",
+    "aria-pressed",
+    "pull",
+    "depth"
+   ],
+   "note": "An amp's push-pull pot, seen from above. Pulled out, the knob rises toward you: it grows, its shadow lengthens and a red collar shows round the shaft. Pressed state is aria-pressed.",
+   "surface": "#1f1e1c",
+   "demo": null,
+   "file": "buttons/controls/04-push-pull.html",
+   "css": ".bb-pull {\n  display: inline-flex;\n  align-items: center;\n  gap: 1rem;\n  font: 600 .875rem/1.2 \"Helvetica Neue\", Arial, sans-serif;\n  color: #ddd6c6;\n  background: none;\n  border: 0;\n  padding: .5rem;\n  cursor: pointer;\n  text-align: left;\n}\n.bb-pull__knob {\n  position: relative;\n  width: 3.5rem;\n  aspect-ratio: 1;\n  flex: none;\n  border-radius: 50%;\n  background:\n    radial-gradient(circle at 50% 50%, #e9e4d6 0 8%, transparent 9%),\n    radial-gradient(circle at 40% 35%, #f6f2e8, #c9c2b0 70%, #9f9886);\n  box-shadow: 0 0 0 3px #111, 0 2px 2px rgb(0 0 0 / .6);\n  transition: scale .2s cubic-bezier(.3, 1.4, .5, 1), box-shadow .2s;\n}\n.bb-pull[aria-pressed=\"true\"] .bb-pull__knob {\n  scale: 1.12;\n  box-shadow: 0 0 0 3px #111, 0 0 0 6px #c23a2b, 0 12px 14px rgb(0 0 0 / .7);\n}\n.bb-pull__state { display: block; font-weight: 400; color: #9b9484; }\n.bb-pull__state::after { content: \"Pushed in\"; }\n.bb-pull[aria-pressed=\"true\"] .bb-pull__state::after { content: \"Pulled out\"; color: #e36b5c; }\n.bb-pull:focus-visible { outline: 2px solid #ddd6c6; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-pull__knob { transition: none; } }",
+   "html": "<button class=\"bb-pull\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-pull__knob\" aria-hidden=\"true\"></span>\n  <span>Bright boost <span class=\"bb-pull__state\" aria-hidden=\"true\"></span></span>\n</button>"
+  },
+  {
+   "id": "DK-01",
+   "slug": "enamel",
+   "category": "dark",
+   "name": "Enamel on slate",
+   "tags": [
+    "dark",
+    "enamel",
+    "matte",
+    "raised",
+    "primary"
+   ],
+   "note": "A primary action for dark interfaces that does not glow. It is a slab of off-white vitreous enamel with a thick chamfered edge, sitting proud of a slate panel. Contrast comes from value, not saturation.",
+   "surface": "#23272b",
+   "demo": null,
+   "file": "buttons/dark/01-enamel.html",
+   "css": ".bb-enamel {\n  font: 700 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  letter-spacing: .01em;\n  color: #1f2326;\n  background: linear-gradient(180deg, #f3efe6, #e1dbcf);\n  border: 0;\n  border-radius: 7px;\n  padding: .9em 1.6em;\n  box-shadow:\n    inset 0 1px 0 #fff,\n    inset 0 -2px 0 #c7bfb0,\n    0 0 0 1px #0f1113,\n    0 4px 0 #0f1113,\n    0 6px 10px rgb(0 0 0 / .5);\n  cursor: pointer;\n  transition: transform .08s, box-shadow .08s;\n}\n.bb-enamel:hover { background: linear-gradient(180deg, #fbf8f1, #e8e2d6); }\n.bb-enamel:active {\n  transform: translateY(3px);\n  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #c7bfb0, 0 0 0 1px #0f1113, 0 1px 0 #0f1113, 0 2px 4px rgb(0 0 0 / .5);\n}\n.bb-enamel:focus-visible { outline: 2px solid #f3efe6; outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { .bb-enamel { transition: none; } }",
+   "html": "<button class=\"bb-enamel\" type=\"button\">Start recording</button>"
+  },
+  {
+   "id": "DK-02",
+   "slug": "caps-lock",
+   "category": "dark",
+   "name": "Caps lock key",
+   "tags": [
+    "dark",
+    "keyboard",
+    "led",
+    "aria-pressed",
+    "backlit"
+   ],
+   "note": "A dark keycap with a pinhole LED above the legend, the way caps lock shows on a real board. The LED is the state, with aria-pressed behind it. The legend is backlit just enough to read in a dark room.",
+   "surface": "#141517",
+   "demo": null,
+   "file": "buttons/dark/02-caps-lock.html",
+   "css": ".bb-capslock {\n  position: relative;\n  width: 7.5rem;\n  height: 3.75rem;\n  padding: .55rem .7rem;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  align-items: flex-start;\n  font: 500 .75rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #e9e6dc;\n  text-shadow: 0 0 6px rgb(255 240 210 / .35);\n  background: linear-gradient(180deg, #34373c, #26282c);\n  border: 1px solid #0a0a0b;\n  border-radius: 7px;\n  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 4px 0 #0a0a0b, 0 6px 8px rgb(0 0 0 / .6);\n  cursor: pointer;\n  transition: transform .05s, box-shadow .05s;\n}\n.bb-capslock::before { /* the LED */\n  content: \"\";\n  width: .4rem;\n  height: .4rem;\n  border-radius: 50%;\n  background: #2b3a2c;\n  box-shadow: inset 0 1px 1px rgb(0 0 0 / .6);\n}\n.bb-capslock[aria-pressed=\"true\"]::before { background: #9be37a; box-shadow: 0 0 6px 1px rgb(155 227 122 / .7); }\n.bb-capslock:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 1px 0 #0a0a0b, 0 2px 3px rgb(0 0 0 / .6); }\n.bb-capslock:focus-visible { outline: 2px solid #9be37a; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-capslock { transition: none; } }",
+   "html": "<button class=\"bb-capslock\" type=\"button\" aria-pressed=\"false\">Caps Lock</button>"
+  },
+  {
+   "id": "DK-03",
+   "slug": "hazard-switch",
+   "category": "dark",
+   "name": "Dashboard hazard switch",
+   "tags": [
+    "dark",
+    "car",
+    "blink",
+    "aria-pressed",
+    "icon only"
+   ],
+   "note": "The square push switch from a car dashboard. Pressed on, the red triangle blinks at the same rate as real hazard lights. With reduced motion it stays lit instead of blinking.",
+   "surface": "#1a1b1d",
+   "demo": null,
+   "file": "buttons/dark/03-hazard-switch.html",
+   "css": ".bb-dash {\n  width: 3.5rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  background: linear-gradient(180deg, #2c2e31, #202224);\n  border: 1px solid #0b0b0c;\n  border-radius: 6px;\n  box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 3px 0 #0b0b0c;\n  cursor: pointer;\n  transition: transform .05s, box-shadow .05s;\n}\n.bb-dash svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: #7d2a22; stroke-width: 2.6; stroke-linejoin: round; }\n.bb-dash:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 1px 0 #0b0b0c; }\n.bb-dash[aria-pressed=\"true\"] svg { stroke: #ff4b37; filter: drop-shadow(0 0 4px rgb(255 75 55 / .7)); animation: bb-dash-blink .8s steps(1) infinite; }\n.bb-dash:focus-visible { outline: 2px solid #e9e6dc; outline-offset: 3px; }\n@keyframes bb-dash-blink { 50% { stroke: #7d2a22; filter: none; } }\n@media (prefers-reduced-motion: reduce) { .bb-dash { transition: none; } .bb-dash[aria-pressed=\"true\"] svg { animation: none; } }",
+   "html": "<button class=\"bb-dash\" type=\"button\" aria-pressed=\"false\" aria-label=\"Hazard lights\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5L21.5 20h-19z\"/><path d=\"M12 9l4.6 8H7.4z\"/></svg>\n</button>"
+  },
+  {
+   "id": "DK-04",
+   "slug": "darkroom",
+   "category": "dark",
+   "name": "Darkroom timer",
+   "tags": [
+    "dark",
+    "safelight",
+    "timer",
+    "red",
+    "data-state"
+   ],
+   "note": "Built for a room lit only by a red safelight. It is deep red on black with no white anywhere. While data-state=\"running\", the exposure bar fills over the eight seconds. With reduced motion it fills in eight steps, because the bar carries information and should not just vanish.",
+   "surface": "#0d0807",
+   "demo": "run",
+   "file": "buttons/dark/04-darkroom.html",
+   "css": ".bb-darkroom {\n  position: relative;\n  overflow: hidden;\n  min-width: 11rem;\n  font: 600 .9375rem/1 \"Cascadia Mono\", Consolas, \"Courier New\", monospace;\n  color: #e0413a;\n  background: #1e0d0b;\n  border: 1px solid #6e1d17;\n  border-radius: 3px;\n  padding: .9em 1.3em 1.1em;\n  cursor: pointer;\n}\n.bb-darkroom::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  height: 4px;\n  width: 100%;\n  background: #e0413a;\n  transform: scaleX(0);\n  transform-origin: left;\n}\n.bb-darkroom:hover { background: #2a110e; }\n.bb-darkroom[data-state=\"running\"] { color: #1e0d0b; background: #b8322b; }\n.bb-darkroom[data-state=\"running\"]::after { background: #1e0d0b; animation: bb-darkroom-expose 8s linear forwards; }\n.bb-darkroom:focus-visible { outline: 2px solid #e0413a; outline-offset: 3px; }\n@keyframes bb-darkroom-expose { to { transform: scaleX(1); } }\n@media (prefers-reduced-motion: reduce) { .bb-darkroom[data-state=\"running\"]::after { animation-timing-function: steps(8, end); } }",
+   "html": "<button class=\"bb-darkroom\" type=\"button\">Expose 8 s</button>"
+  },
+  {
    "id": "TY-01",
    "slug": "ink-underline",
    "category": "type",
@@ -603,6 +791,234 @@ window.BUTTON_BANK = {
    "file": "buttons/loading/05-success.html",
    "css": ".bb-order {\n  position: relative;\n  overflow: hidden;\n  min-width: 11rem;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #23344d;\n  border: 0;\n  border-radius: 4px;\n  padding: .95em 1.4em;\n  cursor: pointer;\n  transition: background .3s;\n}\n.bb-order:hover { background: #2d4262; }\n.bb-order > span { display: inline-flex; align-items: center; gap: .45em; }\n.bb-order__done { display: none !important; }\n.bb-order svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }\n.bb-order svg path { stroke-dasharray: 24; stroke-dashoffset: 24; }\n.bb-order::after { /* the working bar */\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  height: 3px;\n  width: 35%;\n  background: #9fc3ff;\n  transform: translateX(-100%);\n  opacity: 0;\n}\n.bb-order[data-state=\"working\"] { cursor: progress; }\n.bb-order[data-state=\"working\"]::after { opacity: 1; animation: bb-order-run 1s cubic-bezier(.5, 0, .5, 1) infinite; }\n.bb-order[data-state=\"done\"] { background: #1f6b46; }\n.bb-order[data-state=\"done\"] .bb-order__idle { display: none; }\n.bb-order[data-state=\"done\"] .bb-order__done { display: inline-flex !important; }\n.bb-order[data-state=\"done\"] svg path { transition: stroke-dashoffset .35s .1s ease-out; stroke-dashoffset: 0; }\n.bb-order:focus-visible { outline: 3px solid #23344d; outline-offset: 3px; }\n@keyframes bb-order-run { to { transform: translateX(300%); } }\n@media (prefers-reduced-motion: reduce) {\n  .bb-order, .bb-order svg path { transition: none !important; }\n  .bb-order[data-state=\"working\"]::after { animation: none; width: 100%; transform: none; opacity: .6; }\n}",
    "html": "<button class=\"bb-order\" type=\"button\" data-state=\"idle\">\n  <span class=\"bb-order__idle\">Place order</span>\n  <span class=\"bb-order__done\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Order placed</span>\n</button>"
+  },
+  {
+   "id": "FM-01",
+   "slug": "needs-attention",
+   "category": "forms",
+   "name": "Fields need attention",
+   "tags": [
+    "form",
+    "validation",
+    "error",
+    "submit",
+    "data-state"
+   ],
+   "note": "When the submit fails validation, the button says how many fields need fixing instead of shaking or turning red with no words. Set data-state=\"invalid\" and write the count into the label, then move focus to the first bad field.",
+   "surface": "#f3f1ec",
+   "demo": "invalid",
+   "file": "buttons/forms/01-needs-attention.html",
+   "css": ".bb-attn {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #2c3e5c;\n  border: 2px solid #2c3e5c;\n  border-radius: 4px;\n  padding: .85em 1.4em;\n  cursor: pointer;\n}\n.bb-attn:hover { background: #34496b; }\n.bb-attn svg { display: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }\n.bb-attn__error { display: none; }\n.bb-attn[data-state=\"invalid\"] { color: #8c1d18; background: #fff; border-color: #b3261e; }\n.bb-attn[data-state=\"invalid\"] svg { display: block; }\n.bb-attn[data-state=\"invalid\"] .bb-attn__idle { display: none; }\n.bb-attn[data-state=\"invalid\"] .bb-attn__error { display: inline; }\n.bb-attn:focus-visible { outline: 3px solid #2c3e5c; outline-offset: 3px; }",
+   "html": "<button class=\"bb-attn\" type=\"submit\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7.5v5.5M12 16.5v.01\"/></svg>\n  <span class=\"bb-attn__idle\">Send application</span>\n  <span class=\"bb-attn__error\">2 fields need attention</span>\n</button>"
+  },
+  {
+   "id": "FM-02",
+   "slug": "disabled-reason",
+   "category": "forms",
+   "name": "Disabled, with a reason",
+   "tags": [
+    "form",
+    "disabled",
+    "aria-disabled",
+    "explanation",
+    "hatch"
+   ],
+   "note": "It looks unavailable, with hatching and no fill, and it says why. It uses aria-disabled instead of disabled so it stays focusable, and the reason under it is wired up with aria-describedby. Your click handler must ignore it while aria-disabled is true.",
+   "surface": "#f4f4f1",
+   "demo": null,
+   "file": "buttons/forms/02-disabled-reason.html",
+   "css": ".bb-why { display: inline-grid; gap: .55rem; justify-items: start; font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-why button {\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #6b6a64;\n  background: repeating-linear-gradient(-45deg, #ebeae5 0 6px, #f7f7f4 6px 12px);\n  border: 1.5px dashed #9c9a91;\n  border-radius: 4px;\n  padding: .85em 1.4em;\n  cursor: not-allowed;\n}\n.bb-why p { display: flex; gap: .4em; align-items: center; margin: 0; font-size: .875rem; color: #57564f; }\n.bb-why svg { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }\n.bb-why button:hover + p,\n.bb-why button:focus-visible + p { color: #1e1e1b; text-decoration: underline; text-underline-offset: 3px; }\n.bb-why button:focus-visible { outline: 2px solid #1e1e1b; outline-offset: 3px; }",
+   "html": "<div class=\"bb-why\">\n  <button type=\"button\" aria-disabled=\"true\" aria-describedby=\"bb-why-reason\">Publish site</button>\n  <p id=\"bb-why-reason\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"1.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>Add a custom domain to publish.</p>\n</div>"
+  },
+  {
+   "id": "FM-03",
+   "slug": "postmark",
+   "category": "forms",
+   "name": "Postmark",
+   "tags": [
+    "form",
+    "success",
+    "stamp",
+    "send",
+    "data-state"
+   ],
+   "note": "When the message is sent, a round postmark with the date lands across the corner of the button and the label changes to \"Sent\". Set data-state=\"done\", and fill in the date when you render it.",
+   "surface": "#ece6d8",
+   "demo": "done-long",
+   "file": "buttons/forms/03-postmark.html",
+   "css": ".bb-post {\n  position: relative;\n  min-width: 11rem;\n  font: 600 1rem/1 Georgia, \"Times New Roman\", serif;\n  color: #f6f1e5;\n  background: #33465e;\n  border: 0;\n  border-radius: 3px;\n  padding: .95em 1.6em;\n  cursor: pointer;\n}\n.bb-post:hover { background: #3c526e; }\n.bb-post__done { display: none; }\n.bb-post__mark {\n  position: absolute;\n  right: -1.2rem;\n  top: -1.1rem;\n  width: 3.6rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  font: 700 .5625rem/1.15 \"Arial Narrow\", Arial, sans-serif;\n  letter-spacing: .06em;\n  text-align: center;\n  text-transform: uppercase;\n  color: #9e2a22;\n  border: 2px solid currentColor;\n  border-radius: 50%;\n  outline: 1px solid currentColor;\n  outline-offset: -5px;\n  mix-blend-mode: multiply;\n  opacity: 0;\n  transform: rotate(-18deg) scale(1.6);\n  pointer-events: none;\n}\n.bb-post[data-state=\"done\"] { background: #5f6f62; }\n.bb-post[data-state=\"done\"] .bb-post__idle { display: none; }\n.bb-post[data-state=\"done\"] .bb-post__done { display: inline; }\n.bb-post[data-state=\"done\"] .bb-post__mark {\n  opacity: .9;\n  transform: rotate(-18deg) scale(1);\n  transition: transform .18s cubic-bezier(.5, 0, .7, 1.4), opacity .1s;\n}\n.bb-post:focus-visible { outline: 2px solid #33465e; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-post[data-state=\"done\"] .bb-post__mark { transition: none; } }",
+   "html": "<button class=\"bb-post\" type=\"submit\">\n  <span class=\"bb-post__idle\">Send letter</span>\n  <span class=\"bb-post__done\" role=\"status\">Sent</span>\n  <span class=\"bb-post__mark\" aria-hidden=\"true\">Sent<br>16 Dec</span>\n</button>"
+  },
+  {
+   "id": "FM-04",
+   "slug": "retry-countdown",
+   "category": "forms",
+   "name": "Retry countdown",
+   "tags": [
+    "form",
+    "rate limit",
+    "countdown",
+    "aria-disabled",
+    "conic"
+   ],
+   "note": "After a failed or rate-limited request, the button says exactly when it will work again and a ring drains to show it. Set data-state=\"wait\" and aria-disabled while it counts, update the seconds in the label, and clear both when the wait is over.",
+   "surface": "#e9ecef",
+   "demo": "countdown",
+   "file": "buttons/forms/04-retry-countdown.html",
+   "css": "@property --bb-retry-t {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 0;\n}\n.bb-retry {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #fff;\n  background: #22313f;\n  border: 0;\n  border-radius: 4px;\n  padding: .85em 1.3em;\n  cursor: pointer;\n}\n.bb-retry__ring { display: none; width: 1.1em; height: 1.1em; border-radius: 50%; }\n.bb-retry[data-state=\"wait\"] { color: #3b4753; background: #d5dbe1; cursor: not-allowed; }\n.bb-retry[data-state=\"wait\"] .bb-retry__ring {\n  display: block;\n  background: conic-gradient(#3b4753 calc((1 - var(--bb-retry-t)) * 360deg), transparent 0);\n  box-shadow: inset 0 0 0 1.5px #3b4753;\n  animation: bb-retry-drain 5s linear forwards;\n}\n.bb-retry:focus-visible { outline: 2px solid #22313f; outline-offset: 3px; }\n@keyframes bb-retry-drain { to { --bb-retry-t: 1; } }\n@media (prefers-reduced-motion: reduce) { .bb-retry[data-state=\"wait\"] .bb-retry__ring { animation-timing-function: steps(5, end); } }",
+   "html": "<button class=\"bb-retry\" type=\"button\">\n  <span class=\"bb-retry__ring\" aria-hidden=\"true\"></span>\n  <span class=\"bb-retry__label\">Try again</span>\n</button>"
+  },
+  {
+   "id": "DX-01",
+   "slug": "undo-window",
+   "category": "destructive",
+   "name": "Undo window",
+   "tags": [
+    "delete",
+    "undo",
+    "toast",
+    "timer",
+    "data-state"
+   ],
+   "note": "Delete runs at once, with no confirm dialog, and offers five seconds to take it back. A bar drains under the Undo button, and when it runs out your code makes the delete permanent. The wrapper's data-state goes idle, then pending, then gone.",
+   "surface": "#f1efea",
+   "demo": "undo",
+   "file": "buttons/destructive/01-undo-window.html",
+   "css": ".bb-undo { display: inline-block; font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-undo button { font: inherit; cursor: pointer; }\n.bb-undo__delete {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  color: #8f1d1d;\n  background: #fff;\n  border: 1px solid #d9b8b4;\n  border-radius: 4px;\n  padding: .75em 1.1em;\n}\n.bb-undo__delete:hover { border-color: #8f1d1d; }\n.bb-undo__delete svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-undo__toast {\n  position: relative;\n  display: none;\n  align-items: center;\n  gap: 1.1em;\n  margin: 0;\n  padding: .55em .55em .55em 1em;\n  color: #f3f1ec;\n  background: #2b2a27;\n  border-radius: 4px;\n  overflow: hidden;\n}\n.bb-undo__toast::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  width: 100%;\n  height: 3px;\n  background: #e5b94f;\n  transform-origin: left;\n}\n.bb-undo__undo {\n  color: #2b2a27;\n  background: #e5b94f;\n  border: 0;\n  border-radius: 3px;\n  padding: .55em .9em;\n  font-weight: 700 !important;\n}\n.bb-undo__undo:hover { background: #f0c860; }\n.bb-undo__gone { display: none; color: #6b6964; }\n.bb-undo[data-state=\"pending\"] .bb-undo__delete { display: none; }\n.bb-undo[data-state=\"pending\"] .bb-undo__toast { display: inline-flex; }\n.bb-undo[data-state=\"pending\"] .bb-undo__toast::after { animation: bb-undo-drain 5s linear forwards; }\n.bb-undo[data-state=\"gone\"] .bb-undo__delete { display: none; }\n.bb-undo[data-state=\"gone\"] .bb-undo__gone { display: inline; }\n.bb-undo button:focus-visible { outline: 2px solid #2b2a27; outline-offset: 3px; }\n.bb-undo__undo:focus-visible { outline-color: #e5b94f !important; }\n@keyframes bb-undo-drain { to { transform: scaleX(0); } }\n@media (prefers-reduced-motion: reduce) { .bb-undo[data-state=\"pending\"] .bb-undo__toast::after { animation-timing-function: steps(5, end); } }",
+   "html": "<div class=\"bb-undo\" data-state=\"idle\">\n  <button type=\"button\" class=\"bb-undo__delete\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 6h16M9 6V4h6v2M6 9l1 11h10l1-11\"/></svg>\n    Delete message\n  </button>\n  <p class=\"bb-undo__toast\" role=\"status\"><span>Message deleted.</span><button type=\"button\" class=\"bb-undo__undo\">Undo</button></p>\n  <span class=\"bb-undo__gone\" role=\"status\">Deleted for good.</span>\n</div>"
+  },
+  {
+   "id": "DX-02",
+   "slug": "type-to-confirm",
+   "category": "destructive",
+   "name": "Type to confirm",
+   "tags": [
+    "delete",
+    "confirm",
+    "pattern",
+    "form",
+    "css only"
+   ],
+   "note": "The delete button arms only when the project name is typed exactly. A pattern attribute does the matching, so the browser refuses the submit without JS, and :has(:valid) is what changes the button's look.",
+   "surface": "#f5f3f0",
+   "demo": "form",
+   "file": "buttons/destructive/02-type-to-confirm.html",
+   "css": ".bb-typeok { display: inline-grid; gap: .55rem; width: min(17rem, 100%); font: 400 .875rem/1.4 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #2b2a27; }\n.bb-typeok label code { font: 600 .8125rem/1 \"Cascadia Mono\", Consolas, monospace; padding: .1em .3em; background: #e7e3dc; border-radius: 2px; }\n.bb-typeok input {\n  font: 500 .9375rem/1 \"Cascadia Mono\", Consolas, monospace;\n  padding: .6em .7em;\n  color: #2b2a27;\n  background: #fff;\n  border: 1px solid #a9a59c;\n  border-radius: 3px;\n}\n.bb-typeok input:focus-visible { outline: 2px solid #2b2a27; outline-offset: 1px; }\n.bb-typeok button {\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  padding: .8em 1em;\n  color: #8e8a82;\n  background: #ebe8e2;\n  border: 1px solid #cfcac1;\n  border-radius: 3px;\n  cursor: not-allowed;\n}\n.bb-typeok:has(input:valid) button { color: #fff; background: #a3231b; border-color: #a3231b; cursor: pointer; }\n.bb-typeok:has(input:valid) button:hover { background: #8a1c15; }\n.bb-typeok button:focus-visible { outline: 2px solid #2b2a27; outline-offset: 2px; }",
+   "html": "<form class=\"bb-typeok\">\n  <label for=\"bb-typeok-name\">Type <code>field-notes</code> to delete this project.</label>\n  <input id=\"bb-typeok-name\" name=\"confirm\" required pattern=\"field-notes\" autocomplete=\"off\" spellcheck=\"false\">\n  <button type=\"submit\">Delete field-notes</button>\n</form>"
+  },
+  {
+   "id": "DX-03",
+   "slug": "arm-fire",
+   "category": "destructive",
+   "name": "Click twice",
+   "tags": [
+    "delete",
+    "two step",
+    "armed",
+    "timeout",
+    "data-state"
+   ],
+   "note": "The first click arms it: it turns red, says \"Click again to delete\" and starts a three-second fuse. A second click inside the window deletes. If the fuse runs out, it disarms, so nobody is caught by a stray double press later.",
+   "surface": "#eeeeec",
+   "demo": "armed",
+   "file": "buttons/destructive/03-arm-fire.html",
+   "css": ".bb-arm {\n  position: relative;\n  overflow: hidden;\n  min-width: 12rem;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2b2a27;\n  background: #fff;\n  border: 1.5px solid #2b2a27;\n  border-radius: 4px;\n  padding: .85em 1.2em;\n  cursor: pointer;\n}\n.bb-arm::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  width: 100%;\n  height: 3px;\n  background: #fff;\n  transform: scaleX(0);\n  transform-origin: left;\n}\n.bb-arm__armed, .bb-arm__done { display: none; }\n.bb-arm[data-state=\"armed\"] { color: #fff; background: #b3261e; border-color: #b3261e; }\n.bb-arm[data-state=\"armed\"]::after { transform: scaleX(1); animation: bb-arm-fuse 3s linear forwards; }\n.bb-arm[data-state=\"armed\"] .bb-arm__idle,\n.bb-arm[data-state=\"done\"] .bb-arm__idle { display: none; }\n.bb-arm[data-state=\"armed\"] .bb-arm__armed { display: inline; }\n.bb-arm[data-state=\"done\"] .bb-arm__done { display: inline; }\n.bb-arm[data-state=\"done\"] { color: #6b6a64; border-color: #b9b7af; }\n.bb-arm:focus-visible { outline: 2px solid #2b2a27; outline-offset: 3px; }\n@keyframes bb-arm-fuse { to { transform: scaleX(0); } }\n@media (prefers-reduced-motion: reduce) { .bb-arm[data-state=\"armed\"]::after { animation-timing-function: steps(3, end); } }",
+   "html": "<button class=\"bb-arm\" type=\"button\">\n  <span class=\"bb-arm__idle\">Delete branch</span>\n  <span class=\"bb-arm__armed\" role=\"status\">Click again to delete</span>\n  <span class=\"bb-arm__done\" role=\"status\">Branch deleted</span>\n</button>"
+  },
+  {
+   "id": "DX-04",
+   "slug": "safety-cover",
+   "category": "destructive",
+   "name": "Safety cover",
+   "tags": [
+    "delete",
+    "cover",
+    "details",
+    "flip",
+    "css only"
+   ],
+   "note": "A hinged guard over the real button, like the cover on an aircraft switch. The cover is a summary element, so lifting it is a native disclosure with Enter or Space and no script. The button under it can only be reached once the cover is up.",
+   "surface": "#3b3f3a",
+   "demo": null,
+   "file": "buttons/destructive/04-safety-cover.html",
+   "css": ".bb-cover {\n  position: relative;\n  width: 11rem;\n  height: 3.5rem;\n  perspective: 500px;\n  font: 700 .9375rem/1 \"Helvetica Neue\", Arial, sans-serif;\n}\n.bb-cover summary {\n  position: absolute;\n  inset: -4px;\n  z-index: 1;\n  display: grid;\n  place-items: center;\n  list-style: none;\n  color: #fff;\n  background:\n    repeating-linear-gradient(90deg, rgb(255 255 255 / .06) 0 2px, transparent 2px 10px),\n    rgb(176 38 30 / .82);\n  border: 2px solid #6b1610;\n  border-radius: 6px;\n  box-shadow: 0 4px 8px rgb(0 0 0 / .45);\n  transform-origin: 50% 0;\n  cursor: pointer;\n  transition: transform .35s cubic-bezier(.3, 1.2, .5, 1);\n}\n.bb-cover summary::-webkit-details-marker { display: none; }\n.bb-cover summary::before { /* hinge */\n  content: \"\";\n  position: absolute;\n  top: -7px;\n  left: 20%;\n  right: 20%;\n  height: 6px;\n  background: #8e928c;\n  border-radius: 3px;\n}\n.bb-cover[open] summary { transform: rotateX(110deg); }\n.bb-cover[open] summary span { color: transparent; } /* keeps its accessible name */\n.bb-cover button {\n  width: 100%;\n  height: 3.5rem; /* details content has no definite height, so no 100% */\n  font: inherit;\n  color: #fff;\n  background: #2a2c29;\n  border: 2px solid #1a1b19;\n  border-radius: 4px;\n  box-shadow: inset 0 0 0 2px #e8b730;\n  cursor: pointer;\n}\n.bb-cover button:active { background: #1e201d; }\n.bb-cover summary:focus-visible,\n.bb-cover button:focus-visible { outline: 2px solid #f2f0e9; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-cover summary { transition: none; } }",
+   "html": "<details class=\"bb-cover\">\n  <summary><span>Safety cover</span></summary>\n  <button type=\"button\">Erase device</button>\n</details>"
+  },
+  {
+   "id": "CM-01",
+   "slug": "price-tag",
+   "category": "commerce",
+   "name": "Price tag",
+   "tags": [
+    "buy",
+    "price",
+    "kraft",
+    "hang tag",
+    "swing"
+   ],
+   "note": "A kraft-paper hang tag with a punched hole, and the price is the label. On hover it swings a little on its string. The price is in the accessible name, so \"Buy for $48\" is read out whole.",
+   "surface": "#f1ede6",
+   "demo": null,
+   "file": "buttons/commerce/01-price-tag.html",
+   "css": ".bb-tag {\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  align-items: baseline;\n  gap: .45em;\n  padding: .8em 1.3em .8em 2.4em;\n  font: 500 .9375rem/1 Georgia, \"Times New Roman\", serif;\n  color: #3a2a18;\n  background: none;\n  border: 0;\n  cursor: pointer;\n  transform-origin: 1rem 50%;\n  transition: rotate .5s cubic-bezier(.3, 2.2, .5, .8);\n}\n.bb-tag::before { /* the tag, cut to a point and punched */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: linear-gradient(180deg, #d4ae84, #c69b6c);\n  clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 1.1rem 100%, 0 50%);\n  -webkit-mask: radial-gradient(circle at 1.15rem 50%, transparent .28rem, #000 .32rem);\n  mask: radial-gradient(circle at 1.15rem 50%, transparent .28rem, #000 .32rem);\n  filter: drop-shadow(0 1px 0 rgb(0 0 0 / .2));\n}\n.bb-tag strong { font: 700 1.25rem/1 Georgia, \"Times New Roman\", serif; font-variant-numeric: lining-nums; }\n.bb-tag:hover { rotate: -4deg; }\n.bb-tag:active { rotate: -1deg; transition-duration: .1s; }\n.bb-tag:focus-visible { outline: 2px solid #3a2a18; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-tag { transition: none; } .bb-tag:hover { rotate: none; } }",
+   "html": "<button class=\"bb-tag\" type=\"button\">Buy for <strong>$48</strong></button>"
+  },
+  {
+   "id": "CM-02",
+   "slug": "checkout-step",
+   "category": "commerce",
+   "name": "Checkout step",
+   "tags": [
+    "checkout",
+    "progress",
+    "steps",
+    "cta",
+    "wizard"
+   ],
+   "note": "The continue button carries the checkout's progress along its bottom edge, two of three segments filled, and names the next step instead of a bare \"Next\". The step count is in the text too, not only in the bars.",
+   "surface": "#eef1ee",
+   "demo": null,
+   "file": "buttons/commerce/02-checkout-step.html",
+   "css": ".bb-step-cta {\n  display: inline-grid;\n  gap: .3rem;\n  min-width: 15rem;\n  font: 600 1rem/1.15 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  text-align: left;\n  color: #fff;\n  background: #1d4a3a;\n  border: 0;\n  border-radius: 4px;\n  padding: .85em 1.1em .7em;\n  cursor: pointer;\n}\n.bb-step-cta:hover { background: #235a47; }\n.bb-step-cta small { font-weight: 400; font-size: .8125rem; color: #bcd6cb; }\n.bb-step-cta__bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: .35rem; }\n.bb-step-cta__bars i { height: 3px; border-radius: 1px; background: rgb(255 255 255 / .25); }\n.bb-step-cta__bars i:nth-child(-n + 2) { background: #e6f0eb; }\n.bb-step-cta:hover .bb-step-cta__bars i:nth-child(3) { background: rgb(255 255 255 / .5); }\n.bb-step-cta:focus-visible { outline: 3px solid #1d4a3a; outline-offset: 3px; }",
+   "html": "<button class=\"bb-step-cta\" type=\"submit\">\n  Continue to payment\n  <small>Step 2 of 3, delivery details saved</small>\n  <span class=\"bb-step-cta__bars\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n</button>"
+  },
+  {
+   "id": "CM-03",
+   "slug": "bag-counter",
+   "category": "commerce",
+   "name": "Bag counter",
+   "tags": [
+    "add to cart",
+    "badge",
+    "count",
+    "bump",
+    "data-count"
+   ],
+   "note": "Each add bumps the count badge on the bag, so the result shows where it will be needed later. Restart the bump by removing and re-adding data-bump. The live region tells screen readers how many items are in the bag.",
+   "surface": "#f6f2ee",
+   "demo": "cart",
+   "file": "buttons/commerce/03-bag-counter.html",
+   "css": ".bb-bag {\n  display: inline-flex;\n  align-items: center;\n  gap: .65em;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #3b2f4a;\n  border: 0;\n  border-radius: 4px;\n  padding: .8em 1.2em .8em 1em;\n  cursor: pointer;\n}\n.bb-bag:hover { background: #47395a; }\n.bb-bag__icon { position: relative; display: block; width: 1.3em; height: 1.3em; }\n.bb-bag svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }\n.bb-bag__count {\n  position: absolute;\n  top: -.55em;\n  right: -.7em;\n  min-width: 1.35em;\n  padding: .2em .3em;\n  font: 700 .6875rem/1 \"Segoe UI\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  text-align: center;\n  color: #3b2f4a;\n  background: #f2c94c;\n  border: 2px solid #3b2f4a;\n  border-radius: 99px;\n}\n.bb-bag__count:empty { display: none; }\n.bb-bag[data-bump] .bb-bag__count { animation: bb-bag-bump .4s cubic-bezier(.3, 1.8, .5, 1); }\n.bb-bag__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-bag:focus-visible { outline: 3px solid #3b2f4a; outline-offset: 3px; }\n@keyframes bb-bag-bump { 0% { scale: .4; } 60% { scale: 1.35; } }\n@media (prefers-reduced-motion: reduce) { .bb-bag[data-bump] .bb-bag__count { animation: none; } }",
+   "html": "<button class=\"bb-bag\" type=\"button\">\n  <span class=\"bb-bag__icon\" aria-hidden=\"true\">\n    <svg viewBox=\"0 0 24 24\"><path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 10V7a3 3 0 0 1 6 0v3\"/></svg>\n    <span class=\"bb-bag__count\"></span>\n  </span>\n  Add to bag\n</button>\n<span class=\"bb-bag__live\" role=\"status\"></span>"
+  },
+  {
+   "id": "CM-04",
+   "slug": "ticket-stub",
+   "category": "commerce",
+   "name": "Ticket stub",
+   "tags": [
+    "booking",
+    "ticket",
+    "perforation",
+    "seat",
+    "tear"
+   ],
+   "note": "A ticket with notched sides and a perforated stub that carries the seat number. On hover the stub tips down along the perforation as if it is about to be torn off. The seat is in the accessible name.",
+   "surface": "#2d3a4a",
+   "demo": null,
+   "file": "buttons/commerce/04-ticket-stub.html",
+   "css": ".bb-ticket {\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  align-items: stretch;\n  padding: 0;\n  font: 600 1rem/1 \"Trebuchet MS\", \"Gill Sans\", sans-serif;\n  color: #2a2116;\n  background: none;\n  border: 0;\n  cursor: pointer;\n  filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35));\n}\n.bb-ticket > span { display: grid; place-items: center; background: #f3e4c4; }\n.bb-ticket__main {\n  padding: 1em 1.4em 1em 1.6em;\n  -webkit-mask: radial-gradient(circle at 0 50%, transparent .5rem, #000 .55rem);\n  mask: radial-gradient(circle at 0 50%, transparent .5rem, #000 .55rem);\n}\n.bb-ticket__stub {\n  padding: .6em 1.1em .6em .9em;\n  font: 700 1.125rem/1 \"Arial Narrow\", Arial, sans-serif;\n  border-left: 2px dashed #b69c6c;\n  transform-origin: 0 0;\n  -webkit-mask: radial-gradient(circle at 100% 50%, transparent .5rem, #000 .55rem);\n  mask: radial-gradient(circle at 100% 50%, transparent .5rem, #000 .55rem);\n  transition: rotate .3s cubic-bezier(.3, 1.4, .5, 1);\n}\n.bb-ticket__stub small { display: block; font: 400 .625rem/1.4 \"Trebuchet MS\", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #7a6646; }\n.bb-ticket:hover .bb-ticket__stub,\n.bb-ticket:focus-visible .bb-ticket__stub { rotate: 9deg; }\n.bb-ticket:focus-visible { outline: 2px solid #f3e4c4; outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { .bb-ticket__stub { transition: none; } }",
+   "html": "<button class=\"bb-ticket\" type=\"button\">\n  <span class=\"bb-ticket__main\">Book seat</span>\n  <span class=\"bb-ticket__stub\"><span><small>Seat</small>14C</span></span>\n</button>"
   },
   {
    "id": "MI-01",
@@ -876,6 +1292,63 @@ window.BUTTON_BANK = {
    "file": "buttons/group/04-pager.html",
    "css": ".bb-pager ol { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .15rem; margin: 0; padding: 0; list-style: none; font: 400 1.0625rem/1 Georgia, \"Times New Roman\", serif; font-variant-numeric: oldstyle-nums; }\n.bb-pager a {\n  display: inline-block;\n  min-width: 1.6rem;\n  padding: .45em .25em;\n  text-align: center;\n  color: #4a3f30;\n  text-decoration: none;\n  border-bottom: 2px solid transparent;\n}\n.bb-pager a:hover { color: #1e1912; border-bottom-color: #c9bda6; }\n.bb-pager a[aria-current=\"page\"] { color: #1e1912; font-weight: 700; border-bottom-color: #1e1912; }\n.bb-pager .bb-pager__step { font-style: italic; padding-inline: .6em; }\n.bb-pager a:focus-visible { outline: 2px solid #1e1912; outline-offset: 2px; }",
    "html": "<nav class=\"bb-pager\" aria-label=\"Pages\">\n  <ol>\n    <li><a class=\"bb-pager__step\" href=\"#\">Previous</a></li>\n    <li><a href=\"#\">1</a></li>\n    <li><a href=\"#\">2</a></li>\n    <li><a href=\"#\" aria-current=\"page\">3</a></li>\n    <li><a href=\"#\">4</a></li>\n    <li><a class=\"bb-pager__step\" href=\"#\">Next</a></li>\n  </ol>\n</nav>"
+  },
+  {
+   "id": "SH-01",
+   "slug": "copy-field",
+   "category": "share",
+   "name": "Link field",
+   "tags": [
+    "share",
+    "copy link",
+    "url",
+    "input",
+    "data-state"
+   ],
+   "note": "Shows the actual URL, selectable in a read-only field, with a Copy button fused to it. People can see what they are sharing before they share it. Set data-state=\"done\" on the button after the clipboard write.",
+   "surface": "#e8ebe9",
+   "demo": "done",
+   "file": "buttons/share/01-copy-field.html",
+   "css": ".bb-linkfield { display: inline-flex; width: min(19rem, 100%); font: 500 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-linkfield input {\n  flex: 1;\n  min-width: 0;\n  font: 400 .8125rem/1 \"Cascadia Mono\", Consolas, monospace;\n  color: #3a403d;\n  background: #fff;\n  border: 1px solid #9aa29e;\n  border-right: 0;\n  border-radius: 4px 0 0 4px;\n  padding: .7em .7em;\n  text-overflow: ellipsis;\n}\n.bb-linkfield input:focus-visible { outline: 2px solid #1f2a26; outline-offset: -2px; }\n.bb-linkfield button {\n  font: inherit;\n  font-weight: 600;\n  color: #fff;\n  background: #1f2a26;\n  border: 1px solid #1f2a26;\n  border-radius: 0 4px 4px 0;\n  padding: 0 1em;\n  min-width: 5rem;\n  cursor: pointer;\n}\n.bb-linkfield button:hover { background: #2d3c36; }\n.bb-linkfield__done { display: none; }\n.bb-linkfield button[data-state=\"done\"] { background: #2d6a4f; border-color: #2d6a4f; }\n.bb-linkfield button[data-state=\"done\"] .bb-linkfield__idle { display: none; }\n.bb-linkfield button[data-state=\"done\"] .bb-linkfield__done { display: inline; }\n.bb-linkfield button:focus-visible { outline: 2px solid #1f2a26; outline-offset: 2px; }",
+   "html": "<div class=\"bb-linkfield\">\n  <input type=\"text\" readonly value=\"https://example.com/notes/field-recording-guide\" aria-label=\"Link to this page\">\n  <button type=\"button\"><span class=\"bb-linkfield__idle\">Copy</span><span class=\"bb-linkfield__done\" role=\"status\">Copied</span></button>\n</div>"
+  },
+  {
+   "id": "SH-02",
+   "slug": "postcard",
+   "category": "share",
+   "name": "Postcard",
+   "tags": [
+    "share",
+    "email",
+    "mailto",
+    "link",
+    "stamp"
+   ],
+   "note": "Sharing by email, shown as the thing it is: a postcard with a perforated stamp and ruled address lines. It is a mailto link, not a button, because it goes somewhere. On hover the card tilts as if it is being picked up.",
+   "surface": "#d9dfe3",
+   "demo": null,
+   "file": "buttons/share/02-postcard.html",
+   "css": ".bb-postcard {\n  position: relative;\n  display: inline-grid;\n  grid-template-columns: 1fr auto;\n  gap: .4rem 1rem;\n  width: 15rem;\n  padding: .9rem 1rem 1rem;\n  font: 400 1rem/1.2 Georgia, \"Times New Roman\", serif;\n  color: #2a2f35;\n  text-decoration: none;\n  background: #fbf8f1;\n  box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 6px 12px -6px rgb(0 0 0 / .3);\n  transition: rotate .3s cubic-bezier(.3, 1.4, .5, 1), translate .3s;\n}\n.bb-postcard__stamp {\n  grid-row: span 2;\n  width: 2.4rem;\n  height: 2.8rem;\n  background: #b5483a;\n  /* perforated edge */\n  -webkit-mask: radial-gradient(circle, transparent 1.6px, #000 2px) -3px -3px / 6px 6px, linear-gradient(#000 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat;\n  mask: radial-gradient(circle, transparent 1.6px, #000 2px) -3px -3px / 6px 6px, linear-gradient(#000 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat;\n}\n.bb-postcard__lines {\n  grid-column: 1 / -1;\n  height: 1.4rem;\n  background: repeating-linear-gradient(180deg, transparent 0 6px, #b9c0c7 6px 7px);\n}\n.bb-postcard small { font: 400 .75rem/1.3 \"Segoe UI\", Arial, sans-serif; color: #66707a; }\n.bb-postcard:hover,\n.bb-postcard:focus-visible { rotate: -3deg; translate: 0 -3px; }\n.bb-postcard:focus-visible { outline: 2px solid #2a2f35; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-postcard { transition: none; } .bb-postcard:hover, .bb-postcard:focus-visible { rotate: none; translate: none; } }",
+   "html": "<a class=\"bb-postcard\" href=\"mailto:?subject=Field%20recording%20guide&amp;body=https%3A%2F%2Fexample.com%2Fnotes%2Ffield-recording-guide\">\n  <span>Email this to a friend <small>Opens your mail app</small></span>\n  <span class=\"bb-postcard__stamp\" aria-hidden=\"true\"></span>\n  <span class=\"bb-postcard__lines\" aria-hidden=\"true\"></span>\n</a>"
+  },
+  {
+   "id": "SH-03",
+   "slug": "share-list",
+   "category": "share",
+   "name": "Share, in words",
+   "tags": [
+    "share",
+    "menu",
+    "details",
+    "text links",
+    "no logos"
+   ],
+   "note": "A share menu that names each destination in plain words instead of a row of brand logos in circles. It is a native details element, so it needs no script, and each destination is a real link.",
+   "surface": "#f3efe7",
+   "demo": null,
+   "file": "buttons/share/03-share-list.html",
+   "css": ".bb-sharelist { position: relative; display: inline-block; font: 400 .9375rem/1.2 Georgia, \"Times New Roman\", serif; }\n.bb-sharelist summary {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  list-style: none;\n  color: #2c2620;\n  border-bottom: 1.5px solid #2c2620;\n  padding: .25em .1em;\n  cursor: pointer;\n}\n.bb-sharelist summary::-webkit-details-marker { display: none; }\n.bb-sharelist summary svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-sharelist ul {\n  position: absolute;\n  left: 0;\n  top: calc(100% + .5rem);\n  z-index: 10;\n  min-width: 11rem;\n  margin: 0;\n  padding: .5rem 0;\n  list-style: none;\n  background: #fffdf8;\n  border: 1px solid #cfc6b6;\n  box-shadow: 0 6px 14px rgb(40 30 20 / .15);\n}\n.bb-sharelist a {\n  display: block;\n  padding: .45em 1em;\n  color: #2c2620;\n  text-decoration: none;\n}\n.bb-sharelist a:hover { background: #f1eadc; text-decoration: underline; text-underline-offset: 3px; }\n.bb-sharelist summary:focus-visible,\n.bb-sharelist a:focus-visible { outline: 2px solid #2c2620; outline-offset: 2px; }",
+   "html": "<details class=\"bb-sharelist\">\n  <summary><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8\"/></svg>Share this essay</summary>\n  <ul>\n    <li><a href=\"#\">Mastodon</a></li>\n    <li><a href=\"#\">Bluesky</a></li>\n    <li><a href=\"#\">LinkedIn</a></li>\n    <li><a href=\"#\">Email</a></li>\n  </ul>\n</details>"
   },
   {
    "id": "IC-01",

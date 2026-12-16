@@ -16,12 +16,18 @@ const check = process.argv.includes("--check");
 const categories = [
   { dir: "material", code: "MT", title: "Material", blurb: "Borrowed from objects: paper, ink, brass, tape." },
   { dir: "hardware", code: "HW", title: "Hardware", blurb: "Switches, keys and controls from machines and old desktops." },
+  { dir: "controls", code: "CT", title: "Dials and sliders", blurb: "Knobs, faders and slides that act like buttons." },
+  { dir: "dark", code: "DK", title: "Dark surfaces", blurb: "Made for dark interfaces, with no neon." },
   { dir: "type", code: "TY", title: "Typographic", blurb: "No fill. The type does the work." },
   { dir: "brutalist", code: "BR", title: "Brutalist", blurb: "Hard edges, plain fonts, instant state changes." },
   { dir: "loading", code: "LD", title: "Loading and progress", blurb: "Busy, progress and done, shown on the button itself." },
+  { dir: "forms", code: "FM", title: "Form submit", blurb: "Errors, success and disabled states that say what happened." },
+  { dir: "destructive", code: "DX", title: "Destructive confirm", blurb: "Ways to make deleting hard to do by accident." },
+  { dir: "commerce", code: "CM", title: "Pricing and checkout", blurb: "Buying buttons that show the price and the progress." },
   { dir: "micro", code: "MI", title: "Micro-interactions", blurb: "Small, specific replies to a press or a hover." },
   { dir: "toggle", code: "TG", title: "Toggles", blurb: "On and off, with the state shown in more than colour." },
   { dir: "group", code: "GR", title: "Groups and split", blurb: "Buttons that work as a set." },
+  { dir: "share", code: "SH", title: "Share", blurb: "Sharing without a row of logo circles." },
   { dir: "icon", code: "IC", title: "Icon buttons", blurb: "Icon first, with a real accessible name." },
 ];
 
@@ -50,7 +56,9 @@ function parse(file, cat, index) {
   if (/\b(transition|animation)\s*:/.test(css) && !/prefers-reduced-motion/.test(css)) {
     errors.push(`${where}: has motion but no prefers-reduced-motion rule`);
   }
-  for (const [, cls] of css.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)) {
+  // ignore url(...) and quoted strings, which can contain dots (data URIs, font names)
+  const selectorsOnly = css.replace(/url\([^)]*\)/g, "").replace(/"[^"]*"|'[^']*'/g, "");
+  for (const [, cls] of selectorsOnly.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)) {
     if (!cls.startsWith("bb-")) errors.push(`${where}: class .${cls} is not prefixed with bb-`);
   }
   if (/<script/i.test(html)) errors.push(`${where}: buttons must not contain script`);
