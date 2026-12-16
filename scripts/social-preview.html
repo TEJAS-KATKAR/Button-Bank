@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!-- Source for website/social-preview.png and the PNG icons.
+     Serve the repo root over HTTP, open this page at 1280x640, and screenshot
+     #card (social preview) or #icon (favicon PNGs). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Button Bank social preview</title>
+<style>
+@font-face { font-family: Archivo; src: url("../website/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+body { margin: 0; background: #888; }
+#card {
+  width: 1280px; height: 640px; box-sizing: border-box;
+  padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between;
+  background: #e2e5e1; color: #26292b; font-family: Archivo, sans-serif;
+}
+h1 { margin: 0; font-size: 128px; font-weight: 900; font-variation-settings: "wdth" 125; letter-spacing: -.035em; line-height: .86; }
+p { margin: 28px 0 0; font-size: 34px; font-weight: 500; max-width: 30ch; line-height: 1.25; }
+.row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+.tile { position: relative; height: 190px; display: grid; place-items: center; border-radius: 3px; border: 1px solid #c3c8c3; }
+.tile b { position: absolute; left: 10px; bottom: 10px; font: 700 15px/1 Archivo; font-variation-settings: "wdth" 72; padding: 3px 7px; border-radius: 2px; background: #f3b61f; color: #3a2e05; }
+#icon { width: 180px; height: 180px; display: grid; place-items: center; background: #e2e5e1; margin-top: 20px; }
+#icon svg { width: 150px; height: 150px; }
+</style>
+</head>
+<body>
+<div id="card">
+  <div>
+    <h1>Button Bank</h1>
+    <p>Buttons in plain HTML and CSS. Preview every state, copy the code.</p>
+  </div>
+  <div class="row" id="row"></div>
+</div>
+<div id="icon"></div>
+<script src="../website/catalog.js"></script>
+<script>
+  const pick = ["MT-01", "MT-04", "MT-03", "HW-01", "DK-02"];
+  const row = document.getElementById("row");
+  for (const id of pick) {
+    const b = BUTTON_BANK.buttons.find((x) => x.id === id);
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.style.background = b.surface;
+    const host = document.createElement("div");
+    host.attachShadow({ mode: "open" }).innerHTML = `<style>:host{all:initial}${b.css}</style>${b.html}`;
+    tile.append(host);
+    tile.insertAdjacentHTML("beforeend", `<b>${b.id}</b>`);
+    row.append(tile);
+  }
+  fetch("../website/favicon.svg").then((r) => r.text()).then((t) => (document.getElementById("icon").innerHTML = t));
+</script>
+</body>
+</html>
