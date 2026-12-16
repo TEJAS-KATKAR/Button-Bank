@@ -21,8 +21,8 @@ surface: #e9ecef
   color: #6b7480;
   transition: transform .25s cubic-bezier(.3, .7, .2, 1), color .25s;
 }
-.bb-brackets::before { content: "["; transform: translateX(-.5em); }
-.bb-brackets::after { content: "]"; transform: translateX(.5em); }
+.bb-brackets::before { content: "["; content: "[" / ""; transform: translateX(-.5em); }
+.bb-brackets::after { content: "]"; content: "]" / ""; transform: translateX(.5em); }
 .bb-brackets:hover::before,
 .bb-brackets:focus-visible::before { transform: translateX(-.1em); color: #1c1f23; }
 .bb-brackets:hover::after,

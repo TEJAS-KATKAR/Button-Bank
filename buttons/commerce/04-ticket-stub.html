@@ -38,8 +38,11 @@ surface: #2d3a4a
 .bb-ticket:focus-visible .bb-ticket__stub { rotate: 9deg; }
 .bb-ticket:focus-visible { outline: 2px solid #f3e4c4; outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { .bb-ticket__stub { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-ticket { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-ticket" type="button">
   <span class="bb-ticket__main">Book seat</span>
-  <span class="bb-ticket__stub"><span><small>Seat</small>14C</span></span>
+  <span class="bb-ticket__stub"><span><small aria-hidden="true">Seat</small>14C</span></span>
 </button>

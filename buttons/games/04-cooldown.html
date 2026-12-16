@@ -1,7 +1,7 @@
 <!--
 name: Cooldown ability
 tags: game, ability, cooldown, conic, cost
-note: An ability button from a game's action bar. It shows its key and its energy cost, and after use a dark sweep runs round the icon clockwise until it is ready again, with the seconds left in the middle. It uses aria-disabled while it recharges. With reduced motion the sweep steps once a second.
+note: An ability button from a game's action bar. It shows its key and its energy cost, and after use a dark sweep runs round the icon clockwise until it is ready again, with the seconds left in the middle. Its name is hidden text inside the button, not an aria-label, so it includes what is printed on it. It uses aria-disabled while it recharges. With reduced motion the sweep steps once a second.
 surface: #1c1e24
 demo: cooldown
 -->
@@ -32,6 +32,7 @@ demo: cooldown
 .bb-ability__key, .bb-ability__cost { position: absolute; font: 700 .625rem/1 "Segoe UI", Arial, sans-serif; text-shadow: 0 1px 1px #000; }
 .bb-ability__key { top: .25rem; left: .3rem; color: #f3e3a8; }
 .bb-ability__cost { bottom: .25rem; right: .3rem; color: #9fd3ff; }
+.bb-ability__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bb-ability__left { position: absolute; z-index: 1; display: none; text-shadow: 0 1px 2px #000; }
 .bb-ability::after { /* the cooldown sweep */
   content: "";
@@ -48,7 +49,8 @@ demo: cooldown
 @keyframes bb-ability-sweep { to { --bb-cd: 1; } }
 @media (prefers-reduced-motion: reduce) { .bb-ability[data-state="cooldown"]::after { animation-timing-function: steps(6, end); } }
 </style>
-<button class="bb-ability" type="button" aria-keyshortcuts="Q" aria-label="Frost shield, costs 30 energy">
+<button class="bb-ability" type="button" aria-keyshortcuts="Q">
+  <span class="bb-ability__name">Frost shield, costs 30 energy</span>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M12 8v8M8.5 10l7 4M15.5 10l-7 4"/></svg>
   <span class="bb-ability__key" aria-hidden="true">Q</span>
   <span class="bb-ability__cost" aria-hidden="true">30</span>

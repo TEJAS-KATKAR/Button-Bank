@@ -533,7 +533,7 @@
           <div class="stage" role="group" aria-label="Cooldown ability preview" style="background: #1c1e24"></div>
           <div class="item__caption">
             <div class="item__title"><p class="tag">GM-04</p><h3 id="name-GM-04">Cooldown ability</h3></div>
-            <p class="item__note">An ability button from a game's action bar. It shows its key and its energy cost, and after use a dark sweep runs round the icon clockwise until it is ready again, with the seconds left in the middle. It uses aria-disabled while it recharges. With reduced motion the sweep steps once a second.</p>
+            <p class="item__note">An ability button from a game's action bar. It shows its key and its energy cost, and after use a dark sweep runs round the icon clockwise until it is ready again, with the seconds left in the middle. Its name is hidden text inside the button, not an aria-label, so it includes what is printed on it. It uses aria-disabled while it recharges. With reduced motion the sweep steps once a second.</p>
             <div class="item__actions">
               <button type="button" class="action action--primary" data-open="GM-04" aria-describedby="name-GM-04">Open</button>
               <button type="button" class="action" data-copy="html" data-id="GM-04" aria-describedby="name-GM-04">Copy HTML</button>
@@ -857,7 +857,7 @@
           <div class="stage" role="group" aria-label="Sign out of this account preview" style="background: #ecebe7"></div>
           <div class="item__caption">
             <div class="item__title"><p class="tag">AC-03</p><h3 id="name-AC-03">Sign out of this account</h3></div>
-            <p class="item__note">For people with more than one account, &quot;Sign out&quot; alone is a guess. This button shows which account it signs out of, with the initials and address, and the door icon sits on the trailing side so the account is read first.</p>
+            <p class="item__note">For people with more than one account, &quot;Sign out&quot; alone is a guess. This button shows which account it signs out of, with the initials and address, and the door icon sits on the trailing side so the account is read first. The address wraps instead of being cut short, because it is the part people check.</p>
             <div class="item__actions">
               <button type="button" class="action action--primary" data-open="AC-03" aria-describedby="name-AC-03">Open</button>
               <button type="button" class="action" data-copy="html" data-id="AC-03" aria-describedby="name-AC-03">Copy HTML</button>
@@ -877,7 +877,7 @@
           <div class="stage" role="group" aria-label="Tear-off date preview" style="background: #efebe4"></div>
           <div class="item__caption">
             <div class="item__title"><p class="tag">CL-01</p><h3 id="name-CL-01">Tear-off date</h3></div>
-            <p class="item__note">The trigger for a date picker shows the chosen date as a small tear-off calendar page, with the month on the red binding and the day in big figures. The full date, weekday included, is in the accessible name.</p>
+            <p class="item__note">The trigger for a date picker shows the chosen date as a small tear-off calendar page, with the month on the red binding and the day in big figures. The full date is in the accessible name, as visually hidden text after the weekday, so the name starts with the words people can see.</p>
             <div class="item__actions">
               <button type="button" class="action action--primary" data-open="CL-01" aria-describedby="name-CL-01">Open</button>
               <button type="button" class="action" data-copy="html" data-id="CL-01" aria-describedby="name-CL-01">Copy HTML</button>

@@ -1,7 +1,7 @@
 <!--
 name: Tear-off date
 tags: date, calendar, picker trigger, tear-off page
-note: The trigger for a date picker shows the chosen date as a small tear-off calendar page, with the month on the red binding and the day in big figures. The full date, weekday included, is in the accessible name.
+note: The trigger for a date picker shows the chosen date as a small tear-off calendar page, with the month on the red binding and the day in big figures. The full date is in the accessible name, as visually hidden text after the weekday, so the name starts with the words people can see.
 surface: #efebe4
 -->
 <style>
@@ -31,10 +31,11 @@ surface: #efebe4
 }
 .bb-datechip__page span { padding: .2em 0; font: 700 .5625rem/1 "Segoe UI", Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: #b3382c; }
 .bb-datechip__page b { padding: .1em 0 .15em; font: 700 1.25rem/1 Georgia, "Times New Roman", serif; font-variant-numeric: lining-nums; }
+.bb-datechip__full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .bb-datechip small { display: block; color: #6c635a; font-size: .8125rem; }
 .bb-datechip:focus-visible { outline: 2px solid #2a2622; outline-offset: 3px; }
 </style>
-<button class="bb-datechip" type="button" aria-haspopup="dialog" aria-label="Date: Thursday 14 March 2027. Change date">
+<button class="bb-datechip" type="button" aria-haspopup="dialog">
   <span class="bb-datechip__page" aria-hidden="true"><span>Mar</span><b>14</b></span>
-  <span aria-hidden="true">Thursday <small>Change date</small></span>
+  <span>Thursday<span class="bb-datechip__full"> 14 March 2027,</span> <small>Change date</small></span>
 </button>

@@ -1,7 +1,7 @@
 <!--
 name: Sign out of this account
 tags: account, sign out, avatar, multiple accounts, menu item
-note: For people with more than one account, "Sign out" alone is a guess. This button shows which account it signs out of, with the initials and address, and the door icon sits on the trailing side so the account is read first.
+note: For people with more than one account, "Sign out" alone is a guess. This button shows which account it signs out of, with the initials and address, and the door icon sits on the trailing side so the account is read first. The address wraps instead of being cut short, because it is the part people check.
 surface: #ecebe7
 -->
 <style>
@@ -24,12 +24,13 @@ surface: #ecebe7
 .bb-signout__avatar { flex: none; width: 2.2rem; aspect-ratio: 1; display: grid; place-items: center; font: 700 .8125rem/1 "Segoe UI", Arial, sans-serif; color: #fff; background: #6a4c93; border-radius: 50%; }
 .bb-signout__text { flex: 1; min-width: 0; }
 .bb-signout__text b { display: block; font-weight: 600; font-size: .9375rem; color: #2a2824; }
-.bb-signout__text span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bb-signout__text > span { display: block; overflow-wrap: anywhere; } /* the address is what people check: wrap it, never cut it */
 .bb-signout svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: #2a2824; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .bb-signout:focus-visible { outline: 2px solid #2a2824; outline-offset: 2px; }
+.bb-signout__of { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 </style>
 <button class="bb-signout" type="button">
   <span class="bb-signout__avatar" aria-hidden="true">RA</span>
-  <span class="bb-signout__text"><b>Sign out</b><span>r.adeyemi@workmail.example</span></span>
+  <span class="bb-signout__text"><b>Sign out<span class="bb-signout__of"> of</span></b><span>r.adeyemi@workmail.example</span></span>
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></svg>
 </button>
