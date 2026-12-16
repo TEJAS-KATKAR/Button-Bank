@@ -9,6 +9,16 @@
   font-stretch: 62% 125%;
   font-display: swap;
 }
+/* Same file for the wordmark, but "optional": it is preloaded, so it normally
+   arrives in time; if it doesn't, the fallback stays instead of the headline
+   jumping when the font swaps in. */
+@font-face {
+  font-family: "Archivo Wordmark";
+  src: url("fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: optional;
+}
 
 :root {
   --plate: #e2e5e1;      /* page: cool catalogue stock */
@@ -60,6 +70,7 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .wordmark {
   margin: 0;
+  font-family: "Archivo Wordmark", "Arial Black", sans-serif;
   font-size: clamp(3rem, 11.5vw, 10rem);
   font-weight: 900;
   font-variation-settings: var(--wide);
