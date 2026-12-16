@@ -11,7 +11,7 @@
 
 # Button Bank
 
-Buttons and button animations in plain HTML and CSS. Each one starts from a specific idea: a brass elevator call button, a strip of masking tape, an e-stop that latches, a delete button with a five-second undo, a verb that changes tense while it saves. None of them are colour swaps of one template.
+Buttons and button animations in plain HTML and CSS. Each one starts from a specific idea: a brass elevator call button, a strip of masking tape, an e-stop that latches, a delete button with a five-second undo, a verb that changes tense while it saves.
 
 **Browse the live catalog at [tmhsdigital.github.io/Button-Bank](https://tmhsdigital.github.io/Button-Bank/).** Search by name or tag, filter by category, open any button to try its states, and copy the HTML and CSS.
 
@@ -21,14 +21,13 @@ Buttons and button animations in plain HTML and CSS. Each one starts from a spec
 2. Press **Copy CSS** and paste it into your stylesheet. Press **Copy HTML** and paste it where the button goes. You can also copy the source file from [`buttons/`](buttons), which holds both.
 3. If the button shows a state only your app knows, such as busy, pressed or done, set the attribute listed under [States your code sets](#states-your-code-sets).
 
-### What every button guarantees
+### What every button does
 
-- **No clashes.** Every class starts with `bb-`, so pasting a button never restyles anything else on your page.
-- **No dependencies.** No framework, icon font or web font. Icons are inline SVG and fonts are system stacks, so a button looks the same wherever it lands.
-- **Visible keyboard focus.** Each button has its own `:focus-visible` style, drawn to show up on the surface it was designed for.
-- **Works in contrast themes.** Under Windows contrast themes every button keeps a visible edge, and its pressed, checked or selected state stays visible in system colours.
-- **Reduced motion respected.** Anything that moves has a `prefers-reduced-motion` rule that stops or softens the motion. Where the motion carries information, such as a timer bar, it steps instead of disappearing.
-- **Real semantics.** Toggles use `aria-pressed` or `role="switch"`, choices use native radios and checkboxes, menus use `<details>`, and icon-only buttons have accessible names. Many need no JavaScript at all, including the segmented control, split menu, console fader, type-to-confirm form, safety cover, bulk selection count, composer send, week strip, time slots and star rating.
+Every class starts with `bb-`, so pasting a button never restyles anything else on your page. There is nothing to install: no framework, icon font or web font. Icons are inline SVG and fonts are system stacks, so a button looks the same wherever it lands.
+
+Each button has its own `:focus-visible` style, drawn for the surface it was designed for. Toggles use `aria-pressed` or `role="switch"`, choices use native radios and checkboxes, menus use `<details>`, and icon-only buttons have accessible names. Many need no JavaScript at all.
+
+Anything that moves stops or softens under `prefers-reduced-motion`; where the motion carries information, such as a timer bar, it steps instead. Under Windows contrast themes every button keeps a visible edge, and a pressed, checked or selected state stays visible in system colours.
 
 ### States your code sets
 

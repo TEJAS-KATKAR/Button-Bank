@@ -1,14 +1,14 @@
 # Contributing to Button Bank
 
-Thanks for adding to the bank. This page covers what makes a good Button Bank button, the file format, the rules the build enforces, and how to check your work before opening a pull request.
+This page covers what makes a good Button Bank button, the file format, the rules the build enforces, and how to check your work before opening a pull request.
 
 ## The bar
 
 Every button starts from one specific idea, and the idea should be obvious from the button itself. Good starting points:
 
-- **A physical thing:** a keycap, an elevator call button, a rubber stamp, a cartridge.
-- **A real situation:** a delete button with an undo window, a send button that wakes up when there is text.
-- **A problem worth solving:** a button that survives a contrast theme, a label that wraps in German at 200% text size.
+- A physical thing: a keycap, an elevator call button, a rubber stamp, a cartridge.
+- A real situation: a delete button with an undo window, a send button that wakes up when there is text.
+- A problem worth solving: a button that survives a contrast theme, a label that wraps in German at 200% text size.
 
 What does not get in:
 
@@ -17,7 +17,7 @@ What does not get in:
 - Emoji used as decoration.
 - Filler labels such as "Click me", "Get started" or "Learn more". Labels say what happens ("Delete branch", "Pay $24.00").
 
-If your idea is a variant of an existing button, say which one in the note (as RB-04 does for MT-01) and explain what the variant solves.
+If your idea is a variant of an existing button, say which one in the note (as RB-06 does for BR-02) and explain what the variant solves.
 
 ## The file
 
