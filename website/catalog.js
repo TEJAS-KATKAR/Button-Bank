@@ -1067,24 +1067,6 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-hold\" type=\"button\">Hold to delete</button>"
   },
   {
-   "id": "LD-05",
-   "slug": "success",
-   "category": "loading",
-   "name": "Order states",
-   "tags": [
-    "data-state",
-    "success",
-    "checkmark",
-    "indeterminate"
-   ],
-   "note": "Three states on one button, set through data-state. Idle shows the action. Working runs a thin bar along the bottom edge. Done draws a check and changes the label to the past tense of the same verb.",
-   "surface": "#eef0f2",
-   "demo": "cycle",
-   "file": "buttons/loading/05-success.html",
-   "css": ".bb-order {\n  position: relative;\n  overflow: hidden;\n  min-width: 11rem;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #23344d;\n  border: 0;\n  border-radius: 4px;\n  padding: .95em 1.4em;\n  cursor: pointer;\n  transition: background .3s;\n}\n.bb-order:hover { background: #2d4262; }\n.bb-order > span { display: inline-flex; align-items: center; gap: .45em; }\n.bb-order__done { display: none !important; }\n.bb-order svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }\n.bb-order svg path { stroke-dasharray: 24; stroke-dashoffset: 24; }\n.bb-order::after { /* the working bar */\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  height: 3px;\n  width: 35%;\n  background: #9fc3ff;\n  transform: translateX(-100%);\n  opacity: 0;\n}\n.bb-order[data-state=\"working\"] { cursor: progress; }\n.bb-order[data-state=\"working\"]::after { opacity: 1; animation: bb-order-run 1s cubic-bezier(.5, 0, .5, 1) infinite; }\n.bb-order[data-state=\"done\"] { background: #1f6b46; }\n.bb-order[data-state=\"done\"] .bb-order__idle { display: none; }\n.bb-order[data-state=\"done\"] .bb-order__done { display: inline-flex !important; }\n.bb-order[data-state=\"done\"] svg path { transition: stroke-dashoffset .35s .1s ease-out; stroke-dashoffset: 0; }\n.bb-order:focus-visible { outline: 3px solid #23344d; outline-offset: 3px; }\n@keyframes bb-order-run { to { transform: translateX(300%); } }\n@media (prefers-reduced-motion: reduce) {\n  .bb-order, .bb-order svg path { transition: none !important; }\n  .bb-order[data-state=\"working\"]::after { animation: none; width: 100%; transform: none; opacity: .6; }\n}",
-   "html": "<button class=\"bb-order\" type=\"button\" data-state=\"idle\">\n  <span class=\"bb-order__idle\">Place order</span>\n  <span class=\"bb-order__done\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Order placed</span>\n</button>"
-  },
-  {
    "id": "FM-01",
    "slug": "needs-attention",
    "category": "forms",
@@ -1578,60 +1560,6 @@ window.BUTTON_BANK = {
    "file": "buttons/micro/01-burst.html",
    "css": ".bb-burst {\n  position: relative;\n  width: 3.5rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  border: 2px solid #e6203b;\n  border-radius: 50%;\n  color: #e6203b;\n  background: #fff;\n  cursor: pointer;\n  transition: transform .15s cubic-bezier(.3, 1.8, .5, 1);\n}\n.bb-burst svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; }\n.bb-burst[aria-pressed=\"true\"] svg { fill: currentColor; }\n.bb-burst:active { transform: scale(.88); }\n.bb-burst__rays { position: absolute; inset: 0; pointer-events: none; }\n.bb-burst__rays i {\n  position: absolute;\n  left: calc(50% - 1px);\n  top: calc(50% - 5px);\n  width: 2px;\n  height: 10px;\n  border-radius: 1px;\n  background: #e6203b;\n  pointer-events: none;\n  opacity: 0;\n  transform: rotate(var(--a)) translateY(-2.9rem) scaleY(.2);\n  transition: transform .45s cubic-bezier(.1, .7, .3, 1), opacity .45s ease-in;\n}\n.bb-burst:active .bb-burst__rays i {\n  opacity: 1;\n  transform: rotate(var(--a)) translateY(-1.6rem) scaleY(1);\n  transition: none;\n}\n.bb-burst__rays i:nth-child(1) { --a: 0deg; }\n.bb-burst__rays i:nth-child(2) { --a: 45deg; }\n.bb-burst__rays i:nth-child(3) { --a: 90deg; }\n.bb-burst__rays i:nth-child(4) { --a: 135deg; }\n.bb-burst__rays i:nth-child(5) { --a: 180deg; }\n.bb-burst__rays i:nth-child(6) { --a: 225deg; }\n.bb-burst__rays i:nth-child(7) { --a: 270deg; }\n.bb-burst__rays i:nth-child(8) { --a: 315deg; }\n.bb-burst:focus-visible { outline: 2px solid #8a1022; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) {\n  .bb-burst, .bb-burst__rays { position: absolute; inset: 0; pointer-events: none; }\n.bb-burst__rays i { transition: none; }\n  .bb-burst__rays { display: none; }\n}",
    "html": "<button class=\"bb-burst\" type=\"button\" aria-pressed=\"false\" aria-label=\"Like\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg>\n  <span class=\"bb-burst__rays\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>\n</button>"
-  },
-  {
-   "id": "MI-02",
-   "slug": "squash",
-   "category": "micro",
-   "name": "Rubber squash",
-   "tags": [
-    "squash",
-    "stretch",
-    "spring",
-    "overshoot"
-   ],
-   "note": "A matte rubber button that flattens under the press and springs back past its resting shape when you let go. The overshoot comes from the release curve, not from keyframes.",
-   "surface": "#dfe5dc",
-   "demo": null,
-   "file": "buttons/micro/02-squash.html",
-   "css": ".bb-squash {\n  font: 700 1.0625rem/1 \"Trebuchet MS\", \"Segoe UI\", sans-serif;\n  color: #f2f5ef;\n  background: #3f6b4c;\n  border: 0;\n  border-radius: 1.1em;\n  padding: .9em 1.7em;\n  box-shadow: inset 0 -4px 0 rgb(0 0 0 / .18), 0 3px 0 #2a4a33;\n  cursor: pointer;\n  transform-origin: 50% 100%;\n  transition: transform .5s cubic-bezier(.25, 2.2, .45, .75);\n}\n.bb-squash:active {\n  transform: scale(1.08, .86);\n  transition: transform .08s ease-out;\n}\n.bb-squash:focus-visible { outline: 3px solid #1d3324; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-squash, .bb-squash:active { transition: none; transform: none; } .bb-squash:active { background: #345a40; } }",
-   "html": "<button class=\"bb-squash\" type=\"button\">Bounce back</button>"
-  },
-  {
-   "id": "MI-03",
-   "slug": "nudge",
-   "category": "micro",
-   "name": "Chevron nudge",
-   "tags": [
-    "next",
-    "chevron",
-    "icon",
-    "hover"
-   ],
-   "note": "The chevron steps forward on hover and a second one slides in behind it. That is enough motion to say \"forward\" without a full arrow.",
-   "surface": "#f0ede7",
-   "demo": null,
-   "file": "buttons/micro/03-nudge.html",
-   "css": ".bb-nudge {\n  display: inline-flex;\n  align-items: center;\n  gap: .4em;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #232020;\n  background: #fff;\n  border: 1.5px solid #232020;\n  border-radius: 2px;\n  padding: .8em 1em .8em 1.3em;\n  cursor: pointer;\n}\n.bb-nudge__icon { position: relative; width: 1.25em; height: 1em; overflow: hidden; }\n.bb-nudge svg {\n  position: absolute;\n  top: 0;\n  width: 1em;\n  height: 1em;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2.5;\n  transition: transform .3s cubic-bezier(.3, .7, .2, 1), opacity .3s;\n}\n.bb-nudge svg:first-child { left: -.6em; opacity: 0; }\n.bb-nudge svg:last-child { left: 0; }\n.bb-nudge:hover svg,\n.bb-nudge:focus-visible svg { transform: translateX(.45em); opacity: 1; }\n.bb-nudge:focus-visible { outline: 2px solid #232020; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-nudge svg { transition: none; } }",
-   "html": "<button class=\"bb-nudge\" type=\"button\">Next page\n  <span class=\"bb-nudge__icon\" aria-hidden=\"true\">\n    <svg viewBox=\"0 0 24 24\"><path d=\"M9 5l7 7-7 7\"/></svg>\n    <svg viewBox=\"0 0 24 24\"><path d=\"M9 5l7 7-7 7\"/></svg>\n  </span>\n</button>"
-  },
-  {
-   "id": "MI-04",
-   "slug": "copy",
-   "category": "micro",
-   "name": "Copy confirm",
-   "tags": [
-    "clipboard",
-    "data-state",
-    "icon swap",
-    "feedback"
-   ],
-   "note": "The clipboard icon flips to a check and the label changes from \"Copy link\" to \"Copied\". Set data-state=\"done\" after the clipboard write succeeds, and clear it after a second or two.",
-   "surface": "#e6e9ee",
-   "demo": "done",
-   "file": "buttons/micro/04-copy.html",
-   "css": ".bb-copy {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1f2733;\n  background: #fff;\n  border: 1px solid #b3bcc8;\n  border-radius: 4px;\n  padding: .65em 1em;\n  cursor: pointer;\n}\n.bb-copy:hover { border-color: #1f2733; }\n.bb-copy__icons { display: grid; width: 1.05em; height: 1.05em; }\n.bb-copy svg {\n  grid-area: 1 / 1;\n  width: 100%;\n  height: 100%;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), opacity .15s;\n}\n.bb-copy svg:last-child { opacity: 0; transform: scale(.4) rotate(-30deg); color: #1d7a4a; }\n.bb-copy__done { display: none; }\n.bb-copy[data-state=\"done\"] { border-color: #1d7a4a; }\n.bb-copy[data-state=\"done\"] svg:first-child { opacity: 0; transform: scale(.4); }\n.bb-copy[data-state=\"done\"] svg:last-child { opacity: 1; transform: none; }\n.bb-copy[data-state=\"done\"] .bb-copy__idle { display: none; }\n.bb-copy[data-state=\"done\"] .bb-copy__done { display: inline; }\n.bb-copy:focus-visible { outline: 2px solid #1f2733; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-copy svg { transition: none; } }",
-   "html": "<button class=\"bb-copy\" type=\"button\">\n  <span class=\"bb-copy__icons\" aria-hidden=\"true\">\n    <svg viewBox=\"0 0 24 24\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"1.5\"/><path d=\"M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8\"/></svg>\n    <svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>\n  </span>\n  <span class=\"bb-copy__idle\">Copy link</span><span class=\"bb-copy__done\" role=\"status\">Copied</span>\n</button>"
   },
   {
    "id": "MI-05",
@@ -2668,43 +2596,6 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-longlabel\" type=\"button\" lang=\"de\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Datenschutz&shy;einstellungen speichern und fortfahren</button>"
   },
   {
-   "id": "RB-03",
-   "slug": "forced-colors",
-   "category": "robust",
-   "name": "High-contrast safe",
-   "tags": [
-    "forced colors",
-    "windows contrast themes",
-    "system colors",
-    "borders"
-   ],
-   "note": "Its edge is drawn with box-shadow and a tinted fill, and contrast themes strip both, which would leave a borderless word floating on the page. A transparent border is kept in reserve, and under forced-colors it is drawn in ButtonText, with focus in Highlight.",
-   "surface": "#e9ecef",
-   "demo": null,
-   "file": "buttons/robust/03-forced-colors.html",
-   "css": ".bb-hc {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding: .75em 1.2em;\n  font: 600 1rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #12324d;\n  background: #d4e4f2;\n  border: 2px solid transparent;\n  border-radius: 6px;\n  box-shadow: 0 0 0 1px #8fb0cc, 0 2px 0 #8fb0cc;\n  cursor: pointer;\n}\n.bb-hc svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-hc:hover { background: #c4d9ec; }\n.bb-hc:focus-visible { outline: 2px solid #12324d; outline-offset: 3px; }\n@media (forced-colors: active) {\n  .bb-hc { border-color: ButtonText; }\n  .bb-hc:hover { border-color: Highlight; }\n  .bb-hc:focus-visible { outline-color: Highlight; }\n}",
-   "html": "<button class=\"bb-hc\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M7 10l5 5 5-5M5 20h14\"/></svg>Download statement</button>"
-  },
-  {
-   "id": "RB-04",
-   "slug": "arcade-print-contrast",
-   "category": "robust",
-   "name": "Arcade push, print and contrast",
-   "tags": [
-    "variant",
-    "forced colors",
-    "print",
-    "arcade",
-    "box-shadow"
-   ],
-   "note": "A variant of Arcade push (MT-01). Its cap, side and bezel are all box-shadows, and both printing and contrast themes throw those away, leaving a flat orange word. Here, contrast themes get a real border in ButtonText, and print gets an ink outline with the bezel drawn as a second line.",
-   "surface": "#3a3532",
-   "demo": null,
-   "file": "buttons/robust/04-arcade-print-contrast.html",
-   "css": ".bb-arcade2 {\n  font: 700 1.375rem/1 Helvetica, Arial, sans-serif;\n  color: #2b1500;\n  text-shadow: 0 1px 0 rgb(255 229 196 / .7);\n  background: #ffa12b;\n  border: 2px solid transparent; /* held in reserve for contrast themes and print */\n  border-radius: 6px;\n  padding: .8em 1.5em;\n  cursor: pointer;\n  box-shadow: inset 0 1px 0 #ffe5c4, 0 10px 0 #915100, 0 10px 0 6px #2b1800, 0 16px 14px 6px rgb(0 0 0 / .35);\n  transition: transform .06s ease-out, box-shadow .06s ease-out;\n}\n.bb-arcade2:active {\n  transform: translateY(8px);\n  box-shadow: inset 0 1px 0 #ffd29a, 0 2px 0 #915100, 0 2px 0 6px #2b1800, 0 8px 10px 6px rgb(0 0 0 / .3);\n}\n.bb-arcade2:focus-visible { outline: 3px solid #fff; outline-offset: 12px; }\n@media (forced-colors: active) {\n  .bb-arcade2 { border-color: ButtonText; border-bottom-width: 6px; }\n  .bb-arcade2:active { border-bottom-width: 2px; }\n  .bb-arcade2:focus-visible { outline-color: Highlight; }\n}\n@media print {\n  .bb-arcade2 { color: #000; text-shadow: none; background: #fff; border-color: #000; box-shadow: none; outline: 1px solid #000; outline-offset: 4px; }\n}\n@media (prefers-reduced-motion: reduce) { .bb-arcade2 { transition: none; } }",
-   "html": "<button class=\"bb-arcade2\" type=\"button\">Insert coin</button>"
-  },
-  {
    "id": "RB-05",
    "slug": "printable-link",
    "category": "robust",
@@ -2741,6 +2632,44 @@ window.BUTTON_BANK = {
    "file": "buttons/robust/06-hazard-contrast.html",
    "css": ".bb-hazard2 {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  font: 800 1rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #111;\n  background: linear-gradient(#fff 0 0) padding-box, #111;\n  border: 6px solid transparent;\n  padding: .8em 1.3em;\n  cursor: pointer;\n}\n.bb-hazard2 svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n.bb-hazard2:hover,\n.bb-hazard2:focus-visible {\n  background:\n    linear-gradient(#fff 0 0) padding-box,\n    repeating-linear-gradient(-45deg, #ffcc00 0 10px, #111 10px 20px) border-box;\n}\n.bb-hazard2:active { background: linear-gradient(#ffcc00 0 0) padding-box, #111; }\n.bb-hazard2:focus-visible { outline: 2px solid #111; outline-offset: 3px; }\n@media (forced-colors: active) {\n  .bb-hazard2 { border: 4px dashed ButtonText; }\n  .bb-hazard2:hover { border-color: Highlight; }\n  .bb-hazard2:focus-visible { outline-color: Highlight; }\n}",
    "html": "<button class=\"bb-hazard2\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5L21.5 20h-19z\"/><path d=\"M12 10v4.5M12 17v.01\"/></svg>Delete project</button>"
+  }
+ ],
+ "retired": [
+  {
+   "id": "LD-05",
+   "name": "Order states",
+   "see": "LD-02",
+   "why": "Its working and done states repeated the in-place spinner and the postmark."
+  },
+  {
+   "id": "MI-02",
+   "name": "Rubber squash",
+   "see": "HW-04",
+   "why": "The calculator key already squashes rubber under the press."
+  },
+  {
+   "id": "MI-03",
+   "name": "Chevron nudge",
+   "see": "NV-02",
+   "why": "A decorative arrow that said nothing about where the button goes."
+  },
+  {
+   "id": "MI-04",
+   "name": "Copy confirm",
+   "see": "SH-01",
+   "why": "The third copy button; the link field and copy command show what they copy."
+  },
+  {
+   "id": "RB-03",
+   "name": "High-contrast safe",
+   "see": "RB-06",
+   "why": "Every button now keeps its edge in contrast themes, so a separate demo of it was redundant."
+  },
+  {
+   "id": "RB-04",
+   "name": "Arcade push, print and contrast",
+   "see": "MT-01",
+   "why": "Arcade push now handles contrast themes itself."
   }
  ]
 };

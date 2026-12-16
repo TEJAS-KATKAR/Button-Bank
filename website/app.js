@@ -111,7 +111,6 @@
     switch (b.demo) {
       case "busy": return busy(btn);
       case "progress": return progress(btn);
-      case "cycle": return cycle(btn);
       case "done": return flash(btn, "done", 1600);
       case "error": return flash(btn, "error", 1200);
       case "done-long": return flash(btn, "done", 2600);
@@ -455,15 +454,6 @@
     tick();
   }
 
-  function cycle(btn) {
-    if (btn.dataset.state && btn.dataset.state !== "idle") return;
-    btn.dataset.state = "working";
-    setTimeout(() => {
-      btn.dataset.state = "done";
-      setTimeout(() => (btn.dataset.state = "idle"), 2000);
-    }, 1600);
-  }
-
   function flash(btn, state, ms) {
     clearTimeout(btn.__flash);
     delete btn.dataset.state;
@@ -497,7 +487,6 @@
     if (b.demo === "latch") return "Press Play and it latches down. Stop, Rewind or Fast forward releases it.";
     if (b.demo === "busy") return "Click it to see the busy state. Your code sets aria-busy; here it lasts two seconds.";
     if (b.demo === "progress") return "Click it to run a pretend upload. Your code sets --progress from 0 to 100 and updates the label.";
-    if (b.demo === "cycle") return "Click it to run through working and done. Your code sets data-state.";
     if (b.demo === "done") return "Click it to see the confirmation. Your code sets data-state=\"done\" after the copy succeeds.";
     if (b.demo === "error") return "Click it to see the error state. Your code sets data-state=\"error\".";
     if (b.demo === "stepper") return "Use minus and plus to change the count. Minus disables itself at zero.";
@@ -518,7 +507,7 @@
     if (b.demo === "ticket") return "Each press takes the next ticket.";
     if (b.demo === "coupon") return "Apply SPRING10 to see the applied chip, or type anything else to see the error.";
     if (b.demo === "cooldown") return "Use the ability to start its six-second cooldown. Your code sets data-state and aria-disabled.";
-    if (b.demo === "listen") return "Click it to play and pause. The state lives in aria-pressed.";
+    if (b.demo === "listen")return "Click it to play and pause. The state lives in aria-pressed.";
     if (b.demo === "sort") return "Click a column header to sort it. Your code sets aria-sort on the header cell.";
     if (b.demo === "range") return "Step through the pages. The arrows disable at either end.";
     if (b.demo === "locate") return "Click it to see searching and then found. Your code sets data-state.";
@@ -725,7 +714,14 @@
 
   const fromHash = () => {
     const id = decodeURIComponent(location.hash.slice(1)).toUpperCase();
-    if (byId.has(id)) open(id, { updateHash: false });
+    if (byId.has(id)) return open(id, { updateHash: false });
+    // a cut button keeps its number: send its old links to the closest one left
+    const gone = (window.BUTTON_BANK.retired || []).find((r) => r.id === id);
+    if (gone && byId.has(gone.see)) {
+      history.replaceState(null, "", "#" + gone.see);
+      open(gone.see, { updateHash: false });
+      $("#announcer").textContent = `${gone.id}, ${gone.name}, was retired. Showing ${gone.see} instead.`;
+    }
   };
   addEventListener("hashchange", fromHash);
   fromHash();
