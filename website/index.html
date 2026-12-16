@@ -35,7 +35,7 @@
   <header class="masthead">
     <h1 class="wordmark">Button Bank</h1>
     <p class="lede">
-      <span id="total-count">95</span> buttons in plain HTML and CSS. Each one is built around a single idea, from brass and rubber to type and state. Every button has a keyboard focus style and respects reduced motion. Click any button to try it, open it to see its states, and copy the code.
+      <span id="total-count">120</span> buttons in plain HTML and CSS. Each one is built around a single idea, from brass and rubber to type and state. Every button has a keyboard focus style and respects reduced motion. Click any button to try it, open it to see its states, and copy the code.
     </p>
   </header>
 
@@ -46,7 +46,7 @@
     </div>
     <div class="filters" role="group" aria-label="Category">
 <!-- filters:start -->
-      <button type="button" class="filter" data-filter="all" aria-pressed="true">All<span>95</span></button>
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All<span>120</span></button>
       <button type="button" class="filter" data-filter="material" aria-pressed="false">Material<span>8</span></button>
       <button type="button" class="filter" data-filter="hardware" aria-pressed="false">Hardware<span>8</span></button>
       <button type="button" class="filter" data-filter="controls" aria-pressed="false">Dials and sliders<span>4</span></button>
@@ -58,20 +58,27 @@
       <button type="button" class="filter" data-filter="loading" aria-pressed="false">Loading and progress<span>5</span></button>
       <button type="button" class="filter" data-filter="forms" aria-pressed="false">Form submit<span>4</span></button>
       <button type="button" class="filter" data-filter="files" aria-pressed="false">Files and upload<span>3</span></button>
+      <button type="button" class="filter" data-filter="calendar" aria-pressed="false">Calendar and dates<span>3</span></button>
       <button type="button" class="filter" data-filter="destructive" aria-pressed="false">Destructive confirm<span>4</span></button>
       <button type="button" class="filter" data-filter="commerce" aria-pressed="false">Pricing and checkout<span>4</span></button>
+      <button type="button" class="filter" data-filter="rating" aria-pressed="false">Rating and feedback<span>3</span></button>
       <button type="button" class="filter" data-filter="micro" aria-pressed="false">Micro-interactions<span>6</span></button>
+      <button type="button" class="filter" data-filter="notify" aria-pressed="false">Notification actions<span>3</span></button>
       <button type="button" class="filter" data-filter="toggle" aria-pressed="false">Toggles<span>5</span></button>
       <button type="button" class="filter" data-filter="group" aria-pressed="false">Groups and split<span>4</span></button>
+      <button type="button" class="filter" data-filter="data" aria-pressed="false">Data-dense UI<span>4</span></button>
       <button type="button" class="filter" data-filter="navigation" aria-pressed="false">Navigation<span>3</span></button>
+      <button type="button" class="filter" data-filter="onboarding" aria-pressed="false">Onboarding<span>3</span></button>
+      <button type="button" class="filter" data-filter="location" aria-pressed="false">Maps and location<span>3</span></button>
       <button type="button" class="filter" data-filter="media" aria-pressed="false">Media controls<span>4</span></button>
       <button type="button" class="filter" data-filter="share" aria-pressed="false">Share<span>3</span></button>
+      <button type="button" class="filter" data-filter="chat" aria-pressed="false">Chat and compose<span>3</span></button>
       <button type="button" class="filter" data-filter="shortcuts" aria-pressed="false">Keyboard shortcuts<span>3</span></button>
       <button type="button" class="filter" data-filter="icon" aria-pressed="false">Icon buttons<span>5</span></button>
-      <button type="button" class="filter" data-filter="robust" aria-pressed="false">RTL and large text<span>3</span></button>
+      <button type="button" class="filter" data-filter="robust" aria-pressed="false">Robust variants<span>6</span></button>
     <!-- filters:end -->
     </div>
-    <p class="result-count" id="result-count" aria-live="polite"><!-- count:start -->95 buttons<!-- count:end --></p>
+    <p class="result-count" id="result-count" aria-live="polite"><!-- count:start -->120 buttons<!-- count:end --></p>
   </div>
 
   <main id="catalog" class="catalog" tabindex="-1">
@@ -777,6 +784,50 @@
         </li>
       </ul>
     </section>
+    <section class="drawer" data-category="calendar" aria-labelledby="drawer-calendar">
+      <div class="drawer__head">
+        <h2 id="drawer-calendar">Calendar and dates</h2>
+        <p>Picking a day and a time.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="CL-01">
+          <div class="stage" role="group" aria-label="Tear-off date preview" style="background: #efebe4"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CL-01</p><h3 id="name-CL-01">Tear-off date</h3></div>
+            <p class="item__note">The trigger for a date picker shows the chosen date as a small tear-off calendar page, with the month on the red binding and the day in big figures. The full date, weekday included, is in the accessible name.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CL-01" aria-describedby="name-CL-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CL-01" aria-describedby="name-CL-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CL-01" aria-describedby="name-CL-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CL-02">
+          <div class="stage" role="group" aria-label="Week strip preview" style="background: #f5f4f1"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CL-02</p><h3 id="name-CL-02">Week strip</h3></div>
+            <p class="item__note">A week of day buttons built on native radios. Arrow keys move between days, and the browser handles the form value. Today carries a dot, the chosen day is filled, and past days are disabled, which is also written into each day's name.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CL-02" aria-describedby="name-CL-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CL-02" aria-describedby="name-CL-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CL-02" aria-describedby="name-CL-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CL-03">
+          <div class="stage" role="group" aria-label="Time slots preview" style="background: #eef1ef"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CL-03</p><h3 id="name-CL-03">Time slots</h3></div>
+            <p class="item__note">Appointment times as native radios. Full slots stay in the grid, struck through and marked &quot;Full&quot;, so the schedule keeps its shape and people can see the time was taken rather than never offered. The slot with only a few places left says so.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CL-03" aria-describedby="name-CL-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CL-03" aria-describedby="name-CL-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CL-03" aria-describedby="name-CL-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
     <section class="drawer" data-category="destructive" aria-labelledby="drawer-destructive">
       <div class="drawer__head">
         <h2 id="drawer-destructive">Destructive confirm</h2>
@@ -889,6 +940,50 @@
         </li>
       </ul>
     </section>
+    <section class="drawer" data-category="rating" aria-labelledby="drawer-rating">
+      <div class="drawer__head">
+        <h2 id="drawer-rating">Rating and feedback</h2>
+        <p>Scores and answers with their meaning written out.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="RT-01">
+          <div class="stage" role="group" aria-label="Five-point rating preview" style="background: #f6f3ec"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">RT-01</p><h3 id="name-RT-01">Five-point rating</h3></div>
+            <p class="item__note">Five native radios drawn as stars. Hovering previews the score you are about to give, and the chosen score stays filled. The meaning of each point (&quot;Poor&quot; to &quot;Excellent&quot;) is shown under the stars, not left to the shape. It needs no script.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="RT-01" aria-describedby="name-RT-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="RT-01" aria-describedby="name-RT-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="RT-01" aria-describedby="name-RT-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="RT-02">
+          <div class="stage" role="group" aria-label="Was this helpful preview" style="background: #f2f4f2"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">RT-02</p><h3 id="name-RT-02">Was this helpful</h3></div>
+            <p class="item__note">The pair at the bottom of a help article. It asks a real question and answers it in words. Picking one presses it and releases the other, and the reply under the pair thanks people and offers a next step instead of a bare &quot;Thanks!&quot;.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="RT-02" aria-describedby="name-RT-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="RT-02" aria-describedby="name-RT-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="RT-02" aria-describedby="name-RT-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="RT-03">
+          <div class="stage" role="group" aria-label="0 to 10 scale preview" style="background: #eef0f4"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">RT-03</p><h3 id="name-RT-03">0 to 10 scale</h3></div>
+            <p class="item__note">The 0 to 10 survey question as eleven native radios in one strip. The two ends are labelled with what they mean, so the numbers are not left to interpretation. On narrow screens the strip wraps into two rows instead of shrinking the targets.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="RT-03" aria-describedby="name-RT-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="RT-03" aria-describedby="name-RT-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="RT-03" aria-describedby="name-RT-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
     <section class="drawer" data-category="micro" aria-labelledby="drawer-micro">
       <div class="drawer__head">
         <h2 id="drawer-micro">Micro-interactions</h2>
@@ -964,6 +1059,50 @@
               <button type="button" class="action action--primary" data-open="MI-06" aria-describedby="name-MI-06">Open</button>
               <button type="button" class="action" data-copy="html" data-id="MI-06" aria-describedby="name-MI-06">Copy HTML</button>
               <button type="button" class="action" data-copy="css" data-id="MI-06" aria-describedby="name-MI-06">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="notify" aria-labelledby="drawer-notify">
+      <div class="drawer__head">
+        <h2 id="drawer-notify">Notification actions</h2>
+        <p>Snooze, mark as read, and asking first.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="NT-01">
+          <div class="stage" role="group" aria-label="Snooze until preview" style="background: #edeff2"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">NT-01</p><h3 id="name-NT-01">Snooze until</h3></div>
+            <p class="item__note">Snooze answers the question people actually have, &quot;until when?&quot;. The menu offers real times written out (&quot;Tomorrow, 9:00&quot;), not &quot;Later&quot;. It is a details menu, so it needs no script.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="NT-01" aria-describedby="name-NT-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="NT-01" aria-describedby="name-NT-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="NT-01" aria-describedby="name-NT-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="NT-02">
+          <div class="stage" role="group" aria-label="Ask before the browser asks preview" style="background: #f1efe9"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">NT-02</p><h3 id="name-NT-02">Ask before the browser asks</h3></div>
+            <p class="item__note">The page's own pre-prompt, shown before the browser's permission dialog. It says exactly what will be sent, so &quot;Allow&quot; is an informed choice, and &quot;Not now&quot; is a full button of equal size, because declining should be as easy as agreeing.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="NT-02" aria-describedby="name-NT-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="NT-02" aria-describedby="name-NT-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="NT-02" aria-describedby="name-NT-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="NT-03">
+          <div class="stage" role="group" aria-label="Unread dot preview" style="background: #f4f5f7"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">NT-03</p><h3 id="name-NT-03">Unread dot</h3></div>
+            <p class="item__note">The unread dot beside a notification is itself the &quot;mark as read&quot; control. Filled means unread and a hollow ring means read, a shape change as well as a colour one. The name says what pressing it will do.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="NT-03" aria-describedby="name-NT-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="NT-03" aria-describedby="name-NT-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="NT-03" aria-describedby="name-NT-03">Copy CSS</button>
             </div>
           </div>
         </li>
@@ -1093,6 +1232,62 @@
         </li>
       </ul>
     </section>
+    <section class="drawer" data-category="data" aria-labelledby="drawer-data">
+      <div class="drawer__head">
+        <h2 id="drawer-data">Data-dense UI</h2>
+        <p>Row actions, sorting, bulk selection and dense paging.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="DT-01">
+          <div class="stage" role="group" aria-label="Row actions preview" style="background: #f4f5f3"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DT-01</p><h3 id="name-DT-01">Row actions</h3></div>
+            <p class="item__note">Edit, duplicate and delete for a dense table row. They wait quietly until the row is hovered or anything in it has focus, so a long table stays readable. On touch screens, which have no hover, they are always shown. Each button names its row: &quot;Delete INV-2041&quot;, not just &quot;Delete&quot;.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DT-01" aria-describedby="name-DT-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DT-01" aria-describedby="name-DT-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DT-01" aria-describedby="name-DT-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DT-02">
+          <div class="stage" role="group" aria-label="Sortable column preview" style="background: #f2f3f1"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DT-02</p><h3 id="name-DT-02">Sortable column</h3></div>
+            <p class="item__note">A column header button for sorting. The arrow points the way the column is sorted, and aria-sort lives on the header cell, where screen readers look for it. Unsorted columns show a faint double arrow, so you can tell they are sortable.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DT-02" aria-describedby="name-DT-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DT-02" aria-describedby="name-DT-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DT-02" aria-describedby="name-DT-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DT-03">
+          <div class="stage" role="group" aria-label="Bulk selection count preview" style="background: #eef0f2"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DT-03</p><h3 id="name-DT-03">Bulk selection count</h3></div>
+            <p class="item__note">Tick rows and the action bar counts them, with no script. A CSS counter adds up every checked box, and :has() wakes the bar once at least one row is picked. Until then the buttons only look inactive, so your code should set aria-disabled on them and announce the count.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DT-03" aria-describedby="name-DT-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DT-03" aria-describedby="name-DT-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DT-03" aria-describedby="name-DT-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DT-04">
+          <div class="stage" role="group" aria-label="Dense pager preview" style="background: #f3f4f2"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DT-04</p><h3 id="name-DT-04">Dense pager</h3></div>
+            <p class="item__note">Pagination for a data table, where page numbers matter less than where you are: the visible range out of the total, page size, and two compact arrows. The arrows say which range they load next, and the first one disables at the start.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DT-04" aria-describedby="name-DT-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DT-04" aria-describedby="name-DT-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DT-04" aria-describedby="name-DT-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
     <section class="drawer" data-category="navigation" aria-labelledby="drawer-navigation">
       <div class="drawer__head">
         <h2 id="drawer-navigation">Navigation</h2>
@@ -1132,6 +1327,94 @@
               <button type="button" class="action action--primary" data-open="NV-03" aria-describedby="name-NV-03">Open</button>
               <button type="button" class="action" data-copy="html" data-id="NV-03" aria-describedby="name-NV-03">Copy HTML</button>
               <button type="button" class="action" data-copy="css" data-id="NV-03" aria-describedby="name-NV-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="onboarding" aria-labelledby="drawer-onboarding">
+      <div class="drawer__head">
+        <h2 id="drawer-onboarding">Onboarding</h2>
+        <p>Next steps, checklists and tour hotspots.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="OB-01">
+          <div class="stage" role="group" aria-label="Skip or continue preview" style="background: #f3f1ec"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">OB-01</p><h3 id="name-OB-01">Skip or continue</h3></div>
+            <p class="item__note">The two choices on an onboarding step, with clear weight between them. Continue is filled and says what comes next. Skip is a plain text button that says the step can be finished later, so skipping doesn't feel like losing something. The step count sits above both.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="OB-01" aria-describedby="name-OB-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="OB-01" aria-describedby="name-OB-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="OB-01" aria-describedby="name-OB-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="OB-02">
+          <div class="stage" role="group" aria-label="Checklist task preview" style="background: #eef1ee"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">OB-02</p><h3 id="name-OB-02">Checklist task</h3></div>
+            <p class="item__note">One task in a getting-started list, as a real checkbox row. Ticking it draws the check, fades the line and strikes it through, but doesn't hide it, so people can see what they have done. The time estimate helps them pick a task.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="OB-02" aria-describedby="name-OB-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="OB-02" aria-describedby="name-OB-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="OB-02" aria-describedby="name-OB-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="OB-03">
+          <div class="stage" role="group" aria-label="Tour hotspot preview" style="background: #e6e9ee"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">OB-03</p><h3 id="name-OB-03">Tour hotspot</h3></div>
+            <p class="item__note">A small beacon pinned to the feature being introduced. It pulses gently to draw the eye, stops once opened, and opens a short tip with a real &quot;Got it&quot; button. It is a details element, so it needs no script. With reduced motion it is a still ring.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="OB-03" aria-describedby="name-OB-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="OB-03" aria-describedby="name-OB-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="OB-03" aria-describedby="name-OB-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="location" aria-labelledby="drawer-location">
+      <div class="drawer__head">
+        <h2 id="drawer-location">Maps and location</h2>
+        <p>Map controls that show where you are and what it costs.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="LC-01">
+          <div class="stage" role="group" aria-label="Locate me preview" style="background: #dfe6dc"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">LC-01</p><h3 id="name-LC-01">Locate me</h3></div>
+            <p class="item__note">The map's &quot;show my location&quot; control. The crosshair is hollow at rest. While the position is being found (data-state=&quot;searching&quot;) it pulses slowly, and once found it fills in. A denied permission should get its own message from your code.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="LC-01" aria-describedby="name-LC-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="LC-01" aria-describedby="name-LC-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="LC-01" aria-describedby="name-LC-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="LC-02">
+          <div class="stage" role="group" aria-label="Zoom stack preview" style="background: #d9e3e8"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">LC-02</p><h3 id="name-LC-02">Zoom stack</h3></div>
+            <p class="item__note">The zoom pair stacked as one control, with the current level printed between the buttons. You can see how far in you are, and each button disables at its limit instead of silently doing nothing.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="LC-02" aria-describedby="name-LC-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="LC-02" aria-describedby="name-LC-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="LC-02" aria-describedby="name-LC-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="LC-03">
+          <div class="stage" role="group" aria-label="Directions, with the cost preview" style="background: #ecefe8"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">LC-03</p><h3 id="name-LC-03">Directions, with the cost</h3></div>
+            <p class="item__note">Before people commit to &quot;Directions&quot;, they want to know how far it is. The button carries the travel time and distance from where they are, with the mode of travel as its icon.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="LC-03" aria-describedby="name-LC-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="LC-03" aria-describedby="name-LC-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="LC-03" aria-describedby="name-LC-03">Copy CSS</button>
             </div>
           </div>
         </li>
@@ -1232,6 +1515,50 @@
               <button type="button" class="action action--primary" data-open="SH-03" aria-describedby="name-SH-03">Open</button>
               <button type="button" class="action" data-copy="html" data-id="SH-03" aria-describedby="name-SH-03">Copy HTML</button>
               <button type="button" class="action" data-copy="css" data-id="SH-03" aria-describedby="name-SH-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+    <section class="drawer" data-category="chat" aria-labelledby="drawer-chat">
+      <div class="drawer__head">
+        <h2 id="drawer-chat">Chat and compose</h2>
+        <p>Sending, retrying and catching up.</p>
+      </div>
+      <ul class="grid">
+        <li class="item" data-id="CH-01">
+          <div class="stage" role="group" aria-label="Send when there is text preview" style="background: #e9ecef"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CH-01</p><h3 id="name-CH-01">Send when there is text</h3></div>
+            <p class="item__note">The send button wakes up as soon as the message box has any text in it, with no script. :placeholder-shown tells the CSS the box is empty. The send arrow tips up to point at the conversation when it is ready.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CH-01" aria-describedby="name-CH-01">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CH-01" aria-describedby="name-CH-01">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CH-01" aria-describedby="name-CH-01">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CH-02">
+          <div class="stage" role="group" aria-label="Failed message, retry preview" style="background: #f1f2ee"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CH-02</p><h3 id="name-CH-02">Failed message, retry</h3></div>
+            <p class="item__note">A sent message that did not go through stays in the thread with a dashed edge and a plain &quot;Not delivered&quot; with Retry beside it, so nobody has to retype it. Your code moves data-state through sending to sent.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CH-02" aria-describedby="name-CH-02">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CH-02" aria-describedby="name-CH-02">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CH-02" aria-describedby="name-CH-02">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="CH-03">
+          <div class="stage" role="group" aria-label="Jump to new messages preview" style="background: #dfe3e7"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">CH-03</p><h3 id="name-CH-03">Jump to new messages</h3></div>
+            <p class="item__note">When you have scrolled up and new messages arrive, a pill floats over the bottom of the thread with the count, and pressing it jumps down. It says how many messages and which way the jump goes, not just a lone arrow.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="CH-03" aria-describedby="name-CH-03">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="CH-03" aria-describedby="name-CH-03">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="CH-03" aria-describedby="name-CH-03">Copy CSS</button>
             </div>
           </div>
         </li>
@@ -1351,8 +1678,8 @@
     </section>
     <section class="drawer" data-category="robust" aria-labelledby="drawer-robust">
       <div class="drawer__head">
-        <h2 id="drawer-robust">RTL and large text</h2>
-        <p>Built to survive translation, zoom and contrast themes.</p>
+        <h2 id="drawer-robust">Robust variants</h2>
+        <p>Built to survive translation, zoom, contrast themes and print.</p>
       </div>
       <ul class="grid">
         <li class="item" data-id="RB-01">
@@ -1391,6 +1718,42 @@
             </div>
           </div>
         </li>
+        <li class="item" data-id="RB-04">
+          <div class="stage" role="group" aria-label="Arcade push, print and contrast preview" style="background: #3a3532"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">RB-04</p><h3 id="name-RB-04">Arcade push, print and contrast</h3></div>
+            <p class="item__note">A variant of Arcade push (MT-01). Its cap, side and bezel are all box-shadows, and both printing and contrast themes throw those away, leaving a flat orange word. Here, contrast themes get a real border in ButtonText, and print gets an ink outline with the bezel drawn as a second line.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="RB-04" aria-describedby="name-RB-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="RB-04" aria-describedby="name-RB-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="RB-04" aria-describedby="name-RB-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="RB-05">
+          <div class="stage" role="group" aria-label="Prints its address preview" style="background: #eceae4"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">RB-05</p><h3 id="name-RB-05">Prints its address</h3></div>
+            <p class="item__note">A download link styled as a button on screen. On paper it turns into plain underlined text followed by its full address, because a printed page has no way to follow a click. It uses @media print and attr(href).</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="RB-05" aria-describedby="name-RB-05">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="RB-05" aria-describedby="name-RB-05">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="RB-05" aria-describedby="name-RB-05">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="RB-06">
+          <div class="stage" role="group" aria-label="Hazard tape, contrast theme preview" style="background: #ececec"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">RB-06</p><h3 id="name-RB-06">Hazard tape, contrast theme</h3></div>
+            <p class="item__note">A variant of Hazard tape (BR-02). The yellow and black stripes are a background, and contrast themes erase them, which takes the warning away from a delete button. This one adds a warning triangle to the label, and under forced colours it draws a thick dashed border in system colours.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="RB-06" aria-describedby="name-RB-06">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="RB-06" aria-describedby="name-RB-06">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="RB-06" aria-describedby="name-RB-06">Copy CSS</button>
+            </div>
+          </div>
+        </li>
       </ul>
     </section>
   <!-- catalog:end -->
@@ -1420,6 +1783,10 @@
         <label class="check">
           <input type="checkbox" id="sheet-rm">
           Preview with reduced motion
+        </label>
+        <label class="check" hidden>
+          <input type="checkbox" id="sheet-print">
+          Preview print styles
         </label>
       </div>
       <div class="sheet__info">

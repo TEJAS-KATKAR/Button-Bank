@@ -13,10 +13,11 @@
 
   // Each preview gets its own shadow root, so the button's CSS sees exactly
   // what it would see pasted into an empty page, and the site's CSS can't leak in.
-  function mount(host, b, { reducedMotion = false } = {}) {
+  function mount(host, b, { reducedMotion = false, print = false } = {}) {
     const root = host.shadowRoot || host.attachShadow({ mode: "open" });
     let css = b.css;
     if (reducedMotion) css = css.replace(/@media\s*\(prefers-reduced-motion:\s*reduce\)/g, "@media all");
+    if (print) css = css.replace(/@media\s+print\b/g, "@media all");
     root.innerHTML =
       `<style>:host{all:initial;display:grid;place-items:center;font-size:16px;line-height:normal;color:#000}\n${css}</style>` +
       b.html;
@@ -27,10 +28,13 @@
       root.addEventListener("change", (e) => root.__button.demo === "slide" && slide(e.target));
       root.addEventListener("submit", (e) => {
         e.preventDefault(); // previews never navigate
-        const btn = e.target.querySelector('[type="submit"]');
+        const form = e.target;
+        if (form.matches(".bb-compose")) return form.reset(); // "sent": the box empties and Send goes quiet
+        if (!form.matches(".bb-typeok")) return;
+        const btn = form.querySelector('[type="submit"]');
         const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
         btn.textContent = "Deleted";
-        setTimeout(() => { btn.textContent = label; e.target.reset(); }, 1600);
+        setTimeout(() => { btn.textContent = label; form.reset(); }, 1600);
       });
       // drop zone: show the tray raised while something is dragged over it
       const dz = (e) => e.target.closest && e.target.closest(".bb-drop");
@@ -108,6 +112,12 @@
       case "record": return record(btn);
       case "speed": return speed(btn);
       case "tabs": return btn.matches('[role="tab"]') && selectTab(btn);
+      case "sort": return sortBy(btn);
+      case "range": return pageRange(btn);
+      case "locate": return locate(btn);
+      case "zoom": return zoom(btn);
+      case "resend": return resend(btn);
+      case "helpful": return helpful(btn);
     }
   }
 
@@ -230,6 +240,58 @@
     btn.querySelector(".bb-speed__val").textContent = `${next}×`;
   }
 
+  function sortBy(btn) {
+    const th = btn.closest("th");
+    const next = th.getAttribute("aria-sort") === "ascending" ? "descending" : "ascending";
+    th.closest("tr").querySelectorAll("th").forEach((x) => x.removeAttribute("aria-sort"));
+    th.setAttribute("aria-sort", next);
+  }
+
+  function pageRange(btn) {
+    const box = btn.closest(".bb-dense");
+    const size = 50, total = 1284;
+    let start = Number(box.dataset.start || 1) + (/next/i.test(btn.getAttribute("aria-label")) ? size : -size);
+    start = Math.max(1, Math.min(start, total - ((total - 1) % size)));
+    box.dataset.start = start;
+    const end = Math.min(start + size - 1, total);
+    box.querySelector(".bb-dense__range b").textContent = `${start.toLocaleString()}–${end.toLocaleString()}`;
+    const [prev, next] = box.querySelectorAll(".bb-dense__nav button");
+    prev.disabled = start === 1;
+    next.disabled = end === total;
+  }
+
+  function locate(btn) {
+    if (btn.dataset.state === "searching") return;
+    btn.dataset.state = "searching";
+    later(btn, "__t", () => {
+      btn.dataset.state = "found";
+      later(btn, "__t", () => delete btn.dataset.state, 2500);
+    }, 1800);
+  }
+
+  function zoom(btn) {
+    const box = btn.closest(".bb-zoom");
+    const out = box.querySelector("output");
+    const level = Math.max(3, Math.min(18, Number(out.textContent) + Number(btn.dataset.zoom)));
+    out.textContent = level;
+    box.querySelector('[data-zoom="1"]').disabled = level === 18;
+    box.querySelector('[data-zoom="-1"]').disabled = level === 3;
+  }
+
+  function resend(btn) {
+    const box = btn.closest(".bb-failed");
+    box.dataset.state = "sending";
+    later(box, "__t", () => {
+      box.dataset.state = "sent";
+      later(box, "__t", () => delete box.dataset.state, 2500);
+    }, 1400);
+  }
+
+  function helpful(btn) {
+    // a pair, not two toggles: choosing one releases the other
+    btn.closest('[role="group"]').querySelectorAll("[aria-pressed]").forEach((x) => x.setAttribute("aria-pressed", String(x === btn)));
+  }
+
   function selectTab(tab) {
     const tabs = tab.parentElement.querySelectorAll('[role="tab"]');
     tabs.forEach((t) => {
@@ -347,6 +409,13 @@
     if (b.demo === "done-long") return "Click it to send. Your code sets data-state=\"done\".";
     if (b.demo === "run") return "Click it to start an eight-second exposure. Your code sets data-state=\"running\".";
     if (b.demo === "form") return "Type field-notes in the box. The button arms only on an exact match.";
+    if (b.demo === "sort") return "Click a column header to sort it. Your code sets aria-sort on the header cell.";
+    if (b.demo === "range") return "Step through the pages. The arrows disable at either end.";
+    if (b.demo === "locate") return "Click it to see searching and then found. Your code sets data-state.";
+    if (b.demo === "zoom") return "Zoom in and out. Each button disables at its limit.";
+    if (b.demo === "resend") return "Press Retry to see sending, then delivered.";
+    if (b.demo === "helpful") return "Choose Yes or No. Choosing one releases the other.";
+    if (/@media\s+print/.test(b.css)) return "Tick \"Preview print styles\" to see how it looks on paper.";
     if (b.demo === "drop") return "Drag a file from your desktop over it, or click to browse. The preview never uploads anything.";
     if (b.demo === "upload") return "Press cancel: the upload stops, then the preview starts it again and runs it to done.";
     if (b.demo === "record") return "Click it to start and stop recording. Your code sets aria-pressed and updates the time.";
@@ -496,12 +565,17 @@
     $("#sheet-css").textContent = b.css;
     $("#sheet-file").href = REPO + b.file;
     rm.checked = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    mount($("#sheet-stage"), b, { reducedMotion: rm.checked });
+    pr.checked = false;
+    pr.closest("label").hidden = !/@media\s+print/.test(b.css);
+    remount();
     if (!sheet.open) sheet.showModal();
     if (updateHash) history.replaceState(null, "", `#${b.id}`);
   }
 
-  rm.addEventListener("change", () => current && mount($("#sheet-stage"), current, { reducedMotion: rm.checked }));
+  const pr = $("#sheet-print");
+  const remount = () => current && mount($("#sheet-stage"), current, { reducedMotion: rm.checked, print: pr.checked });
+  rm.addEventListener("change", remount);
+  pr.addEventListener("change", remount);
   $("#sheet-close").addEventListener("click", () => sheet.close());
   sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
   sheet.addEventListener("close", () => {

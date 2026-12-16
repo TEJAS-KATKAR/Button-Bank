@@ -25,17 +25,24 @@ const categories = [
   { dir: "loading", code: "LD", title: "Loading and progress", blurb: "Busy, progress and done, shown on the button itself." },
   { dir: "forms", code: "FM", title: "Form submit", blurb: "Errors, success and disabled states that say what happened." },
   { dir: "files", code: "FL", title: "Files and upload", blurb: "Picking, dropping and uploading files." },
+  { dir: "calendar", code: "CL", title: "Calendar and dates", blurb: "Picking a day and a time." },
   { dir: "destructive", code: "DX", title: "Destructive confirm", blurb: "Ways to make deleting hard to do by accident." },
   { dir: "commerce", code: "CM", title: "Pricing and checkout", blurb: "Buying buttons that show the price and the progress." },
+  { dir: "rating", code: "RT", title: "Rating and feedback", blurb: "Scores and answers with their meaning written out." },
   { dir: "micro", code: "MI", title: "Micro-interactions", blurb: "Small, specific replies to a press or a hover." },
+  { dir: "notify", code: "NT", title: "Notification actions", blurb: "Snooze, mark as read, and asking first." },
   { dir: "toggle", code: "TG", title: "Toggles", blurb: "On and off, with the state shown in more than colour." },
   { dir: "group", code: "GR", title: "Groups and split", blurb: "Buttons that work as a set." },
+  { dir: "data", code: "DT", title: "Data-dense UI", blurb: "Row actions, sorting, bulk selection and dense paging." },
   { dir: "navigation", code: "NV", title: "Navigation", blurb: "Back, next and up, each naming where it goes." },
+  { dir: "onboarding", code: "OB", title: "Onboarding", blurb: "Next steps, checklists and tour hotspots." },
+  { dir: "location", code: "LC", title: "Maps and location", blurb: "Map controls that show where you are and what it costs." },
   { dir: "media", code: "MD", title: "Media controls", blurb: "Seek, record, mute and speed." },
   { dir: "share", code: "SH", title: "Share", blurb: "Sharing without a row of logo circles." },
+  { dir: "chat", code: "CH", title: "Chat and compose", blurb: "Sending, retrying and catching up." },
   { dir: "shortcuts", code: "KB", title: "Keyboard shortcuts", blurb: "Buttons that teach their own shortcut." },
   { dir: "icon", code: "IC", title: "Icon buttons", blurb: "Icon first, with a real accessible name." },
-  { dir: "robust", code: "RB", title: "RTL and large text", blurb: "Built to survive translation, zoom and contrast themes." },
+  { dir: "robust", code: "RB", title: "Robust variants", blurb: "Built to survive translation, zoom, contrast themes and print." },
 ];
 
 const errors = [];
@@ -69,6 +76,10 @@ function parse(file, cat, index) {
     if (!cls.startsWith("bb-")) errors.push(`${where}: class .${cls} is not prefixed with bb-`);
   }
   if (/<script/i.test(html)) errors.push(`${where}: buttons must not contain script`);
+  // "font: 600 1rem/1 inherit" is invalid CSS and silently drops the whole declaration
+  for (const [decl] of css.matchAll(/\bfont:\s*[^;]+;/g)) {
+    if (/\binherit\b/.test(decl) && !/^font:\s*inherit;$/.test(decl)) errors.push(`${where}: invalid font shorthand: ${decl}`);
+  }
 
   const slug = file.replace(/^\d+-/, "").replace(/\.html$/, "");
   buttons.push({
