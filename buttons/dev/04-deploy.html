@@ -1,0 +1,36 @@
+<!--
+name: Deploy, named in full
+tags: deploy, production, environment, commit, ci
+note: "Deploy" on its own hides the two facts that matter: what is going out and where. This button names both, "Deploy a1b2c3d to production", and says how much changes, "3 commits since the last deploy", as its description. Production is marked by a red edge and the word itself, so a staging button beside it cannot be mistaken for it.
+surface: #e3e5e8
+-->
+<style>
+.bb-deploy {
+  display: inline-grid;
+  gap: .3em;
+  padding: .7em 1.1em .7em 1em;
+  font: 600 .9375rem/1.25 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #eef0f2;
+  text-align: start;
+  background: #22272d;
+  border: 0;
+  border-inline-start: 6px solid #d9452f;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-deploy:hover { background: #2c333a; }
+.bb-deploy:active { translate: 0 1px; }
+.bb-deploy code { padding: .05em .35em; font: 500 .875em/1 "Cascadia Mono", Consolas, "Courier New", monospace; background: #3a424b; border-radius: 3px; }
+.bb-deploy__env { padding-inline: .3em; color: #22272d; background: #ff8a76; border-radius: 2px; }
+.bb-deploy__meta { font-size: .75rem; font-weight: 400; color: #b9c0c7; }
+.bb-deploy:focus-visible { outline: 2px solid #22272d; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-deploy:active { translate: none; } }
+@media (forced-colors: active) {
+  .bb-deploy { border: 2px solid ButtonText; border-inline-start-width: 8px; }
+  .bb-deploy__env { border: 1px solid ButtonText; }
+}
+</style>
+<button class="bb-deploy" type="button" aria-describedby="bb-deploy-meta">
+  <span>Deploy <code>a1b2c3d</code> to <span class="bb-deploy__env">production</span></span>
+  <span class="bb-deploy__meta" id="bb-deploy-meta" aria-hidden="true">3 commits since the last deploy</span>
+</button>

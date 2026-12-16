@@ -1,0 +1,49 @@
+<!--
+name: Captions, with the language
+tags: captions, subtitles, cc, aria-pressed, video
+note: The captions key for a video player. The CC box is outlined when captions are off and filled when they are on, with a bar under the key, so the state shows in shape as well as colour. The language is printed beside it, because "on" is only half the answer when a video has several caption tracks. Its name is "Closed captions (CC), English", which includes the letters on the key for people who use voice control, and aria-pressed carries the state.
+surface: #16181b
+-->
+<style>
+.bb-cc {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .45em .6em;
+  font: 600 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #e9eaec;
+  background: none;
+  border: 0;
+  border-radius: 3px;
+  box-shadow: inset 0 -2px 0 transparent;
+  cursor: pointer;
+  transition: box-shadow .15s;
+}
+.bb-cc:hover { background: rgb(255 255 255 / .1); }
+.bb-cc__box {
+  display: grid;
+  place-items: center;
+  min-width: 1.9em;
+  padding: .2em .25em;
+  font-size: .6875rem;
+  letter-spacing: .02em;
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+}
+.bb-cc__lang { font-size: .75rem; color: #b5b8bd; }
+.bb-cc__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-cc[aria-pressed="true"] { box-shadow: inset 0 -2px 0 #f2c14b; }
+.bb-cc[aria-pressed="true"] .bb-cc__box { color: #16181b; background: #e9eaec; border-color: #e9eaec; }
+.bb-cc[aria-pressed="true"] .bb-cc__lang { color: #e9eaec; }
+.bb-cc:focus-visible { outline: 2px solid #f2c14b; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bb-cc { transition: none; } }
+@media (forced-colors: active) {
+  .bb-cc { border: 2px solid ButtonText; }
+  .bb-cc[aria-pressed="true"] .bb-cc__box { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
+}
+</style>
+<button class="bb-cc" type="button" aria-pressed="false">
+  <span class="bb-cc__box" aria-hidden="true">CC</span>
+  <span class="bb-cc__name">Closed captions (CC), English</span>
+  <span class="bb-cc__lang" aria-hidden="true">EN</span>
+</button>

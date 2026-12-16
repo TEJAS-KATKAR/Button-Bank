@@ -1,0 +1,63 @@
+<!--
+name: Rolling count
+tags: vote, count, odometer, aria-pressed, custom property
+note: An upvote whose count turns over like the wheels of a tally counter, so a change of one reads as one: only the wheels whose digit changes move. Each wheel is a column of digits drawn by CSS and moved by a --d custom property from 0 to 9, which your code sets along with aria-pressed. The figures are decoration; the name carries the count as text ("Upvote, 128 votes"), so screen readers never hear the wheels.
+surface: #e8e4da
+demo: odometer
+-->
+<style>
+.bb-odo {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .4rem .55rem .4rem .45rem;
+  font: 700 1.125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #2d2a25;
+  background: #f7f4ee;
+  border: 1px solid #b3aa99;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-odo:hover { border-color: #2d2a25; }
+.bb-odo svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: translate .15s; }
+.bb-odo:active svg { translate: 0 -2px; }
+.bb-odo[aria-pressed="true"] svg { fill: #d06a1b; stroke: #a4500f; }
+.bb-odo__count { /* the counter window */
+  display: inline-flex;
+  gap: 1px;
+  padding: 2px;
+  background: #3a352d;
+  border-radius: 3px;
+  font-variant-numeric: tabular-nums;
+}
+.bb-odo__wheel {
+  height: 1.3em;
+  width: 1ch;
+  padding-inline: .2em;
+  overflow: hidden;
+  color: #2d2a25;
+  line-height: 1.3;
+  background: linear-gradient(#d9d3c6, #fbf8f1 30% 70%, #d9d3c6);
+}
+.bb-odo__wheel::before {
+  content: "0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9";
+  display: block;
+  white-space: pre;
+  text-align: center;
+  translate: 0 calc(var(--d, 0) * -10%); /* ten lines: each digit is a tenth, so pixel rounding never drifts */
+  transition: translate .4s cubic-bezier(.3, 1.2, .5, 1);
+}
+.bb-odo__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-odo:focus-visible { outline: 2px solid #2d2a25; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-odo svg, .bb-odo__wheel::before { transition: none; } }
+@media (forced-colors: active) {
+  .bb-odo { border: 2px solid ButtonText; }
+  .bb-odo[aria-pressed="true"] svg { forced-color-adjust: none; fill: Highlight; stroke: Highlight; }
+  .bb-odo__wheel { border-inline: 1px solid CanvasText; }
+}
+</style>
+<button class="bb-odo" type="button" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l8 9h-5v7H9v-7H4z"/></svg>
+  <span class="bb-odo__name">Upvote, 128 votes</span>
+  <span class="bb-odo__count" aria-hidden="true"><span class="bb-odo__wheel" style="--d: 1"></span><span class="bb-odo__wheel" style="--d: 2"></span><span class="bb-odo__wheel" style="--d: 8"></span></span>
+</button>

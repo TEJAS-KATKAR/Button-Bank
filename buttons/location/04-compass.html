@@ -1,0 +1,43 @@
+<!--
+name: Compass, back to north
+tags: map, compass, bearing, rotate, custom property
+note: Once a map has been turned, this control shows which way north is, and pressing it turns the map back. The needle follows a --bearing custom property your code sets from the map, and its red half always points north. The bearing is in the name as well ("Reset to north, map turned 35 degrees"), so the control tells screen reader users that the map is turned at all.
+surface: #d9e3e8
+demo: compass
+-->
+<style>
+.bb-compass {
+  --bearing: 35deg;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #fff;
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgb(0 0 0 / .3);
+  cursor: pointer;
+}
+.bb-compass:hover { background: #f1f4f6; }
+.bb-compass svg { width: 2.2rem; height: 2.2rem; rotate: calc(var(--bearing) * -1); transition: rotate .45s cubic-bezier(.3, 1.3, .5, 1); }
+.bb-compass__north { fill: #c8372a; }
+.bb-compass__south { fill: #fff; stroke: #7d8a94; stroke-width: 1; }
+.bb-compass__n { fill: #23303a; font: 700 5px/1 "Segoe UI", Arial, sans-serif; }
+.bb-compass__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-compass:focus-visible { outline: 2px solid #23303a; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-compass svg { transition: none; } }
+@media (forced-colors: active) {
+  .bb-compass { border: 2px solid ButtonText; }
+  .bb-compass__north, .bb-compass__n { forced-color-adjust: none; fill: ButtonText; }
+  .bb-compass__south { forced-color-adjust: none; fill: Canvas; stroke: ButtonText; }
+}
+</style>
+<button class="bb-compass" type="button">
+  <span class="bb-compass__name">Reset to north, map turned 35 degrees</span>
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <text class="bb-compass__n" x="12" y="5" text-anchor="middle">N</text>
+    <path class="bb-compass__north" d="M12 6.2l4.2 6.8H7.8z"/>
+    <path class="bb-compass__south" d="M7.8 13h8.4L12 19.8z"/>
+  </svg>
+</button>

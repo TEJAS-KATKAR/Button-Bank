@@ -141,6 +141,11 @@
       case "ticket": return ticket(btn, root);
       case "coupon": return coupon(btn);
       case "cooldown": return cooldown(btn);
+      case "elapsed": return elapsed(btn);
+      case "unsaved": return unsaved(btn);
+      case "refresh": return refresh(btn);
+      case "compass": return compass(btn);
+      case "odometer": return odometer(btn);
     }
   }
 
@@ -148,6 +153,96 @@
     clearTimeout(el[key]);
     el[key] = setTimeout(fn, ms);
   };
+
+  // LD-06: honest elapsed time for work of unknown length, with Cancel
+  function elapsed(btn) {
+    const box = btn.closest(".bb-elapsed");
+    const go = box.querySelector(".bb-elapsed__go");
+    const label = box.querySelector(".bb-elapsed__label");
+    const live = box.querySelector(".bb-elapsed__live");
+    const idle = label.dataset.idle || (label.dataset.idle = label.textContent);
+    const stop = (text, said) => {
+      clearInterval(box.__tick);
+      delete box.dataset.state;
+      go.removeAttribute("aria-disabled");
+      if (box.getRootNode().activeElement === box.querySelector(".bb-elapsed__cancel")) go.focus();
+      label.textContent = text;
+      live.textContent = said;
+      later(box, "__t", () => (label.textContent = idle), 2500);
+    };
+    if (btn.matches(".bb-elapsed__cancel")) return stop(idle, "Export cancelled");
+    clearTimeout(box.__t);
+    let s = 0;
+    box.dataset.state = "working";
+    go.setAttribute("aria-disabled", "true");
+    label.textContent = "Exporting, 0:00";
+    live.textContent = "Export started";
+    box.__tick = setInterval(() => {
+      s += 1;
+      if (s >= 7) return stop(`Exported in ${s} seconds`, "Export finished");
+      label.textContent = `Exporting, 0:${String(s).padStart(2, "0")}`;
+    }, 1000);
+  }
+
+  // FM-05: dirty, saving, saved, then a pretend edit makes it dirty again
+  function unsaved(btn) {
+    const box = btn.closest(".bb-unsaved");
+    if (box.dataset.state !== "dirty") return;
+    const count = box.querySelector(".bb-unsaved__count");
+    box.dataset.state = "saving";
+    btn.setAttribute("aria-disabled", "true");
+    later(box, "__t", () => {
+      const now = new Date().toTimeString().slice(0, 5);
+      box.dataset.state = "saved";
+      box.querySelector(".bb-unsaved__time").textContent = `at ${now}`;
+      count.textContent = "Nothing to save";
+      box.querySelector(".bb-unsaved__live").textContent = `Saved at ${now}`;
+      later(box, "__t", () => {
+        box.dataset.state = "dirty";
+        count.textContent = "1 unsaved change";
+        btn.removeAttribute("aria-disabled");
+      }, 3500);
+    }, 900);
+  }
+
+  // DT-05: loading, fresh, and back to stale so the preview can be replayed
+  function refresh(btn) {
+    const box = btn.closest(".bb-fresh");
+    const age = box.querySelector(".bb-fresh__age b");
+    const label = box.querySelector(".bb-fresh__label");
+    box.dataset.state = "loading";
+    btn.setAttribute("aria-disabled", "true");
+    label.textContent = "Refreshing";
+    later(box, "__t", () => {
+      delete box.dataset.state;
+      btn.removeAttribute("aria-disabled");
+      label.textContent = "Refresh";
+      age.textContent = "just now";
+      later(box, "__t", () => {
+        box.dataset.state = "stale";
+        age.textContent = "14 minutes ago";
+      }, 6000);
+    }, 1400);
+  }
+
+  // LC-04: turn back to north, then the "map" turns again for another go
+  function compass(btn) {
+    const name = btn.querySelector(".bb-compass__name");
+    btn.style.setProperty("--bearing", "0deg");
+    name.textContent = "Reset to north, map facing north";
+    later(btn, "__t", () => {
+      btn.style.setProperty("--bearing", "35deg");
+      name.textContent = "Reset to north, map turned 35 degrees";
+    }, 3000);
+  }
+
+  // MI-07: the router has flipped aria-pressed; roll the wheels to match
+  function odometer(btn) {
+    const n = btn.getAttribute("aria-pressed") === "true" ? 129 : 128;
+    const digits = String(n).padStart(3, "0").split("");
+    btn.querySelectorAll(".bb-odo__wheel").forEach((w, i) => w.style.setProperty("--d", digits[i]));
+    btn.querySelector(".bb-odo__name").textContent = `Upvote, ${n} votes`;
+  }
 
   function run(btn) {
     if (btn.dataset.state === "running") return;
@@ -518,7 +613,14 @@
     if (b.demo === "ticket") return "Each press takes the next ticket.";
     if (b.demo === "coupon") return "Apply SPRING10 to see the applied chip, or type anything else to see the error.";
     if (b.demo === "cooldown") return "Use the ability to start its six-second cooldown. Your code sets data-state and aria-disabled.";
-    if (b.demo === "bulk") return "Tick a row or two. The CSS counts them, and the demo clears aria-disabled and announces the count, as your code would.";
+    if (b.demo === "skip") return "Tab into this preview: the link is hidden until it has focus, then drops in from the top edge.";
+    if (b.demo === "elapsed") return "Start the export to watch the elapsed time, or cancel it. Your code sets data-state and writes the time.";
+    if (b.demo === "unsaved") return "Save, then wait: a pretend edit makes one change unsaved again. Your code sets data-state and the count.";
+    if (b.demo === "refresh") return "Refresh to see loading and then fresh data. After a while the preview goes stale again.";
+    if (b.demo === "compass") return "Press it to turn the map back to north. Your code sets --bearing from the map.";
+    if (b.demo === "odometer") return "Vote and unvote: only the last wheel turns. Your code sets aria-pressed and each wheel's --d.";
+    if (b.demo === "target") return "Hover an icon to see the 44px circle that takes the click.";
+    if (b.demo === "bulk")return "Tick a row or two. The CSS counts them, and the demo clears aria-disabled and announces the count, as your code would.";
     if (b.demo === "listen")return "Click it to play and pause. The state lives in aria-pressed.";
     if (b.demo === "sort") return "Click a column header to sort it. Your code sets aria-sort on the header cell.";
     if (b.demo === "range") return "Step through the pages. The arrows disable at either end.";

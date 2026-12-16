@@ -35,7 +35,7 @@
   <header class="masthead">
     <h1 class="wordmark">Button Bank</h1>
     <p class="lede">
-      <span id="total-count">136</span> buttons in plain HTML and CSS. Each one is built around a single idea, from brass and rubber to type and state. Every button has a keyboard focus style and respects reduced motion. Click any button to try it, open it to see its states, and copy the code.
+      <span id="total-count">140</span> buttons in plain HTML and CSS. Each one is built around a single idea, from brass and rubber to type and state. Every button has a keyboard focus style and respects reduced motion. Click any button to try it, open it to see its states, and copy the code.
     </p>
   </header>
 
@@ -46,7 +46,7 @@
     </div>
     <div class="filters" role="group" aria-label="Category">
 <!-- filters:start -->
-      <button type="button" class="filter" data-filter="all" aria-pressed="true">All<span>136</span></button>
+      <button type="button" class="filter" data-filter="all" aria-pressed="true">All<span>140</span></button>
       <button type="button" class="filter" data-filter="material" aria-pressed="false">Material<span>11</span></button>
       <button type="button" class="filter" data-filter="hardware" aria-pressed="false">Hardware<span>8</span></button>
       <button type="button" class="filter" data-filter="controls" aria-pressed="false">Dials and sliders<span>4</span></button>
@@ -63,25 +63,25 @@
       <button type="button" class="filter" data-filter="destructive" aria-pressed="false">Destructive confirm<span>4</span></button>
       <button type="button" class="filter" data-filter="commerce" aria-pressed="false">Pricing and checkout<span>5</span></button>
       <button type="button" class="filter" data-filter="rating" aria-pressed="false">Rating and feedback<span>3</span></button>
-      <button type="button" class="filter" data-filter="micro" aria-pressed="false">Micro-interactions<span>3</span></button>
+      <button type="button" class="filter" data-filter="micro" aria-pressed="false">Micro-interactions<span>4</span></button>
       <button type="button" class="filter" data-filter="notify" aria-pressed="false">Notification actions<span>3</span></button>
       <button type="button" class="filter" data-filter="toggle" aria-pressed="false">Toggles<span>6</span></button>
       <button type="button" class="filter" data-filter="group" aria-pressed="false">Groups and split<span>5</span></button>
       <button type="button" class="filter" data-filter="data" aria-pressed="false">Data-dense UI<span>5</span></button>
       <button type="button" class="filter" data-filter="navigation" aria-pressed="false">Navigation<span>4</span></button>
       <button type="button" class="filter" data-filter="onboarding" aria-pressed="false">Onboarding<span>3</span></button>
-      <button type="button" class="filter" data-filter="location" aria-pressed="false">Maps and location<span>3</span></button>
-      <button type="button" class="filter" data-filter="media" aria-pressed="false">Media controls<span>4</span></button>
+      <button type="button" class="filter" data-filter="location" aria-pressed="false">Maps and location<span>4</span></button>
+      <button type="button" class="filter" data-filter="media" aria-pressed="false">Media controls<span>5</span></button>
       <button type="button" class="filter" data-filter="share" aria-pressed="false">Share<span>3</span></button>
       <button type="button" class="filter" data-filter="chat" aria-pressed="false">Chat and compose<span>3</span></button>
       <button type="button" class="filter" data-filter="shortcuts" aria-pressed="false">Keyboard shortcuts<span>3</span></button>
-      <button type="button" class="filter" data-filter="dev" aria-pressed="false">Developer tools<span>3</span></button>
+      <button type="button" class="filter" data-filter="dev" aria-pressed="false">Developer tools<span>4</span></button>
       <button type="button" class="filter" data-filter="icon" aria-pressed="false">Icon buttons<span>5</span></button>
       <button type="button" class="filter" data-filter="reading" aria-pressed="false">Reading and language<span>3</span></button>
       <button type="button" class="filter" data-filter="robust" aria-pressed="false">Robust variants<span>6</span></button>
     <!-- filters:end -->
     </div>
-    <p class="result-count" id="result-count" aria-live="polite"><!-- count:start -->136 buttons<!-- count:end --></p>
+    <p class="result-count" id="result-count" aria-live="polite"><!-- count:start -->140 buttons<!-- count:end --></p>
   </div>
 
   <main id="catalog" class="catalog" tabindex="-1">
@@ -1145,6 +1145,18 @@
             </div>
           </div>
         </li>
+        <li class="item" data-id="MI-07">
+          <div class="stage" role="group" aria-label="Rolling count preview" style="background: #e8e4da"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MI-07</p><h3 id="name-MI-07">Rolling count</h3></div>
+            <p class="item__note">An upvote whose count turns over like the wheels of a tally counter, so a change of one reads as one: only the wheels whose digit changes move. Each wheel is a column of digits drawn by CSS and moved by a --d custom property from 0 to 9, which your code sets along with aria-pressed. The figures are decoration; the name carries the count as text (&quot;Upvote, 128 votes&quot;), so screen readers never hear the wheels.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MI-07" aria-describedby="name-MI-07">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MI-07" aria-describedby="name-MI-07">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MI-07" aria-describedby="name-MI-07">Copy CSS</button>
+            </div>
+          </div>
+        </li>
       </ul>
     </section>
     <section class="drawer" data-category="notify" aria-labelledby="drawer-notify">
@@ -1549,6 +1561,18 @@
             </div>
           </div>
         </li>
+        <li class="item" data-id="LC-04">
+          <div class="stage" role="group" aria-label="Compass, back to north preview" style="background: #d9e3e8"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">LC-04</p><h3 id="name-LC-04">Compass, back to north</h3></div>
+            <p class="item__note">Once a map has been turned, this control shows which way north is, and pressing it turns the map back. The needle follows a --bearing custom property your code sets from the map, and its red half always points north. The bearing is in the name as well (&quot;Reset to north, map turned 35 degrees&quot;), so the control tells screen reader users that the map is turned at all.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="LC-04" aria-describedby="name-LC-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="LC-04" aria-describedby="name-LC-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="LC-04" aria-describedby="name-LC-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
       </ul>
     </section>
     <section class="drawer" data-category="media" aria-labelledby="drawer-media">
@@ -1602,6 +1626,18 @@
               <button type="button" class="action action--primary" data-open="MD-04" aria-describedby="name-MD-04">Open</button>
               <button type="button" class="action" data-copy="html" data-id="MD-04" aria-describedby="name-MD-04">Copy HTML</button>
               <button type="button" class="action" data-copy="css" data-id="MD-04" aria-describedby="name-MD-04">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="MD-05">
+          <div class="stage" role="group" aria-label="Captions, with the language preview" style="background: #16181b"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">MD-05</p><h3 id="name-MD-05">Captions, with the language</h3></div>
+            <p class="item__note">The captions key for a video player. The CC box is outlined when captions are off and filled when they are on, with a bar under the key, so the state shows in shape as well as colour. The language is printed beside it, because &quot;on&quot; is only half the answer when a video has several caption tracks. Its name is &quot;Closed captions (CC), English&quot;, which includes the letters on the key for people who use voice control, and aria-pressed carries the state.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="MD-05" aria-describedby="name-MD-05">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="MD-05" aria-describedby="name-MD-05">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="MD-05" aria-describedby="name-MD-05">Copy CSS</button>
             </div>
           </div>
         </li>
@@ -1778,6 +1814,18 @@
               <button type="button" class="action action--primary" data-open="DV-03" aria-describedby="name-DV-03">Open</button>
               <button type="button" class="action" data-copy="html" data-id="DV-03" aria-describedby="name-DV-03">Copy HTML</button>
               <button type="button" class="action" data-copy="css" data-id="DV-03" aria-describedby="name-DV-03">Copy CSS</button>
+            </div>
+          </div>
+        </li>
+        <li class="item" data-id="DV-04">
+          <div class="stage" role="group" aria-label="Deploy, named in full preview" style="background: #e3e5e8"></div>
+          <div class="item__caption">
+            <div class="item__title"><p class="tag">DV-04</p><h3 id="name-DV-04">Deploy, named in full</h3></div>
+            <p class="item__note">&quot;Deploy&quot; on its own hides the two facts that matter: what is going out and where. This button names both, &quot;Deploy a1b2c3d to production&quot;, and says how much changes, &quot;3 commits since the last deploy&quot;, as its description. Production is marked by a red edge and the word itself, so a staging button beside it cannot be mistaken for it.</p>
+            <div class="item__actions">
+              <button type="button" class="action action--primary" data-open="DV-04" aria-describedby="name-DV-04">Open</button>
+              <button type="button" class="action" data-copy="html" data-id="DV-04" aria-describedby="name-DV-04">Copy HTML</button>
+              <button type="button" class="action" data-copy="css" data-id="DV-04" aria-describedby="name-DV-04">Copy CSS</button>
             </div>
           </div>
         </li>

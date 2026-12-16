@@ -1636,6 +1636,25 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-bell\" type=\"button\" aria-label=\"Notifications, 3 unread\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>\n  <span class=\"bb-bell__count\" aria-hidden=\"true\">3</span>\n</button>"
   },
   {
+   "id": "MI-07",
+   "slug": "odometer",
+   "category": "micro",
+   "name": "Rolling count",
+   "tags": [
+    "vote",
+    "count",
+    "odometer",
+    "aria-pressed",
+    "custom property"
+   ],
+   "note": "An upvote whose count turns over like the wheels of a tally counter, so a change of one reads as one: only the wheels whose digit changes move. Each wheel is a column of digits drawn by CSS and moved by a --d custom property from 0 to 9, which your code sets along with aria-pressed. The figures are decoration; the name carries the count as text (\"Upvote, 128 votes\"), so screen readers never hear the wheels.",
+   "surface": "#e8e4da",
+   "demo": "odometer",
+   "file": "buttons/micro/07-odometer.html",
+   "css": ".bb-odo {\n  display: inline-flex;\n  align-items: center;\n  gap: .55rem;\n  padding: .4rem .55rem .4rem .45rem;\n  font: 700 1.125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2d2a25;\n  background: #f7f4ee;\n  border: 1px solid #b3aa99;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-odo:hover { border-color: #2d2a25; }\n.bb-odo svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: translate .15s; }\n.bb-odo:active svg { translate: 0 -2px; }\n.bb-odo[aria-pressed=\"true\"] svg { fill: #d06a1b; stroke: #a4500f; }\n.bb-odo__count { /* the counter window */\n  display: inline-flex;\n  gap: 1px;\n  padding: 2px;\n  background: #3a352d;\n  border-radius: 3px;\n  font-variant-numeric: tabular-nums;\n}\n.bb-odo__wheel {\n  height: 1.3em;\n  width: 1ch;\n  padding-inline: .2em;\n  overflow: hidden;\n  color: #2d2a25;\n  line-height: 1.3;\n  background: linear-gradient(#d9d3c6, #fbf8f1 30% 70%, #d9d3c6);\n}\n.bb-odo__wheel::before {\n  content: \"0\\A 1\\A 2\\A 3\\A 4\\A 5\\A 6\\A 7\\A 8\\A 9\";\n  display: block;\n  white-space: pre;\n  text-align: center;\n  translate: 0 calc(var(--d, 0) * -10%); /* ten lines: each digit is a tenth, so pixel rounding never drifts */\n  transition: translate .4s cubic-bezier(.3, 1.2, .5, 1);\n}\n.bb-odo__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-odo:focus-visible { outline: 2px solid #2d2a25; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-odo svg, .bb-odo__wheel::before { transition: none; } }\n@media (forced-colors: active) {\n  .bb-odo { border: 2px solid ButtonText; }\n  .bb-odo[aria-pressed=\"true\"] svg { forced-color-adjust: none; fill: Highlight; stroke: Highlight; }\n  .bb-odo__wheel { border-inline: 1px solid CanvasText; }\n}",
+   "html": "<button class=\"bb-odo\" type=\"button\" aria-pressed=\"false\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4l8 9h-5v7H9v-7H4z\"/></svg>\n  <span class=\"bb-odo__name\">Upvote, 128 votes</span>\n  <span class=\"bb-odo__count\" aria-hidden=\"true\"><span class=\"bb-odo__wheel\" style=\"--d: 1\"></span><span class=\"bb-odo__wheel\" style=\"--d: 2\"></span><span class=\"bb-odo__wheel\" style=\"--d: 8\"></span></span>\n</button>"
+  },
+  {
    "id": "NT-01",
    "slug": "snooze",
    "category": "notify",
@@ -2180,6 +2199,25 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-route\" type=\"button\">\n  <span class=\"bb-route__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"13\" cy=\"4\" r=\"1.8\"/><path d=\"M9 21l2.5-6.5L14 17v4M11.5 14.5L10 10l4-2 2.5 4H19M10 10l-3 3\"/></svg></span>\n  <span>Walking directions <small>18 min, 1.4 km</small></span>\n</button>"
   },
   {
+   "id": "LC-04",
+   "slug": "compass",
+   "category": "location",
+   "name": "Compass, back to north",
+   "tags": [
+    "map",
+    "compass",
+    "bearing",
+    "rotate",
+    "custom property"
+   ],
+   "note": "Once a map has been turned, this control shows which way north is, and pressing it turns the map back. The needle follows a --bearing custom property your code sets from the map, and its red half always points north. The bearing is in the name as well (\"Reset to north, map turned 35 degrees\"), so the control tells screen reader users that the map is turned at all.",
+   "surface": "#d9e3e8",
+   "demo": "compass",
+   "file": "buttons/location/04-compass.html",
+   "css": ".bb-compass {\n  --bearing: 35deg;\n  width: 2.75rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  background: #fff;\n  border: 0;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgb(0 0 0 / .3);\n  cursor: pointer;\n}\n.bb-compass:hover { background: #f1f4f6; }\n.bb-compass svg { width: 2.2rem; height: 2.2rem; rotate: calc(var(--bearing) * -1); transition: rotate .45s cubic-bezier(.3, 1.3, .5, 1); }\n.bb-compass__north { fill: #c8372a; }\n.bb-compass__south { fill: #fff; stroke: #7d8a94; stroke-width: 1; }\n.bb-compass__n { fill: #23303a; font: 700 5px/1 \"Segoe UI\", Arial, sans-serif; }\n.bb-compass__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-compass:focus-visible { outline: 2px solid #23303a; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-compass svg { transition: none; } }\n@media (forced-colors: active) {\n  .bb-compass { border: 2px solid ButtonText; }\n  .bb-compass__north, .bb-compass__n { forced-color-adjust: none; fill: ButtonText; }\n  .bb-compass__south { forced-color-adjust: none; fill: Canvas; stroke: ButtonText; }\n}",
+   "html": "<button class=\"bb-compass\" type=\"button\">\n  <span class=\"bb-compass__name\">Reset to north, map turned 35 degrees</span>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <text class=\"bb-compass__n\" x=\"12\" y=\"5\" text-anchor=\"middle\">N</text>\n    <path class=\"bb-compass__north\" d=\"M12 6.2l4.2 6.8H7.8z\"/>\n    <path class=\"bb-compass__south\" d=\"M7.8 13h8.4L12 19.8z\"/>\n  </svg>\n</button>"
+  },
+  {
    "id": "MD-01",
    "slug": "skip-seconds",
    "category": "media",
@@ -2254,6 +2292,25 @@ window.BUTTON_BANK = {
    "file": "buttons/media/04-speed.html",
    "css": ".bb-speed {\n  min-width: 4.25rem;\n  padding: .55em .7em;\n  font: 700 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #f1ede4;\n  background: none;\n  border: 1.5px solid #8b8679;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-speed:hover { border-color: #f1ede4; }\n.bb-speed:not([data-speed=\"1\"]) { color: #1b1d21; background: #f1c75b; border-color: #f1c75b; }\n.bb-speed__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-speed:focus-visible { outline: 2px solid #f1ede4; outline-offset: 3px; }",
    "html": "<button class=\"bb-speed\" type=\"button\" data-speed=\"1\"><span class=\"bb-speed__sr\">Playback speed </span><span class=\"bb-speed__val\">1×</span></button>"
+  },
+  {
+   "id": "MD-05",
+   "slug": "captions",
+   "category": "media",
+   "name": "Captions, with the language",
+   "tags": [
+    "captions",
+    "subtitles",
+    "cc",
+    "aria-pressed",
+    "video"
+   ],
+   "note": "The captions key for a video player. The CC box is outlined when captions are off and filled when they are on, with a bar under the key, so the state shows in shape as well as colour. The language is printed beside it, because \"on\" is only half the answer when a video has several caption tracks. Its name is \"Closed captions (CC), English\", which includes the letters on the key for people who use voice control, and aria-pressed carries the state.",
+   "surface": "#16181b",
+   "demo": null,
+   "file": "buttons/media/05-captions.html",
+   "css": ".bb-cc {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  padding: .45em .6em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #e9eaec;\n  background: none;\n  border: 0;\n  border-radius: 3px;\n  box-shadow: inset 0 -2px 0 transparent;\n  cursor: pointer;\n  transition: box-shadow .15s;\n}\n.bb-cc:hover { background: rgb(255 255 255 / .1); }\n.bb-cc__box {\n  display: grid;\n  place-items: center;\n  min-width: 1.9em;\n  padding: .2em .25em;\n  font-size: .6875rem;\n  letter-spacing: .02em;\n  border: 1.5px solid currentColor;\n  border-radius: 3px;\n}\n.bb-cc__lang { font-size: .75rem; color: #b5b8bd; }\n.bb-cc__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-cc[aria-pressed=\"true\"] { box-shadow: inset 0 -2px 0 #f2c14b; }\n.bb-cc[aria-pressed=\"true\"] .bb-cc__box { color: #16181b; background: #e9eaec; border-color: #e9eaec; }\n.bb-cc[aria-pressed=\"true\"] .bb-cc__lang { color: #e9eaec; }\n.bb-cc:focus-visible { outline: 2px solid #f2c14b; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-cc { transition: none; } }\n@media (forced-colors: active) {\n  .bb-cc { border: 2px solid ButtonText; }\n  .bb-cc[aria-pressed=\"true\"] .bb-cc__box { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }\n}",
+   "html": "<button class=\"bb-cc\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-cc__box\" aria-hidden=\"true\">CC</span>\n  <span class=\"bb-cc__name\">Closed captions (CC), English</span>\n  <span class=\"bb-cc__lang\" aria-hidden=\"true\">EN</span>\n</button>"
   },
   {
    "id": "SH-01",
@@ -2482,6 +2539,25 @@ window.BUTTON_BANK = {
    "file": "buttons/dev/03-run-cell.html",
    "css": ".bb-cell {\n  display: inline-flex;\n  align-items: center;\n  gap: .6rem;\n  font: 400 .8125rem/1 \"Cascadia Mono\", Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n  color: #5b5e58;\n}\n.bb-cell__count { min-width: 2.6em; text-align: end; }\n.bb-cell button {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding: .45em .8em .45em .55em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1e211d;\n  background: #fff;\n  border: 1px solid #b3b6ae;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-cell button:hover { border-color: #1e211d; }\n.bb-cell__icon { width: 1rem; height: 1rem; display: grid; place-items: center; }\n.bb-cell__icon::before { content: \"\"; width: 0; height: 0; border-block: .32rem solid transparent; border-inline-start: .55rem solid #2d6a4f; margin-inline-start: .15rem; }\n.bb-cell kbd { padding: .15em .35em; font: 600 .6875rem/1 \"Segoe UI\", Arial, sans-serif; color: #5b5e58; border: 1px solid #c9cbc4; border-radius: 3px; }\n.bb-cell[data-state=\"running\"] .bb-cell__icon::before { margin: 0; border: 2px solid #2d6a4f; border-right-color: transparent; width: .7rem; height: .7rem; border-radius: 50%; animation: bb-cell-spin .7s linear infinite; }\n.bb-cell[data-state=\"running\"] button { cursor: progress; }\n.bb-cell button:focus-visible { outline: 2px solid #1e211d; outline-offset: 2px; }\n@keyframes bb-cell-spin { to { rotate: 1turn; } }\n@media (prefers-reduced-motion: reduce) { .bb-cell[data-state=\"running\"] .bb-cell__icon::before { animation: none; border-right-color: #2d6a4f; opacity: .6; } }",
    "html": "<div class=\"bb-cell\">\n  <span class=\"bb-cell__count\">[3]</span>\n  <button type=\"button\" aria-keyshortcuts=\"Shift+Enter\"><span class=\"bb-cell__icon\" aria-hidden=\"true\"></span>Run cell <kbd aria-hidden=\"true\">Shift Enter</kbd></button>\n</div>"
+  },
+  {
+   "id": "DV-04",
+   "slug": "deploy",
+   "category": "dev",
+   "name": "Deploy, named in full",
+   "tags": [
+    "deploy",
+    "production",
+    "environment",
+    "commit",
+    "ci"
+   ],
+   "note": "\"Deploy\" on its own hides the two facts that matter: what is going out and where. This button names both, \"Deploy a1b2c3d to production\", and says how much changes, \"3 commits since the last deploy\", as its description. Production is marked by a red edge and the word itself, so a staging button beside it cannot be mistaken for it.",
+   "surface": "#e3e5e8",
+   "demo": null,
+   "file": "buttons/dev/04-deploy.html",
+   "css": ".bb-deploy {\n  display: inline-grid;\n  gap: .3em;\n  padding: .7em 1.1em .7em 1em;\n  font: 600 .9375rem/1.25 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #eef0f2;\n  text-align: start;\n  background: #22272d;\n  border: 0;\n  border-inline-start: 6px solid #d9452f;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-deploy:hover { background: #2c333a; }\n.bb-deploy:active { translate: 0 1px; }\n.bb-deploy code { padding: .05em .35em; font: 500 .875em/1 \"Cascadia Mono\", Consolas, \"Courier New\", monospace; background: #3a424b; border-radius: 3px; }\n.bb-deploy__env { padding-inline: .3em; color: #22272d; background: #ff8a76; border-radius: 2px; }\n.bb-deploy__meta { font-size: .75rem; font-weight: 400; color: #b9c0c7; }\n.bb-deploy:focus-visible { outline: 2px solid #22272d; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-deploy:active { translate: none; } }\n@media (forced-colors: active) {\n  .bb-deploy { border: 2px solid ButtonText; border-inline-start-width: 8px; }\n  .bb-deploy__env { border: 1px solid ButtonText; }\n}",
+   "html": "<button class=\"bb-deploy\" type=\"button\" aria-describedby=\"bb-deploy-meta\">\n  <span>Deploy <code>a1b2c3d</code> to <span class=\"bb-deploy__env\">production</span></span>\n  <span class=\"bb-deploy__meta\" id=\"bb-deploy-meta\" aria-hidden=\"true\">3 commits since the last deploy</span>\n</button>"
   },
   {
    "id": "IC-01",
