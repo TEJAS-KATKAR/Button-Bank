@@ -951,7 +951,7 @@ window.BUTTON_BANK = {
     "warning",
     "danger"
    ],
-   "note": "For destructive actions. The border turns to yellow and black hazard stripes that crawl while the pointer is over it. With reduced motion on, the stripes stay but hold still. Contrast themes erase the stripes; Hazard tape, contrast theme (RB-06) keeps the warning.",
+   "note": "A delete button whose border turns to yellow and black hazard stripes, crawling while the pointer is over it. With reduced motion on, the stripes stay but hold still. Contrast themes erase the stripes; Hazard tape, contrast theme (RB-06) keeps the warning.",
    "surface": "#ececec",
    "demo": null,
    "file": "buttons/brutalist/02-hazard.html",
@@ -1023,7 +1023,7 @@ window.BUTTON_BANK = {
     "spinner",
     "width-stable"
    ],
-   "note": "Set aria-busy=\"true\" while the request runs. The label hides but still holds its space, so the button keeps its width, and a ring turns where the label was.",
+   "note": "A ring turns where the label was while the request runs, and the button keeps its width. Set aria-busy=\"true\" for the wait: the label hides but still holds its space.",
    "surface": "#26303a",
    "demo": "busy",
    "file": "buttons/loading/02-spinner.html",
@@ -1610,7 +1610,7 @@ window.BUTTON_BANK = {
     "validation",
     "data-state"
    ],
-   "note": "Set data-state=\"error\" when an answer is rejected. The button shakes \"no\" twice and its rule turns red. With reduced motion on, it keeps the colour change and skips the shake.",
+   "note": "The button shakes \"no\" twice and its rule turns red when an answer is rejected. Set data-state=\"error\" to show it. With reduced motion on, it keeps the colour change and skips the shake.",
    "surface": "#f3f1ee",
    "demo": "error",
    "file": "buttons/micro/05-shake.html",
@@ -2778,7 +2778,7 @@ window.BUTTON_BANK = {
     "stripes",
     "warning icon"
    ],
-   "note": "A variant of Hazard tape (BR-02). The yellow and black stripes are a background, and contrast themes erase them, which takes the warning away from a delete button. This one adds a warning triangle to the label, and under forced colours it draws a thick dashed border in system colours.",
+   "note": "Hazard tape (BR-02) that keeps its warning in contrast themes. The yellow and black stripes are a background, and contrast themes erase them, which takes the warning away from a delete button. This one adds a warning triangle to the label, and under forced colours it draws a thick dashed border in system colours.",
    "surface": "#ececec",
    "demo": null,
    "file": "buttons/robust/06-hazard-contrast.html",

@@ -175,12 +175,14 @@ const nextReadme = (
 // layout before any script runs (no layout shift, readable without JS,
 // indexable). app.js only hydrates these tiles and mounts the previews.
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+// a tile shows the note's first sentence, whole; the open entry shows all of it
+const firstSentence = (s) => (s.match(/^.*?[.!?](?=\s|$)/) || [s])[0];
 const tile = (b) => `
         <li class="item" data-id="${b.id}">
           <div class="stage" role="group" aria-label="${esc(b.name)} preview" style="background: ${esc(b.surface)}"></div>
           <div class="item__caption">
             <div class="item__title"><p class="tag">${b.id}</p><h3 id="name-${b.id}">${esc(b.name)}</h3></div>
-            <p class="item__note">${esc(b.note)}</p>
+            <p class="item__note">${esc(firstSentence(b.note))}</p>
             <div class="item__actions">
               <button type="button" class="action action--primary" data-open="${b.id}" aria-describedby="name-${b.id}">Open</button>
               <button type="button" class="action" data-copy="html" data-id="${b.id}" aria-describedby="name-${b.id}">Copy HTML</button>
