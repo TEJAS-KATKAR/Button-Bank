@@ -32,6 +32,32 @@
         btn.textContent = "Deleted";
         setTimeout(() => { btn.textContent = label; e.target.reset(); }, 1600);
       });
+      // drop zone: show the tray raised while something is dragged over it
+      const dz = (e) => e.target.closest && e.target.closest(".bb-drop");
+      root.addEventListener("dragover", (e) => { if (dz(e)) { e.preventDefault(); dz(e).dataset.state = "over"; } });
+      root.addEventListener("dragleave", (e) => { if (dz(e) && !dz(e).contains(e.relatedTarget)) delete dz(e).dataset.state; });
+      root.addEventListener("drop", (e) => {
+        const zone = dz(e);
+        if (!zone) return;
+        e.preventDefault(); // never open the dropped file in the tab
+        delete zone.dataset.state;
+        const n = e.dataTransfer.files.length;
+        const strong = zone.querySelector("strong");
+        const label = strong.dataset.label || (strong.dataset.label = strong.innerHTML);
+        strong.textContent = `${n} ${n === 1 ? "file" : "files"} ready`;
+        later(zone, "__t", () => (strong.innerHTML = label), 2200);
+      });
+      // tabs: arrow keys move selection, per the ARIA tabs pattern
+      root.addEventListener("keydown", (e) => {
+        const tab = e.target.closest && e.target.closest('[role="tab"]');
+        if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+        e.preventDefault();
+        const tabs = [...tab.parentElement.querySelectorAll('[role="tab"]')];
+        let i = tabs.indexOf(tab);
+        i = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+        selectTab(tabs[i]);
+        tabs[i].focus();
+      });
       root.__wired = true;
     }
   }
@@ -78,6 +104,10 @@
       case "armed": return armed(btn);
       case "cart": return cart(btn, root);
       case "countdown": return countdown(btn);
+      case "upload": return upload(btn);
+      case "record": return record(btn);
+      case "speed": return speed(btn);
+      case "tabs": return btn.matches('[role="tab"]') && selectTab(btn);
     }
   }
 
@@ -154,6 +184,61 @@
       setTimeout(tick, 1000);
     };
     tick();
+  }
+
+  function upload(btn) {
+    const chip = btn.closest(".bb-chipfile");
+    const status = chip.querySelector(".bb-chipfile__status");
+    clearInterval(chip.__i);
+    chip.style.setProperty("--progress", 0);
+    status.textContent = "Cancelled";
+    // the preview starts it again, then runs it to the end
+    later(chip, "__t", () => {
+      let p = 0;
+      chip.__i = setInterval(() => {
+        p = Math.min(100, p + 4);
+        chip.style.setProperty("--progress", p);
+        status.textContent = `${((p / 100) * 2.4).toFixed(1)} of 2.4 MB`;
+        if (p < 100) return;
+        clearInterval(chip.__i);
+        chip.dataset.state = "done";
+        status.textContent = "2.4 MB, uploaded";
+        later(chip, "__t", () => {
+          delete chip.dataset.state;
+          chip.style.setProperty("--progress", 35);
+          status.textContent = "0.8 of 2.4 MB";
+        }, 2500);
+      }, 80);
+    }, 1200);
+  }
+
+  function record(btn) {
+    const time = btn.querySelector(".bb-rec__time");
+    clearInterval(btn.__i);
+    if (btn.getAttribute("aria-pressed") !== "true") return (time.textContent = "0:00");
+    const start = Date.now();
+    btn.__i = setInterval(() => {
+      const s = Math.floor((Date.now() - start) / 1000);
+      time.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    }, 250);
+  }
+
+  function speed(btn) {
+    const steps = ["1", "1.25", "1.5", "2"];
+    const next = steps[(steps.indexOf(btn.dataset.speed) + 1) % steps.length];
+    btn.dataset.speed = next;
+    btn.querySelector(".bb-speed__val").textContent = `${next}×`;
+  }
+
+  function selectTab(tab) {
+    const tabs = tab.parentElement.querySelectorAll('[role="tab"]');
+    tabs.forEach((t) => {
+      t.setAttribute("aria-selected", String(t === tab));
+      t.tabIndex = t === tab ? 0 : -1;
+    });
+    const panel = tab.closest(".bb-folder").querySelector('[role="tabpanel"]');
+    panel.setAttribute("aria-labelledby", tab.id);
+    panel.textContent = { Receipts: "14 receipts this quarter", Contracts: "3 contracts up for renewal", Tax: "Return filed 9 April" }[tab.textContent] || "";
   }
 
   function slide(input) {
@@ -262,6 +347,15 @@
     if (b.demo === "done-long") return "Click it to send. Your code sets data-state=\"done\".";
     if (b.demo === "run") return "Click it to start an eight-second exposure. Your code sets data-state=\"running\".";
     if (b.demo === "form") return "Type field-notes in the box. The button arms only on an exact match.";
+    if (b.demo === "drop") return "Drag a file from your desktop over it, or click to browse. The preview never uploads anything.";
+    if (b.demo === "upload") return "Press cancel: the upload stops, then the preview starts it again and runs it to done.";
+    if (b.demo === "record") return "Click it to start and stop recording. Your code sets aria-pressed and updates the time.";
+    if (b.demo === "speed") return "Each press steps to the next speed. Your code sets data-speed and the number.";
+    if (b.demo === "tabs") return "Click a tab, or focus one and use the arrow keys, Home and End.";
+    if (/aria-keyshortcuts/.test(h)) return "The shortcut is shown on the button and declared with aria-keyshortcuts. Wiring the key itself is up to your app.";
+    if (/animation-timeline/.test(b.css)) return "Scroll this page and the ring fills to match. It works with no script.";
+    if (/forced-colors/.test(b.css)) return "Turn on a Windows contrast theme to see the border it keeps in reserve.";
+    if (/dir="rtl"/.test(h)) return "The second copy is the same CSS inside dir=\"rtl\": compare the padding, the corners and the arrow.";
     if (/aria-disabled/.test(h)) return "It ignores clicks. Hover or focus it and the reason underneath is highlighted.";
     if (/type="range"/.test(h)) return "A native range input: drag it, or use the arrow keys, Home and End.";
     if (/role="switch"/.test(h)) return "Click it to switch on and off. The state lives in aria-checked.";

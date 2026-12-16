@@ -26,6 +26,18 @@ window.BUTTON_BANK = {
    "blurb": "Made for dark interfaces, with no neon."
   },
   {
+   "dir": "paper",
+   "code": "PR",
+   "title": "Print and paper",
+   "blurb": "Printers, folders and carbon copies."
+  },
+  {
+   "dir": "games",
+   "code": "GM",
+   "title": "Game and retro UI",
+   "blurb": "Cartridges, pads and face buttons."
+  },
+  {
    "dir": "type",
    "code": "TY",
    "title": "Typographic",
@@ -48,6 +60,12 @@ window.BUTTON_BANK = {
    "code": "FM",
    "title": "Form submit",
    "blurb": "Errors, success and disabled states that say what happened."
+  },
+  {
+   "dir": "files",
+   "code": "FL",
+   "title": "Files and upload",
+   "blurb": "Picking, dropping and uploading files."
   },
   {
    "dir": "destructive",
@@ -80,16 +98,40 @@ window.BUTTON_BANK = {
    "blurb": "Buttons that work as a set."
   },
   {
+   "dir": "navigation",
+   "code": "NV",
+   "title": "Navigation",
+   "blurb": "Back, next and up, each naming where it goes."
+  },
+  {
+   "dir": "media",
+   "code": "MD",
+   "title": "Media controls",
+   "blurb": "Seek, record, mute and speed."
+  },
+  {
    "dir": "share",
    "code": "SH",
    "title": "Share",
    "blurb": "Sharing without a row of logo circles."
   },
   {
+   "dir": "shortcuts",
+   "code": "KB",
+   "title": "Keyboard shortcuts",
+   "blurb": "Buttons that teach their own shortcut."
+  },
+  {
    "dir": "icon",
    "code": "IC",
    "title": "Icon buttons",
    "blurb": "Icon first, with a real accessible name."
+  },
+  {
+   "dir": "robust",
+   "code": "RB",
+   "title": "RTL and large text",
+   "blurb": "Built to survive translation, zoom and contrast themes."
   }
  ],
  "buttons": [
@@ -440,7 +482,7 @@ window.BUTTON_BANK = {
    "surface": "#e4e8e3",
    "demo": "slide",
    "file": "buttons/controls/03-slide-confirm.html",
-   "css": ".bb-slidepay {\n  position: relative;\n  display: inline-grid;\n  width: min(16rem, 100%);\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n}\n.bb-slidepay__label {\n  grid-area: 1 / 1;\n  place-self: center;\n  padding-left: 2.5rem;\n  color: #2f5140;\n  pointer-events: none;\n}\n.bb-slidepay input {\n  grid-area: 1 / 1;\n  -webkit-appearance: none;\n  appearance: none;\n  width: 100%;\n  height: 3.25rem;\n  margin: 0;\n  padding: 0 4px;\n  background: #fff;\n  border: 1.5px solid #2f5140;\n  border-radius: 99px;\n  cursor: grab;\n}\n.bb-slidepay input:active { cursor: grabbing; }\n.bb-slidepay input::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 2.6rem;\n  height: 2.6rem;\n  border-radius: 50%;\n  background: #2f5140 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E\") center / 55% no-repeat;\n}\n.bb-slidepay input::-moz-range-thumb {\n  width: 2.6rem;\n  height: 2.6rem;\n  border: 0;\n  border-radius: 50%;\n  background: #2f5140 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E\") center / 55% no-repeat;\n}\n.bb-slidepay[data-state=\"done\"] input { background: #2f5140; }\n.bb-slidepay[data-state=\"done\"] .bb-slidepay__label { color: #fff; padding: 0 2.5rem 0 0; }\n.bb-slidepay input:focus-visible { outline: 2px solid #2f5140; outline-offset: 3px; }",
+   "css": ".bb-slidepay {\n  position: relative;\n  display: inline-grid;\n  width: min(16rem, 100%);\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n}\n.bb-slidepay__label {\n  grid-area: 1 / 1;\n  place-self: center;\n  padding-left: 2.5rem;\n  color: #2f5140;\n  pointer-events: none;\n}\n.bb-slidepay input {\n  grid-area: 1 / 1;\n  -webkit-appearance: none;\n  appearance: none;\n  box-sizing: border-box;\n  width: 100%;\n  height: 3.25rem;\n  margin: 0;\n  padding: 0 4px;\n  background: #fff;\n  border: 1.5px solid #2f5140;\n  border-radius: 99px;\n  cursor: grab;\n}\n.bb-slidepay input:active { cursor: grabbing; }\n.bb-slidepay input::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 2.6rem;\n  height: 2.6rem;\n  border-radius: 50%;\n  background: #2f5140 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E\") center / 55% no-repeat;\n}\n.bb-slidepay input::-moz-range-thumb {\n  width: 2.6rem;\n  height: 2.6rem;\n  border: 0;\n  border-radius: 50%;\n  background: #2f5140 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E\") center / 55% no-repeat;\n}\n.bb-slidepay[data-state=\"done\"] input { background: #2f5140; }\n.bb-slidepay[data-state=\"done\"] .bb-slidepay__label { color: #fff; padding: 0 2.5rem 0 0; }\n.bb-slidepay input:focus-visible { outline: 2px solid #2f5140; outline-offset: 3px; }",
    "html": "<div class=\"bb-slidepay\">\n  <input type=\"range\" min=\"0\" max=\"100\" value=\"0\" aria-label=\"Slide to pay $24.00\">\n  <span class=\"bb-slidepay__label\" aria-hidden=\"true\">Slide to pay $24.00</span>\n</div>"
   },
   {
@@ -537,6 +579,120 @@ window.BUTTON_BANK = {
    "file": "buttons/dark/04-darkroom.html",
    "css": ".bb-darkroom {\n  position: relative;\n  overflow: hidden;\n  min-width: 11rem;\n  font: 600 .9375rem/1 \"Cascadia Mono\", Consolas, \"Courier New\", monospace;\n  color: #f0544b;\n  background: #1e0d0b;\n  border: 1px solid #6e1d17;\n  border-radius: 3px;\n  padding: .9em 1.3em 1.1em;\n  cursor: pointer;\n}\n.bb-darkroom::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  height: 4px;\n  width: 100%;\n  background: #e0413a;\n  transform: scaleX(0);\n  transform-origin: left;\n}\n.bb-darkroom:hover { background: #2a110e; }\n.bb-darkroom[data-state=\"running\"] { color: #1e0d0b; background: #b8322b; }\n.bb-darkroom[data-state=\"running\"]::after { background: #1e0d0b; animation: bb-darkroom-expose 8s linear forwards; }\n.bb-darkroom:focus-visible { outline: 2px solid #e0413a; outline-offset: 3px; }\n@keyframes bb-darkroom-expose { to { transform: scaleX(1); } }\n@media (prefers-reduced-motion: reduce) { .bb-darkroom[data-state=\"running\"]::after { animation-timing-function: steps(8, end); } }",
    "html": "<button class=\"bb-darkroom\" type=\"button\">Expose 8 s</button>"
+  },
+  {
+   "id": "PR-01",
+   "slug": "printer-feed",
+   "category": "paper",
+   "name": "Printer feed",
+   "tags": [
+    "print",
+    "icon",
+    "paper",
+    "hover",
+    "feed"
+   ],
+   "note": "A print button whose icon feeds a sheet out of the printer on hover, with three lines of type already on it. It names what is printed, here the invoice.",
+   "surface": "#eceae5",
+   "demo": null,
+   "file": "buttons/paper/01-printer-feed.html",
+   "css": ".bb-print {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  padding: .7em 1.1em .7em .9em;\n  font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2b2b28;\n  background: #fff;\n  border: 1px solid #b9b6ae;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-print:hover { border-color: #2b2b28; }\n.bb-print__icon { position: relative; width: 1.5em; height: 1.5em; flex: none; }\n.bb-print__sheet {\n  position: absolute;\n  left: 22%;\n  right: 22%;\n  top: 48%;\n  height: 40%;\n  background:\n    linear-gradient(#2b2b28 0 0) 22% 30% / 56% 1.5px no-repeat,\n    linear-gradient(#2b2b28 0 0) 22% 55% / 56% 1.5px no-repeat,\n    linear-gradient(#2b2b28 0 0) 22% 80% / 36% 1.5px no-repeat,\n    #fff;\n  border: 1.5px solid #2b2b28;\n  border-top: 0;\n  transition: height .35s cubic-bezier(.3, .7, .2, 1);\n}\n.bb-print__body {\n  position: absolute;\n  inset: 22% 0 28%;\n  border: 2px solid #2b2b28;\n  border-radius: 3px;\n  background: #fff;\n  z-index: 1;\n}\n.bb-print__body::before { /* paper tray slot */\n  content: \"\";\n  position: absolute;\n  left: 18%;\n  right: 18%;\n  bottom: -2px;\n  height: 2px;\n  background: #fff;\n}\n.bb-print:hover .bb-print__sheet,\n.bb-print:focus-visible .bb-print__sheet { height: 72%; }\n.bb-print:focus-visible { outline: 2px solid #2b2b28; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-print__sheet { transition: none; } }",
+   "html": "<button class=\"bb-print\" type=\"button\">\n  <span class=\"bb-print__icon\" aria-hidden=\"true\"><span class=\"bb-print__sheet\"></span><span class=\"bb-print__body\"></span></span>\n  Print invoice\n</button>"
+  },
+  {
+   "id": "PR-02",
+   "slug": "folder-tabs",
+   "category": "paper",
+   "name": "Folder tabs",
+   "tags": [
+    "tabs",
+    "tablist",
+    "aria-selected",
+    "manila",
+    "file folder"
+   ],
+   "note": "Manila file-folder tabs with real tablist roles. The selected tab joins the folder body with no seam under it, which is the reason folder tabs read so clearly. Unselected tabs sit a shade darker, further back. Your script moves aria-selected and handles the arrow keys, as the ARIA tabs pattern asks.",
+   "surface": "#5d6b74",
+   "demo": "tabs",
+   "file": "buttons/paper/02-folder-tabs.html",
+   "css": ".bb-folder { width: min(19rem, 100%); font: 500 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-folder [role=\"tablist\"] { display: flex; gap: .2rem; padding-inline: .5rem; }\n.bb-folder [role=\"tab\"] {\n  position: relative;\n  padding: .6em .95em .7em;\n  font: inherit;\n  color: #5b4a2b;\n  background: #d9c08f;\n  border: 0;\n  border-radius: 6px 6px 0 0;\n  box-shadow: inset 0 -3px 4px -2px rgb(0 0 0 / .2);\n  cursor: pointer;\n}\n.bb-folder [role=\"tab\"]:hover { background: #e2cb9e; }\n.bb-folder [role=\"tab\"][aria-selected=\"true\"] {\n  z-index: 1;\n  color: #2f2513;\n  font-weight: 700;\n  background: #ecd7ab;\n  box-shadow: none;\n  margin-bottom: -1px;\n  padding-bottom: calc(.7em + 1px);\n}\n.bb-folder [role=\"tabpanel\"] {\n  position: relative;\n  padding: 1rem;\n  color: #2f2513;\n  background: #ecd7ab;\n  border-radius: 0 4px 4px 4px;\n  box-shadow: 0 4px 8px rgb(0 0 0 / .3);\n}\n.bb-folder [role=\"tab\"]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }",
+   "html": "<div class=\"bb-folder\">\n  <div role=\"tablist\" aria-label=\"Records\">\n    <button type=\"button\" role=\"tab\" id=\"bb-folder-t1\" aria-selected=\"true\" aria-controls=\"bb-folder-p\">Receipts</button>\n    <button type=\"button\" role=\"tab\" id=\"bb-folder-t2\" aria-selected=\"false\" aria-controls=\"bb-folder-p\" tabindex=\"-1\">Contracts</button>\n    <button type=\"button\" role=\"tab\" id=\"bb-folder-t3\" aria-selected=\"false\" aria-controls=\"bb-folder-p\" tabindex=\"-1\">Tax</button>\n  </div>\n  <div role=\"tabpanel\" id=\"bb-folder-p\" aria-labelledby=\"bb-folder-t1\">14 receipts this quarter</div>\n</div>"
+  },
+  {
+   "id": "PR-03",
+   "slug": "carbon-copy",
+   "category": "paper",
+   "name": "Carbon copy",
+   "tags": [
+    "duplicate",
+    "copy",
+    "offset",
+    "paper",
+    "hover"
+   ],
+   "note": "A \"Make a copy\" button with a faint blue carbon duplicate sitting behind it, slightly off-register. On hover the carbon slides further out, showing what the action makes before you click.",
+   "surface": "#f4f2ed",
+   "demo": null,
+   "file": "buttons/paper/03-carbon-copy.html",
+   "css": ".bb-carbon {\n  position: relative;\n  isolation: isolate;\n  padding: .75em 1.3em;\n  font: 700 1rem/1 \"Courier New\", Courier, monospace;\n  color: #1f1f1d;\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n/* A negative z-index layer still paints above its parent's own background,\n   so the face lives on ::after and the carbon on ::before, behind it. */\n.bb-carbon::before,\n.bb-carbon::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: 2px;\n}\n.bb-carbon::after { background: #fffefa; border: 1.5px solid #1f1f1d; }\n.bb-carbon::before {\n  background: #eef1fb;\n  border: 1.5px solid rgb(47 73 160 / .45);\n  translate: 4px 4px;\n  rotate: .8deg;\n  transition: translate .25s cubic-bezier(.3, 1.3, .5, 1), rotate .25s;\n}\n.bb-carbon:hover::before,\n.bb-carbon:focus-visible::before { translate: 10px 9px; rotate: 2deg; }\n.bb-carbon:active::before { translate: 2px 2px; rotate: 0deg; }\n.bb-carbon:focus-visible { outline: 2px solid #2f49a0; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-carbon::before { transition: none; } }",
+   "html": "<button class=\"bb-carbon\" type=\"button\">Make a copy</button>"
+  },
+  {
+   "id": "GM-01",
+   "slug": "cartridge",
+   "category": "games",
+   "name": "Cartridge",
+   "tags": [
+    "game",
+    "cartridge",
+    "slot",
+    "load",
+    "press"
+   ],
+   "note": "A ridged plastic cartridge standing in a console slot. Press it and it sinks into the slot, the label sliding down past the slot's lip. The label carries the action.",
+   "surface": "#4a4d52",
+   "demo": null,
+   "file": "buttons/games/01-cartridge.html",
+   "css": ".bb-cart {\n  position: relative;\n  width: 9rem;\n  height: 7.5rem;\n  padding: 0;\n  overflow: hidden;\n  background: none;\n  border: 0;\n  cursor: pointer;\n  /* the slot lip sits on top of the cartridge */\n  border-bottom: 14px solid #1d1f22;\n  border-radius: 4px 4px 6px 6px;\n}\n.bb-cart__body {\n  position: absolute;\n  inset: 0 .6rem;\n  display: grid;\n  place-items: center;\n  padding-bottom: 1.6rem;\n  background:\n    repeating-linear-gradient(180deg, transparent 0 5px, rgb(0 0 0 / .12) 5px 7px) top / 100% 1.6rem no-repeat,\n    linear-gradient(90deg, #8f9298, #a9acb2 20%, #9a9da3);\n  border-radius: 6px 6px 0 0;\n  transition: translate .12s ease-in;\n}\n.bb-cart__label {\n  padding: .55rem .6rem;\n  margin-top: 1.4rem;\n  font: 900 .8125rem/1.1 \"Arial Black\", Arial, sans-serif;\n  text-transform: uppercase;\n  letter-spacing: .04em;\n  color: #fdf6e3;\n  background: linear-gradient(135deg, #2e4d7a, #1d2f4d);\n  border: 2px solid #e8dcc0;\n  border-radius: 3px;\n}\n.bb-cart:hover .bb-cart__body { translate: 0 -3px; }\n.bb-cart:active .bb-cart__body { translate: 0 1.4rem; }\n.bb-cart:focus-visible { outline: 2px solid #f2c94c; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-cart__body { transition: none; } }",
+   "html": "<button class=\"bb-cart\" type=\"button\">\n  <span class=\"bb-cart__body\"><span class=\"bb-cart__label\">Load game</span></span>\n</button>"
+  },
+  {
+   "id": "GM-02",
+   "slug": "dpad",
+   "category": "games",
+   "name": "D-pad",
+   "tags": [
+    "game",
+    "directional pad",
+    "controller",
+    "group",
+    "arrow keys"
+   ],
+   "note": "A cross-shaped directional pad of four real buttons, each named for its direction. The arm you press sinks while the hub stays level. Map it to the arrow keys in your app, so keyboard players never need it.",
+   "surface": "#c9c3b8",
+   "demo": null,
+   "file": "buttons/games/02-dpad.html",
+   "css": ".bb-dpad {\n  display: grid;\n  grid-template: repeat(3, 2.4rem) / repeat(3, 2.4rem);\n  filter: drop-shadow(0 3px 0 #111);\n}\n.bb-dpad button {\n  display: grid;\n  place-items: center;\n  padding: 0;\n  color: #6e7075;\n  background: #2b2d31;\n  border: 0;\n  cursor: pointer;\n  transition: background .05s;\n}\n.bb-dpad svg { width: .9rem; height: .9rem; fill: currentColor; }\n.bb-dpad__up { grid-area: 1 / 2; border-radius: 5px 5px 0 0; }\n.bb-dpad__left { grid-area: 2 / 1; border-radius: 5px 0 0 5px; }\n.bb-dpad__right { grid-area: 2 / 3; border-radius: 0 5px 5px 0; }\n.bb-dpad__down { grid-area: 3 / 2; border-radius: 0 0 5px 5px; }\n.bb-dpad::before { /* the hub */\n  content: \"\";\n  grid-area: 2 / 2;\n  background: radial-gradient(circle, #232528 0 35%, #2b2d31 36%);\n}\n.bb-dpad button:active { color: #c8cace; background: #1c1d20; box-shadow: inset 0 2px 3px rgb(0 0 0 / .6); }\n.bb-dpad button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }\n@media (prefers-reduced-motion: reduce) { .bb-dpad button { transition: none; } }",
+   "html": "<div class=\"bb-dpad\" role=\"group\" aria-label=\"Direction pad\">\n  <button type=\"button\" class=\"bb-dpad__up\" aria-label=\"Up\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 2l4 6H1z\"/></svg></button>\n  <button type=\"button\" class=\"bb-dpad__left\" aria-label=\"Left\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M2 5l6-4v8z\"/></svg></button>\n  <button type=\"button\" class=\"bb-dpad__right\" aria-label=\"Right\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M8 5L2 9V1z\"/></svg></button>\n  <button type=\"button\" class=\"bb-dpad__down\" aria-label=\"Down\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 8L1 2h8z\"/></svg></button>\n</div>"
+  },
+  {
+   "id": "GM-03",
+   "slug": "face-buttons",
+   "category": "games",
+   "name": "Face buttons",
+   "tags": [
+    "game",
+    "controller",
+    "round",
+    "pair",
+    "letters"
+   ],
+   "note": "Two convex face buttons set on a slant in a recessed well, the way a handheld's thumb falls across them. Each has its letter moulded in and a plain-language name, like \"Jump\", for screen readers.",
+   "surface": "#b9b2a5",
+   "demo": null,
+   "file": "buttons/games/03-face-buttons.html",
+   "css": ".bb-face {\n  display: inline-flex;\n  gap: .9rem;\n  padding: .7rem 1rem;\n  background: #a39b8d;\n  border-radius: 99px;\n  box-shadow: inset 0 2px 4px rgb(0 0 0 / .35);\n  rotate: -22deg;\n}\n.bb-face button {\n  width: 3rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  font: 800 1.125rem/1 \"Arial Rounded MT Bold\", \"Helvetica Neue\", Arial, sans-serif;\n  color: rgb(0 0 0 / .45);\n  text-shadow: 0 1px 0 rgb(255 255 255 / .35);\n  background: radial-gradient(circle at 40% 30%, #c8584c, #8e2a22 75%);\n  border: 0;\n  border-radius: 50%;\n  box-shadow: 0 3px 0 #5a1a14, 0 4px 4px rgb(0 0 0 / .4);\n  rotate: 22deg; /* keep the letters upright */\n  cursor: pointer;\n  transition: translate .05s, box-shadow .05s;\n}\n.bb-face button:active { translate: 0 2px; box-shadow: 0 1px 0 #5a1a14, 0 1px 2px rgb(0 0 0 / .4); }\n.bb-face button:focus-visible { outline: 2px solid #1d1b18; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-face button { transition: none; } }",
+   "html": "<div class=\"bb-face\" role=\"group\" aria-label=\"Actions\">\n  <button type=\"button\" aria-label=\"B, run\">B</button>\n  <button type=\"button\" aria-label=\"A, jump\">A</button>\n</div>"
   },
   {
    "id": "TY-01",
@@ -869,6 +1025,63 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-retry\" type=\"button\">\n  <span class=\"bb-retry__ring\" aria-hidden=\"true\"></span>\n  <span class=\"bb-retry__label\">Try again</span>\n</button>"
   },
   {
+   "id": "FL-01",
+   "slug": "drop-zone",
+   "category": "files",
+   "name": "Drop zone",
+   "tags": [
+    "upload",
+    "drag and drop",
+    "file input",
+    "label",
+    "dashed"
+   ],
+   "note": "A drop target that is a real file input inside its label, so click, keyboard and drag all work. It states the accepted types and the size limit up front. Set data-state=\"over\" on dragenter to raise the tray, and clear it on dragleave and drop.",
+   "surface": "#f1f3f0",
+   "demo": "drop",
+   "file": "buttons/files/01-drop-zone.html",
+   "css": ".bb-drop {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: .35rem;\n  box-sizing: border-box;\n  width: min(18rem, 100%);\n  padding: 1.4rem 1rem;\n  font: 400 .875rem/1.35 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #4b5650;\n  text-align: center;\n  background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(36 67 58 / .04) 8px 16px), #fff;\n  border: 2px dashed #8b9890;\n  border-radius: 6px;\n  cursor: pointer;\n  transition: transform .15s, border-color .15s, background-color .15s;\n}\n.bb-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }\n.bb-drop svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: #24433a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }\n.bb-drop strong { font-size: 1rem; color: #1d2b25; }\n.bb-drop u { text-underline-offset: .15em; color: #24433a; }\n.bb-drop:hover { border-color: #24433a; }\n.bb-drop[data-state=\"over\"] { border-style: solid; border-color: #24433a; background-color: #e3efe8; transform: scale(1.02); }\n.bb-drop:has(input:focus-visible) { outline: 2px solid #24433a; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-drop { transition: none; } .bb-drop[data-state=\"over\"] { transform: none; } }",
+   "html": "<label class=\"bb-drop\">\n  <input type=\"file\" accept=\".pdf,.png\" multiple>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v4h16v-4\"/></svg>\n  <strong>Drop files here, or <u>browse</u></strong>\n  <span>PDF or PNG, up to 10 MB each</span>\n</label>"
+  },
+  {
+   "id": "FL-02",
+   "slug": "upload-chip",
+   "category": "files",
+   "name": "Upload chip",
+   "tags": [
+    "upload",
+    "progress",
+    "cancel",
+    "file",
+    "custom property"
+   ],
+   "note": "One file in flight: its name and size, a hairline progress rule along the bottom, and a cancel button that names what it cancels. Set --progress from 0 to 100, and data-state=\"done\" swaps the cancel for a check.",
+   "surface": "#e9ebee",
+   "demo": "upload",
+   "file": "buttons/files/02-upload-chip.html",
+   "css": ".bb-chipfile {\n  --progress: 0;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: .7rem;\n  box-sizing: border-box;\n  width: min(17rem, 100%);\n  padding: .6rem .5rem .7rem .8rem;\n  font: 400 .875rem/1.25 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2a3038;\n  background: #fff;\n  border: 1px solid #c3c9d1;\n  border-radius: 5px;\n  overflow: hidden;\n}\n.bb-chipfile::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  height: 3px;\n  width: calc(var(--progress) * 1%);\n  background: #2f5aa8;\n}\n.bb-chipfile__type { flex: none; padding: .3em .35em; font: 700 .625rem/1 \"Segoe UI\", Arial, sans-serif; color: #fff; background: #a8402f; border-radius: 2px; }\n.bb-chipfile__name { flex: 1; min-width: 0; }\n.bb-chipfile__name b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.bb-chipfile__name span { color: #5c6570; font-variant-numeric: tabular-nums; }\n.bb-chipfile button {\n  flex: none;\n  width: 2rem;\n  height: 2rem;\n  display: grid;\n  place-items: center;\n  color: #2a3038;\n  background: none;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.bb-chipfile button:hover { background: #eef0f3; }\n.bb-chipfile svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n.bb-chipfile__ok { display: none; color: #1d7a4a; }\n.bb-chipfile[data-state=\"done\"]::after { background: #1d7a4a; }\n.bb-chipfile[data-state=\"done\"] button { display: none; }\n.bb-chipfile[data-state=\"done\"] .bb-chipfile__ok { display: block; margin-inline-end: .5rem; }\n.bb-chipfile button:focus-visible { outline: 2px solid #2a3038; outline-offset: 1px; }",
+   "html": "<div class=\"bb-chipfile\" style=\"--progress: 35\">\n  <span class=\"bb-chipfile__type\" aria-hidden=\"true\">PDF</span>\n  <span class=\"bb-chipfile__name\"><b>site-survey-march.pdf</b><span class=\"bb-chipfile__status\">0.8 of 2.4 MB</span></span>\n  <button type=\"button\" aria-label=\"Cancel upload of site-survey-march.pdf\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n  <svg class=\"bb-chipfile__ok\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Uploaded\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>\n</div>"
+  },
+  {
+   "id": "FL-03",
+   "slug": "attach",
+   "category": "files",
+   "name": "Paperclip attach",
+   "tags": [
+    "upload",
+    "file input",
+    "required",
+    ":valid",
+    "css only"
+   ],
+   "note": "An attach button that knows when it is holding something, with no script. A required file input becomes :valid once a file is picked, and :has() switches the clip for a \"File attached\" tag.",
+   "surface": "#f3efe9",
+   "demo": null,
+   "file": "buttons/files/03-attach.html",
+   "css": ".bb-clip {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  padding: .6em 1em .6em .8em;\n  font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #3a3128;\n  background: #fff;\n  border: 1px solid #b8ab9b;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-clip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }\n.bb-clip svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; rotate: -20deg; }\n.bb-clip__done { display: none; }\n.bb-clip:hover { border-color: #3a3128; }\n.bb-clip:has(input:valid) { color: #fff; background: #4a5d3f; border-color: #4a5d3f; }\n.bb-clip:has(input:valid) .bb-clip__idle { display: none; }\n.bb-clip:has(input:valid) .bb-clip__done { display: inline; }\n.bb-clip:has(input:focus-visible) { outline: 2px solid #3a3128; outline-offset: 3px; }",
+   "html": "<label class=\"bb-clip\">\n  <input type=\"file\" required>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16.5 7.5l-7.8 7.8a2 2 0 0 0 2.8 2.8l8.2-8.2a4 4 0 0 0-5.7-5.7L5.8 12.4a6 6 0 0 0 8.5 8.5l6.2-6.2\"/></svg>\n  <span class=\"bb-clip__idle\">Attach a file</span><span class=\"bb-clip__done\">File attached</span>\n</label>"
+  },
+  {
    "id": "DX-01",
    "slug": "undo-window",
    "category": "destructive",
@@ -941,7 +1154,7 @@ window.BUTTON_BANK = {
    "surface": "#3b3f3a",
    "demo": null,
    "file": "buttons/destructive/04-safety-cover.html",
-   "css": ".bb-cover {\n  position: relative;\n  width: 11rem;\n  height: 3.5rem;\n  perspective: 500px;\n  font: 700 .9375rem/1 \"Helvetica Neue\", Arial, sans-serif;\n}\n.bb-cover summary {\n  position: absolute;\n  inset: -4px;\n  z-index: 1;\n  display: grid;\n  place-items: center;\n  list-style: none;\n  color: #fff;\n  background:\n    repeating-linear-gradient(90deg, rgb(255 255 255 / .06) 0 2px, transparent 2px 10px),\n    rgb(176 38 30 / .82);\n  border: 2px solid #6b1610;\n  border-radius: 6px;\n  box-shadow: 0 4px 8px rgb(0 0 0 / .45);\n  transform-origin: 50% 0;\n  cursor: pointer;\n  transition: transform .35s cubic-bezier(.3, 1.2, .5, 1);\n}\n.bb-cover summary::-webkit-details-marker { display: none; }\n.bb-cover summary::before { /* hinge */\n  content: \"\";\n  position: absolute;\n  top: -7px;\n  left: 20%;\n  right: 20%;\n  height: 6px;\n  background: #8e928c;\n  border-radius: 3px;\n}\n.bb-cover[open] summary { transform: rotateX(110deg); }\n.bb-cover[open] summary span { color: transparent; } /* keeps its accessible name */\n.bb-cover button {\n  width: 100%;\n  height: 3.5rem; /* details content has no definite height, so no 100% */\n  font: inherit;\n  color: #fff;\n  background: #2a2c29;\n  border: 2px solid #1a1b19;\n  border-radius: 4px;\n  box-shadow: inset 0 0 0 2px #e8b730;\n  cursor: pointer;\n}\n.bb-cover button:active { background: #1e201d; }\n.bb-cover summary:focus-visible,\n.bb-cover button:focus-visible { outline: 2px solid #f2f0e9; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-cover summary { transition: none; } }",
+   "css": ".bb-cover {\n  position: relative;\n  width: 11rem;\n  height: 3.5rem;\n  perspective: 500px;\n  font: 700 .9375rem/1 \"Helvetica Neue\", Arial, sans-serif;\n}\n.bb-cover summary {\n  position: absolute;\n  inset: -4px;\n  z-index: 1;\n  display: grid;\n  place-items: center;\n  list-style: none;\n  color: #fff;\n  background:\n    repeating-linear-gradient(90deg, rgb(255 255 255 / .06) 0 2px, transparent 2px 10px),\n    rgb(176 38 30 / .82);\n  border: 2px solid #6b1610;\n  border-radius: 6px;\n  box-shadow: 0 4px 8px rgb(0 0 0 / .45);\n  transform-origin: 50% 0;\n  cursor: pointer;\n  transition: transform .35s cubic-bezier(.3, 1.2, .5, 1);\n}\n.bb-cover summary::-webkit-details-marker { display: none; }\n.bb-cover summary::before { /* hinge */\n  content: \"\";\n  position: absolute;\n  top: -7px;\n  left: 20%;\n  right: 20%;\n  height: 6px;\n  background: #8e928c;\n  border-radius: 3px;\n}\n.bb-cover[open] summary { transform: rotateX(110deg); }\n.bb-cover[open] summary span { color: transparent; } /* keeps its accessible name */\n.bb-cover button {\n  box-sizing: border-box;\n  width: 100%;\n  height: 3.5rem; /* details content has no definite height, so no 100% */\n  font: inherit;\n  color: #fff;\n  background: #2a2c29;\n  border: 2px solid #1a1b19;\n  border-radius: 4px;\n  box-shadow: inset 0 0 0 2px #e8b730;\n  cursor: pointer;\n}\n.bb-cover button:active { background: #1e201d; }\n.bb-cover summary:focus-visible,\n.bb-cover button:focus-visible { outline: 2px solid #f2f0e9; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-cover summary { transition: none; } }",
    "html": "<details class=\"bb-cover\">\n  <summary><span>Safety cover</span></summary>\n  <button type=\"button\">Erase device</button>\n</details>"
   },
   {
@@ -1235,7 +1448,7 @@ window.BUTTON_BANK = {
    "surface": "#eceff1",
    "demo": null,
    "file": "buttons/group/01-split.html",
-   "css": ".bb-split { position: relative; display: inline-flex; font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-split > button,\n.bb-split summary {\n  font: inherit;\n  color: #fff;\n  background: #1f5136;\n  border: 0;\n  padding: .8em 1.1em;\n  cursor: pointer;\n}\n.bb-split > button { border-radius: 4px 0 0 4px; }\n.bb-split details { position: relative; display: flex; }\n.bb-split summary {\n  list-style: none;\n  display: flex;\n  align-items: center;\n  border-left: 1px solid #5d8a70;\n  border-radius: 0 4px 4px 0;\n  padding: .8em .75em;\n}\n.bb-split summary::-webkit-details-marker { display: none; }\n.bb-split summary svg { width: .9em; height: .9em; fill: none; stroke: currentColor; stroke-width: 3; transition: transform .2s; vertical-align: -.1em; }\n.bb-split details[open] svg { transform: rotate(180deg); }\n.bb-split > button:hover,\n.bb-split summary:hover { background: #266340; }\n.bb-split ul {\n  position: absolute;\n  right: 0;\n  top: calc(100% + 4px);\n  z-index: 10;\n  min-width: 12rem;\n  margin: 0;\n  padding: 4px;\n  list-style: none;\n  background: #fff;\n  border: 1px solid #c4ccd1;\n  border-radius: 4px;\n  box-shadow: 0 6px 16px rgb(20 30 40 / .15);\n}\n.bb-split ul button {\n  width: 100%;\n  font: 500 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1c2328;\n  text-align: left;\n  background: none;\n  border: 0;\n  border-radius: 2px;\n  padding: .65em .7em;\n  cursor: pointer;\n}\n.bb-split ul button:hover { background: #e7efe9; }\n.bb-split :focus-visible { outline: 2px solid #1c2328; outline-offset: 2px; position: relative; z-index: 1; }\n@media (prefers-reduced-motion: reduce) { .bb-split summary svg { transition: none; } }",
+   "css": ".bb-split { position: relative; display: inline-flex; font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-split > button,\n.bb-split summary {\n  font: inherit;\n  color: #fff;\n  background: #1f5136;\n  border: 0;\n  padding: .8em 1.1em;\n  cursor: pointer;\n}\n.bb-split > button { border-radius: 4px 0 0 4px; }\n.bb-split details { position: relative; display: flex; }\n.bb-split summary {\n  list-style: none;\n  display: flex;\n  align-items: center;\n  border-left: 1px solid #5d8a70;\n  border-radius: 0 4px 4px 0;\n  padding: .8em .75em;\n}\n.bb-split summary::-webkit-details-marker { display: none; }\n.bb-split summary svg { width: .9em; height: .9em; fill: none; stroke: currentColor; stroke-width: 3; transition: transform .2s; vertical-align: -.1em; }\n.bb-split details[open] svg { transform: rotate(180deg); }\n.bb-split > button:hover,\n.bb-split summary:hover { background: #266340; }\n.bb-split ul {\n  position: absolute;\n  right: 0;\n  top: calc(100% + 4px);\n  z-index: 10;\n  min-width: 12rem;\n  margin: 0;\n  padding: 4px;\n  list-style: none;\n  background: #fff;\n  border: 1px solid #c4ccd1;\n  border-radius: 4px;\n  box-shadow: 0 6px 16px rgb(20 30 40 / .15);\n}\n.bb-split ul button {\n  box-sizing: border-box;\n  width: 100%;\n  font: 500 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1c2328;\n  text-align: left;\n  background: none;\n  border: 0;\n  border-radius: 2px;\n  padding: .65em .7em;\n  cursor: pointer;\n}\n.bb-split ul button:hover { background: #e7efe9; }\n.bb-split :focus-visible { outline: 2px solid #1c2328; outline-offset: 2px; position: relative; z-index: 1; }\n@media (prefers-reduced-motion: reduce) { .bb-split summary svg { transition: none; } }",
    "html": "<div class=\"bb-split\">\n  <button type=\"button\">Merge</button>\n  <details>\n    <summary aria-label=\"More merge options\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></summary>\n    <ul>\n      <li><button type=\"button\">Squash and merge</button></li>\n      <li><button type=\"button\">Rebase and merge</button></li>\n    </ul>\n  </details>\n</div>"
   },
   {
@@ -1294,6 +1507,138 @@ window.BUTTON_BANK = {
    "html": "<nav class=\"bb-pager\" aria-label=\"Pages\">\n  <ol>\n    <li><a class=\"bb-pager__step\" href=\"#\">Previous</a></li>\n    <li><a href=\"#\">1</a></li>\n    <li><a href=\"#\">2</a></li>\n    <li><a href=\"#\" aria-current=\"page\">3</a></li>\n    <li><a href=\"#\">4</a></li>\n    <li><a class=\"bb-pager__step\" href=\"#\">Next</a></li>\n  </ol>\n</nav>"
   },
   {
+   "id": "NV-01",
+   "slug": "back-to-parent",
+   "category": "navigation",
+   "name": "Back to parent",
+   "tags": [
+    "back",
+    "breadcrumb",
+    "link",
+    "rtl",
+    "logical properties"
+   ],
+   "note": "\"Back\" on its own doesn't say where you will land, so this names the parent page. It is a link, the chevron uses logical properties, and it mirrors itself in right-to-left pages with no extra class.",
+   "surface": "#eef0ec",
+   "demo": null,
+   "file": "buttons/navigation/01-back-to-parent.html",
+   "css": ".bb-back {\n  display: inline-flex;\n  align-items: center;\n  gap: .35em;\n  font: 500 .9375rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #24433a;\n  text-decoration: none;\n  padding-block: .4em;\n  padding-inline: .2em .5em;\n  border-radius: 3px;\n}\n.bb-back svg {\n  flex: none;\n  width: 1.1em;\n  height: 1.1em;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2.4;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transition: translate .2s cubic-bezier(.3, .7, .2, 1);\n}\n.bb-back:dir(rtl) svg { scale: -1 1; }\n.bb-back span { text-decoration: underline; text-decoration-color: rgb(36 67 58 / .35); text-underline-offset: .2em; }\n.bb-back:hover span { text-decoration-color: currentColor; }\n.bb-back:hover svg { translate: -.2em 0; }\n.bb-back:dir(rtl):hover svg { translate: .2em 0; }\n.bb-back:focus-visible { outline: 2px solid #24433a; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-back svg { transition: none; } }",
+   "html": "<a class=\"bb-back\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg><span>Back to Invoices</span></a>"
+  },
+  {
+   "id": "NV-02",
+   "slug": "next-chapter",
+   "category": "navigation",
+   "name": "Next chapter",
+   "tags": [
+    "next",
+    "pagination",
+    "link",
+    "book",
+    "two line"
+   ],
+   "note": "The end-of-page link names what comes next: chapter number in old-style figures, then the title in italic. Readers can decide whether to go on before they click, which a bare \"Next\" can't offer.",
+   "surface": "#f5f0e6",
+   "demo": null,
+   "file": "buttons/navigation/02-next-chapter.html",
+   "css": ".bb-chapter {\n  display: inline-grid;\n  grid-template-columns: auto 1fr;\n  align-items: baseline;\n  column-gap: .8em;\n  max-width: 18rem;\n  padding: .8em 1.1em .9em;\n  font: 400 1rem/1.3 Georgia, \"Iowan Old Style\", \"Times New Roman\", serif;\n  color: #2e2519;\n  text-decoration: none;\n  border-top: 2px solid #2e2519;\n}\n.bb-chapter b {\n  grid-row: span 2;\n  font-size: 2.25rem;\n  line-height: 1;\n  font-weight: 400;\n  font-variant-numeric: oldstyle-nums;\n  color: #8a6b3f;\n}\n.bb-chapter small { font: 500 .8125rem/1.3 \"Segoe UI\", Arial, sans-serif; color: #6d5d47; }\n.bb-chapter i { font-size: 1.1875rem; }\n.bb-chapter:hover i { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }\n.bb-chapter:focus-visible { outline: 2px solid #2e2519; outline-offset: 3px; }",
+   "html": "<a class=\"bb-chapter\" href=\"#\"><b aria-hidden=\"true\">4</b><small>Next, chapter 4</small><i>The harbour at low tide</i></a>"
+  },
+  {
+   "id": "NV-03",
+   "slug": "back-to-top",
+   "category": "navigation",
+   "name": "Back to top, with progress",
+   "tags": [
+    "scroll",
+    "scroll-driven animation",
+    "progress ring",
+    "css only"
+   ],
+   "note": "A back-to-top link whose ring fills as you scroll down the page. It uses a CSS scroll-driven animation, with no scroll listener. Browsers without animation-timeline show a plain ring. Scroll this page to watch it.",
+   "surface": "#e5e8ec",
+   "demo": null,
+   "file": "buttons/navigation/03-back-to-top.html",
+   "css": "@property --bb-top-p {\n  syntax: \"<percentage>\";\n  inherits: true;\n  initial-value: 0%;\n}\n.bb-top {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1f2a37;\n  text-decoration: none;\n  padding: .35em .9em .35em .35em;\n  background: #fff;\n  border: 1px solid #b7c0ca;\n  border-radius: 99px;\n}\n.bb-top__ring {\n  width: 2.2em;\n  height: 2.2em;\n  display: grid;\n  place-items: center;\n  border-radius: 50%;\n  background:\n    radial-gradient(closest-side, #fff calc(100% - 3px), transparent calc(100% - 2px)),\n    conic-gradient(#1f2a37 var(--bb-top-p), #d5dbe2 0);\n}\n.bb-top svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }\n@supports (animation-timeline: scroll()) {\n  .bb-top__ring { animation: bb-top-fill linear both; animation-timeline: scroll(root block); }\n}\n.bb-top:hover { border-color: #1f2a37; }\n.bb-top:focus-visible { outline: 2px solid #1f2a37; outline-offset: 3px; }\n/* The ring tracks the reader's own scrolling rather than playing on its own, so it stays with reduced motion. */\n@media (prefers-reduced-motion: reduce) { .bb-top__ring { animation-timing-function: linear; } }\n@keyframes bb-top-fill { to { --bb-top-p: 100%; } }",
+   "html": "<a class=\"bb-top\" href=\"#top\"><span class=\"bb-top__ring\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 19V5M6 11l6-6 6 6\"/></svg></span>Back to top</a>"
+  },
+  {
+   "id": "MD-01",
+   "slug": "skip-seconds",
+   "category": "media",
+   "name": "Skip 10 seconds",
+   "tags": [
+    "podcast",
+    "seek",
+    "rewind",
+    "forward",
+    "icon with number"
+   ],
+   "note": "Seek buttons with the number of seconds printed inside the arc, so nobody has to guess whether it jumps 10 or 30. The arc spins a quarter turn in its own direction on press.",
+   "surface": "#20252b",
+   "demo": null,
+   "file": "buttons/media/01-skip-seconds.html",
+   "css": ".bb-seek { display: inline-flex; gap: .75rem; }\n.bb-seek button {\n  position: relative;\n  width: 3.25rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #e9edf1;\n  background: none;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.bb-seek button:hover { background: rgb(255 255 255 / .08); }\n.bb-seek svg { grid-area: 1 / 1; width: 2.4rem; height: 2.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: rotate .25s cubic-bezier(.3, 1.4, .5, 1); }\n.bb-seek b { grid-area: 1 / 1; padding-top: .15rem; font: 700 .75rem/1 \"Segoe UI\", Arial, sans-serif; font-variant-numeric: tabular-nums; }\n.bb-seek__back:active svg { rotate: -40deg; }\n.bb-seek__fwd:active svg { rotate: 40deg; }\n.bb-seek button:focus-visible { outline: 2px solid #e9edf1; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-seek svg { transition: none; } .bb-seek button:active svg { rotate: none; } }",
+   "html": "<div class=\"bb-seek\" role=\"group\" aria-label=\"Seek\">\n  <button type=\"button\" class=\"bb-seek__back\" aria-label=\"Back 10 seconds\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M9 9.5A10 10 0 1 1 6 16\"/><path d=\"M9 4v5.5h5.5\"/></svg><b aria-hidden=\"true\">10</b></button>\n  <button type=\"button\" class=\"bb-seek__fwd\" aria-label=\"Forward 30 seconds\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M23 9.5A10 10 0 1 0 26 16\"/><path d=\"M23 4v5.5h-5.5\"/></svg><b aria-hidden=\"true\">30</b></button>\n</div>"
+  },
+  {
+   "id": "MD-02",
+   "slug": "record",
+   "category": "media",
+   "name": "Record",
+   "tags": [
+    "record",
+    "aria-pressed",
+    "timer",
+    "morph",
+    "voice memo"
+   ],
+   "note": "The red dot squares off into a stop shape while recording, and a running time appears beside it, so it's clear that something is being captured and for how long. The pulse ring stops under reduced motion, and the timer stays.",
+   "surface": "#f2efea",
+   "demo": "record",
+   "file": "buttons/media/02-record.html",
+   "css": ".bb-rec {\n  display: inline-flex;\n  align-items: center;\n  gap: .7rem;\n  padding: .45rem 1rem .45rem .45rem;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #2a2724;\n  background: #fff;\n  border: 1px solid #c9c1b7;\n  border-radius: 99px;\n  cursor: pointer;\n}\n.bb-rec__dot {\n  position: relative;\n  width: 2.25rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  border-radius: 50%;\n  box-shadow: inset 0 0 0 2px #c9c1b7;\n}\n.bb-rec__dot::before {\n  content: \"\";\n  width: 1rem;\n  height: 1rem;\n  background: #d42f1f;\n  border-radius: 50%;\n  transition: border-radius .2s, scale .2s;\n}\n.bb-rec__time { display: none; color: #b3261e; }\n.bb-rec[aria-pressed=\"true\"] { border-color: #d42f1f; }\n.bb-rec[aria-pressed=\"true\"] .bb-rec__dot::before { border-radius: 3px; scale: .8; }\n.bb-rec[aria-pressed=\"true\"] .bb-rec__dot { animation: bb-rec-pulse 1.4s ease-out infinite; }\n.bb-rec[aria-pressed=\"true\"] .bb-rec__time { display: inline; }\n.bb-rec:focus-visible { outline: 2px solid #2a2724; outline-offset: 3px; }\n@keyframes bb-rec-pulse { from { box-shadow: inset 0 0 0 2px #d42f1f, 0 0 0 0 rgb(212 47 31 / .45); } to { box-shadow: inset 0 0 0 2px #d42f1f, 0 0 0 10px rgb(212 47 31 / 0); } }\n@media (prefers-reduced-motion: reduce) { .bb-rec__dot::before { transition: none; } .bb-rec[aria-pressed=\"true\"] .bb-rec__dot { animation: none; box-shadow: inset 0 0 0 2px #d42f1f; } }",
+   "html": "<button class=\"bb-rec\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-rec__dot\" aria-hidden=\"true\"></span>\n  Record <span class=\"bb-rec__time\">0:00</span>\n</button>"
+  },
+  {
+   "id": "MD-03",
+   "slug": "mute",
+   "category": "media",
+   "name": "Level mute",
+   "tags": [
+    "volume",
+    "mute",
+    "aria-pressed",
+    "level bars",
+    "icon"
+   ],
+   "note": "The speaker shows its level as three bars. Muting drops the bars flat and crosses the speaker, so the state is in the shape as well as the colour. The bars rise one after another when sound comes back.",
+   "surface": "#e6e9ec",
+   "demo": null,
+   "file": "buttons/media/03-mute.html",
+   "css": ".bb-mute {\n  width: 3rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #1f262d;\n  background: #fff;\n  border: 1px solid #b5bec7;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-mute:hover { border-color: #1f262d; }\n.bb-mute svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }\n.bb-mute__bar { transform-box: fill-box; transform-origin: 50% 100%; transition: scale .2s ease-out; }\n.bb-mute__bar:nth-of-type(3) { transition-delay: .05s; } /* path 1 is the speaker */\n.bb-mute__bar:nth-of-type(4) { transition-delay: .1s; }\n.bb-mute__x { opacity: 0; transition: opacity .15s; }\n.bb-mute[aria-pressed=\"true\"] { color: #8f2a1f; }\n.bb-mute[aria-pressed=\"true\"] .bb-mute__bar { scale: 1 .08; transition-delay: 0s; }\n.bb-mute[aria-pressed=\"true\"] .bb-mute__x { opacity: 1; }\n.bb-mute:focus-visible { outline: 2px solid #1f262d; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-mute__bar, .bb-mute__x { transition: none; } }",
+   "html": "<button class=\"bb-mute\" type=\"button\" aria-pressed=\"false\" aria-label=\"Mute\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <path d=\"M3 9.5h3.5L11 6v12l-4.5-3.5H3z\"/>\n    <path class=\"bb-mute__bar\" d=\"M14.5 14.5v-5\"/>\n    <path class=\"bb-mute__bar\" d=\"M17.5 16v-8\"/>\n    <path class=\"bb-mute__bar\" d=\"M20.5 17.5v-11\"/>\n    <path class=\"bb-mute__x\" d=\"M2 4l12 16\"/>\n  </svg>\n</button>"
+  },
+  {
+   "id": "MD-04",
+   "slug": "speed",
+   "category": "media",
+   "name": "Playback speed",
+   "tags": [
+    "speed",
+    "cycle",
+    "podcast",
+    "tabular numbers",
+    "data-speed"
+   ],
+   "note": "One small key, named \"Playback speed\" for screen readers, that cycles 1×, 1.25×, 1.5× and 2× on each press, like the speed control in a podcast player. The figures are tabular, so the key never changes width as the number changes.",
+   "surface": "#1b1d21",
+   "demo": "speed",
+   "file": "buttons/media/04-speed.html",
+   "css": ".bb-speed {\n  min-width: 4.25rem;\n  padding: .55em .7em;\n  font: 700 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #f1ede4;\n  background: none;\n  border: 1.5px solid #8b8679;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-speed:hover { border-color: #f1ede4; }\n.bb-speed:not([data-speed=\"1\"]) { color: #1b1d21; background: #f1c75b; border-color: #f1c75b; }\n.bb-speed__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-speed:focus-visible { outline: 2px solid #f1ede4; outline-offset: 3px; }",
+   "html": "<button class=\"bb-speed\" type=\"button\" data-speed=\"1\"><span class=\"bb-speed__sr\">Playback speed </span><span class=\"bb-speed__val\">1×</span></button>"
+  },
+  {
    "id": "SH-01",
    "slug": "copy-field",
    "category": "share",
@@ -1349,6 +1694,63 @@ window.BUTTON_BANK = {
    "file": "buttons/share/03-share-list.html",
    "css": ".bb-sharelist { position: relative; display: inline-block; font: 400 .9375rem/1.2 Georgia, \"Times New Roman\", serif; }\n.bb-sharelist summary {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  list-style: none;\n  color: #2c2620;\n  border-bottom: 1.5px solid #2c2620;\n  padding: .25em .1em;\n  cursor: pointer;\n}\n.bb-sharelist summary::-webkit-details-marker { display: none; }\n.bb-sharelist summary svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-sharelist ul {\n  position: absolute;\n  left: 0;\n  top: calc(100% + .5rem);\n  z-index: 10;\n  min-width: 11rem;\n  margin: 0;\n  padding: .5rem 0;\n  list-style: none;\n  background: #fffdf8;\n  border: 1px solid #cfc6b6;\n  box-shadow: 0 6px 14px rgb(40 30 20 / .15);\n}\n.bb-sharelist a {\n  display: block;\n  padding: .45em 1em;\n  color: #2c2620;\n  text-decoration: none;\n}\n.bb-sharelist a:hover { background: #f1eadc; text-decoration: underline; text-underline-offset: 3px; }\n.bb-sharelist summary:focus-visible,\n.bb-sharelist a:focus-visible { outline: 2px solid #2c2620; outline-offset: 2px; }",
    "html": "<details class=\"bb-sharelist\">\n  <summary><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8\"/></svg>Share this essay</summary>\n  <ul>\n    <li><a href=\"#\">Mastodon</a></li>\n    <li><a href=\"#\">Bluesky</a></li>\n    <li><a href=\"#\">LinkedIn</a></li>\n    <li><a href=\"#\">Email</a></li>\n  </ul>\n</details>"
+  },
+  {
+   "id": "KB-01",
+   "slug": "key-hint",
+   "category": "shortcuts",
+   "name": "Save, with its shortcut",
+   "tags": [
+    "shortcut",
+    "kbd",
+    "aria-keyshortcuts",
+    "toolbar",
+    "hint"
+   ],
+   "note": "The shortcut is printed on the button as small keycaps, so people learn it by using the mouse. aria-keyshortcuts tells assistive tech the same thing, and the hint is aria-hidden so the name stays plain \"Save\".",
+   "surface": "#eceef0",
+   "demo": null,
+   "file": "buttons/shortcuts/01-key-hint.html",
+   "css": ".bb-keyhint {\n  display: inline-flex;\n  align-items: center;\n  gap: .9em;\n  padding: .6em .7em .6em 1.1em;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #24344a;\n  border: 0;\n  border-radius: 5px;\n  cursor: pointer;\n}\n.bb-keyhint:hover { background: #2e425e; }\n.bb-keyhint__keys { display: inline-flex; gap: .2em; }\n.bb-keyhint kbd {\n  min-width: 1.5em;\n  padding: .25em .35em;\n  font: 600 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #d9e1ec;\n  text-align: center;\n  background: rgb(255 255 255 / .1);\n  border: 1px solid rgb(255 255 255 / .28);\n  border-bottom-width: 2px;\n  border-radius: 3px;\n}\n.bb-keyhint:focus-visible { outline: 2px solid #24344a; outline-offset: 3px; }",
+   "html": "<button class=\"bb-keyhint\" type=\"button\" aria-keyshortcuts=\"Control+S\">\n  Save\n  <span class=\"bb-keyhint__keys\" aria-hidden=\"true\"><kbd>Ctrl</kbd><kbd>S</kbd></span>\n</button>"
+  },
+  {
+   "id": "KB-02",
+   "slug": "command-palette",
+   "category": "shortcuts",
+   "name": "Command palette trigger",
+   "tags": [
+    "search",
+    "command palette",
+    "shortcut",
+    "kbd",
+    "aria-keyshortcuts"
+   ],
+   "note": "Looks like a search field, so people know they can type, but it's a button that opens a palette, with its Ctrl K shortcut set flush right. Clicking anywhere on it, including the \"field\", opens the palette.",
+   "surface": "#f3f3f1",
+   "demo": null,
+   "file": "buttons/shortcuts/02-command-palette.html",
+   "css": ".bb-palette {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  box-sizing: border-box;\n  width: min(17rem, 100%);\n  padding: .55em .55em .55em .8em;\n  font: 400 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #5d5f63;\n  text-align: start;\n  background: #fff;\n  border: 1px solid #b9bbbe;\n  border-radius: 6px;\n  box-shadow: inset 0 1px 2px rgb(0 0 0 / .06);\n  cursor: pointer;\n}\n.bb-palette:hover { border-color: #3d3f43; color: #3d3f43; }\n.bb-palette svg { width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }\n.bb-palette__text { flex: 1; }\n.bb-palette kbd {\n  padding: .3em .45em;\n  font: 600 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #3d3f43;\n  background: #f1f1ef;\n  border: 1px solid #c6c8cb;\n  border-bottom-width: 2px;\n  border-radius: 4px;\n}\n.bb-palette:focus-visible { outline: 2px solid #3d3f43; outline-offset: 2px; }",
+   "html": "<button class=\"bb-palette\" type=\"button\" aria-keyshortcuts=\"Control+K\" aria-haspopup=\"dialog\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/></svg>\n  <span class=\"bb-palette__text\">Search or jump to</span>\n  <kbd aria-hidden=\"true\">Ctrl K</kbd>\n</button>"
+  },
+  {
+   "id": "KB-03",
+   "slug": "mnemonic",
+   "category": "shortcuts",
+   "name": "Mnemonic underline",
+   "tags": [
+    "access key",
+    "alt",
+    "mnemonic",
+    "underline",
+    "desktop"
+   ],
+   "note": "The old desktop convention of underlining the letter that pairs with Alt. The underline appears while the button has keyboard focus or while hovered, so it doesn't clutter the label at rest. aria-keyshortcuts carries Alt+E.",
+   "surface": "#e4e1da",
+   "demo": null,
+   "file": "buttons/shortcuts/03-mnemonic.html",
+   "css": ".bb-mnemonic {\n  padding: .65em 1.3em;\n  font: 500 .9375rem/1 \"Segoe UI\", Tahoma, Geneva, sans-serif;\n  color: #232220;\n  background: linear-gradient(#fbfaf7, #ebe8e1);\n  border: 1px solid #8f8b82;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-mnemonic u { text-decoration: none; text-underline-offset: .15em; text-decoration-thickness: 1.5px; }\n.bb-mnemonic:hover u,\n.bb-mnemonic:focus-visible u { text-decoration: underline; }\n.bb-mnemonic:active { background: #e2ded5; }\n.bb-mnemonic:focus-visible { outline: 2px solid #232220; outline-offset: 2px; }",
+   "html": "<button class=\"bb-mnemonic\" type=\"button\" aria-keyshortcuts=\"Alt+E\"><u>E</u>xport as CSV</button>"
   },
   {
    "id": "IC-01",
@@ -1440,6 +1842,63 @@ window.BUTTON_BANK = {
    "file": "buttons/icon/05-download.html",
    "css": ".bb-dl {\n  display: inline-flex;\n  align-items: center;\n  gap: .55em;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #f2f6f4;\n  background: #24443a;\n  border: 0;\n  border-radius: 4px;\n  padding: .8em 1.2em .8em 1em;\n  cursor: pointer;\n}\n.bb-dl:hover { background: #2c5347; }\n.bb-dl > svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-dl:hover .bb-dl__arrow,\n.bb-dl:focus-visible .bb-dl__arrow { animation: bb-dl-drop .6s cubic-bezier(.5, 0, .5, 1); }\n.bb-dl small { font-weight: 400; opacity: .75; }\n.bb-dl:focus-visible { outline: 2px solid #24443a; outline-offset: 3px; }\n@keyframes bb-dl-drop {\n  49% { transform: translateY(12px); }\n  50% { transform: translateY(-14px); }\n}\n@media (prefers-reduced-motion: reduce) { .bb-dl:hover .bb-dl__arrow, .bb-dl:focus-visible .bb-dl__arrow { animation: none; } }",
    "html": "<button class=\"bb-dl\" type=\"button\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <svg width=\"24\" height=\"16\" viewBox=\"0 0 24 16\" overflow=\"hidden\"><g class=\"bb-dl__arrow\"><path d=\"M12 3v11M7.5 9.5L12 14l4.5-4.5\"/></g></svg>\n    <path d=\"M4 15v4h16v-4\"/>\n  </svg>\n  Download <small>PDF, 2.4 MB</small>\n</button>"
+  },
+  {
+   "id": "RB-01",
+   "slug": "mirrored",
+   "category": "robust",
+   "name": "Mirrors in RTL",
+   "tags": [
+    "rtl",
+    "logical properties",
+    ":dir()",
+    "arabic",
+    "bidirectional"
+   ],
+   "note": "One stylesheet for both directions. Padding, gap and alignment use logical properties, and the chevron flips under :dir(rtl), so the Arabic copy on the right needs no extra class. The arrow keeps pointing the way the reader is going.",
+   "surface": "#ecefe9",
+   "demo": null,
+   "file": "buttons/robust/01-mirrored.html",
+   "css": ".bb-mirror {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding-block: .75em;\n  padding-inline: 1.2em .9em;\n  font: 600 1rem/1.2 \"Segoe UI\", Tahoma, \"Noto Sans Arabic\", Arial, sans-serif;\n  color: #fff;\n  text-align: start;\n  background: #2c4a3e;\n  border: 0;\n  border-start-start-radius: 4px;\n  border-end-start-radius: 4px;\n  border-start-end-radius: 1.4em;\n  border-end-end-radius: 1.4em;\n  cursor: pointer;\n}\n.bb-mirror + .bb-mirror { margin-inline-start: .75rem; }\n.bb-mirror:hover { background: #36594b; }\n.bb-mirror svg { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n.bb-mirror:dir(rtl) svg { scale: -1 1; }\n.bb-mirror:focus-visible { outline: 2px solid #2c4a3e; outline-offset: 3px; }",
+   "html": "<button class=\"bb-mirror\" type=\"button\">Next step<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>\n<button class=\"bb-mirror\" type=\"button\" dir=\"rtl\" lang=\"ar\">الخطوة التالية<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>"
+  },
+  {
+   "id": "RB-02",
+   "slug": "long-label",
+   "category": "robust",
+   "name": "Long label, any size",
+   "tags": [
+    "wrapping",
+    "hyphens",
+    "large text",
+    "zoom",
+    "german",
+    "em units"
+   ],
+   "note": "Built for the label that gets translated into German, or the reader at 200% text size. There are no fixed heights, sizes are in em, the label wraps and hyphenates instead of overflowing (a soft hyphen marks the break in the long compound, since not every browser ships a German dictionary), and the icon stays with the first line. The 44px minimum target holds at any size.",
+   "surface": "#f4f1eb",
+   "demo": null,
+   "file": "buttons/robust/02-long-label.html",
+   "css": ".bb-longlabel {\n  display: inline-flex;\n  align-items: flex-start;\n  gap: .55em;\n  max-inline-size: 14em;\n  min-block-size: 2.75rem;\n  padding: .7em 1em;\n  font: 600 1rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  text-align: start;\n  overflow-wrap: anywhere;\n  hyphens: auto;\n  text-wrap: balance;\n  background: #3d3357;\n  border: 0;\n  border-radius: .35em;\n  cursor: pointer;\n}\n.bb-longlabel:hover { background: #4a3f68; }\n.bb-longlabel svg { flex: none; width: 1.1em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n.bb-longlabel:focus-visible { outline: 2px solid #3d3357; outline-offset: 3px; }",
+   "html": "<button class=\"bb-longlabel\" type=\"button\" lang=\"de\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Datenschutz&shy;einstellungen speichern und fortfahren</button>"
+  },
+  {
+   "id": "RB-03",
+   "slug": "forced-colors",
+   "category": "robust",
+   "name": "High-contrast safe",
+   "tags": [
+    "forced colors",
+    "windows contrast themes",
+    "system colors",
+    "borders"
+   ],
+   "note": "Its edge is drawn with box-shadow and a tinted fill, and contrast themes strip both, which would leave a borderless word floating on the page. A transparent border is kept in reserve, and under forced-colors it is drawn in ButtonText, with focus in Highlight.",
+   "surface": "#e9ecef",
+   "demo": null,
+   "file": "buttons/robust/03-forced-colors.html",
+   "css": ".bb-hc {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding: .75em 1.2em;\n  font: 600 1rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #12324d;\n  background: #d4e4f2;\n  border: 2px solid transparent;\n  border-radius: 6px;\n  box-shadow: 0 0 0 1px #8fb0cc, 0 2px 0 #8fb0cc;\n  cursor: pointer;\n}\n.bb-hc svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-hc:hover { background: #c4d9ec; }\n.bb-hc:focus-visible { outline: 2px solid #12324d; outline-offset: 3px; }\n@media (forced-colors: active) {\n  .bb-hc { border-color: ButtonText; }\n  .bb-hc:hover { border-color: Highlight; }\n  .bb-hc:focus-visible { outline-color: Highlight; }\n}",
+   "html": "<button class=\"bb-hc\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M7 10l5 5 5-5M5 20h14\"/></svg>Download statement</button>"
   }
  ]
 };
