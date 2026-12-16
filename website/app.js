@@ -24,6 +24,14 @@
     root.__button = b; // the sheet stage is reused, so look the button up at click time
     if (!root.__wired) {
       root.addEventListener("click", (e) => demo(e, root, root.__button));
+      root.addEventListener("change", (e) => root.__button.demo === "slide" && slide(e.target));
+      root.addEventListener("submit", (e) => {
+        e.preventDefault(); // previews never navigate
+        const btn = e.target.querySelector('[type="submit"]');
+        const label = btn.dataset.label || (btn.dataset.label = btn.textContent);
+        btn.textContent = "Deleted";
+        setTimeout(() => { btn.textContent = label; e.target.reset(); }, 1600);
+      });
       root.__wired = true;
     }
   }
@@ -31,17 +39,20 @@
   /* ---------- Demo states ---------- */
 
   function demo(e, root, b) {
-    const link = e.target.closest('a[href="#"]');
+    const link = e.target.closest("a");
     if (link) {
+      // previews never navigate: no mailto windows, no hash jumps
       e.preventDefault();
-      pager(link);
+      const details = link.closest("details");
+      if (details) details.open = false;
+      if (link.getAttribute("href") === "#") pager(link);
       return;
     }
     const btn = e.target.closest("button");
-    if (!btn) return;
+    if (!btn || btn.getAttribute("aria-disabled") === "true") return;
 
     const details = btn.closest("details");
-    if (details && !btn.matches("summary")) details.open = false;
+    if (details && !btn.matches("summary") && !details.matches(".bb-cover")) details.open = false;
 
     if (b.demo === "latch") {
       if (btn.hasAttribute("aria-pressed")) btn.setAttribute("aria-pressed", "true");
@@ -59,7 +70,111 @@
       case "cycle": return cycle(btn);
       case "done": return flash(btn, "done", 1600);
       case "error": return flash(btn, "error", 1200);
+      case "done-long": return flash(btn, "done", 2600);
+      case "invalid": return void (btn.dataset.state = btn.dataset.state === "invalid" ? "idle" : "invalid");
+      case "run": return run(btn);
+      case "dial": return dial(btn);
+      case "undo": return undo(btn);
+      case "armed": return armed(btn);
+      case "cart": return cart(btn, root);
+      case "countdown": return countdown(btn);
     }
+  }
+
+  const later = (el, key, fn, ms) => {
+    clearTimeout(el[key]);
+    el[key] = setTimeout(fn, ms);
+  };
+
+  function run(btn) {
+    if (btn.dataset.state === "running") return;
+    btn.dataset.state = "running";
+    setTimeout(() => delete btn.dataset.state, 8200);
+  }
+
+  function dial(btn) {
+    const names = ["Off", "1", "2", "3"];
+    const pos = (Number(btn.dataset.pos || 0) + 1) % names.length;
+    btn.dataset.pos = pos;
+    btn.querySelector(".bb-rotary__value").textContent = names[pos];
+  }
+
+  function undo(btn) {
+    const box = btn.closest(".bb-undo");
+    if (btn.matches(".bb-undo__delete")) {
+      box.dataset.state = "pending";
+      box.querySelector(".bb-undo__undo").focus();
+      later(box, "__t", () => {
+        box.dataset.state = "gone";
+        later(box, "__t", () => (box.dataset.state = "idle"), 2500);
+      }, 5000);
+    } else if (btn.matches(".bb-undo__undo")) {
+      clearTimeout(box.__t);
+      box.dataset.state = "idle";
+      box.querySelector(".bb-undo__delete").focus();
+    }
+  }
+
+  function armed(btn) {
+    if (btn.dataset.state === "done") return;
+    if (btn.dataset.state === "armed") {
+      btn.dataset.state = "done";
+      return later(btn, "__t", () => delete btn.dataset.state, 2000);
+    }
+    btn.dataset.state = "armed";
+    later(btn, "__t", () => delete btn.dataset.state, 3000);
+  }
+
+  function cart(btn, root) {
+    const badge = btn.querySelector(".bb-bag__count");
+    const n = Math.min(99, Number(badge.textContent || 0) + 1);
+    badge.textContent = n;
+    btn.removeAttribute("data-bump");
+    void btn.offsetWidth; // restart the bump
+    btn.setAttribute("data-bump", "");
+    root.querySelector(".bb-bag__live").textContent = `${n} ${n === 1 ? "item" : "items"} in your bag`;
+  }
+
+  function countdown(btn) {
+    if (btn.dataset.state === "wait") return;
+    const label = btn.querySelector(".bb-retry__label");
+    const idle = label.dataset.idle || (label.dataset.idle = label.textContent);
+    let s = 5;
+    btn.dataset.state = "wait";
+    btn.setAttribute("aria-disabled", "true");
+    const tick = () => {
+      if (s === 0) {
+        delete btn.dataset.state;
+        btn.removeAttribute("aria-disabled");
+        label.textContent = idle;
+        return;
+      }
+      label.textContent = `Try again in ${s} s`;
+      s--;
+      setTimeout(tick, 1000);
+    };
+    tick();
+  }
+
+  function slide(input) {
+    const box = input.closest(".bb-slidepay");
+    if (!box) return;
+    const label = box.querySelector(".bb-slidepay__label");
+    if (Number(input.value) >= 100) {
+      box.dataset.state = "done";
+      label.textContent = "Paid";
+      return later(box, "__t", () => {
+        delete box.dataset.state;
+        label.textContent = input.getAttribute("aria-label");
+        input.value = 0;
+      }, 2200);
+    }
+    // not far enough: spring back
+    const back = () => {
+      input.value = Math.max(0, Number(input.value) - 8);
+      if (Number(input.value) > 0) requestAnimationFrame(back);
+    };
+    back();
   }
 
   const flip = (el, attr) => el.setAttribute(attr, String(el.getAttribute(attr) !== "true"));
@@ -137,10 +252,23 @@
     if (b.demo === "done") return "Click it to see the confirmation. Your code sets data-state=\"done\" after the copy succeeds.";
     if (b.demo === "error") return "Click it to see the error state. Your code sets data-state=\"error\".";
     if (b.demo === "stepper") return "Use minus and plus to change the count. Minus disables itself at zero.";
+    if (b.demo === "dial") return "Click it to turn the knob one detent. Your code sets data-pos from 0 to 3 and writes the setting.";
+    if (b.demo === "slide") return "Drag the handle all the way, or focus it and press End. Anything short of the end springs back.";
+    if (b.demo === "undo") return "Delete, then undo within five seconds, or let the bar run out.";
+    if (b.demo === "armed") return "Click once to arm it, then again within three seconds to delete.";
+    if (b.demo === "cart") return "Each click adds one item to the bag.";
+    if (b.demo === "countdown") return "Click it to see the wait state. Your code sets data-state=\"wait\"; here it lasts five seconds.";
+    if (b.demo === "invalid") return "Click it to switch the validation error on and off. Your code sets data-state=\"invalid\".";
+    if (b.demo === "done-long") return "Click it to send. Your code sets data-state=\"done\".";
+    if (b.demo === "run") return "Click it to start an eight-second exposure. Your code sets data-state=\"running\".";
+    if (b.demo === "form") return "Type field-notes in the box. The button arms only on an exact match.";
+    if (/aria-disabled/.test(h)) return "It ignores clicks. Hover or focus it and the reason underneath is highlighted.";
+    if (/type="range"/.test(h)) return "A native range input: drag it, or use the arrow keys, Home and End.";
     if (/role="switch"/.test(h)) return "Click it to switch on and off. The state lives in aria-checked.";
     if (/aria-expanded/.test(h)) return "Click it to open and close. The state lives in aria-expanded.";
     if (/aria-pressed/.test(h)) return "Click it to toggle. The state lives in aria-pressed.";
-    if (/<details/.test(h)) return "Open the caret menu with a click, Enter or Space.";
+    if (/<details/.test(h)) return "Opens with a click, Enter or Space. No script is involved.";
+    if (/mailto:/.test(h)) return "A mailto link. In this preview it does not open your mail app.";
     if (/type="radio"|type="checkbox"/.test(h)) return "Native form controls: try the keyboard as well as the mouse.";
     if (/aria-current/.test(h)) return "Click a page number, Previous or Next to move the current page.";
     return "Hover, focus and press it. Every state is in the CSS.";
