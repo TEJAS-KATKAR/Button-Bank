@@ -1,0 +1,32 @@
+<!--
+name: Mirrors in RTL
+tags: rtl, logical properties, :dir(), arabic, bidirectional
+note: One stylesheet for both directions. Padding, gap and alignment use logical properties, and the chevron flips under :dir(rtl), so the Arabic copy on the right needs no extra class. The arrow keeps pointing the way the reader is going.
+surface: #ecefe9
+-->
+<style>
+.bb-mirror {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding-block: .75em;
+  padding-inline: 1.2em .9em;
+  font: 600 1rem/1.2 "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+  color: #fff;
+  text-align: start;
+  background: #2c4a3e;
+  border: 0;
+  border-start-start-radius: 4px;
+  border-end-start-radius: 4px;
+  border-start-end-radius: 1.4em;
+  border-end-end-radius: 1.4em;
+  cursor: pointer;
+}
+.bb-mirror + .bb-mirror { margin-inline-start: .75rem; }
+.bb-mirror:hover { background: #36594b; }
+.bb-mirror svg { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.bb-mirror:dir(rtl) svg { scale: -1 1; }
+.bb-mirror:focus-visible { outline: 2px solid #2c4a3e; outline-offset: 3px; }
+</style>
+<button class="bb-mirror" type="button">Next step<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+<button class="bb-mirror" type="button" dir="rtl" lang="ar">الخطوة التالية<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>

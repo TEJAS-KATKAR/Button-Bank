@@ -1,0 +1,38 @@
+<!--
+name: Save, with its shortcut
+tags: shortcut, kbd, aria-keyshortcuts, toolbar, hint
+note: The shortcut is printed on the button as small keycaps, so people learn it by using the mouse. aria-keyshortcuts tells assistive tech the same thing, and the hint is aria-hidden so the name stays plain "Save".
+surface: #eceef0
+-->
+<style>
+.bb-keyhint {
+  display: inline-flex;
+  align-items: center;
+  gap: .9em;
+  padding: .6em .7em .6em 1.1em;
+  font: 600 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  background: #24344a;
+  border: 0;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.bb-keyhint:hover { background: #2e425e; }
+.bb-keyhint__keys { display: inline-flex; gap: .2em; }
+.bb-keyhint kbd {
+  min-width: 1.5em;
+  padding: .25em .35em;
+  font: 600 .75rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #d9e1ec;
+  text-align: center;
+  background: rgb(255 255 255 / .1);
+  border: 1px solid rgb(255 255 255 / .28);
+  border-bottom-width: 2px;
+  border-radius: 3px;
+}
+.bb-keyhint:focus-visible { outline: 2px solid #24344a; outline-offset: 3px; }
+</style>
+<button class="bb-keyhint" type="button" aria-keyshortcuts="Control+S">
+  Save
+  <span class="bb-keyhint__keys" aria-hidden="true"><kbd>Ctrl</kbd><kbd>S</kbd></span>
+</button>

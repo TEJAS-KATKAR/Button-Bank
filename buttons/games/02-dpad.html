@@ -1,0 +1,42 @@
+<!--
+name: D-pad
+tags: game, directional pad, controller, group, arrow keys
+note: A cross-shaped directional pad of four real buttons, each named for its direction. The arm you press sinks while the hub stays level. Map it to the arrow keys in your app, so keyboard players never need it.
+surface: #c9c3b8
+-->
+<style>
+.bb-dpad {
+  display: grid;
+  grid-template: repeat(3, 2.4rem) / repeat(3, 2.4rem);
+  filter: drop-shadow(0 3px 0 #111);
+}
+.bb-dpad button {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  color: #6e7075;
+  background: #2b2d31;
+  border: 0;
+  cursor: pointer;
+  transition: background .05s;
+}
+.bb-dpad svg { width: .9rem; height: .9rem; fill: currentColor; }
+.bb-dpad__up { grid-area: 1 / 2; border-radius: 5px 5px 0 0; }
+.bb-dpad__left { grid-area: 2 / 1; border-radius: 5px 0 0 5px; }
+.bb-dpad__right { grid-area: 2 / 3; border-radius: 0 5px 5px 0; }
+.bb-dpad__down { grid-area: 3 / 2; border-radius: 0 0 5px 5px; }
+.bb-dpad::before { /* the hub */
+  content: "";
+  grid-area: 2 / 2;
+  background: radial-gradient(circle, #232528 0 35%, #2b2d31 36%);
+}
+.bb-dpad button:active { color: #c8cace; background: #1c1d20; box-shadow: inset 0 2px 3px rgb(0 0 0 / .6); }
+.bb-dpad button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
+@media (prefers-reduced-motion: reduce) { .bb-dpad button { transition: none; } }
+</style>
+<div class="bb-dpad" role="group" aria-label="Direction pad">
+  <button type="button" class="bb-dpad__up" aria-label="Up"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2l4 6H1z"/></svg></button>
+  <button type="button" class="bb-dpad__left" aria-label="Left"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 5l6-4v8z"/></svg></button>
+  <button type="button" class="bb-dpad__right" aria-label="Right"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M8 5L2 9V1z"/></svg></button>
+  <button type="button" class="bb-dpad__down" aria-label="Down"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 8L1 2h8z"/></svg></button>
+</div>

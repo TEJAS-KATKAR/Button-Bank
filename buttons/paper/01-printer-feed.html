@@ -1,0 +1,62 @@
+<!--
+name: Printer feed
+tags: print, icon, paper, hover, feed
+note: A print button whose icon feeds a sheet out of the printer on hover, with three lines of type already on it. It names what is printed, here the invoice.
+surface: #eceae5
+-->
+<style>
+.bb-print {
+  display: inline-flex;
+  align-items: center;
+  gap: .6em;
+  padding: .7em 1.1em .7em .9em;
+  font: 500 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #2b2b28;
+  background: #fff;
+  border: 1px solid #b9b6ae;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-print:hover { border-color: #2b2b28; }
+.bb-print__icon { position: relative; width: 1.5em; height: 1.5em; flex: none; }
+.bb-print__sheet {
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  top: 48%;
+  height: 40%;
+  background:
+    linear-gradient(#2b2b28 0 0) 22% 30% / 56% 1.5px no-repeat,
+    linear-gradient(#2b2b28 0 0) 22% 55% / 56% 1.5px no-repeat,
+    linear-gradient(#2b2b28 0 0) 22% 80% / 36% 1.5px no-repeat,
+    #fff;
+  border: 1.5px solid #2b2b28;
+  border-top: 0;
+  transition: height .35s cubic-bezier(.3, .7, .2, 1);
+}
+.bb-print__body {
+  position: absolute;
+  inset: 22% 0 28%;
+  border: 2px solid #2b2b28;
+  border-radius: 3px;
+  background: #fff;
+  z-index: 1;
+}
+.bb-print__body::before { /* paper tray slot */
+  content: "";
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: -2px;
+  height: 2px;
+  background: #fff;
+}
+.bb-print:hover .bb-print__sheet,
+.bb-print:focus-visible .bb-print__sheet { height: 72%; }
+.bb-print:focus-visible { outline: 2px solid #2b2b28; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-print__sheet { transition: none; } }
+</style>
+<button class="bb-print" type="button">
+  <span class="bb-print__icon" aria-hidden="true"><span class="bb-print__sheet"></span><span class="bb-print__body"></span></span>
+  Print invoice
+</button>

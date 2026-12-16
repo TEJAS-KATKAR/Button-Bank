@@ -1,0 +1,42 @@
+<!--
+name: Carbon copy
+tags: duplicate, copy, offset, paper, hover
+note: A "Make a copy" button with a faint blue carbon duplicate sitting behind it, slightly off-register. On hover the carbon slides further out, showing what the action makes before you click.
+surface: #f4f2ed
+-->
+<style>
+.bb-carbon {
+  position: relative;
+  isolation: isolate;
+  padding: .75em 1.3em;
+  font: 700 1rem/1 "Courier New", Courier, monospace;
+  color: #1f1f1d;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+/* A negative z-index layer still paints above its parent's own background,
+   so the face lives on ::after and the carbon on ::before, behind it. */
+.bb-carbon::before,
+.bb-carbon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 2px;
+}
+.bb-carbon::after { background: #fffefa; border: 1.5px solid #1f1f1d; }
+.bb-carbon::before {
+  background: #eef1fb;
+  border: 1.5px solid rgb(47 73 160 / .45);
+  translate: 4px 4px;
+  rotate: .8deg;
+  transition: translate .25s cubic-bezier(.3, 1.3, .5, 1), rotate .25s;
+}
+.bb-carbon:hover::before,
+.bb-carbon:focus-visible::before { translate: 10px 9px; rotate: 2deg; }
+.bb-carbon:active::before { translate: 2px 2px; rotate: 0deg; }
+.bb-carbon:focus-visible { outline: 2px solid #2f49a0; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-carbon::before { transition: none; } }
+</style>
+<button class="bb-carbon" type="button">Make a copy</button>

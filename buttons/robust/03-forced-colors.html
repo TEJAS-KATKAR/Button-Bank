@@ -1,0 +1,30 @@
+<!--
+name: High-contrast safe
+tags: forced colors, windows contrast themes, system colors, borders
+note: Its edge is drawn with box-shadow and a tinted fill, and contrast themes strip both, which would leave a borderless word floating on the page. A transparent border is kept in reserve, and under forced-colors it is drawn in ButtonText, with focus in Highlight.
+surface: #e9ecef
+-->
+<style>
+.bb-hc {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .75em 1.2em;
+  font: 600 1rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #12324d;
+  background: #d4e4f2;
+  border: 2px solid transparent;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #8fb0cc, 0 2px 0 #8fb0cc;
+  cursor: pointer;
+}
+.bb-hc svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-hc:hover { background: #c4d9ec; }
+.bb-hc:focus-visible { outline: 2px solid #12324d; outline-offset: 3px; }
+@media (forced-colors: active) {
+  .bb-hc { border-color: ButtonText; }
+  .bb-hc:hover { border-color: Highlight; }
+  .bb-hc:focus-visible { outline-color: Highlight; }
+}
+</style>
+<button class="bb-hc" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Download statement</button>

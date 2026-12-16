@@ -1,0 +1,40 @@
+<!--
+name: Face buttons
+tags: game, controller, round, pair, letters
+note: Two convex face buttons set on a slant in a recessed well, the way a handheld's thumb falls across them. Each has its letter moulded in and a plain-language name, like "Jump", for screen readers.
+surface: #b9b2a5
+-->
+<style>
+.bb-face {
+  display: inline-flex;
+  gap: .9rem;
+  padding: .7rem 1rem;
+  background: #a39b8d;
+  border-radius: 99px;
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / .35);
+  rotate: -22deg;
+}
+.bb-face button {
+  width: 3rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font: 800 1.125rem/1 "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif;
+  color: rgb(0 0 0 / .45);
+  text-shadow: 0 1px 0 rgb(255 255 255 / .35);
+  background: radial-gradient(circle at 40% 30%, #c8584c, #8e2a22 75%);
+  border: 0;
+  border-radius: 50%;
+  box-shadow: 0 3px 0 #5a1a14, 0 4px 4px rgb(0 0 0 / .4);
+  rotate: 22deg; /* keep the letters upright */
+  cursor: pointer;
+  transition: translate .05s, box-shadow .05s;
+}
+.bb-face button:active { translate: 0 2px; box-shadow: 0 1px 0 #5a1a14, 0 1px 2px rgb(0 0 0 / .4); }
+.bb-face button:focus-visible { outline: 2px solid #1d1b18; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-face button { transition: none; } }
+</style>
+<div class="bb-face" role="group" aria-label="Actions">
+  <button type="button" aria-label="B, run">B</button>
+  <button type="button" aria-label="A, jump">A</button>
+</div>

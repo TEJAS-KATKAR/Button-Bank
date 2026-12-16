@@ -1,0 +1,23 @@
+<!--
+name: Mnemonic underline
+tags: access key, alt, mnemonic, underline, desktop
+note: The old desktop convention of underlining the letter that pairs with Alt. The underline appears while the button has keyboard focus or while hovered, so it doesn't clutter the label at rest. aria-keyshortcuts carries Alt+E.
+surface: #e4e1da
+-->
+<style>
+.bb-mnemonic {
+  padding: .65em 1.3em;
+  font: 500 .9375rem/1 "Segoe UI", Tahoma, Geneva, sans-serif;
+  color: #232220;
+  background: linear-gradient(#fbfaf7, #ebe8e1);
+  border: 1px solid #8f8b82;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-mnemonic u { text-decoration: none; text-underline-offset: .15em; text-decoration-thickness: 1.5px; }
+.bb-mnemonic:hover u,
+.bb-mnemonic:focus-visible u { text-decoration: underline; }
+.bb-mnemonic:active { background: #e2ded5; }
+.bb-mnemonic:focus-visible { outline: 2px solid #232220; outline-offset: 2px; }
+</style>
+<button class="bb-mnemonic" type="button" aria-keyshortcuts="Alt+E"><u>E</u>xport as CSV</button>

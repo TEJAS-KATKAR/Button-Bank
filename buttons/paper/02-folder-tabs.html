@@ -1,0 +1,49 @@
+<!--
+name: Folder tabs
+tags: tabs, tablist, aria-selected, manila, file folder
+note: Manila file-folder tabs with real tablist roles. The selected tab joins the folder body with no seam under it, which is the reason folder tabs read so clearly. Unselected tabs sit a shade darker, further back. Your script moves aria-selected and handles the arrow keys, as the ARIA tabs pattern asks.
+surface: #5d6b74
+demo: tabs
+-->
+<style>
+.bb-folder { width: min(19rem, 100%); font: 500 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-folder [role="tablist"] { display: flex; gap: .2rem; padding-inline: .5rem; }
+.bb-folder [role="tab"] {
+  position: relative;
+  padding: .6em .95em .7em;
+  font: inherit;
+  color: #5b4a2b;
+  background: #d9c08f;
+  border: 0;
+  border-radius: 6px 6px 0 0;
+  box-shadow: inset 0 -3px 4px -2px rgb(0 0 0 / .2);
+  cursor: pointer;
+}
+.bb-folder [role="tab"]:hover { background: #e2cb9e; }
+.bb-folder [role="tab"][aria-selected="true"] {
+  z-index: 1;
+  color: #2f2513;
+  font-weight: 700;
+  background: #ecd7ab;
+  box-shadow: none;
+  margin-bottom: -1px;
+  padding-bottom: calc(.7em + 1px);
+}
+.bb-folder [role="tabpanel"] {
+  position: relative;
+  padding: 1rem;
+  color: #2f2513;
+  background: #ecd7ab;
+  border-radius: 0 4px 4px 4px;
+  box-shadow: 0 4px 8px rgb(0 0 0 / .3);
+}
+.bb-folder [role="tab"]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+</style>
+<div class="bb-folder">
+  <div role="tablist" aria-label="Records">
+    <button type="button" role="tab" id="bb-folder-t1" aria-selected="true" aria-controls="bb-folder-p">Receipts</button>
+    <button type="button" role="tab" id="bb-folder-t2" aria-selected="false" aria-controls="bb-folder-p" tabindex="-1">Contracts</button>
+    <button type="button" role="tab" id="bb-folder-t3" aria-selected="false" aria-controls="bb-folder-p" tabindex="-1">Tax</button>
+  </div>
+  <div role="tabpanel" id="bb-folder-p" aria-labelledby="bb-folder-t1">14 receipts this quarter</div>
+</div>

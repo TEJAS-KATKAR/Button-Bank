@@ -1,0 +1,51 @@
+<!--
+name: Cartridge
+tags: game, cartridge, slot, load, press
+note: A ridged plastic cartridge standing in a console slot. Press it and it sinks into the slot, the label sliding down past the slot's lip. The label carries the action.
+surface: #4a4d52
+-->
+<style>
+.bb-cart {
+  position: relative;
+  width: 9rem;
+  height: 7.5rem;
+  padding: 0;
+  overflow: hidden;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  /* the slot lip sits on top of the cartridge */
+  border-bottom: 14px solid #1d1f22;
+  border-radius: 4px 4px 6px 6px;
+}
+.bb-cart__body {
+  position: absolute;
+  inset: 0 .6rem;
+  display: grid;
+  place-items: center;
+  padding-bottom: 1.6rem;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 5px, rgb(0 0 0 / .12) 5px 7px) top / 100% 1.6rem no-repeat,
+    linear-gradient(90deg, #8f9298, #a9acb2 20%, #9a9da3);
+  border-radius: 6px 6px 0 0;
+  transition: translate .12s ease-in;
+}
+.bb-cart__label {
+  padding: .55rem .6rem;
+  margin-top: 1.4rem;
+  font: 900 .8125rem/1.1 "Arial Black", Arial, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: #fdf6e3;
+  background: linear-gradient(135deg, #2e4d7a, #1d2f4d);
+  border: 2px solid #e8dcc0;
+  border-radius: 3px;
+}
+.bb-cart:hover .bb-cart__body { translate: 0 -3px; }
+.bb-cart:active .bb-cart__body { translate: 0 1.4rem; }
+.bb-cart:focus-visible { outline: 2px solid #f2c94c; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-cart__body { transition: none; } }
+</style>
+<button class="bb-cart" type="button">
+  <span class="bb-cart__body"><span class="bb-cart__label">Load game</span></span>
+</button>
