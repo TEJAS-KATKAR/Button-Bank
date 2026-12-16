@@ -1,0 +1,59 @@
+<!--
+name: Tour hotspot
+tags: onboarding, tour, tooltip, details, pulse
+note: A small beacon pinned to the feature being introduced. It pulses gently to draw the eye, stops once opened, and opens a short tip with a real "Got it" button. It is a details element, so it needs no script. With reduced motion it is a still ring.
+surface: #e6e9ee
+-->
+<style>
+.bb-hotspot { position: relative; font: 400 .875rem/1.4 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-hotspot summary {
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  list-style: none;
+  border-radius: 50%;
+  background: #f2b33d;
+  box-shadow: 0 0 0 4px rgb(242 179 61 / .35);
+  cursor: pointer;
+  animation: bb-hotspot-beat 2s ease-out infinite;
+}
+.bb-hotspot summary::-webkit-details-marker { display: none; }
+.bb-hotspot summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-hotspot summary::after { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #5a3d05; }
+.bb-hotspot[open] summary { animation: none; }
+.bb-hotspot__tip {
+  position: absolute;
+  top: calc(100% + .7rem);
+  left: 50%;
+  translate: -50% 0; /* centred under the beacon, so it fits on narrow screens */
+  z-index: 10;
+  width: 13rem;
+  padding: .8rem .9rem;
+  color: #f1f3f6;
+  background: #24303d;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgb(0 0 0 / .25);
+}
+.bb-hotspot__tip p { margin: 0 0 .6rem; }
+.bb-hotspot__tip button {
+  padding: .45em .9em;
+  font: 600 .8125rem/1 "Segoe UI", Arial, sans-serif;
+  color: #24303d;
+  background: #f2b33d;
+  border: 0;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bb-hotspot summary:focus-visible { outline: 2px solid #24303d; outline-offset: 4px; }
+.bb-hotspot__tip button:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
+@keyframes bb-hotspot-beat { 0% { box-shadow: 0 0 0 0 rgb(242 179 61 / .6); } 70%, 100% { box-shadow: 0 0 0 12px rgb(242 179 61 / 0); } }
+@media (prefers-reduced-motion: reduce) { .bb-hotspot summary { animation: none; } }
+</style>
+<details class="bb-hotspot">
+  <summary><span>What's new: saved filters</span></summary>
+  <div class="bb-hotspot__tip">
+    <p>Save any search as a filter and it appears here for one-click reuse.</p>
+    <button type="button">Got it</button>
+  </div>
+</details>

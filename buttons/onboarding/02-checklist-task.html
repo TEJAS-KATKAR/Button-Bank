@@ -1,0 +1,46 @@
+<!--
+name: Checklist task
+tags: onboarding, checklist, checkbox, progress, strike
+note: One task in a getting-started list, as a real checkbox row. Ticking it draws the check, fades the line and strikes it through, but doesn't hide it, so people can see what they have done. The time estimate helps them pick a task.
+surface: #eef1ee
+-->
+<style>
+.bb-task {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  width: min(18rem, 100%);
+  box-sizing: border-box;
+  padding: .7rem .9rem;
+  font: 500 .9375rem/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1e2a24;
+  background: #fff;
+  border: 1px solid #c5cfca;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bb-task input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.bb-task__box {
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid #5c6c64;
+  border-radius: 50%;
+}
+.bb-task__box svg { width: .85rem; height: .85rem; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .25s ease-out .05s; }
+.bb-task small { display: block; font-weight: 400; font-size: .8125rem; color: #5f6c66; }
+.bb-task:hover { border-color: #1e2a24; }
+.bb-task:has(:checked) .bb-task__box { background: #2d6a4f; border-color: #2d6a4f; }
+.bb-task:has(:checked) .bb-task__box svg { stroke-dashoffset: 0; }
+.bb-task:has(:checked) .bb-task__text { color: #5f6c66; text-decoration: line-through; text-decoration-color: #8a968f; }
+.bb-task:has(:focus-visible) { outline: 2px solid #1e2a24; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bb-task__box svg { transition: none; } }
+</style>
+<label class="bb-task">
+  <input type="checkbox" name="task" value="domain">
+  <span class="bb-task__box" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+  <span><span class="bb-task__text">Connect your domain</span><small>About 5 minutes</small></span>
+</label>

@@ -1,0 +1,35 @@
+<!--
+name: Unread dot
+tags: notification, read, unread, aria-pressed, inbox
+note: The unread dot beside a notification is itself the "mark as read" control. Filled means unread and a hollow ring means read, a shape change as well as a colour one. The name says what pressing it will do.
+surface: #f4f5f7
+-->
+<style>
+.bb-readdot {
+  position: relative;
+  width: 1.75rem;
+  height: 1.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.bb-readdot::before {
+  content: "";
+  width: .65rem;
+  height: .65rem;
+  border-radius: 50%;
+  background: #1f5fbf;
+  box-shadow: 0 0 0 2px #1f5fbf;
+  transition: background .15s, scale .15s;
+}
+.bb-readdot:hover { background: #e3e8f0; }
+.bb-readdot[aria-pressed="true"]::before { background: transparent; box-shadow: 0 0 0 1.5px #8a96a6; scale: .85; }
+.bb-readdot:focus-visible { outline: 2px solid #1f2a38; outline-offset: 1px; }
+@media (prefers-reduced-motion: reduce) { .bb-readdot::before { transition: none; } }
+@media (forced-colors: active) { .bb-readdot::before { forced-color-adjust: none; background: CanvasText; box-shadow: 0 0 0 2px CanvasText; } .bb-readdot[aria-pressed="true"]::before { background: Canvas; } }
+</style>
+<button class="bb-readdot" type="button" aria-pressed="false" aria-label="Mark as read: Invoice INV-2041 was paid"></button>

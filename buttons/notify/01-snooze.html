@@ -1,0 +1,65 @@
+<!--
+name: Snooze until
+tags: notification, snooze, menu, details, times
+note: Snooze answers the question people actually have, "until when?". The menu offers real times written out ("Tomorrow, 9:00"), not "Later". It is a details menu, so it needs no script.
+surface: #edeff2
+-->
+<style>
+.bb-snooze { position: relative; display: inline-block; font: 500 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-snooze summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .6em .9em .6em .7em;
+  list-style: none;
+  color: #2a3038;
+  background: #fff;
+  border: 1px solid #b6bec8;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-snooze summary::-webkit-details-marker { display: none; }
+.bb-snooze summary:hover { border-color: #2a3038; }
+.bb-snooze svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-snooze ul {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  min-width: 13rem;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #c4cbd3;
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgb(20 30 40 / .15);
+}
+.bb-snooze ul button {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  padding: .6em .7em;
+  font: inherit;
+  color: #1f252c;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  cursor: pointer;
+}
+.bb-snooze ul button span { color: #5d6670; font-variant-numeric: tabular-nums; }
+.bb-snooze ul button:hover { background: #eef1f5; }
+.bb-snooze summary:focus-visible,
+.bb-snooze ul button:focus-visible { outline: 2px solid #2a3038; outline-offset: 1px; }
+</style>
+<details class="bb-snooze">
+  <summary><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.5M5 3.5L2.5 6M19 3.5L21.5 6"/></svg>Snooze</summary>
+  <ul>
+    <li><button type="button">In 1 hour <span>15:40</span></button></li>
+    <li><button type="button">This evening <span>18:00</span></button></li>
+    <li><button type="button">Tomorrow <span>9:00</span></button></li>
+    <li><button type="button">Next week <span>Mon 9:00</span></button></li>
+  </ul>
+</details>

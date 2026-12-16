@@ -1,0 +1,28 @@
+<!--
+name: Prints its address
+tags: print, link, download, attr(), paper
+note: A download link styled as a button on screen. On paper it turns into plain underlined text followed by its full address, because a printed page has no way to follow a click. It uses @media print and attr(href).
+surface: #eceae4
+-->
+<style>
+.bb-printlink {
+  display: inline-flex;
+  align-items: center;
+  gap: .5em;
+  padding: .7em 1.1em .7em .9em;
+  font: 600 .9375rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  text-decoration: none;
+  background: #33424f;
+  border-radius: 4px;
+}
+.bb-printlink:hover { background: #3f5162; }
+.bb-printlink svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-printlink:focus-visible { outline: 2px solid #33424f; outline-offset: 3px; }
+@media print {
+  .bb-printlink { display: inline; padding: 0; color: #000; background: none; text-decoration: underline; }
+  .bb-printlink svg { display: none; }
+  .bb-printlink::after { content: " (" attr(href) ")"; font-weight: 400; text-decoration: none; }
+}
+</style>
+<a class="bb-printlink" href="https://example.com/reports/2026-annual.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 20h14"/></svg>Annual report (PDF, 3 MB)</a>
