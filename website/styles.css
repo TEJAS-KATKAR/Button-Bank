@@ -211,7 +211,7 @@ a:hover { text-decoration-thickness: 2px; }
 .item__caption { display: flex; flex-direction: column; gap: .35rem; padding: .85rem .9rem 1rem; flex: 1; border-top: 1px solid #c3c8c3; }
 .item__title { display: flex; align-items: center; gap: .6rem; }
 .item__title h3 { margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.25; }
-.item__note { margin: 0; font-size: .9375rem; line-height: 1.45; color: var(--steel); text-wrap: pretty; }
+.item__note { margin: 0; font-size: .9375rem; line-height: 1.45; color: var(--steel); }
 .item__actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: auto; padding-top: .6rem; }
 
 /* part-number tag */
