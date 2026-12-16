@@ -79,7 +79,7 @@ a:hover { text-decoration-thickness: 2px; }
   top: 0;
   z-index: 5;
   display: grid;
-  grid-template-columns: minmax(14rem, 22rem) 1fr auto;
+  grid-template-columns: minmax(14rem, 20rem) minmax(0, 1fr) auto;
   gap: .75rem 1.5rem;
   align-items: end;
   max-width: 90rem;
@@ -103,11 +103,23 @@ a:hover { text-decoration-thickness: 2px; }
 .search input::placeholder { color: #7a807c; }
 .search input:focus-visible { outline-offset: 0; border-color: var(--blueline); }
 
-.filters { display: flex; flex-wrap: wrap; gap: .35rem; }
+/* One scrolling row at every width keeps the sticky bar short now that there are 20+ categories. */
+.filters {
+  display: flex;
+  gap: .35rem;
+  min-width: 0;
+  overflow-x: auto;
+  padding: 4px 3px .35rem; /* room for focus outlines inside the scroller */
+  scrollbar-width: thin;
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent);
+}
+.filters::after { content: ""; flex: 0 0 2rem; } /* room to scroll the last chip out of the fade */
 .filter {
   font: inherit;
   font-size: .875rem;
   font-weight: 500;
+  white-space: nowrap;
   padding: .4rem .7rem;
   color: var(--graphite);
   background: transparent;
@@ -116,6 +128,7 @@ a:hover { text-decoration-thickness: 2px; }
   cursor: pointer;
 }
 .filter:hover { background: #fff; }
+.filter:focus-visible { outline-offset: 1px; }
 .filter[aria-pressed="true"] { color: #fff; background: var(--graphite); border-color: var(--graphite); }
 .filter span { font-variant-numeric: tabular-nums; opacity: .7; margin-left: .3em; }
 
@@ -300,8 +313,6 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 36rem) {
   .controls { position: static; grid-template-columns: 1fr; }
   .result-count { grid-row: 3; }
-  .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .25rem; }
-  .filter { white-space: nowrap; }
   .sheet { width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; margin: 0; border: 0; border-radius: 0; }
   .sheet__body { padding: 1rem; }
 }
