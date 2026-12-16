@@ -1,0 +1,30 @@
+<!--
+name: Rubber stamp
+tags: ink, rotated, approve, paper
+note: A double-ruled stamp set a few degrees off true. It thumps down on press, and the ink multiplies into whatever paper it sits on.
+surface: #efe9dc
+-->
+<style>
+.bb-stamp {
+  font: 800 1.25rem/1 "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: #b3202d;
+  background: transparent;
+  padding: .6em 1em;
+  border: 3px solid currentColor;
+  border-radius: 4px;
+  outline: 1px solid currentColor;
+  outline-offset: -8px;
+  mix-blend-mode: multiply;
+  opacity: .85;
+  transform: rotate(-4deg);
+  cursor: pointer;
+  transition: transform .12s cubic-bezier(.3, 1.6, .5, 1), opacity .12s;
+}
+.bb-stamp:hover { opacity: 1; }
+.bb-stamp:active { transform: rotate(-4deg) scale(.93); opacity: 1; }
+.bb-stamp:focus-visible { outline: 2px dashed #1f2a44; outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .bb-stamp { transition: none; } }
+</style>
+<button class="bb-stamp" type="button">Approved</button>

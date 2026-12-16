@@ -1,0 +1,32 @@
+<!--
+name: Platinum dialog
+tags: desktop, 90s, default button, dialog, system
+note: Late-90s desktop dialog buttons. The default action carries a thick outer ring so Return has an obvious target, and the button inverts to dark while pressed.
+surface: #dddddd
+-->
+<style>
+.bb-platinum { display: inline-flex; gap: 1.25rem; align-items: center; }
+.bb-platinum button {
+  min-width: 5.5rem;
+  padding: .35em 1em;
+  font: 400 .8125rem/1.4 Charcoal, Chicago, Geneva, "Segoe UI", sans-serif;
+  color: #000;
+  background: linear-gradient(180deg, #fff, #dcdcdc 60%, #c8c8c8);
+  border: 1px solid #000;
+  border-radius: 6px;
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #a0a0a0;
+  cursor: pointer;
+}
+.bb-platinum button:active { color: #fff; background: #3a3a3a; box-shadow: inset 1px 1px 0 #000; }
+.bb-platinum .bb-platinum__default {
+  /* the default-button ring */
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+.bb-platinum button:focus-visible { outline: 2px dotted #000; outline-offset: 4px; }
+.bb-platinum .bb-platinum__default:focus-visible { outline: 3px solid #2c5bd6; outline-offset: 2px; }
+</style>
+<div class="bb-platinum">
+  <button type="button">Cancel</button>
+  <button type="button" class="bb-platinum__default">Save</button>
+</div>

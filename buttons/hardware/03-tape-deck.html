@@ -1,0 +1,40 @@
+<!--
+name: Tape deck keys
+tags: transport, piano keys, latching, group, aria-pressed
+note: Chrome transport keys from a cassette deck. Play latches down and Stop releases it. Each key is a real button with an accessible label.
+surface: #23211f
+demo: latch
+-->
+<style>
+.bb-deck { display: inline-flex; gap: 3px; padding: 6px; background: #0e0d0c; border-radius: 4px; }
+.bb-deck button {
+  width: 3.25rem;
+  height: 4.25rem;
+  display: grid;
+  place-items: end center;
+  padding: 0 0 .7rem;
+  border: 0;
+  border-radius: 2px 2px 4px 4px;
+  color: #26292c;
+  background: linear-gradient(180deg, #f4f5f6 0%, #c6c9cc 55%, #9da1a5 100%);
+  box-shadow: 0 6px 0 #5d6165, 0 7px 0 #000;
+  cursor: pointer;
+  transition: transform .06s, box-shadow .06s;
+}
+.bb-deck svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }
+.bb-deck button:active,
+.bb-deck button[aria-pressed="true"] {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 #5d6165, 0 2px 0 #000;
+  background: linear-gradient(180deg, #dfe1e3 0%, #b4b7ba 55%, #8d9195 100%);
+}
+.bb-deck button[aria-pressed="true"] { color: #b5261e; }
+.bb-deck button:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 2px; position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .bb-deck button { transition: none; } }
+</style>
+<div class="bb-deck" role="group" aria-label="Transport">
+  <button type="button" aria-label="Rewind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>
+  <button type="button" aria-label="Play" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14l13-7z"/></svg></button>
+  <button type="button" aria-label="Stop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"/></svg></button>
+  <button type="button" aria-label="Fast forward"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12l9-6zM13 6v12l9-6z"/></svg></button>
+</div>

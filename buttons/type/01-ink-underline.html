@@ -1,0 +1,24 @@
+<!--
+name: Ink underline
+tags: text, serif, underline, link-style
+note: A serif text button with a hairline rule that grows to full width and full weight on hover and focus. Use it inside running copy, where a filled button would shout.
+surface: #f6f4ef
+-->
+<style>
+.bb-ink {
+  font: italic 400 1.25rem/1.2 Georgia, "Iowan Old Style", "Times New Roman", serif;
+  color: #1d2b4a;
+  background:
+    linear-gradient(currentColor 0 0) 0 100% / 100% 1px no-repeat,
+    linear-gradient(currentColor 0 0) 0 100% / 0 3px no-repeat;
+  border: 0;
+  padding: .15em 0;
+  cursor: pointer;
+  transition: background-size .35s cubic-bezier(.6, 0, .2, 1);
+}
+.bb-ink:hover,
+.bb-ink:focus-visible { background-size: 100% 1px, 100% 3px; }
+.bb-ink:focus-visible { outline: 2px solid #1d2b4a; outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .bb-ink { transition: none; } }
+</style>
+<button class="bb-ink" type="button">Read the full report</button>

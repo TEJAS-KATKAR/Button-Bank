@@ -1,0 +1,32 @@
+<!--
+name: Ledger pager
+tags: pagination, aria-current, oldstyle numerals, nav
+note: Page numbers set in old-style serif figures. The current page is marked with aria-current and a rule underneath rather than a filled box. It's a nav of links, because pages are places.
+surface: #f6f2e9
+-->
+<style>
+.bb-pager ol { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .15rem; margin: 0; padding: 0; list-style: none; font: 400 1.0625rem/1 Georgia, "Times New Roman", serif; font-variant-numeric: oldstyle-nums; }
+.bb-pager a {
+  display: inline-block;
+  min-width: 1.6rem;
+  padding: .45em .25em;
+  text-align: center;
+  color: #4a3f30;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+.bb-pager a:hover { color: #1e1912; border-bottom-color: #c9bda6; }
+.bb-pager a[aria-current="page"] { color: #1e1912; font-weight: 700; border-bottom-color: #1e1912; }
+.bb-pager .bb-pager__step { font-style: italic; padding-inline: .6em; }
+.bb-pager a:focus-visible { outline: 2px solid #1e1912; outline-offset: 2px; }
+</style>
+<nav class="bb-pager" aria-label="Pages">
+  <ol>
+    <li><a class="bb-pager__step" href="#">Previous</a></li>
+    <li><a href="#">1</a></li>
+    <li><a href="#">2</a></li>
+    <li><a href="#" aria-current="page">3</a></li>
+    <li><a href="#">4</a></li>
+    <li><a class="bb-pager__step" href="#">Next</a></li>
+  </ol>
+</nav>

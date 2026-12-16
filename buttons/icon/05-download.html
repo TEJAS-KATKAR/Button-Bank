@@ -1,0 +1,38 @@
+<!--
+name: Drop in tray
+tags: download, arrow, tray, hover
+note: The arrow drops into the tray and a fresh one comes down from above, one loop per hover. The label says what you get, here a PDF.
+surface: #e5ebe8
+-->
+<style>
+.bb-dl {
+  display: inline-flex;
+  align-items: center;
+  gap: .55em;
+  font: 600 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #f2f6f4;
+  background: #24443a;
+  border: 0;
+  border-radius: 4px;
+  padding: .8em 1.2em .8em 1em;
+  cursor: pointer;
+}
+.bb-dl:hover { background: #2c5347; }
+.bb-dl > svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-dl:hover .bb-dl__arrow,
+.bb-dl:focus-visible .bb-dl__arrow { animation: bb-dl-drop .6s cubic-bezier(.5, 0, .5, 1); }
+.bb-dl small { font-weight: 400; opacity: .75; }
+.bb-dl:focus-visible { outline: 2px solid #24443a; outline-offset: 3px; }
+@keyframes bb-dl-drop {
+  49% { transform: translateY(12px); }
+  50% { transform: translateY(-14px); }
+}
+@media (prefers-reduced-motion: reduce) { .bb-dl:hover .bb-dl__arrow, .bb-dl:focus-visible .bb-dl__arrow { animation: none; } }
+</style>
+<button class="bb-dl" type="button">
+  <svg viewBox="0 0 24 24" aria-hidden="true">
+    <svg width="24" height="16" viewBox="0 0 24 16" overflow="hidden"><g class="bb-dl__arrow"><path d="M12 3v11M7.5 9.5L12 14l4.5-4.5"/></g></svg>
+    <path d="M4 15v4h16v-4"/>
+  </svg>
+  Download <small>PDF, 2.4 MB</small>
+</button>

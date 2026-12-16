@@ -1,0 +1,28 @@
+<!--
+name: Hollow type
+tags: text, stroke, condensed, fill, display
+note: Condensed display type drawn as an outline. Ink rises from the baseline to fill the letters on hover. Meant for one big action on a poster-like page.
+surface: #ddd6c8
+-->
+<style>
+.bb-hollow {
+  font: 900 2.75rem/1 Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  letter-spacing: .01em;
+  text-transform: uppercase;
+  color: transparent;
+  -webkit-text-stroke: 1.5px #222;
+  background: linear-gradient(#222 0 0) 0 100% / 100% 0 no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  border: 0;
+  padding: 0 .1em;
+  cursor: pointer;
+  transition: background-size .4s cubic-bezier(.5, 0, .2, 1);
+}
+.bb-hollow:hover,
+.bb-hollow:focus-visible { background-size: 100% 100%; }
+.bb-hollow:focus-visible { outline: 3px solid #222; outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .bb-hollow { transition: none; } }
+@media (forced-colors: active) { .bb-hollow { color: ButtonText; -webkit-text-stroke: 0; } }
+</style>
+<button class="bb-hollow" type="button">Get tickets</button>

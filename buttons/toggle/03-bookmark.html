@@ -1,0 +1,37 @@
+<!--
+name: Bookmark ribbon
+tags: save, aria-pressed, ribbon, icon
+note: An outlined ribbon that fills and drops a few pixels when saved, like a ribbon marker pulled down into a book.
+surface: #f7f3ec
+-->
+<style>
+.bb-ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  font: 500 .9375rem/1 Georgia, "Times New Roman", serif;
+  color: #5b2333;
+  background: none;
+  border: 1px solid #d3c5c0;
+  border-radius: 3px;
+  padding: .6em .9em .6em .7em;
+  cursor: pointer;
+}
+.bb-ribbon:hover { border-color: #5b2333; }
+.bb-ribbon svg {
+  width: 1.15em;
+  height: 1.15em;
+  fill: transparent;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), fill .2s;
+}
+.bb-ribbon[aria-pressed="true"] svg { fill: currentColor; transform: translateY(3px); }
+.bb-ribbon:focus-visible { outline: 2px solid #5b2333; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-ribbon svg { transition: none; } }
+</style>
+<button class="bb-ribbon" type="button" aria-pressed="false">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+  Save for later
+</button>

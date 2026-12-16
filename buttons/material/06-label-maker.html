@@ -1,0 +1,36 @@
+<!--
+name: Label maker
+tags: embossed, tape, plastic, retro
+note: Embossed plastic tape with raised white letters and notched ends. The tape squeezes a little when pressed, like the real thing under a thumb.
+surface: #8d8a84
+-->
+<style>
+.bb-dymo {
+  position: relative;
+  isolation: isolate;
+  font: 700 1.0625rem/1 "Arial Rounded MT Bold", "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #f4f4f0;
+  text-shadow: 0 1px 0 rgb(255 255 255 / .35), 0 -1px 0 rgb(0 0 0 / .8);
+  background: none;
+  border: 0;
+  padding: .7em 1.8em .7em 2em;
+  transform: rotate(-1.5deg);
+  cursor: pointer;
+  filter: drop-shadow(0 2px 1px rgb(0 0 0 / .35));
+  transition: transform .1s;
+}
+.bb-dymo::before { /* the tape, notched at both ends */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, #1d2a3a, #0f1a27 45%, #1a2635);
+  clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);
+}
+.bb-dymo:active { transform: rotate(-1.5deg) scaleY(.94); }
+.bb-dymo:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-dymo { transition: none; } }
+</style>
+<button class="bb-dymo" type="button">Print</button>

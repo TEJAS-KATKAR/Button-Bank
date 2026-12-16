@@ -1,0 +1,33 @@
+<!--
+name: Brackets
+tags: text, brackets, geometric, hover
+note: The label sits loosely between square brackets that close in on hover. Works as plain text in a nav bar or a footer.
+surface: #e9ecef
+-->
+<style>
+.bb-brackets {
+  font: 500 1.0625rem/1 "Century Gothic", Futura, "Avenir Next", sans-serif;
+  letter-spacing: .04em;
+  color: #1c1f23;
+  background: none;
+  border: 0;
+  padding: .5em .25em;
+  cursor: pointer;
+}
+.bb-brackets::before,
+.bb-brackets::after {
+  display: inline-block;
+  font-weight: 300;
+  color: #6b7480;
+  transition: transform .25s cubic-bezier(.3, .7, .2, 1), color .25s;
+}
+.bb-brackets::before { content: "["; transform: translateX(-.5em); }
+.bb-brackets::after { content: "]"; transform: translateX(.5em); }
+.bb-brackets:hover::before,
+.bb-brackets:focus-visible::before { transform: translateX(-.1em); color: #1c1f23; }
+.bb-brackets:hover::after,
+.bb-brackets:focus-visible::after { transform: translateX(.1em); color: #1c1f23; }
+.bb-brackets:focus-visible { outline: 2px solid #1c1f23; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-brackets::before, .bb-brackets::after { transition: none; } }
+</style>
+<button class="bb-brackets" type="button">Archive</button>

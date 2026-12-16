@@ -1,0 +1,37 @@
+<!--
+name: Masking tape
+tags: tape, handwritten, torn, paper
+note: A strip of masking tape with torn ends and a marker label. On hover one end peels up from the page.
+surface: #dfe3e6
+-->
+<style>
+.bb-tape {
+  position: relative;
+  isolation: isolate;
+  font: 400 1.25rem/1 "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  color: #2a2a2a;
+  background: none;
+  border: 0;
+  padding: .55em 1.8em;
+  cursor: pointer;
+  transform: rotate(2deg);
+  transform-origin: 0 50%;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / .18));
+  transition: transform .25s cubic-bezier(.2, .8, .3, 1.2), filter .25s;
+}
+.bb-tape::before { /* the tape, with torn ends */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgb(232 214 170 / .92);
+  clip-path: polygon(2% 0, 98% 0, 100% 12%, 97% 30%, 99% 52%, 96% 74%, 100% 90%, 98% 100%, 2% 100%, 0 86%, 3% 66%, 0 47%, 3% 28%, 0 10%);
+}
+.bb-tape:hover {
+  transform: rotate(-1deg) skewY(-2deg);
+  filter: drop-shadow(2px 5px 3px rgb(0 0 0 / .2));
+}
+.bb-tape:focus-visible { outline: 2px solid #3a5f8a; outline-offset: 6px; }
+@media (prefers-reduced-motion: reduce) { .bb-tape { transition: none; } }
+</style>
+<button class="bb-tape" type="button">Pin to board</button>

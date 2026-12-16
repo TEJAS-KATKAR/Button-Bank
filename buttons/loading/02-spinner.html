@@ -1,0 +1,40 @@
+<!--
+name: In-place spinner
+tags: busy, aria-busy, spinner, width-stable
+note: Set aria-busy="true" while the request runs. The label hides but still holds its space, so the button keeps its width, and a ring turns where the label was.
+surface: #26303a
+demo: busy
+-->
+<style>
+.bb-spin {
+  position: relative;
+  font: 600 1rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1a232c;
+  background: #e8edf1;
+  border: 0;
+  border-radius: 3px;
+  padding: .9em 1.6em;
+  cursor: pointer;
+}
+.bb-spin:hover { background: #fff; }
+.bb-spin[aria-busy="true"] { color: transparent; cursor: progress; }
+.bb-spin[aria-busy="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.1em;
+  height: 1.1em;
+  border: 2px solid #1a232c;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: bb-spin-turn .7s linear infinite;
+}
+.bb-spin:focus-visible { outline: 2px solid #e8edf1; outline-offset: 3px; }
+@keyframes bb-spin-turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .bb-spin[aria-busy="true"]::after { animation: bb-spin-fade 1.4s ease-in-out infinite alternate; border-right-color: #1a232c; }
+  @keyframes bb-spin-fade { to { opacity: .3; } }
+}
+</style>
+<button class="bb-spin" type="button">Sign in</button>

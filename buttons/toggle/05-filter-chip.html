@@ -1,0 +1,43 @@
+<!--
+name: Filter chip
+tags: checkbox, chip, filter, css only
+note: A real checkbox dressed as a chip. A tick slides in when it is on, so the state is not carried by colour alone. Works in a form with no JS.
+surface: #fafaf8
+-->
+<style>
+.bb-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: 500 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #33322e;
+  background: #fff;
+  border: 1px solid #a9a79f;
+  border-radius: 99px;
+  padding: .55em 1em;
+  cursor: pointer;
+  transition: background .15s, border-color .15s;
+}
+.bb-chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.bb-chip svg {
+  width: 0;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: width .2s cubic-bezier(.3, .7, .2, 1);
+}
+.bb-chip:hover { border-color: #33322e; }
+.bb-chip:has(:checked) { color: #173d2c; background: #dcefe3; border-color: #2f6a4f; }
+.bb-chip:has(:checked) svg { width: 1em; }
+.bb-chip:has(:focus-visible) { outline: 2px solid #33322e; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bb-chip, .bb-chip svg { transition: none; } }
+</style>
+<label class="bb-chip">
+  <input type="checkbox" name="diet" value="vegetarian">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+  Vegetarian
+</label>

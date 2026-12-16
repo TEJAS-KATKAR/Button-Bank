@@ -1,0 +1,28 @@
+<!--
+name: Calculator key
+tags: rubber, keypad, numeric, group
+note: Soft rubber keys from a desk calculator, with cream legends on brown and a brick-red equals key. Each one squashes on press instead of moving down.
+surface: #b9ad97
+-->
+<style>
+.bb-calc { display: inline-grid; grid-template-columns: repeat(4, 3rem); gap: .5rem; }
+.bb-calc button {
+  height: 2.6rem;
+  border: 0;
+  border-radius: .5rem .5rem .7rem .7rem;
+  font: 600 1.125rem/1 "Helvetica Neue", Arial, sans-serif;
+  color: #f1e7d0;
+  background: linear-gradient(180deg, #5a4a3d, #46392f);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / .15), inset 0 -3px 0 rgb(0 0 0 / .3), 0 2px 2px rgb(0 0 0 / .35);
+  cursor: pointer;
+  transition: transform .08s cubic-bezier(.3, 1.5, .5, 1);
+}
+.bb-calc .bb-calc__eq { background: linear-gradient(180deg, #a8463a, #8c362c); }
+.bb-calc button:active { transform: scale(.92, .86); }
+.bb-calc button:focus-visible { outline: 2px solid #1f2a44; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bb-calc button { transition: none; } }
+</style>
+<div class="bb-calc" role="group" aria-label="Keypad">
+  <button type="button">7</button><button type="button">8</button><button type="button">9</button>
+  <button type="button" class="bb-calc__eq" aria-label="Equals">=</button>
+</div>

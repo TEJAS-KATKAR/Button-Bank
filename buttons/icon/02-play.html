@@ -1,0 +1,49 @@
+<!--
+name: Play and pause
+tags: media, aria-pressed, clip-path, morph
+note: Two halves morph between a triangle and two bars with clip-path. The name stays "Play" and aria-pressed carries the state, which is the pattern WAI-ARIA recommends for toggles.
+surface: #1d1f24
+-->
+<style>
+.bb-play {
+  width: 3.5rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #1d1f24;
+  background: #f1efe9;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform .1s;
+}
+.bb-play:active { transform: scale(.94); }
+.bb-play__shape {
+  position: relative;
+  width: 1.125rem;
+  height: 1.25rem;
+  translate: .15rem 0;
+  transition: translate .25s cubic-bezier(.4, 0, .2, 1);
+}
+/* two halves: together a triangle, apart two bars. Each morphs its own clip-path. */
+.bb-play__shape::before,
+.bb-play__shape::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  background: currentColor;
+  transition: clip-path .25s cubic-bezier(.4, 0, .2, 1);
+}
+.bb-play__shape::before { left: 0; clip-path: polygon(0 0, 100% 25%, 100% 75%, 0 100%); }
+.bb-play__shape::after { left: 50%; clip-path: polygon(0 25%, 100% 50%, 100% 50%, 0 75%); }
+.bb-play[aria-pressed="true"] .bb-play__shape { translate: 0 0; }
+.bb-play[aria-pressed="true"] .bb-play__shape::before { clip-path: polygon(0 0, 70% 0, 70% 100%, 0 100%); }
+.bb-play[aria-pressed="true"] .bb-play__shape::after { clip-path: polygon(30% 0, 100% 0, 100% 100%, 30% 100%); }
+.bb-play:focus-visible { outline: 2px solid #f1efe9; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-play, .bb-play__shape, .bb-play__shape::before, .bb-play__shape::after { transition: none; } }
+</style>
+<button class="bb-play" type="button" aria-pressed="false" aria-label="Play">
+  <span class="bb-play__shape" aria-hidden="true"></span>
+</button>

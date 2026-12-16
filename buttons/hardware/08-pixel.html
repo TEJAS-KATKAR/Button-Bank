@@ -1,0 +1,40 @@
+<!--
+name: Pixel
+tags: 8-bit, stepped corners, game, press
+note: Stepped pixel corners drawn with box-shadow, with no border-radius anywhere. The button drops four pixels on press, a whole step of the grid.
+surface: #2c2a4a
+-->
+<style>
+.bb-pixel {
+  --px: 4px;
+  --ink: #1b1a2e;
+  margin: var(--px);
+  padding: .7em 1.4em;
+  font: 700 1rem/1 "Lucida Console", "Courier New", monospace;
+  letter-spacing: .05em;
+  color: var(--ink);
+  background: #f2c14e;
+  border: 0;
+  cursor: pointer;
+  /* outline at the edges, stepped at the corners, plus a drop */
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    inset 0 calc(var(--px) * -1) 0 0 #c48a1c,
+    0 calc(var(--px) * 2) 0 0 #000;
+}
+.bb-pixel:hover { background: #ffd36b; }
+.bb-pixel:active {
+  transform: translateY(var(--px));
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px) * -1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    inset 0 var(--px) 0 0 #c48a1c;
+}
+.bb-pixel:focus-visible { outline: var(--px) solid #fff; outline-offset: calc(var(--px) * 2); }
+</style>
+<button class="bb-pixel" type="button">Continue</button>

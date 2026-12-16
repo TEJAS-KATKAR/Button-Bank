@@ -1,0 +1,54 @@
+<!--
+name: Order states
+tags: data-state, success, checkmark, indeterminate
+note: Three states on one button, set through data-state. Idle shows the action. Working runs a thin bar along the bottom edge. Done draws a check and changes the label to the past tense of the same verb.
+surface: #eef0f2
+demo: cycle
+-->
+<style>
+.bb-order {
+  position: relative;
+  overflow: hidden;
+  min-width: 11rem;
+  font: 600 1rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  background: #23344d;
+  border: 0;
+  border-radius: 4px;
+  padding: .95em 1.4em;
+  cursor: pointer;
+  transition: background .3s;
+}
+.bb-order:hover { background: #2d4262; }
+.bb-order > span { display: inline-flex; align-items: center; gap: .45em; }
+.bb-order__done { display: none !important; }
+.bb-order svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.bb-order svg path { stroke-dasharray: 24; stroke-dashoffset: 24; }
+.bb-order::after { /* the working bar */
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 35%;
+  background: #9fc3ff;
+  transform: translateX(-100%);
+  opacity: 0;
+}
+.bb-order[data-state="working"] { cursor: progress; }
+.bb-order[data-state="working"]::after { opacity: 1; animation: bb-order-run 1s cubic-bezier(.5, 0, .5, 1) infinite; }
+.bb-order[data-state="done"] { background: #1f6b46; }
+.bb-order[data-state="done"] .bb-order__idle { display: none; }
+.bb-order[data-state="done"] .bb-order__done { display: inline-flex !important; }
+.bb-order[data-state="done"] svg path { transition: stroke-dashoffset .35s .1s ease-out; stroke-dashoffset: 0; }
+.bb-order:focus-visible { outline: 3px solid #23344d; outline-offset: 3px; }
+@keyframes bb-order-run { to { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) {
+  .bb-order, .bb-order svg path { transition: none !important; }
+  .bb-order[data-state="working"]::after { animation: none; width: 100%; transform: none; opacity: .6; }
+}
+</style>
+<button class="bb-order" type="button" data-state="idle">
+  <span class="bb-order__idle">Place order</span>
+  <span class="bb-order__done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Order placed</span>
+</button>

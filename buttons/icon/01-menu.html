@@ -1,0 +1,43 @@
+<!--
+name: Menu to close
+tags: hamburger, aria-expanded, morph, nav
+note: Three bars fold into a cross when the menu opens. The motion is tied to aria-expanded, so the icon can never disagree with what screen readers are told.
+surface: #e7e5df
+-->
+<style>
+.bb-menu {
+  width: 3rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #1f1d1a;
+  background: none;
+  border: 1.5px solid #1f1d1a;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bb-menu:hover { background: #fff; }
+.bb-menu__bars { position: relative; width: 1.3rem; height: 2px; background: currentColor; transition: background 0s .15s; }
+.bb-menu__bars::before,
+.bb-menu__bars::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: currentColor;
+  transition: translate .15s .15s, rotate .15s 0s;
+}
+.bb-menu__bars::before { translate: 0 -6px; }
+.bb-menu__bars::after { translate: 0 6px; }
+.bb-menu[aria-expanded="true"] .bb-menu__bars { background: transparent; transition-delay: 0s; }
+.bb-menu[aria-expanded="true"] .bb-menu__bars::before,
+.bb-menu[aria-expanded="true"] .bb-menu__bars::after { translate: 0 0; transition: translate .15s 0s, rotate .15s .15s; }
+.bb-menu[aria-expanded="true"] .bb-menu__bars::before { rotate: 45deg; }
+.bb-menu[aria-expanded="true"] .bb-menu__bars::after { rotate: -45deg; }
+.bb-menu:focus-visible { outline: 2px solid #1f1d1a; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-menu__bars, .bb-menu__bars::before, .bb-menu__bars::after { transition: none !important; } }
+</style>
+<button class="bb-menu" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+  <span class="bb-menu__bars" aria-hidden="true"></span>
+</button>

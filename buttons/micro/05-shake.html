@@ -1,0 +1,32 @@
+<!--
+name: Wrong answer
+tags: error, shake, validation, data-state
+note: Set data-state="error" when an answer is rejected. The button shakes "no" twice and its rule turns red. With reduced motion on, it keeps the colour change and skips the shake.
+surface: #f3f1ee
+demo: error
+-->
+<style>
+.bb-shake {
+  font: 600 1rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1e1e1e;
+  background: #fff;
+  border: 2px solid #1e1e1e;
+  border-radius: 3px;
+  padding: .85em 1.5em;
+  cursor: pointer;
+}
+.bb-shake[data-state="error"] {
+  color: #a31a1a;
+  border-color: #c62828;
+  background: #fff4f3;
+  animation: bb-shake-no .45s cubic-bezier(.36, .07, .19, .97);
+}
+.bb-shake:focus-visible { outline: 2px solid #1e1e1e; outline-offset: 3px; }
+@keyframes bb-shake-no {
+  15%, 55% { transform: translateX(-6px); }
+  35%, 75% { transform: translateX(6px); }
+  90% { transform: translateX(-2px); }
+}
+@media (prefers-reduced-motion: reduce) { .bb-shake[data-state="error"] { animation: none; } }
+</style>
+<button class="bb-shake" type="button">Check answer</button>

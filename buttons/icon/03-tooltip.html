@@ -1,0 +1,56 @@
+<!--
+name: Labelled icon
+tags: tooltip, aria-labelledby, icon only, hover, focus
+note: An icon button whose tooltip is its accessible name, through aria-labelledby. The label appears on hover and on keyboard focus, so sighted keyboard users get it too.
+surface: #e8eaec
+-->
+<style>
+.bb-tip { position: relative; display: inline-block; }
+.bb-tip button {
+  width: 2.75rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #22262b;
+  background: #fff;
+  border: 1px solid #b8bec5;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-tip button:hover { border-color: #22262b; }
+.bb-tip svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-tip [role="tooltip"] {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  padding: .4em .6em;
+  font: 500 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  white-space: nowrap;
+  color: #fff;
+  background: #22262b;
+  border-radius: 3px;
+  pointer-events: none;
+  opacity: 0;
+  translate: -50% 4px;
+  transition: opacity .15s, translate .15s;
+}
+.bb-tip [role="tooltip"]::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  border: 5px solid transparent;
+  border-top-color: #22262b;
+  translate: -50% 0;
+}
+.bb-tip button:hover + [role="tooltip"],
+.bb-tip button:focus-visible + [role="tooltip"] { opacity: 1; translate: -50% 0; transition-delay: .2s; }
+.bb-tip button:focus-visible { outline: 2px solid #22262b; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bb-tip [role="tooltip"] { transition: none; } }
+</style>
+<span class="bb-tip">
+  <button type="button" aria-labelledby="bb-tip-print">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-7h16v7h-3"/><path d="M7 14h10v7H7z"/></svg>
+  </button>
+  <span role="tooltip" id="bb-tip-print">Print invoice</span>
+</span>

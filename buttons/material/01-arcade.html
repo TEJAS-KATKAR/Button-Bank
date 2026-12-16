@@ -1,0 +1,39 @@
+<!--
+name: Arcade push
+tags: 3d, press, retro, cabinet
+note: A cabinet button on a dark bezel. The cap sinks 8px into the housing while the housing stays put. Rebuilt from the original Button Bank 3D button.
+surface: #3a3532
+-->
+<style>
+.bb-arcade {
+  font: 700 1.375rem/1 Helvetica, Arial, sans-serif;
+  color: #fff;
+  text-shadow: 0 1px 0 #7a4200;
+  background: #ffa12b;
+  border: 0;
+  border-radius: 6px;
+  padding: .8em 1.5em;
+  cursor: pointer;
+  /* face highlight, cap side, bezel, floor shadow */
+  box-shadow:
+    inset 0 1px 0 #ffe5c4,
+    0 10px 0 #915100,
+    0 10px 0 6px #2b1800,
+    0 16px 14px 6px rgb(0 0 0 / .35);
+  transition: transform .06s ease-out, box-shadow .06s ease-out, background-color .06s;
+}
+.bb-arcade:hover { background: #ffad45; }
+.bb-arcade:active {
+  /* offset + translate stay equal, so the bezel does not move */
+  transform: translateY(8px);
+  background: #f78900;
+  box-shadow:
+    inset 0 1px 0 #ffd29a,
+    0 2px 0 #915100,
+    0 2px 0 6px #2b1800,
+    0 8px 10px 6px rgb(0 0 0 / .3);
+}
+.bb-arcade:focus-visible { outline: 3px solid #fff; outline-offset: 12px; }
+@media (prefers-reduced-motion: reduce) { .bb-arcade { transition: none; } }
+</style>
+<button class="bb-arcade" type="button">Insert coin</button>

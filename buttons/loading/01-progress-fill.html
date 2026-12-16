@@ -1,0 +1,26 @@
+<!--
+name: Progress fill
+tags: upload, progress, custom property, determinate
+note: The button becomes its own progress bar. Set --progress from 0 to 100 as the work advances, and update the label with it so the number is read out as well as shown.
+surface: #e3e7e4
+demo: progress
+-->
+<style>
+.bb-fill {
+  --progress: 0;
+  min-width: 13rem;
+  font: 600 1rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #12352a;
+  background:
+    linear-gradient(90deg, #8fc7a9 calc(var(--progress) * 1%), #fff 0);
+  border: 2px solid #12352a;
+  border-radius: 4px;
+  padding: .85em 1.4em;
+  cursor: pointer;
+}
+.bb-fill:hover { background: linear-gradient(90deg, #8fc7a9 calc(var(--progress) * 1%), #f1f7f3 0); }
+.bb-fill[aria-busy="true"] { cursor: progress; }
+.bb-fill:focus-visible { outline: 3px solid #12352a; outline-offset: 3px; }
+</style>
+<button class="bb-fill" type="button" style="--progress: 0"><span class="bb-fill__label">Upload file</span></button>

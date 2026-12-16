@@ -1,0 +1,29 @@
+<!--
+name: Hazard tape
+tags: destructive, stripes, warning, danger
+note: For destructive actions. The border turns to yellow and black hazard stripes that crawl while the pointer is over it. With reduced motion on, the stripes stay but hold still.
+surface: #ececec
+-->
+<style>
+.bb-hazard {
+  font: 800 1rem/1 "Helvetica Neue", Arial, sans-serif;
+  color: #111;
+  background: linear-gradient(#fff 0 0) padding-box, #111;
+  border: 6px solid transparent;
+  padding: .8em 1.3em;
+  cursor: pointer;
+}
+.bb-hazard:hover,
+.bb-hazard:focus-visible {
+  background:
+    linear-gradient(#fff 0 0) padding-box,
+    repeating-linear-gradient(-45deg, #ffcc00 0 10px, #111 10px 20px) border-box;
+  background-size: auto, 28.28px 28.28px;
+  animation: bb-hazard-crawl .8s linear infinite;
+}
+.bb-hazard:active { background: linear-gradient(#ffcc00 0 0) padding-box, #111; animation: none; }
+.bb-hazard:focus-visible { outline: 2px solid #111; outline-offset: 3px; }
+@keyframes bb-hazard-crawl { to { background-position: 0 0, 28.28px 0; } }
+@media (prefers-reduced-motion: reduce) { .bb-hazard:hover, .bb-hazard:focus-visible { animation: none; } }
+</style>
+<button class="bb-hazard" type="button">Delete project</button>

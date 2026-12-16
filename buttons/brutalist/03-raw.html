@@ -1,0 +1,21 @@
+<!--
+name: Raw
+tags: default, serif, invert, no transition
+note: Times, a 2px rule and no transitions. Hover inverts it instantly. The point is that nothing about it looks designed.
+surface: #ffffff
+-->
+<style>
+.bb-raw {
+  font: 400 1.125rem/1 "Times New Roman", Times, serif;
+  color: #000;
+  background: #fff;
+  border: 2px solid #000;
+  border-radius: 0;
+  padding: .5em 1em;
+  cursor: pointer;
+}
+.bb-raw:hover { color: #fff; background: #000; }
+.bb-raw:active { color: #000; background: #ff0; }
+.bb-raw:focus-visible { outline: 2px solid #000; outline-offset: 3px; }
+</style>
+<button class="bb-raw" type="button">Send</button>

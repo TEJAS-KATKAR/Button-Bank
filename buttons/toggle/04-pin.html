@@ -1,0 +1,36 @@
+<!--
+name: Push pin
+tags: pin, aria-pressed, icon only, rotate
+note: The pin leans at 45 degrees and stands up straight when pinned, with its shadow tightening underneath. Icon only, named "Pin note" for screen readers.
+surface: #c9a77c
+-->
+<style>
+.bb-pin {
+  position: relative;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #6d6a64;
+  background: rgb(255 255 255 / .55);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.bb-pin:hover { background: rgb(255 255 255 / .8); }
+.bb-pin svg {
+  width: 1.4rem;
+  height: 1.4rem;
+  fill: currentColor;
+  transform: rotate(45deg);
+  filter: drop-shadow(3px 3px 1px rgb(0 0 0 / .2));
+  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), filter .25s, color .2s;
+}
+.bb-pin[aria-pressed="true"] { color: #b3261e; }
+.bb-pin[aria-pressed="true"] svg { transform: none; filter: drop-shadow(0 1px 0 rgb(0 0 0 / .3)); }
+.bb-pin:focus-visible { outline: 2px solid #3a2a18; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bb-pin svg { transition: none; } }
+</style>
+<button class="bb-pin" type="button" aria-pressed="false" aria-label="Pin note">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6l-1 6 3 3v2h-4v8l-1 1-1-1v-8H7v-2l3-3z"/></svg>
+</button>

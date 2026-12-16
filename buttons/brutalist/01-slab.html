@@ -1,0 +1,24 @@
+<!--
+name: Offset slab
+tags: hard shadow, black border, press, flat
+note: A thick black border and a solid offset shadow, with no blur and no gradient. On press the button closes the gap and the shadow disappears.
+surface: #f1efe9
+-->
+<style>
+.bb-slab {
+  font: 900 1.125rem/1 "Arial Black", "Helvetica Neue", Arial, sans-serif;
+  color: #000;
+  background: #fff;
+  border: 3px solid #000;
+  border-radius: 0;
+  padding: .8em 1.4em;
+  box-shadow: 6px 6px 0 #000;
+  cursor: pointer;
+  transition: transform .08s, box-shadow .08s;
+}
+.bb-slab:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 #000; }
+.bb-slab:active { transform: translate(6px, 6px); box-shadow: 0 0 0 #000; }
+.bb-slab:focus-visible { outline: 3px solid #0047ff; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-slab { transition: none; } }
+</style>
+<button class="bb-slab" type="button">Publish</button>

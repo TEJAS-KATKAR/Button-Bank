@@ -1,0 +1,71 @@
+<!--
+name: Split button
+tags: split, menu, details, disclosure, css only
+note: A main action with a caret that opens related actions. The menu is a native details element, so it opens with Enter or Space and needs no script.
+surface: #eceff1
+-->
+<style>
+.bb-split { position: relative; display: inline-flex; font: 600 .9375rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-split > button,
+.bb-split summary {
+  font: inherit;
+  color: #fff;
+  background: #1f5136;
+  border: 0;
+  padding: .8em 1.1em;
+  cursor: pointer;
+}
+.bb-split > button { border-radius: 4px 0 0 4px; }
+.bb-split details { position: relative; display: flex; }
+.bb-split summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  border-left: 1px solid #5d8a70;
+  border-radius: 0 4px 4px 0;
+  padding: .8em .75em;
+}
+.bb-split summary::-webkit-details-marker { display: none; }
+.bb-split summary svg { width: .9em; height: .9em; fill: none; stroke: currentColor; stroke-width: 3; transition: transform .2s; vertical-align: -.1em; }
+.bb-split details[open] svg { transform: rotate(180deg); }
+.bb-split > button:hover,
+.bb-split summary:hover { background: #266340; }
+.bb-split ul {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 10;
+  min-width: 12rem;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: 1px solid #c4ccd1;
+  border-radius: 4px;
+  box-shadow: 0 6px 16px rgb(20 30 40 / .15);
+}
+.bb-split ul button {
+  width: 100%;
+  font: 500 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1c2328;
+  text-align: left;
+  background: none;
+  border: 0;
+  border-radius: 2px;
+  padding: .65em .7em;
+  cursor: pointer;
+}
+.bb-split ul button:hover { background: #e7efe9; }
+.bb-split :focus-visible { outline: 2px solid #1c2328; outline-offset: 2px; position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .bb-split summary svg { transition: none; } }
+</style>
+<div class="bb-split">
+  <button type="button">Merge</button>
+  <details>
+    <summary aria-label="More merge options"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <ul>
+      <li><button type="button">Squash and merge</button></li>
+      <li><button type="button">Rebase and merge</button></li>
+    </ul>
+  </details>
+</div>

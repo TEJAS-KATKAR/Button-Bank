@@ -1,0 +1,40 @@
+<!--
+name: Emergency stop
+tags: mushroom, latching, danger, aria-pressed, round
+note: A red mushroom head on a yellow collar. It latches down when struck, the way a real e-stop does, until your code clears aria-pressed. Use it for one irreversible action.
+surface: #5d6166
+-->
+<style>
+.bb-estop {
+  width: 5.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  font: 800 .875rem/1 "Arial Black", Arial, sans-serif;
+  letter-spacing: .08em;
+  color: #fff;
+  text-shadow: 0 1px 1px rgb(0 0 0 / .4);
+  background: radial-gradient(circle at 40% 30%, #ff6b5a, #d01f12 45%, #8a0d05 100%);
+  box-shadow:
+    0 6px 0 #6a0a03,
+    0 0 0 16px #f2c200,
+    0 0 0 17px #8a6d00,
+    0 8px 10px 16px rgb(0 0 0 / .35);
+  transition: transform .08s, box-shadow .08s, background .08s;
+}
+.bb-estop:active,
+.bb-estop[aria-pressed="true"] {
+  /* the head sinks 5px; the collar is offset -5px so it stays put */
+  transform: translateY(5px);
+  background: radial-gradient(circle at 40% 30%, #e85445, #b8180c 45%, #700a04 100%);
+  box-shadow:
+    0 1px 0 #6a0a03,
+    0 -5px 0 16px #f2c200,
+    0 -5px 0 17px #8a6d00,
+    0 3px 10px 16px rgb(0 0 0 / .35);
+}
+.bb-estop:focus-visible { outline: 3px solid #fff; outline-offset: 22px; }
+@media (prefers-reduced-motion: reduce) { .bb-estop { transition: none; } }
+</style>
+<button class="bb-estop" type="button" aria-pressed="false">Stop</button>

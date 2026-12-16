@@ -1,0 +1,43 @@
+<!--
+name: Chevron nudge
+tags: next, chevron, icon, hover
+note: The chevron steps forward on hover and a second one slides in behind it. That is enough motion to say "forward" without a full arrow.
+surface: #f0ede7
+-->
+<style>
+.bb-nudge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  font: 600 1rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #232020;
+  background: #fff;
+  border: 1.5px solid #232020;
+  border-radius: 2px;
+  padding: .8em 1em .8em 1.3em;
+  cursor: pointer;
+}
+.bb-nudge__icon { position: relative; width: 1.25em; height: 1em; overflow: hidden; }
+.bb-nudge svg {
+  position: absolute;
+  top: 0;
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.5;
+  transition: transform .3s cubic-bezier(.3, .7, .2, 1), opacity .3s;
+}
+.bb-nudge svg:first-child { left: -.6em; opacity: 0; }
+.bb-nudge svg:last-child { left: 0; }
+.bb-nudge:hover svg,
+.bb-nudge:focus-visible svg { transform: translateX(.45em); opacity: 1; }
+.bb-nudge:focus-visible { outline: 2px solid #232020; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-nudge svg { transition: none; } }
+</style>
+<button class="bb-nudge" type="button">Next page
+  <span class="bb-nudge__icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+    <svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>
+  </span>
+</button>

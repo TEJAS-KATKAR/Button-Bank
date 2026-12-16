@@ -1,0 +1,43 @@
+<!--
+name: Receipt
+tags: thermal, perforated, checkout, monospace
+note: A thermal paper slip with a dotted leader and a torn bottom edge. It tears up a few pixels when pressed. A checkout button that shows the total.
+surface: #4b5560
+-->
+<style>
+.bb-receipt {
+  --tooth: 8px;
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  gap: .5em;
+  align-items: baseline;
+  min-width: 14rem;
+  font: 600 .9375rem/1 "Courier New", Courier, monospace;
+  color: #2b2b2b;
+  background: none;
+  border: 0;
+  padding: .9em 1.1em 1.3em;
+  cursor: pointer;
+  transition: transform .1s;
+}
+.bb-receipt::before { /* the paper, torn along the bottom */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #faf9f6;
+  -webkit-mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+}
+.bb-receipt__leader { flex: 1; border-bottom: 2px dotted #9a9a96; transform: translateY(-.2em); }
+.bb-receipt:hover::before { background: #fff; }
+.bb-receipt:active { transform: translateY(-3px); }
+.bb-receipt:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-receipt { transition: none; } }
+</style>
+<button class="bb-receipt" type="button"><span>Pay</span><span class="bb-receipt__leader" aria-hidden="true"></span><span>$24.00</span></button>

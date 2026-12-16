@@ -1,0 +1,43 @@
+<!--
+name: Rocker switch
+tags: switch, role-switch, power, aria-checked
+note: A power rocker with I and O stamped on the paddle. The paddle tilts toward whichever side is down. It uses role="switch" with aria-checked, so screen readers announce on or off.
+surface: #2f3236
+-->
+<style>
+.bb-rocker {
+  position: relative;
+  width: 3.25rem;
+  height: 5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: #15171a; /* the bezel */
+  box-shadow: inset 0 0 0 3px #3b3f44, 0 2px 4px rgb(0 0 0 / .5);
+  cursor: pointer;
+}
+.bb-rocker__paddle {
+  position: absolute;
+  inset: 6px;
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  place-items: center;
+  border-radius: 3px;
+  font: 700 .875rem/1 Arial, sans-serif;
+  color: #d8d8d8;
+  /* off: the bottom (O) half is pressed in */
+  background: linear-gradient(180deg, #4a4f55 0%, #3a3e43 50%, #24272b 51%, #1d1f22 100%);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .12);
+  transition: background .12s;
+}
+.bb-rocker[aria-checked="true"] .bb-rocker__paddle {
+  background: linear-gradient(180deg, #1d1f22 0%, #24272b 49%, #3a3e43 50%, #4a4f55 100%);
+  box-shadow: inset 0 -2px 0 rgb(255 255 255 / .12);
+}
+.bb-rocker[aria-checked="true"] .bb-rocker__on { color: #ff5a3c; }
+.bb-rocker:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-rocker__paddle { transition: none; } }
+</style>
+<button class="bb-rocker" type="button" role="switch" aria-checked="false" aria-label="Power">
+  <span class="bb-rocker__paddle" aria-hidden="true"><span class="bb-rocker__on">I</span><span>O</span></span>
+</button>

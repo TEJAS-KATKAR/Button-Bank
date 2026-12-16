@@ -1,0 +1,23 @@
+<!--
+name: Poster word
+tags: oversized, condensed, block, color
+note: One very large word in condensed type, with no padding to speak of. The red block cuts in instantly on hover. Use it once per page, and only when the page is about that one action.
+surface: #e8e4da
+-->
+<style>
+.bb-poster {
+  font: 400 3.5rem/.85 Impact, "Haettenschweiler", "Arial Narrow Bold", sans-serif;
+  letter-spacing: -.01em;
+  text-transform: lowercase;
+  color: #111;
+  background: transparent;
+  border: 0;
+  border-bottom: .12em solid #111;
+  padding: .05em .08em 0;
+  cursor: pointer;
+}
+.bb-poster:hover { color: #e8e4da; background: #d6281b; border-color: #d6281b; }
+.bb-poster:active { background: #111; border-color: #111; }
+.bb-poster:focus-visible { outline: 4px solid #111; outline-offset: 6px; }
+</style>
+<button class="bb-poster" type="button">Join</button>

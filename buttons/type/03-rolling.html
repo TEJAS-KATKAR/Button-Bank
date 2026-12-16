@@ -1,0 +1,27 @@
+<!--
+name: Roman to italic
+tags: text, roll, serif, italic, hover
+note: The label rolls up to reveal the same words in italic. The copy underneath is aria-hidden, so screen readers hear the label once.
+surface: #1f2421
+-->
+<style>
+.bb-roll {
+  font: 400 1.375rem/1.2 Georgia, "Times New Roman", serif;
+  color: #f3efe4;
+  background: none;
+  border: 1px solid #5c665f;
+  border-radius: 2px;
+  padding: .55em 1.1em;
+  cursor: pointer;
+}
+.bb-roll__window { display: block; height: 1.2em; overflow: hidden; }
+.bb-roll__track { display: flex; flex-direction: column; transition: transform .45s cubic-bezier(.7, 0, .2, 1); }
+.bb-roll__track span:last-child { font-style: italic; color: #e7c98e; }
+.bb-roll:hover .bb-roll__track,
+.bb-roll:focus-visible .bb-roll__track { transform: translateY(-50%); }
+.bb-roll:focus-visible { outline: 2px solid #e7c98e; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-roll__track { transition: none; } }
+</style>
+<button class="bb-roll" type="button">
+  <span class="bb-roll__window"><span class="bb-roll__track"><span>Read the essay</span><span aria-hidden="true">Read the essay</span></span></span>
+</button>

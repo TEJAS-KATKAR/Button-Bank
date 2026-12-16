@@ -1,0 +1,59 @@
+<!--
+name: Slide switch
+tags: switch, role-switch, aria-checked, settings
+note: A recessed track with a square, ridged slider, closer to a hardware slide switch than a phone pill. The state is written out as On or Off, so it doesn't rely on colour alone.
+surface: #e4e2dc
+-->
+<style>
+.bb-slide {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  font: 500 1rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #22221f;
+  background: none;
+  border: 0;
+  padding: .25rem;
+  cursor: pointer;
+}
+.bb-slide__track {
+  position: relative;
+  width: 3.75rem;
+  height: 1.75rem;
+  border-radius: 3px;
+  background: #b9b6ad;
+  box-shadow: inset 0 2px 3px rgb(0 0 0 / .3);
+  transition: background .2s;
+}
+.bb-slide__track::before { /* state text */
+  content: "Off";
+  position: absolute;
+  right: .45rem;
+  top: 50%;
+  translate: 0 -50%;
+  font: 700 .625rem/1 "Segoe UI", Arial, sans-serif;
+  color: #4e4c45;
+}
+.bb-slide__knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 1.4rem;
+  height: calc(100% - 6px);
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 4px, rgb(0 0 0 / .18) 4px 5px) center / 11px 60% no-repeat,
+    linear-gradient(#fbfaf7, #dedbd3);
+  box-shadow: 0 1px 2px rgb(0 0 0 / .4);
+  transition: transform .2s cubic-bezier(.4, 0, .2, 1);
+}
+.bb-slide[aria-checked="true"] .bb-slide__track { background: #2f6a4f; }
+.bb-slide[aria-checked="true"] .bb-slide__track::before { content: "On"; right: auto; left: .55rem; color: #e6f2ea; }
+.bb-slide[aria-checked="true"] .bb-slide__knob { transform: translateX(calc(3.75rem - 1.4rem - 6px)); }
+.bb-slide:focus-visible { outline: 2px solid #22221f; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-slide__track, .bb-slide__knob { transition: none; } }
+</style>
+<button class="bb-slide" type="button" role="switch" aria-checked="false">
+  <span class="bb-slide__track" aria-hidden="true"><span class="bb-slide__knob"></span></span>
+  Autosave
+</button>

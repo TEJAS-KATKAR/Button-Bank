@@ -1,0 +1,41 @@
+<!--
+name: Keycap
+tags: keyboard, 3d, press, legend
+note: A sculpted keycap with a dished top and the legend in the corner, the way it is printed on a real board. Bottoms out 3px on press.
+surface: #6f7377
+-->
+<style>
+.bb-keycap {
+  position: relative;
+  min-width: 8.5rem;
+  height: 3.75rem;
+  padding: .6rem .8rem;
+  display: inline-flex;
+  align-items: flex-start;
+  font: 500 .8125rem/1 "Helvetica Neue", Arial, sans-serif;
+  color: #34332f;
+  text-align: left;
+  background: #c9c4b8; /* the skirt */
+  border: 1px solid #8e897e;
+  border-radius: 8px;
+  box-shadow: 0 4px 0 #57534b, 0 6px 8px rgb(0 0 0 / .35);
+  cursor: pointer;
+  transition: transform .05s, box-shadow .05s;
+}
+.bb-keycap::before { /* the top surface */
+  content: "";
+  position: absolute;
+  inset: 2px 6px 8px;
+  border-radius: 6px;
+  background: radial-gradient(120% 90% at 50% 0%, #f6f3ec, #e3dfd5 70%);
+  box-shadow: inset 0 -1px 0 #fff, 0 1px 2px rgb(0 0 0 / .15);
+}
+.bb-keycap span { position: relative; }
+.bb-keycap:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #57534b, 0 2px 3px rgb(0 0 0 / .35);
+}
+.bb-keycap:focus-visible { outline: 2px solid #ffd257; outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .bb-keycap { transition: none; } }
+</style>
+<button class="bb-keycap" type="button"><span>Return</span></button>

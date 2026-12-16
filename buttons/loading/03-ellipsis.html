@@ -1,0 +1,38 @@
+<!--
+name: Typing dots
+tags: busy, aria-busy, text, ellipsis
+note: The verb changes tense while it works, from "Save draft" to "Saving", and three dots rise in turn. Toggle aria-busy and the CSS swaps the label.
+surface: #f4efe6
+demo: busy
+-->
+<style>
+.bb-dots {
+  font: 500 1rem/1 Georgia, "Times New Roman", serif;
+  color: #f4efe6;
+  background: #2d3a33;
+  border: 0;
+  border-radius: 999px;
+  padding: .85em 1.5em;
+  min-width: 9.5rem;
+  cursor: pointer;
+}
+.bb-dots:hover { background: #3a4a41; }
+.bb-dots__busy { display: none; }
+.bb-dots[aria-busy="true"] { cursor: progress; }
+.bb-dots[aria-busy="true"] .bb-dots__idle { display: none; }
+.bb-dots[aria-busy="true"] .bb-dots__busy { display: inline; }
+.bb-dots__busy i {
+  display: inline-block;
+  font-style: normal;
+  animation: bb-dots-rise 1s ease-in-out infinite;
+}
+.bb-dots__busy i:nth-child(2) { animation-delay: .15s; }
+.bb-dots__busy i:nth-child(3) { animation-delay: .3s; }
+.bb-dots:focus-visible { outline: 2px solid #2d3a33; outline-offset: 3px; }
+@keyframes bb-dots-rise { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-.25em); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .bb-dots__busy i { animation: none; } }
+</style>
+<button class="bb-dots" type="button">
+  <span class="bb-dots__idle">Save draft</span>
+  <span class="bb-dots__busy">Saving<i>.</i><i>.</i><i>.</i></span>
+</button>
