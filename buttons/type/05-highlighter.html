@@ -30,5 +30,10 @@ surface: #fbfbf8
 .bb-marker:focus-visible::before { transform: skewX(-12deg) scaleX(1); }
 .bb-marker:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .bb-marker::before { transition: none; } }
+@media (forced-colors: active) {
+  .bb-marker { text-decoration: underline; text-underline-offset: .2em; }
+  .bb-marker:hover, .bb-marker:focus-visible { forced-color-adjust: none; color: HighlightText; }
+  .bb-marker::before { forced-color-adjust: none; background: Highlight; }
+}
 </style>
 <button class="bb-marker" type="button">Save this quote</button>

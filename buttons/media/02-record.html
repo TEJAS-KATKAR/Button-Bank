@@ -44,6 +44,10 @@ demo: record
 .bb-rec:focus-visible { outline: 2px solid #2a2724; outline-offset: 3px; }
 @keyframes bb-rec-pulse { from { box-shadow: inset 0 0 0 2px #d42f1f, 0 0 0 0 rgb(212 47 31 / .45); } to { box-shadow: inset 0 0 0 2px #d42f1f, 0 0 0 10px rgb(212 47 31 / 0); } }
 @media (prefers-reduced-motion: reduce) { .bb-rec__dot::before { transition: none; } .bb-rec[aria-pressed="true"] .bb-rec__dot { animation: none; box-shadow: inset 0 0 0 2px #d42f1f; } }
+@media (forced-colors: active) {
+  .bb-rec__dot { border: 2px solid ButtonText; }
+  .bb-rec__dot::before { forced-color-adjust: none; background: ButtonText; }
+}
 </style>
 <button class="bb-rec" type="button" aria-pressed="false">
   <span class="bb-rec__dot" aria-hidden="true"></span>

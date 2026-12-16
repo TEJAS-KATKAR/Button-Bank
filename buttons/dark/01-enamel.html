@@ -29,5 +29,8 @@ surface: #23272b
 }
 .bb-enamel:focus-visible { outline: 2px solid #f3efe6; outline-offset: 5px; }
 @media (prefers-reduced-motion: reduce) { .bb-enamel { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-enamel { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-enamel" type="button">Start recording</button>

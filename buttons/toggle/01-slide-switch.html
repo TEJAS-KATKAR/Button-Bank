@@ -52,6 +52,13 @@ surface: #e4e2dc
 .bb-slide[aria-checked="true"] .bb-slide__knob { transform: translateX(calc(3.75rem - 1.4rem - 6px)); }
 .bb-slide:focus-visible { outline: 2px solid #22221f; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .bb-slide__track, .bb-slide__knob { transition: none; } }
+@media (forced-colors: active) {
+  .bb-slide__track { border: 1px solid ButtonText; }
+  .bb-slide__knob { forced-color-adjust: none; background: ButtonText; }
+  .bb-slide[aria-checked="true"] .bb-slide__track { forced-color-adjust: none; background: Highlight; }
+  .bb-slide[aria-checked="true"] .bb-slide__track::before { color: HighlightText; }
+  .bb-slide[aria-checked="true"] .bb-slide__knob { background: HighlightText; }
+}
 </style>
 <button class="bb-slide" type="button" role="switch" aria-checked="false">
   <span class="bb-slide__track" aria-hidden="true"><span class="bb-slide__knob"></span></span>

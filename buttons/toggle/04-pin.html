@@ -30,6 +30,9 @@ surface: #c9a77c
 .bb-pin[aria-pressed="true"] svg { transform: none; filter: drop-shadow(0 1px 0 rgb(0 0 0 / .3)); }
 .bb-pin:focus-visible { outline: 2px solid #3a2a18; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bb-pin svg { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-pin { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-pin" type="button" aria-pressed="false" aria-label="Pin note">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2h6l-1 6 3 3v2h-4v8l-1 1-1-1v-8H7v-2l3-3z"/></svg>

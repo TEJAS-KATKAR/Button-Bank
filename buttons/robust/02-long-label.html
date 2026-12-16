@@ -26,5 +26,8 @@ surface: #f4f1eb
 .bb-longlabel:hover { background: #4a3f68; }
 .bb-longlabel svg { flex: none; width: 1.1em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .bb-longlabel:focus-visible { outline: 2px solid #3d3357; outline-offset: 3px; }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-longlabel { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-longlabel" type="button" lang="de"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Datenschutz&shy;einstellungen speichern und fortfahren</button>

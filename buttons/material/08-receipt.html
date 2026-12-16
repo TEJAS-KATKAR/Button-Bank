@@ -39,5 +39,8 @@ surface: #4b5560
 .bb-receipt:active { transform: translateY(-3px); }
 .bb-receipt:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .bb-receipt { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-receipt { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-receipt" type="button"><span>Pay</span><span class="bb-receipt__leader" aria-hidden="true"></span><span>$24.00</span></button>

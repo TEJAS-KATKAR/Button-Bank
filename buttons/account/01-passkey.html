@@ -33,6 +33,9 @@ demo: passkey
 .bb-passkey button:focus-visible, .bb-passkey a:focus-visible { outline: 2px solid #1d2b24; outline-offset: 3px; }
 @keyframes bb-passkey-trace { from { stroke-dashoffset: 60; } to { stroke-dashoffset: -60; } }
 @media (prefers-reduced-motion: reduce) { .bb-passkey button[data-state="waiting"] svg path { animation: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-passkey button { border: 2px solid ButtonText; }
+}
 </style>
 <div class="bb-passkey">
   <button type="button">

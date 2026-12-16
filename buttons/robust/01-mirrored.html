@@ -27,6 +27,9 @@ surface: #ecefe9
 .bb-mirror svg { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .bb-mirror:dir(rtl) svg { scale: -1 1; }
 .bb-mirror:focus-visible { outline: 2px solid #2c4a3e; outline-offset: 3px; }
+@media (forced-colors: active) {
+  .bb-mirror { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-mirror" type="button">Next step<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 <button class="bb-mirror" type="button" dir="rtl" lang="ar">الخطوة التالية<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>

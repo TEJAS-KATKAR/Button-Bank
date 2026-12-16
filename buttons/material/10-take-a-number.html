@@ -46,6 +46,11 @@ demo: ticket
 .bb-queue:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @keyframes bb-queue-feed { from { translate: 0 -100%; } }
 @media (prefers-reduced-motion: reduce) { .bb-queue__ticket { transition: none; } .bb-queue[data-bump] .bb-queue__ticket { animation: none; } }
+@media (forced-colors: active) {
+  .bb-queue { border: 2px solid ButtonText; }
+  .bb-queue__slot { forced-color-adjust: none; background: CanvasText; }
+  .bb-queue__ticket { border: 1px solid CanvasText; }
+}
 </style>
 <button class="bb-queue" type="button">
   <span class="bb-queue__slot" aria-hidden="true"></span>

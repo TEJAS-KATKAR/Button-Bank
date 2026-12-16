@@ -1,7 +1,7 @@
 <!--
 name: Arcade push
 tags: 3d, press, retro, cabinet
-note: A cabinet button on a dark bezel. The cap sinks 8px into the housing while the housing stays put. Rebuilt from the original Button Bank 3D button.
+note: A cabinet button on a dark bezel. The cap sinks 8px into the housing while the housing stays put. In contrast themes, which drop all those shadows, it draws a plain edge instead.
 surface: #3a3532
 -->
 <style>
@@ -35,5 +35,8 @@ surface: #3a3532
 }
 .bb-arcade:focus-visible { outline: 3px solid #fff; outline-offset: 12px; }
 @media (prefers-reduced-motion: reduce) { .bb-arcade { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-arcade { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-arcade" type="button">Insert coin</button>

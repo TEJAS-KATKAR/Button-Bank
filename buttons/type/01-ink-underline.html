@@ -20,5 +20,10 @@ surface: #f6f4ef
 .bb-ink:focus-visible { background-size: 100% 1px, 100% 3px; }
 .bb-ink:focus-visible { outline: 2px solid #1d2b4a; outline-offset: 6px; }
 @media (prefers-reduced-motion: reduce) { .bb-ink { transition: none; } }
+@media (forced-colors: active) {
+  /* the rule is a background, which contrast themes drop: use a real underline */
+  .bb-ink { text-decoration: underline 1px; text-underline-offset: .2em; }
+  .bb-ink:hover, .bb-ink:focus-visible { text-decoration-thickness: 3px; }
+}
 </style>
 <button class="bb-ink" type="button">Read the full report</button>

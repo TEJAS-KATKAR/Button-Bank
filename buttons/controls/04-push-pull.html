@@ -38,6 +38,11 @@ surface: #1f1e1c
 .bb-pull[aria-pressed="true"] .bb-pull__state::after { content: "Pulled out"; color: #e36b5c; }
 .bb-pull:focus-visible { outline: 2px solid #ddd6c6; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .bb-pull__knob { transition: none; } }
+@media (forced-colors: active) {
+  .bb-pull { border: 2px solid ButtonText; }
+  .bb-pull__knob { forced-color-adjust: none; background: Canvas; border: 3px solid CanvasText; }
+  .bb-pull[aria-pressed="true"] .bb-pull__knob { border-color: Highlight; outline: 3px solid Highlight; outline-offset: 2px; }
+}
 </style>
 <button class="bb-pull" type="button" aria-pressed="false">
   <span class="bb-pull__knob" aria-hidden="true"></span>

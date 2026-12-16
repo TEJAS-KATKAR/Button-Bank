@@ -25,5 +25,8 @@ surface: #dfe3e7
 .bb-jump:hover { translate: 0 2px; }
 .bb-jump:focus-visible { outline: 2px solid #2b3540; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .bb-jump { transition: none; } .bb-jump:hover { translate: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-jump { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-jump" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><b>4</b> new messages</button>

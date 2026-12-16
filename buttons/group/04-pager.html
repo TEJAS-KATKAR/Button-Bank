@@ -19,6 +19,10 @@ surface: #f6f2e9
 .bb-pager a[aria-current="page"] { color: #1e1912; font-weight: 700; border-bottom-color: #1e1912; }
 .bb-pager .bb-pager__step { font-style: italic; padding-inline: .6em; }
 .bb-pager a:focus-visible { outline: 2px solid #1e1912; outline-offset: 2px; }
+@media (forced-colors: active) {
+  .bb-pager a { border-bottom-color: Canvas; }
+  .bb-pager a[aria-current="page"] { forced-color-adjust: none; color: HighlightText; background: Highlight; border-bottom-color: Highlight; }
+}
 </style>
 <nav class="bb-pager" aria-label="Pages">
   <ol>

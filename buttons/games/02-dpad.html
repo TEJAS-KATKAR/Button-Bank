@@ -33,6 +33,9 @@ surface: #c9c3b8
 .bb-dpad button:active { color: #c8cace; background: #1c1d20; box-shadow: inset 0 2px 3px rgb(0 0 0 / .6); }
 .bb-dpad button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }
 @media (prefers-reduced-motion: reduce) { .bb-dpad button { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-dpad button { border: 2px solid ButtonText; }
+}
 </style>
 <div class="bb-dpad" role="group" aria-label="Direction pad">
   <button type="button" class="bb-dpad__up" aria-label="Up"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2l4 6H1z"/></svg></button>

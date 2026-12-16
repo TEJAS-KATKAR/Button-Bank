@@ -21,5 +21,8 @@ surface: #008080
   padding: calc(.45em + 1px) calc(1.1em - 1px) calc(.45em - 1px) calc(1.1em + 1px);
 }
 .bb-bevel:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-bevel { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-bevel" type="button">Apply</button>

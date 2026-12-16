@@ -35,5 +35,9 @@ surface: linear-gradient(90deg, #b9bcbe, #d7d9da 30%, #aeb1b3 60%, #cfd1d2)
 }
 .bb-elevator:focus-visible { outline: 3px solid #1d3b6e; outline-offset: 10px; }
 @media (prefers-reduced-motion: reduce) { .bb-elevator { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-elevator { border: 2px solid ButtonText; }
+  .bb-elevator[aria-pressed="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; box-shadow: none; } /* the lit lamp */
+}
 </style>
 <button class="bb-elevator" type="button" aria-pressed="false" aria-label="Call to floor 3">3</button>

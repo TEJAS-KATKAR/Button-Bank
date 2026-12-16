@@ -31,6 +31,10 @@ demo: latch
 .bb-deck button[aria-pressed="true"] { color: #b5261e; }
 .bb-deck button:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 2px; position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .bb-deck button { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-deck button { border: 2px solid ButtonText; }
+  .bb-deck button[aria-pressed="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+}
 </style>
 <div class="bb-deck" role="group" aria-label="Transport">
   <button type="button" aria-label="Rewind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6v12L2 12zM21 6v12l-9-6z"/></svg></button>

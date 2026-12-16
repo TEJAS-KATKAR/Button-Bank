@@ -31,6 +31,9 @@ surface: #f5f2ea
 .bb-size p { margin: 0; font-size: 1rem; line-height: 1.45; }
 .bb-size:has([value="s"]:checked) p { font-size: .875rem; }
 .bb-size:has([value="l"]:checked) p { font-size: 1.25rem; }
+@media (forced-colors: active) {
+  .bb-size label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }
+}
 </style>
 <div class="bb-size">
   <fieldset>

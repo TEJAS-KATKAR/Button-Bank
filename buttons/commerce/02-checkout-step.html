@@ -25,6 +25,9 @@ surface: #eef1ee
 .bb-step-cta__bars i:nth-child(-n + 2) { background: #e6f0eb; }
 .bb-step-cta:hover .bb-step-cta__bars i:nth-child(3) { background: rgb(255 255 255 / .5); }
 .bb-step-cta:focus-visible { outline: 3px solid #1d4a3a; outline-offset: 3px; }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-step-cta { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-step-cta" type="submit">
   Continue to payment

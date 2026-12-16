@@ -22,6 +22,9 @@ surface: #e9e7e2
 .bb-tools .bb-tools__i { font-style: italic; }
 .bb-tools .bb-tools__u { text-decoration: underline; text-underline-offset: 3px; }
 .bb-tools button:focus-visible { outline: 2px solid #2d2b27; outline-offset: 1px; }
+@media (forced-colors: active) {
+  .bb-tools button[aria-pressed="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+}
 </style>
 <div class="bb-tools" role="toolbar" aria-label="Text formatting">
   <button type="button" class="bb-tools__b" aria-pressed="true" aria-label="Bold">B</button>

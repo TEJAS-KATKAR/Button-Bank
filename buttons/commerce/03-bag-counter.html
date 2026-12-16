@@ -41,6 +41,9 @@ demo: cart
 .bb-bag:focus-visible { outline: 3px solid #3b2f4a; outline-offset: 3px; }
 @keyframes bb-bag-bump { 0% { scale: .4; } 60% { scale: 1.35; } }
 @media (prefers-reduced-motion: reduce) { .bb-bag[data-bump] .bb-bag__count { animation: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-bag { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-bag" type="button">
   <span class="bb-bag__icon" aria-hidden="true">

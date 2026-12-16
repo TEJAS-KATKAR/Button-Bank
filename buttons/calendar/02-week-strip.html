@@ -28,6 +28,11 @@ surface: #f5f4f1
 .bb-week label:has(:disabled) b { color: #a29e95; text-decoration: line-through; text-decoration-thickness: 1px; }
 .bb-week__today::after { content: ""; position: absolute; bottom: .2rem; width: .3rem; height: .3rem; border-radius: 50%; background: currentColor; }
 .bb-week label:has(:focus-visible) { outline: 2px solid #24221e; outline-offset: 1px; }
+@media (forced-colors: active) {
+  .bb-week label { border: 1px solid ButtonText; }
+  .bb-week label:has(:checked), .bb-week label:has(:checked) b { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+  .bb-week label:has(:disabled) { border-style: dashed; }
+}
 </style>
 <fieldset class="bb-week">
   <legend>Delivery day</legend>

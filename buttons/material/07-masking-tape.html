@@ -33,5 +33,8 @@ surface: #dfe3e6
 }
 .bb-tape:focus-visible { outline: 2px solid #3a5f8a; outline-offset: 6px; }
 @media (prefers-reduced-motion: reduce) { .bb-tape { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-tape { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-tape" type="button">Pin to board</button>

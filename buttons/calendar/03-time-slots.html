@@ -30,6 +30,9 @@ surface: #eef1ef
 .bb-slots label:has(:disabled) span { text-decoration: line-through; }
 .bb-slots .bb-slots__few small { color: #8c4a12; }
 .bb-slots label:has(:focus-visible) { outline: 2px solid #22302b; outline-offset: 2px; }
+@media (forced-colors: active) {
+  .bb-slots label:has(:checked), .bb-slots label:has(:checked) small { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+}
 </style>
 <fieldset class="bb-slots">
   <legend>Thursday 14 March</legend>

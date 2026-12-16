@@ -31,6 +31,9 @@ surface: #eceef0
   border-radius: 3px;
 }
 .bb-keyhint:focus-visible { outline: 2px solid #24344a; outline-offset: 3px; }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-keyhint { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-keyhint" type="button" aria-keyshortcuts="Control+S">
   Save

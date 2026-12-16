@@ -49,6 +49,12 @@ surface: #e6e9ee
 .bb-hotspot__tip button:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }
 @keyframes bb-hotspot-beat { 0% { box-shadow: 0 0 0 0 rgb(242 179 61 / .6); } 70%, 100% { box-shadow: 0 0 0 12px rgb(242 179 61 / 0); } }
 @media (prefers-reduced-motion: reduce) { .bb-hotspot summary { animation: none; } }
+@media (forced-colors: active) {
+  .bb-hotspot summary { border: 2px solid ButtonText; }
+  .bb-hotspot summary::after { forced-color-adjust: none; background: ButtonText; }
+  .bb-hotspot__tip { border: 1px solid CanvasText; }
+  .bb-hotspot__tip button { border: 2px solid ButtonText; }
+}
 </style>
 <details class="bb-hotspot">
   <summary><span>What's new: saved filters</span></summary>

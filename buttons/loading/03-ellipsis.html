@@ -31,6 +31,9 @@ demo: busy
 .bb-dots:focus-visible { outline: 2px solid #2d3a33; outline-offset: 3px; }
 @keyframes bb-dots-rise { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-.25em); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .bb-dots__busy i { animation: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-dots { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-dots" type="button">
   <span class="bb-dots__idle">Save draft</span>

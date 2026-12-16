@@ -22,6 +22,9 @@ surface: #eef0ea
 .bb-lang a[aria-current="true"] { color: #fff; background: #24302a; border-color: #24302a; }
 .bb-lang a[aria-current="true"] small { color: #c9d6ce; }
 .bb-lang a:focus-visible { outline: 2px solid #24302a; outline-offset: 2px; }
+@media (forced-colors: active) {
+  .bb-lang a[aria-current="true"], .bb-lang a[aria-current="true"] small { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+}
 </style>
 <ul class="bb-lang" aria-label="Language">
   <li><a href="#" lang="en" hreflang="en" aria-current="true">English <small aria-hidden="true">EN</small></a></li>

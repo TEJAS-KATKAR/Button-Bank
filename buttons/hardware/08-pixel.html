@@ -36,5 +36,8 @@ surface: #2c2a4a
     inset 0 var(--px) 0 0 #c48a1c;
 }
 .bb-pixel:focus-visible { outline: var(--px) solid #fff; outline-offset: calc(var(--px) * 2); }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-pixel { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-pixel" type="button">Continue</button>

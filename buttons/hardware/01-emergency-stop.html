@@ -36,5 +36,9 @@ surface: #5d6166
 }
 .bb-estop:focus-visible { outline: 3px solid #fff; outline-offset: 22px; }
 @media (prefers-reduced-motion: reduce) { .bb-estop { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-estop { border: 2px solid ButtonText; }
+  .bb-estop[aria-pressed="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; box-shadow: none; } /* latched down */
+}
 </style>
 <button class="bb-estop" type="button" aria-pressed="false">Stop</button>

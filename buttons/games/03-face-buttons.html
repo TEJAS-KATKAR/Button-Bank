@@ -33,6 +33,9 @@ surface: #b9b2a5
 .bb-face button:active { translate: 0 2px; box-shadow: 0 1px 0 #5a1a14, 0 1px 2px rgb(0 0 0 / .4); }
 .bb-face button:focus-visible { outline: 2px solid #1d1b18; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .bb-face button { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-face button { border: 2px solid ButtonText; }
+}
 </style>
 <div class="bb-face" role="group" aria-label="Actions">
   <button type="button" aria-label="B, run">B</button>

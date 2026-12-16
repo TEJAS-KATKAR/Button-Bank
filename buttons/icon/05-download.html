@@ -28,6 +28,9 @@ surface: #e5ebe8
   50% { transform: translateY(-14px); }
 }
 @media (prefers-reduced-motion: reduce) { .bb-dl:hover .bb-dl__arrow, .bb-dl:focus-visible .bb-dl__arrow { animation: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-dl { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-dl" type="button">
   <svg viewBox="0 0 24 24" aria-hidden="true">

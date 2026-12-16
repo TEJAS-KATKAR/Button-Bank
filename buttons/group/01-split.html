@@ -59,6 +59,10 @@ surface: #eceff1
 .bb-split ul button:hover { background: #e7efe9; }
 .bb-split :focus-visible { outline: 2px solid #1c2328; outline-offset: 2px; position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .bb-split summary svg { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-split > button,
+  .bb-split summary { border: 2px solid ButtonText; }
+}
 </style>
 <div class="bb-split">
   <button type="button">Merge</button>

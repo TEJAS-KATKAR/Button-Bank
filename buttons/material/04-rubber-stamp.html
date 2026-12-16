@@ -26,5 +26,8 @@ surface: #efe9dc
 .bb-stamp:active { transform: rotate(-4deg) scale(.93); opacity: 1; }
 .bb-stamp:focus-visible { outline: 2px dashed #1f2a44; outline-offset: 6px; }
 @media (prefers-reduced-motion: reduce) { .bb-stamp { transition: none; } }
+@media (forced-colors: active) {
+  .bb-stamp { mix-blend-mode: normal; opacity: 1; } /* multiply turns light ink on a dark theme black */
+}
 </style>
 <button class="bb-stamp" type="button">Approved</button>

@@ -43,6 +43,10 @@ surface: #1d1f24
 .bb-play[aria-pressed="true"] .bb-play__shape::after { clip-path: polygon(30% 0, 100% 0, 100% 100%, 30% 100%); }
 .bb-play:focus-visible { outline: 2px solid #f1efe9; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .bb-play, .bb-play__shape, .bb-play__shape::before, .bb-play__shape::after { transition: none; } }
+@media (forced-colors: active) {
+  .bb-play { border: 2px solid ButtonText; }
+  .bb-play__shape::before, .bb-play__shape::after { forced-color-adjust: none; background: ButtonText; }
+}
 </style>
 <button class="bb-play" type="button" aria-pressed="false" aria-label="Play">
   <span class="bb-play__shape" aria-hidden="true"></span>

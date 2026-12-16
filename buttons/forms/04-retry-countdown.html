@@ -35,6 +35,9 @@ demo: countdown
 .bb-retry:focus-visible { outline: 2px solid #22313f; outline-offset: 3px; }
 @keyframes bb-retry-drain { to { --bb-retry-t: 1; } }
 @media (prefers-reduced-motion: reduce) { .bb-retry[data-state="wait"] .bb-retry__ring { animation-timing-function: steps(5, end); } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-retry { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-retry" type="button">
   <span class="bb-retry__ring" aria-hidden="true"></span>

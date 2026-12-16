@@ -47,6 +47,19 @@ surface: #2e3033
   box-shadow: 0 3px 4px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(0 0 0 / .35);
 }
 .bb-fader input:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }
+@media (forced-colors: active) {
+  /* the slot, the dB ticks and the cap are gradients, which contrast themes drop */
+  .bb-fader input {
+    forced-color-adjust: none;
+    background:
+      linear-gradient(CanvasText 0 0) 50% 50% / calc(100% - 1.2rem) 4px no-repeat,
+      repeating-linear-gradient(90deg, CanvasText 0 1px, transparent 1px calc((100% - 1.2rem - 1px) / 10)) .6rem 85% / calc(100% - 1.2rem) 5px no-repeat,
+      Canvas;
+  }
+  .bb-fader input::-webkit-slider-thumb { background: linear-gradient(Canvas 0 0) 50% 50% / 100% 2px no-repeat, ButtonText; box-shadow: none; }
+  .bb-fader input::-moz-range-thumb { background: linear-gradient(Canvas 0 0) 50% 50% / 100% 2px no-repeat, ButtonText; box-shadow: none; }
+  .bb-fader input:focus-visible { outline-color: Highlight; }
+}
 </style>
 <label class="bb-fader">
   Channel 3

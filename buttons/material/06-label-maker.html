@@ -32,5 +32,8 @@ surface: #8d8a84
 .bb-dymo:active { transform: rotate(-1.5deg) scaleY(.94); }
 .bb-dymo:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .bb-dymo { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-dymo { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-dymo" type="button">Print</button>

@@ -36,5 +36,8 @@ surface: #f1ede6
 .bb-tag:active { rotate: -1deg; transition-duration: .1s; }
 .bb-tag:focus-visible { outline: 2px solid #3a2a18; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .bb-tag { transition: none; } .bb-tag:hover { rotate: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-tag { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-tag" type="button">Buy for <strong>$48</strong></button>

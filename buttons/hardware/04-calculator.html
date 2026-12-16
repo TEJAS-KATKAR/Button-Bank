@@ -21,6 +21,9 @@ surface: #b9ad97
 .bb-calc button:active { transform: scale(.92, .86); }
 .bb-calc button:focus-visible { outline: 2px solid #1f2a44; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bb-calc button { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-calc button { border: 2px solid ButtonText; }
+}
 </style>
 <div class="bb-calc" role="group" aria-label="Keypad">
   <button type="button">7</button><button type="button">8</button><button type="button">9</button>

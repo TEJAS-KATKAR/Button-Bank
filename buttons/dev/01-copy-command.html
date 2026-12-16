@@ -36,6 +36,9 @@ demo: done
 .bb-cmd button[data-state="done"] .bb-cmd__idle { display: none; }
 .bb-cmd button[data-state="done"] .bb-cmd__done { display: inline; }
 .bb-cmd button:focus-visible { outline: 2px solid #cfe3d3; outline-offset: 2px; }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-cmd { border: 2px solid ButtonText; }
+}
 </style>
 <div class="bb-cmd">
   <code>npm install field-notes</code>

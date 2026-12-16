@@ -34,6 +34,9 @@ demo: listen
 .bb-listen:focus-visible { outline: 2px solid #1f2533; outline-offset: 3px; }
 @keyframes bb-listen-level { from { height: 25%; } to { height: 95%; } }
 @media (prefers-reduced-motion: reduce) { .bb-listen[aria-pressed="true"] .bb-listen__bars i { animation: none; } }
+@media (forced-colors: active) {
+  .bb-listen__bars i { forced-color-adjust: none; background: ButtonText; }
+}
 </style>
 <button class="bb-listen" type="button" aria-pressed="false">
   <span class="bb-listen__bars" aria-hidden="true"><i></i><i></i><i></i></span>

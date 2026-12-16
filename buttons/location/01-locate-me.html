@@ -27,6 +27,9 @@ demo: locate
 .bb-locate:focus-visible { outline: 2px solid #2b3a46; outline-offset: 3px; }
 @keyframes bb-locate-seek { 50% { opacity: .35; } }
 @media (prefers-reduced-motion: reduce) { .bb-locate[data-state="searching"] svg { animation: none; opacity: .5; } .bb-locate__dot { transition: none; } }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-locate { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-locate" type="button" aria-label="Show my location">
   <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><circle class="bb-locate__dot" cx="12" cy="12" r="2.6"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></svg>

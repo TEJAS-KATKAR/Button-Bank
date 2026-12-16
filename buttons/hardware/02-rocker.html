@@ -37,6 +37,14 @@ surface: #2f3236
 .bb-rocker[aria-checked="true"] .bb-rocker__on { color: #ff5a3c; }
 .bb-rocker:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }
 @media (prefers-reduced-motion: reduce) { .bb-rocker__paddle { transition: none; } }
+@media (forced-colors: active) {
+  /* the paddle's tilt is a gradient, which contrast themes drop: mark the half that is down */
+  .bb-rocker { border: 2px solid ButtonText; }
+  .bb-rocker__paddle { border: 1px solid ButtonText; }
+  .bb-rocker__paddle > span { align-self: stretch; justify-self: stretch; display: grid; place-items: center; }
+  .bb-rocker:not([aria-checked="true"]) .bb-rocker__paddle > span:last-child,
+  .bb-rocker[aria-checked="true"] .bb-rocker__paddle > span:first-child { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+}
 </style>
 <button class="bb-rocker" type="button" role="switch" aria-checked="false" aria-label="Power">
   <span class="bb-rocker__paddle" aria-hidden="true"><span class="bb-rocker__on">I</span><span>O</span></span>

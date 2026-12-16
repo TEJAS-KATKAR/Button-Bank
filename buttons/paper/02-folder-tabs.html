@@ -1,7 +1,7 @@
 <!--
 name: Folder tabs
 tags: tabs, tablist, aria-selected, manila, file folder
-note: Manila file-folder tabs with real tablist roles. The selected tab joins the folder body with no seam under it, which is the reason folder tabs read so clearly. Unselected tabs sit a shade darker, further back. Your script moves aria-selected and handles the arrow keys, as the ARIA tabs pattern asks.
+note: Manila file-folder tabs with real tablist roles. The selected tab joins the folder body with no seam under it, which is the reason folder tabs read so clearly. Unselected tabs sit a shade darker, further back. Your code moves aria-selected and handles the arrow keys, as the ARIA tabs pattern asks.
 surface: #5d6b74
 demo: tabs
 -->
@@ -38,6 +38,11 @@ demo: tabs
   box-shadow: 0 4px 8px rgb(0 0 0 / .3);
 }
 .bb-folder [role="tab"]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (forced-colors: active) {
+  .bb-folder [role="tab"] { border: 1px solid ButtonText; border-bottom: 0; }
+  .bb-folder [role="tab"][aria-selected="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+  .bb-folder [role="tabpanel"] { border: 1px solid CanvasText; }
+}
 </style>
 <div class="bb-folder">
   <div role="tablist" aria-label="Records">

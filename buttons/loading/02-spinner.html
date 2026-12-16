@@ -36,5 +36,8 @@ demo: busy
   .bb-spin[aria-busy="true"]::after { animation: bb-spin-fade 1.4s ease-in-out infinite alternate; border-right-color: #1a232c; }
   @keyframes bb-spin-fade { to { opacity: .3; } }
 }
+@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */
+  .bb-spin { border: 2px solid ButtonText; }
+}
 </style>
 <button class="bb-spin" type="button">Sign in</button>
