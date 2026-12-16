@@ -1,0 +1,41 @@
+<!--
+name: Was this helpful
+tags: feedback, yes no, aria-pressed, count, docs
+note: The pair at the bottom of a help article. It asks a real question and answers it in words. Picking one presses it and releases the other, and the reply under the pair thanks people and offers a next step instead of a bare "Thanks!".
+surface: #f2f4f2
+demo: helpful
+-->
+<style>
+.bb-helpful { display: inline-grid; gap: .55rem; font: 400 .875rem/1.35 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #2a312d; }
+.bb-helpful p { margin: 0; }
+.bb-helpful__pair { display: flex; gap: .4rem; }
+.bb-helpful button {
+  display: inline-flex;
+  align-items: center;
+  gap: .4em;
+  padding: .5em .9em;
+  font: 600 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #2a312d;
+  background: #fff;
+  border: 1px solid #a7b1ab;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-helpful button:hover { border-color: #2a312d; }
+.bb-helpful svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bb-helpful button[aria-pressed="true"] { color: #fff; background: #2a312d; border-color: #2a312d; }
+.bb-helpful button[aria-pressed="true"] svg { fill: currentColor; }
+.bb-helpful__reply { display: none; color: #4b5650; }
+.bb-helpful__reply a { color: #1e3a2c; text-underline-offset: .2em; }
+.bb-helpful__reply a:focus-visible { outline: 2px solid #2a312d; outline-offset: 2px; }
+.bb-helpful:has([aria-pressed="true"]) .bb-helpful__reply { display: block; }
+.bb-helpful button:focus-visible { outline: 2px solid #2a312d; outline-offset: 2px; }
+</style>
+<div class="bb-helpful">
+  <p>Did this answer your question?</p>
+  <div class="bb-helpful__pair" role="group" aria-label="Did this answer your question?">
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7"/></svg>Yes</button>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 13V4H4v9zM7 13l4 7c1.5 0 2.5-1 2.2-2.6L12.6 14H19a2 2 0 0 0 2-2.3l-1.2-6A2 2 0 0 0 17.8 4H7"/></svg>No</button>
+  </div>
+  <p class="bb-helpful__reply" role="status">Thanks. <a href="#">Tell us what was missing</a></p>
+</div>

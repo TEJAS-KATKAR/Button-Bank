@@ -1,0 +1,39 @@
+<!--
+name: Week strip
+tags: date, radio, week, today, disabled past days, css only
+note: A week of day buttons built on native radios. Arrow keys move between days, and the browser handles the form value. Today carries a dot, the chosen day is filled, and past days are disabled, which is also written into each day's name.
+surface: #f5f4f1
+-->
+<style>
+.bb-week { display: inline-flex; gap: .3rem; margin: 0; padding: 0; border: 0; font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-week legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-week label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .2rem;
+  width: 2.6rem;
+  padding: .45rem 0 .55rem;
+  font: 500 .6875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #5b5850;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bb-week label b { font: 600 1.0625rem/1 "Segoe UI", Arial, sans-serif; font-variant-numeric: tabular-nums; color: #24221e; }
+.bb-week input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.bb-week label:hover { background: #e9e6df; }
+.bb-week label:has(:checked) { color: #e8f0ec; background: #2c5442; }
+.bb-week label:has(:checked) b { color: #fff; }
+.bb-week label:has(:disabled) { color: #a29e95; cursor: not-allowed; background: none; }
+.bb-week label:has(:disabled) b { color: #a29e95; text-decoration: line-through; text-decoration-thickness: 1px; }
+.bb-week__today::after { content: ""; position: absolute; bottom: .2rem; width: .3rem; height: .3rem; border-radius: 50%; background: currentColor; }
+.bb-week label:has(:focus-visible) { outline: 2px solid #24221e; outline-offset: 1px; }
+</style>
+<fieldset class="bb-week">
+  <legend>Delivery day</legend>
+  <label><input type="radio" name="bb-week-day" value="mon" disabled aria-label="Monday 11, past">Mon<b>11</b></label>
+  <label><input type="radio" name="bb-week-day" value="tue" disabled aria-label="Tuesday 12, past">Tue<b>12</b></label>
+  <label class="bb-week__today"><input type="radio" name="bb-week-day" value="wed" aria-label="Wednesday 13, today">Wed<b>13</b></label>
+  <label><input type="radio" name="bb-week-day" value="thu" checked aria-label="Thursday 14">Thu<b>14</b></label>
+  <label><input type="radio" name="bb-week-day" value="fri" aria-label="Friday 15">Fri<b>15</b></label>
+</fieldset>

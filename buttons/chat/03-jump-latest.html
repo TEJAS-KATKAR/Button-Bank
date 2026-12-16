@@ -1,0 +1,29 @@
+<!--
+name: Jump to new messages
+tags: chat, scroll, unread count, pill, new messages
+note: When you have scrolled up and new messages arrive, a pill floats over the bottom of the thread with the count, and pressing it jumps down. It says how many messages and which way the jump goes, not just a lone arrow.
+surface: #dfe3e7
+-->
+<style>
+.bb-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: .45em;
+  padding: .55em 1em .55em .8em;
+  font: 600 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: #2b3540;
+  border: 0;
+  border-radius: 99px;
+  box-shadow: 0 4px 12px rgb(20 30 40 / .3);
+  cursor: pointer;
+  transition: translate .2s cubic-bezier(.3, 1.4, .5, 1);
+}
+.bb-jump svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.bb-jump b { padding: .15em .45em; color: #2b3540; background: #9fd0ff; border-radius: 99px; }
+.bb-jump:hover { translate: 0 2px; }
+.bb-jump:focus-visible { outline: 2px solid #2b3540; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .bb-jump { transition: none; } .bb-jump:hover { translate: none; } }
+</style>
+<button class="bb-jump" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg><b>4</b> new messages</button>

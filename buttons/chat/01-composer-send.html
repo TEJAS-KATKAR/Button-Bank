@@ -1,0 +1,54 @@
+<!--
+name: Send when there is text
+tags: chat, compose, send, :placeholder-shown, css only
+note: The send button wakes up as soon as the message box has any text in it, with no script. :placeholder-shown tells the CSS the box is empty. The send arrow tips up to point at the conversation when it is ready.
+surface: #e9ecef
+-->
+<style>
+.bb-compose {
+  display: flex;
+  align-items: flex-end;
+  gap: .4rem;
+  width: min(18rem, 100%);
+  box-sizing: border-box;
+  padding: .35rem .35rem .35rem .8rem;
+  background: #fff;
+  border: 1px solid #b9c1c9;
+  border-radius: 1.3rem;
+}
+.bb-compose:focus-within { border-color: #2b3b4c; box-shadow: 0 0 0 2px #2b3b4c; } /* the field's focus ring */
+.bb-compose textarea {
+  flex: 1;
+  min-width: 0;
+  height: 1.3em;
+  padding: .55em 0;
+  font: 400 .9375rem/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #1c242c;
+  background: none;
+  border: 0;
+  resize: none;
+  outline: none;
+}
+.bb-compose button {
+  flex: none;
+  width: 2.3rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  color: #8f99a3;
+  background: #e8ecef;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.bb-compose svg { width: 1.1rem; height: 1.1rem; fill: currentColor; rotate: 0deg; transition: rotate .2s cubic-bezier(.3, 1.4, .5, 1); }
+.bb-compose:has(textarea:not(:placeholder-shown)) button { color: #fff; background: #2457a6; }
+.bb-compose:has(textarea:not(:placeholder-shown)) svg { rotate: -35deg; }
+.bb-compose button:focus-visible { outline: 2px solid #1c242c; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .bb-compose button, .bb-compose svg { transition: none; } }
+</style>
+<form class="bb-compose">
+  <textarea name="message" placeholder="Message Dana" aria-label="Message Dana" rows="1"></textarea>
+  <button type="submit" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20l18-8L3 4l2 8zM5 12h8"/></svg></button>
+</form>

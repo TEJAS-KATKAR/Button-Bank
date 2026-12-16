@@ -1,0 +1,47 @@
+<!--
+name: Failed message, retry
+tags: chat, error, retry, delivery status, data-state
+note: A sent message that did not go through stays in the thread with a dashed edge and a plain "Not delivered" with Retry beside it, so nobody has to retype it. Your code moves data-state through sending to sent.
+surface: #f1f2ee
+demo: resend
+-->
+<style>
+.bb-failed { display: inline-grid; justify-items: end; gap: .35rem; max-width: 16rem; font: 400 .9375rem/1.35 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-failed__bubble {
+  margin: 0;
+  padding: .55em .85em;
+  color: #1d232a;
+  background: #fff;
+  border: 1.5px dashed #b3261e;
+  border-radius: 1em 1em .25em 1em;
+}
+.bb-failed__status { margin: 0; display: flex; align-items: center; gap: .5em; font-size: .8125rem; color: #8c1d18; }
+.bb-failed__status button {
+  padding: .3em .7em;
+  font: 600 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #8c1d18;
+  background: #fff;
+  border: 1px solid #c98c86;
+  border-radius: 99px;
+  cursor: pointer;
+}
+.bb-failed__status button:hover { background: #fbeceb; }
+.bb-failed__ok { display: none; color: #4d5a52; }
+.bb-failed[data-state="sending"] .bb-failed__bubble { border-style: solid; border-color: #c4cbd2; opacity: .7; }
+.bb-failed[data-state="sending"] .bb-failed__msg::after { content: "Sending…"; color: #4d5a52; }
+.bb-failed[data-state="sending"] .bb-failed__msg span,
+.bb-failed[data-state="sending"] button,
+.bb-failed[data-state="sent"] .bb-failed__msg,
+.bb-failed[data-state="sent"] button { display: none; }
+.bb-failed[data-state="sent"] .bb-failed__bubble { border-style: solid; border-color: #2457a6; background: #2457a6; color: #fff; }
+.bb-failed[data-state="sent"] .bb-failed__ok { display: inline; }
+.bb-failed button:focus-visible { outline: 2px solid #8c1d18; outline-offset: 2px; }
+</style>
+<div class="bb-failed">
+  <p class="bb-failed__bubble">Running ten minutes late, start without me.</p>
+  <p class="bb-failed__status" role="status">
+    <span class="bb-failed__msg"><span>Not delivered.</span></span>
+    <span class="bb-failed__ok">Delivered</span>
+    <button type="button">Retry</button>
+  </p>
+</div>

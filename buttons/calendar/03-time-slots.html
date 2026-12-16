@@ -1,0 +1,42 @@
+<!--
+name: Time slots
+tags: booking, radio, time, full, availability, css only
+note: Appointment times as native radios. Full slots stay in the grid, struck through and marked "Full", so the schedule keeps its shape and people can see the time was taken rather than never offered. The slot with only a few places left says so.
+surface: #eef1ef
+-->
+<style>
+.bb-slots { display: grid; grid-template-columns: repeat(3, 5.2rem); gap: .4rem; margin: 0; padding: 0; border: 0; }
+.bb-slots legend { margin-bottom: .5rem; padding: 0; font: 600 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #22302b; }
+.bb-slots label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: .15rem;
+  padding: .5rem 0;
+  font: 600 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #22302b;
+  background: #fff;
+  border: 1px solid #a9b8b1;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-slots small { font-weight: 400; font-size: .6875rem; color: #5d6b65; }
+.bb-slots input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.bb-slots label:hover { border-color: #22302b; }
+.bb-slots label:has(:checked) { color: #fff; background: #22302b; border-color: #22302b; }
+.bb-slots label:has(:checked) small { color: #c8d6d0; }
+.bb-slots label:has(:disabled) { color: #8e9893; background: repeating-linear-gradient(-45deg, #f3f5f4 0 5px, #e7ebe9 5px 10px); border-style: dashed; cursor: not-allowed; }
+.bb-slots label:has(:disabled) span { text-decoration: line-through; }
+.bb-slots .bb-slots__few small { color: #8c4a12; }
+.bb-slots label:has(:focus-visible) { outline: 2px solid #22302b; outline-offset: 2px; }
+</style>
+<fieldset class="bb-slots">
+  <legend>Thursday 14 March</legend>
+  <label><input type="radio" name="bb-slot" value="0900"><span>9:00</span><small>Open</small></label>
+  <label><input type="radio" name="bb-slot" value="0930" disabled><span>9:30</span><small>Full</small></label>
+  <label class="bb-slots__few"><input type="radio" name="bb-slot" value="1000" checked><span>10:00</span><small>2 left</small></label>
+  <label><input type="radio" name="bb-slot" value="1030" disabled><span>10:30</span><small>Full</small></label>
+  <label><input type="radio" name="bb-slot" value="1100"><span>11:00</span><small>Open</small></label>
+  <label><input type="radio" name="bb-slot" value="1130"><span>11:30</span><small>Open</small></label>
+</fieldset>

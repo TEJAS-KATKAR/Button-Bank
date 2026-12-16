@@ -1,0 +1,46 @@
+<!--
+name: 0 to 10 scale
+tags: survey, nps, radio, scale, anchors
+note: The 0 to 10 survey question as eleven native radios in one strip. The two ends are labelled with what they mean, so the numbers are not left to interpretation. On narrow screens the strip wraps into two rows instead of shrinking the targets.
+surface: #eef0f4
+-->
+<style>
+.bb-scale { display: grid; gap: .4rem; width: min(21rem, 100%); margin: 0; padding: 0; border: 0; font: 400 .75rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #4b5260; }
+.bb-scale legend { padding: 0 0 .5rem; font-weight: 600; font-size: .875rem; color: #1f2430; }
+.bb-scale__row { display: flex; flex-wrap: wrap; gap: 2px; }
+.bb-scale label {
+  position: relative;
+  flex: 1 0 1.75rem;
+  min-height: 2.25rem;
+  display: grid;
+  place-items: center;
+  font: 600 .875rem/1 "Segoe UI", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #1f2430;
+  background: #fff;
+  border: 1px solid #b7bdca;
+  cursor: pointer;
+}
+.bb-scale input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.bb-scale label:hover { background: #e4e8f1; }
+.bb-scale label:has(:checked) { color: #fff; background: #2d3a5c; border-color: #2d3a5c; }
+.bb-scale label:has(:focus-visible) { outline: 2px solid #1f2430; outline-offset: 1px; z-index: 1; }
+.bb-scale__ends { display: flex; justify-content: space-between; }
+</style>
+<fieldset class="bb-scale">
+  <legend>How likely are you to recommend us?</legend>
+  <div class="bb-scale__row">
+    <label><input type="radio" name="bb-scale" value="0" aria-label="0, not at all likely">0</label>
+    <label><input type="radio" name="bb-scale" value="1">1</label>
+    <label><input type="radio" name="bb-scale" value="2">2</label>
+    <label><input type="radio" name="bb-scale" value="3">3</label>
+    <label><input type="radio" name="bb-scale" value="4">4</label>
+    <label><input type="radio" name="bb-scale" value="5">5</label>
+    <label><input type="radio" name="bb-scale" value="6">6</label>
+    <label><input type="radio" name="bb-scale" value="7">7</label>
+    <label><input type="radio" name="bb-scale" value="8">8</label>
+    <label><input type="radio" name="bb-scale" value="9">9</label>
+    <label><input type="radio" name="bb-scale" value="10" aria-label="10, extremely likely">10</label>
+  </div>
+  <div class="bb-scale__ends" aria-hidden="true"><span>Not at all likely</span><span>Extremely likely</span></div>
+</fieldset>

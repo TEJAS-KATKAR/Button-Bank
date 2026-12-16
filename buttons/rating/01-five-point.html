@@ -1,0 +1,50 @@
+<!--
+name: Five-point rating
+tags: rating, stars, radio, hover preview, css only
+note: Five native radios drawn as stars. Hovering previews the score you are about to give, and the chosen score stays filled. The meaning of each point ("Poor" to "Excellent") is shown under the stars, not left to the shape. It needs no script.
+surface: #f6f3ec
+-->
+<style>
+.bb-stars { display: inline-grid; gap: .35rem; margin: 0; padding: 0; border: 0; font: 400 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #4a4339; }
+.bb-stars legend { padding: 0 0 .4rem; font-weight: 600; font-size: .875rem; color: #2a251e; }
+.bb-stars__row { display: flex; }
+.bb-stars label { position: relative; padding: .1rem; cursor: pointer; }
+.bb-stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.bb-stars label::before {
+  content: "";
+  display: block;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: #d9d2c4;
+  clip-path: polygon(50% 4%, 61% 37%, 96% 37%, 68% 58%, 79% 92%, 50% 71%, 21% 92%, 32% 58%, 4% 37%, 39% 37%);
+}
+/* filled up to the checked star; while hovering, up to the hovered star instead */
+.bb-stars__row:has(:checked) label::before { background: #c9861b; }
+.bb-stars__row label:has(:checked) ~ label::before { background: #d9d2c4; }
+.bb-stars__row:hover label::before { background: #e0a13a; }
+.bb-stars__row label:hover ~ label::before { background: #d9d2c4; }
+.bb-stars__word::after { content: "Choose a score"; }
+.bb-stars:has([value="1"]:checked) .bb-stars__word::after { content: "Poor"; }
+.bb-stars:has([value="2"]:checked) .bb-stars__word::after { content: "Fair"; }
+.bb-stars:has([value="3"]:checked) .bb-stars__word::after { content: "Good"; }
+.bb-stars:has([value="4"]:checked) .bb-stars__word::after { content: "Very good"; }
+.bb-stars:has([value="5"]:checked) .bb-stars__word::after { content: "Excellent"; }
+.bb-stars label:has(:focus-visible) { outline: 2px solid #2a251e; outline-offset: 1px; border-radius: 3px; }
+/* Contrast themes replace backgrounds, which would erase the stars: opt them out and use system colours. */
+@media (forced-colors: active) {
+  .bb-stars label::before { forced-color-adjust: none; background: CanvasText; }
+  .bb-stars__row label:has(:checked) ~ label::before,
+  .bb-stars__row label:hover ~ label::before { background: GrayText; }
+}
+</style>
+<fieldset class="bb-stars">
+  <legend>Rate this recipe</legend>
+  <div class="bb-stars__row">
+    <label><input type="radio" name="bb-stars" value="1" aria-label="1 star, poor"></label>
+    <label><input type="radio" name="bb-stars" value="2" aria-label="2 stars, fair"></label>
+    <label><input type="radio" name="bb-stars" value="3" aria-label="3 stars, good"></label>
+    <label><input type="radio" name="bb-stars" value="4" checked aria-label="4 stars, very good"></label>
+    <label><input type="radio" name="bb-stars" value="5" aria-label="5 stars, excellent"></label>
+  </div>
+  <span class="bb-stars__word" aria-hidden="true"></span>
+</fieldset>
