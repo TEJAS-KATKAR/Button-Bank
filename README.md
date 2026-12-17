@@ -1,19 +1,19 @@
 <p align="center">
-  <a href="https://tmhsdigital.github.io/Button-Bank/"><img src=".github/assets/banner.png" alt="Button Bank: buttons in plain HTML and CSS, each built around one idea. Shown: a rubber stamp, an emergency stop, a rotary knob and a D-pad, each tagged with its part number." width="100%"></a>
+  <a href="https://tmhsdigital.github.io/Button-Bank/"><img src=".github/assets/banner.png" alt="Button Bank: buttons in plain HTML and CSS, each with a live screen reader readout. Shown: a rubber stamp, an elevator call button, a slide switch and a Caps Lock key, each with the role, name and state a screen reader gets." width="100%"></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/TMHSDigital/Button-Bank/actions/workflows/pages.yml"><img src="https://github.com/TMHSDigital/Button-Bank/actions/workflows/pages.yml/badge.svg" alt="Check and deploy site"></a>
-  <a href="https://tmhsdigital.github.io/Button-Bank/"><img src="https://img.shields.io/badge/buttons-150-f3b61f?labelColor=26292b" alt="150 buttons"></a>
-  <img src="https://img.shields.io/badge/dependencies-none-e2e5e1?labelColor=26292b" alt="No dependencies">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-e2e5e1?labelColor=26292b" alt="MIT license"></a>
+  <a href="https://tmhsdigital.github.io/Button-Bank/"><img src="https://img.shields.io/badge/buttons-150-0d6b55?labelColor=1e2a26" alt="150 buttons"></a>
+  <img src="https://img.shields.io/badge/dependencies-none-eef0ee?labelColor=1e2a26" alt="No dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-eef0ee?labelColor=1e2a26" alt="MIT license"></a>
 </p>
 
 # Button Bank
 
 Buttons and button animations in plain HTML and CSS. Each one starts from a specific idea: a brass elevator call button, a strip of masking tape, an e-stop that latches, a delete button with a five-second undo, a verb that changes tense while it saves.
 
-**Browse the live catalog at [tmhsdigital.github.io/Button-Bank](https://tmhsdigital.github.io/Button-Bank/).** Search by name or tag, filter by category, open any button to try its states, and copy the HTML and CSS.
+**Browse the live catalog at [tmhsdigital.github.io/Button-Bank](https://tmhsdigital.github.io/Button-Bank/).** Search by name or tag, filter by category, open any button to try its states, and copy the HTML and CSS. Under every preview, a readout shows what a screen reader gets from the button (its role, name and state) and updates as you press it.
 
 ## Use a button
 
@@ -459,4 +459,4 @@ New buttons are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first: it cover
 
 ## Credits
 
-Made by TMHSDigital. The site is set in [Archivo](https://github.com/Omnibus-Type/Archivo) (SIL Open Font License, see [`website/fonts/OFL.txt`](website/fonts/OFL.txt)). The buttons themselves use system fonts only.
+Made by TMHSDigital. The site is set in [Atkinson Hyperlegible Next and Mono](https://www.brailleinstitute.org/freefont/), drawn by the Braille Institute for readers with low vision (SIL Open Font License, see [`website/fonts/OFL.txt`](website/fonts/OFL.txt)). The buttons themselves use system fonts only.

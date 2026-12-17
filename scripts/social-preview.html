@@ -7,28 +7,33 @@
 <meta charset="utf-8">
 <title>Button Bank social preview</title>
 <style>
-@font-face { font-family: Archivo; src: url("../website/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "Atkinson Next"; src: url("../website/fonts/atkinson-next.woff2") format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Atkinson Mono"; src: url("../website/fonts/atkinson-mono.woff2") format("woff2"); font-weight: 400 500; }
 body { margin: 0; background: #888; }
 #card {
   width: 1280px; height: 640px; box-sizing: border-box;
   padding: 64px 72px; display: flex; flex-direction: column; justify-content: space-between;
-  background: #e2e5e1; color: #26292b; font-family: Archivo, sans-serif;
+  background: #eef0ee; color: #15201c; font-family: "Atkinson Next", sans-serif;
 }
-h1 { margin: 0; font-size: 128px; font-weight: 900; font-variation-settings: "wdth" 125; letter-spacing: -.035em; line-height: .86; }
-p { margin: 28px 0 0; font-size: 34px; font-weight: 500; max-width: 30ch; line-height: 1.25; }
+h1 { margin: 0; font-size: 104px; font-weight: 800; letter-spacing: -.03em; line-height: 1; }
+p { margin: 24px 0 0; font-size: 32px; font-weight: 400; color: #4c5753; max-width: 34ch; line-height: 1.3; }
 .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
-.tile { position: relative; height: 190px; display: grid; place-items: center; border-radius: 3px; border: 1px solid #c3c8c3; }
-.tile b { position: absolute; left: 10px; bottom: 10px; font: 700 15px/1 Archivo; font-variation-settings: "wdth" 72; padding: 3px 7px; border-radius: 2px; background: #f3b61f; color: #3a2e05; }
+.tile { overflow: hidden; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1px #d3d8d5; }
+.tile .st { height: 150px; display: grid; place-items: center; }
+.tile dl { margin: 0; padding: 9px 12px; font: 400 13px/1.45 "Atkinson Mono", monospace; color: #e3ece8; background: #1e2a26; }
+.tile dl div { display: grid; grid-template-columns: 54px 1fr; white-space: nowrap; overflow: hidden; }
+.tile dt { color: #9fb3ab; }
+.tile dd { margin: 0; overflow: hidden; text-overflow: ellipsis; }
 #banner {
   width: 1280px; height: 420px; box-sizing: border-box; margin-top: 20px;
   padding: 48px 56px; display: grid; grid-template-columns: 1fr 520px; gap: 48px; align-items: center;
-  background: #e2e5e1; color: #26292b; font-family: Archivo, sans-serif;
+  background: #eef0ee; color: #15201c; font-family: "Atkinson Next", sans-serif;
 }
-#banner h1 { font-size: 104px; }
-#banner p { font-size: 28px; margin-top: 24px; max-width: 24ch; }
+#banner h1 { font-size: 88px; }
+#banner p { font-size: 27px; margin-top: 20px; max-width: 24ch; }
 #banner .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-#banner .tile { height: 150px; }
-#icon { width: 180px; height: 180px; display: grid; place-items: center; background: #e2e5e1; margin-top: 20px; }
+#banner .tile .st { height: 86px; overflow: hidden; }
+#icon { width: 180px; height: 180px; display: grid; place-items: center; background: #eef0ee; margin-top: 20px; }
 #icon svg { width: 150px; height: 150px; }
 </style>
 </head>
@@ -36,33 +41,40 @@ p { margin: 28px 0 0; font-size: 34px; font-weight: 500; max-width: 30ch; line-h
 <div id="card">
   <div>
     <h1>Button Bank</h1>
-    <p>Buttons in plain HTML and CSS. Preview every state, copy the code.</p>
+    <p>Buttons in plain HTML and CSS. Press one, see what a screen reader gets, copy the code.</p>
   </div>
   <div class="row" id="row"></div>
 </div>
 <div id="banner">
   <div>
     <h1>Button Bank</h1>
-    <p>Buttons in plain HTML and CSS, each built around one idea.</p>
+    <p>Buttons in plain HTML and CSS, each with a live screen reader readout.</p>
   </div>
   <div class="grid2" id="grid2"></div>
 </div>
 <div id="icon"></div>
 <script src="../website/catalog.js"></script>
 <script>
-  const place = (ids, into) => { for (const id of ids) {
+  const place = (ids, into, readouts) => { ids.forEach((id, i) => {
     const b = BUTTON_BANK.buttons.find((x) => x.id === id);
     const tile = document.createElement("div");
     tile.className = "tile";
-    tile.style.background = b.surface;
+    const st = document.createElement("div");
+    st.className = "st";
+    st.style.background = b.surface;
     const host = document.createElement("div");
     host.attachShadow({ mode: "open" }).innerHTML = `<style>:host{all:initial}${b.css}</style>${b.html}`;
-    tile.append(host);
-    tile.insertAdjacentHTML("beforeend", `<b>${b.id}</b>`);
+    st.append(host);
+    tile.append(st);
+    const [role, name, state] = readouts[i];
+    tile.insertAdjacentHTML("beforeend", `<dl><div><dt>role</dt><dd>${role}</dd></div><div><dt>name</dt><dd>${name}</dd></div><div><dt>state</dt><dd>${state}</dd></div></dl>`);
     into.append(tile);
-  } };
-  place(["MT-01", "MT-04", "MT-03", "HW-01", "DK-02"], document.getElementById("row"));
-  place(["MT-04", "HW-01", "CT-01", "GM-02"], document.getElementById("grid2"));
+  }); };
+  // readouts as the site shows them for these buttons at rest
+  place(["MT-01", "MT-12", "MT-03", "HW-01", "DK-02"], document.getElementById("row"), [
+    ["button", "Insert coin", "none"], ["switch", "Taking orders", "on"], ["button", "Call to floor 3", "not pressed"], ["button", "Stop", "not pressed"], ["button", "Caps Lock", "not pressed"]]);
+  place(["MT-04", "MT-03", "TG-01", "DK-02"], document.getElementById("grid2"), [
+    ["button", "Approved", "none"], ["button", "Call to floor 3", "not pressed"], ["switch", "Autosave", "off"], ["button", "Caps Lock", "not pressed"]]);
   fetch("../website/favicon.svg").then((r) => r.text()).then((t) => (document.getElementById("icon").innerHTML = t));
 </script>
 </body>
