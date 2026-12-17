@@ -926,17 +926,18 @@
   // Previews are the heaviest part of the page (a shadow root and live CSS each),
   // so mount them only as they come near the viewport.
   const stageOf = new Map(items.map((it) => [$(".stage", it.li), it.b]));
-  // Mount from a queue in small time slices, so a screenful of previews never
+  // Mount from a queue, a few per frame, so a screenful of previews never
   // becomes one long task (and one huge style recalculation).
   const queue = [];
   let flushing = false;
+  // Two per frame: the cost of a preview is mostly the style and layout of its
+  // fresh shadow root, which lands in that frame's rendering, so the frame stays short.
   const flush = () => {
-    const until = performance.now() + 6;
-    while (queue.length && performance.now() < until) {
+    for (let n = 0; n < 2 && queue.length; n++) {
       const el = queue.shift();
       mount(el, stageOf.get(el));
     }
-    if (queue.length) setTimeout(flush, 0);
+    if (queue.length) requestAnimationFrame(flush);
     else flushing = false;
   };
   const enqueue = (el) => {
