@@ -5,18 +5,21 @@
    shows what a screen reader gets from the button (role, name, state), live. */
 
 /* Atkinson Hyperlegible Next and Mono, drawn for readers with low vision.
-   Self-hosted, Latin subset, variable weight (SIL OFL, see fonts/OFL.txt). */
+   Self-hosted, Latin subset, variable weight (SIL OFL, see fonts/OFL.txt).
+   Both are preloaded and "optional": they normally arrive before the first
+   paint; if they don't, the fallback stays for that visit instead of the whole
+   page re-flowing when the font swaps in. */
 @font-face {
   font-family: "Atkinson Next";
   src: url("fonts/atkinson-next.woff2") format("woff2");
   font-weight: 200 800;
-  font-display: swap;
+  font-display: optional;
 }
 @font-face {
   font-family: "Atkinson Mono";
   src: url("fonts/atkinson-mono.woff2") format("woff2");
   font-weight: 400 500;
-  font-display: swap;
+  font-display: optional;
 }
 
 :root {
