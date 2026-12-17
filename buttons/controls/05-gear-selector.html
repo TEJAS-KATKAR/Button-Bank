@@ -1,0 +1,60 @@
+<!--
+name: Gear selector
+tags: radio, gear, prnd, vertical, fieldset
+note: An automatic gear selector: Park, Reverse, Neutral, Drive, in a gated plate with the lever beside the chosen one. It is a set of native radio buttons, so the up and down arrows move the lever and no script is needed. Each position prints its letter large and its word small, and the name is both, "P Park", so neither a screen reader nor a voice command has to guess what a letter means. The chosen letter lights up and gets the lever, so it is not shown by colour alone.
+surface: #2a2b2e
+-->
+<style>
+.bb-gear { margin: 0; padding: .7rem .9rem .7rem .7rem; border: 0; background: #17181a; border-radius: 10px; box-shadow: inset 0 1px 0 #3a3c40, 0 3px 8px rgb(0 0 0 / .5); }
+.bb-gear legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-gear__gate { position: relative; display: grid; gap: 2px; padding-left: 1.6rem; }
+.bb-gear__gate::before { content: ""; position: absolute; left: .55rem; top: .4rem; bottom: .4rem; width: 4px; background: #050506; border-radius: 2px; }
+.bb-gear label {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3rem auto;
+  align-items: baseline;
+  gap: .45rem;
+  padding: .3rem .55rem .3rem .4rem;
+  font: 700 1.25rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #8b9096;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-gear label small { font: 500 .75rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
+.bb-gear input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.bb-gear label:hover { color: #c9ccd0; }
+.bb-gear label:has(:checked) { color: #fff; }
+.bb-gear label:has(:checked) b { color: #ffb02e; }
+/* the lever sits in the slot beside the chosen gear */
+.bb-gear label:has(:checked)::before {
+  content: "";
+  position: absolute;
+  left: -1.35rem;
+  top: 50%;
+  width: .95rem;
+  height: .95rem;
+  translate: 0 -50%;
+  background: radial-gradient(circle at 35% 30%, #8c9096, #3b3e42 70%);
+  border-radius: 50%;
+  box-shadow: 0 2px 3px rgb(0 0 0 / .6);
+}
+.bb-gear label:has(:focus-visible) { outline: 2px solid #ffb02e; outline-offset: 1px; }
+@media (prefers-reduced-motion: no-preference) { .bb-gear label { transition: color .12s; } }
+@media (forced-colors: active) {
+  .bb-gear { border: 1px solid CanvasText; }
+  .bb-gear__gate::before { forced-color-adjust: none; background: GrayText; }
+  .bb-gear label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+  .bb-gear label:has(:checked) b { color: inherit; }
+  .bb-gear label:has(:checked)::before { forced-color-adjust: none; background: CanvasText; box-shadow: none; }
+}
+</style>
+<fieldset class="bb-gear">
+  <legend>Gear</legend>
+  <div class="bb-gear__gate">
+    <label><input type="radio" name="bb-gear" value="P" checked><b>P</b> <small>Park</small></label>
+    <label><input type="radio" name="bb-gear" value="R"><b>R</b> <small>Reverse</small></label>
+    <label><input type="radio" name="bb-gear" value="N"><b>N</b> <small>Neutral</small></label>
+    <label><input type="radio" name="bb-gear" value="D"><b>D</b> <small>Drive</small></label>
+  </div>
+</fieldset>

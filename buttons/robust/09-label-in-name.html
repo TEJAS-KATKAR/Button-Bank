@@ -1,0 +1,58 @@
+<!--
+name: Label in name, for voice control
+tags: voice control, label in name, wcag 2.5.3, aria-describedby, speech
+note: People who drive a computer by voice say what they see: "click Send invoice". That only works if the button's accessible name starts with its printed label. This one has no aria-label; its name is its text, "Send invoice", and the recipient count under it is wired in as a description, so the extra words never get between the label and the voice command. The grey bubble shows what a voice user would say. The icon is hidden from assistive tech.
+surface: #e7e9ec
+demo: done
+-->
+<style>
+.bb-voice { display: inline-grid; justify-items: start; gap: .5rem; }
+.bb-voice button {
+  display: inline-grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: .6rem;
+  padding: .55rem 1rem .55rem .75rem;
+  font: 600 .9375rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  text-align: start;
+  background: #1d4f91;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25);
+  cursor: pointer;
+}
+.bb-voice svg { grid-row: span 2; width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.bb-voice small { font-size: .75rem; font-weight: 400; color: #d6e2f3; }
+.bb-voice__sent { display: none; }
+.bb-voice button:hover { background: #163f75; }
+.bb-voice button[data-state="done"] { background: #1f6a43; }
+.bb-voice button[data-state="done"] .bb-voice__label { display: none; }
+.bb-voice button[data-state="done"] .bb-voice__sent { display: inline; }
+.bb-voice button:focus-visible { outline: 3px solid #1d4f91; outline-offset: 3px; }
+.bb-voice__say {
+  position: relative;
+  margin: 0 0 0 1rem;
+  padding: .35rem .65rem;
+  font: 400 .8125rem/1.3 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #2c3138;
+  background: #fff;
+  border: 1px solid #b8bec6;
+  border-radius: 10px;
+}
+.bb-voice__say::before { content: ""; position: absolute; top: -6px; left: 1rem; width: 10px; height: 10px; background: #fff; border: solid #b8bec6; border-width: 1px 0 0 1px; rotate: 45deg; }
+.bb-voice__say q { font-weight: 600; }
+@media (forced-colors: active) {
+  .bb-voice button { border: 2px solid ButtonText; }
+  .bb-voice small { color: inherit; }
+  .bb-voice__say, .bb-voice__say::before { border-color: CanvasText; }
+}
+</style>
+<div class="bb-voice">
+  <button type="button" aria-describedby="bb-voice-to">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h5"/></svg>
+    <span class="bb-voice__label">Send invoice</span><span class="bb-voice__sent">Invoice sent</span>
+    <small id="bb-voice-to" aria-hidden="true">to 3 recipients</small>
+  </button>
+  <p class="bb-voice__say" aria-hidden="true">Say <q>click Send invoice</q></p>
+</div>

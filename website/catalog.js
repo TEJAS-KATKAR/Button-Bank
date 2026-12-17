@@ -660,6 +660,25 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-pull\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-pull__knob\" aria-hidden=\"true\"></span>\n  <span>Bright boost <span class=\"bb-pull__state\" aria-hidden=\"true\"></span></span>\n</button>"
   },
   {
+   "id": "CT-05",
+   "slug": "gear-selector",
+   "category": "controls",
+   "name": "Gear selector",
+   "tags": [
+    "radio",
+    "gear",
+    "prnd",
+    "vertical",
+    "fieldset"
+   ],
+   "note": "An automatic gear selector: Park, Reverse, Neutral, Drive, in a gated plate with the lever beside the chosen one. It is a set of native radio buttons, so the up and down arrows move the lever and no script is needed. Each position prints its letter large and its word small, and the name is both, \"P Park\", so neither a screen reader nor a voice command has to guess what a letter means. The chosen letter lights up and gets the lever, so it is not shown by colour alone.",
+   "surface": "#2a2b2e",
+   "demo": null,
+   "file": "buttons/controls/05-gear-selector.html",
+   "css": ".bb-gear { margin: 0; padding: .7rem .9rem .7rem .7rem; border: 0; background: #17181a; border-radius: 10px; box-shadow: inset 0 1px 0 #3a3c40, 0 3px 8px rgb(0 0 0 / .5); }\n.bb-gear legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-gear__gate { position: relative; display: grid; gap: 2px; padding-left: 1.6rem; }\n.bb-gear__gate::before { content: \"\"; position: absolute; left: .55rem; top: .4rem; bottom: .4rem; width: 4px; background: #050506; border-radius: 2px; }\n.bb-gear label {\n  position: relative;\n  display: grid;\n  grid-template-columns: 1.3rem auto;\n  align-items: baseline;\n  gap: .45rem;\n  padding: .3rem .55rem .3rem .4rem;\n  font: 700 1.25rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #8b9096;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-gear label small { font: 500 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-gear input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }\n.bb-gear label:hover { color: #c9ccd0; }\n.bb-gear label:has(:checked) { color: #fff; }\n.bb-gear label:has(:checked) b { color: #ffb02e; }\n/* the lever sits in the slot beside the chosen gear */\n.bb-gear label:has(:checked)::before {\n  content: \"\";\n  position: absolute;\n  left: -1.35rem;\n  top: 50%;\n  width: .95rem;\n  height: .95rem;\n  translate: 0 -50%;\n  background: radial-gradient(circle at 35% 30%, #8c9096, #3b3e42 70%);\n  border-radius: 50%;\n  box-shadow: 0 2px 3px rgb(0 0 0 / .6);\n}\n.bb-gear label:has(:focus-visible) { outline: 2px solid #ffb02e; outline-offset: 1px; }\n@media (prefers-reduced-motion: no-preference) { .bb-gear label { transition: color .12s; } }\n@media (forced-colors: active) {\n  .bb-gear { border: 1px solid CanvasText; }\n  .bb-gear__gate::before { forced-color-adjust: none; background: GrayText; }\n  .bb-gear label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n  .bb-gear label:has(:checked) b { color: inherit; }\n  .bb-gear label:has(:checked)::before { forced-color-adjust: none; background: CanvasText; box-shadow: none; }\n}",
+   "html": "<fieldset class=\"bb-gear\">\n  <legend>Gear</legend>\n  <div class=\"bb-gear__gate\">\n    <label><input type=\"radio\" name=\"bb-gear\" value=\"P\" checked><b>P</b> <small>Park</small></label>\n    <label><input type=\"radio\" name=\"bb-gear\" value=\"R\"><b>R</b> <small>Reverse</small></label>\n    <label><input type=\"radio\" name=\"bb-gear\" value=\"N\"><b>N</b> <small>Neutral</small></label>\n    <label><input type=\"radio\" name=\"bb-gear\" value=\"D\"><b>D</b> <small>Drive</small></label>\n  </div>\n</fieldset>"
+  },
+  {
    "id": "DK-01",
    "slug": "enamel",
    "category": "dark",
@@ -1598,6 +1617,25 @@ window.BUTTON_BANK = {
    "file": "buttons/commerce/05-coupon.html",
    "css": ".bb-coupon { width: min(17rem, 100%); font: 400 .875rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #2d2a25; }\n.bb-coupon__field { display: flex; }\n.bb-coupon input {\n  flex: 1;\n  min-width: 0;\n  padding: .6em .7em;\n  font: 600 .875rem/1 \"Cascadia Mono\", Consolas, monospace;\n  text-transform: uppercase;\n  color: #2d2a25;\n  background: #fff;\n  border: 1px solid #a9a296;\n  border-right: 0;\n  border-radius: 4px 0 0 4px;\n}\n.bb-coupon input:focus-visible { outline: 2px solid #2d2a25; outline-offset: -2px; }\n.bb-coupon button {\n  padding: 0 1em;\n  font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #2d2a25;\n  border: 1px solid #2d2a25;\n  border-radius: 0 4px 4px 0;\n  cursor: pointer;\n}\n.bb-coupon button:hover { background: #45413a; }\n.bb-coupon__chip { display: none; align-items: center; gap: .6rem; padding: .45rem .45rem .45rem .7rem; background: #e3efe6; border: 1px dashed #3b7a52; border-radius: 4px; }\n.bb-coupon__chip code { font: 700 .8125rem/1 \"Cascadia Mono\", Consolas, monospace; color: #1f5134; }\n.bb-coupon__chip span { flex: 1; color: #1f5134; font-variant-numeric: tabular-nums; }\n.bb-coupon__chip button { padding: .4em .7em; color: #1f5134; background: #fff; border: 1px solid #8ab79a; border-radius: 3px; }\n.bb-coupon__chip button:hover { background: #f4faf6; }\n.bb-coupon__error { display: none; margin: .4rem 0 0; color: #8c1d18; }\n.bb-coupon[data-state=\"applied\"] .bb-coupon__field { display: none; }\n.bb-coupon[data-state=\"applied\"] .bb-coupon__chip { display: flex; }\n.bb-coupon[data-state=\"invalid\"] input { border-color: #b3261e; }\n.bb-coupon[data-state=\"invalid\"] .bb-coupon__error { display: block; }\n.bb-coupon button:focus-visible { outline: 2px solid #2d2a25; outline-offset: 2px; }",
    "html": "<div class=\"bb-coupon\">\n  <div class=\"bb-coupon__field\">\n    <input type=\"text\" value=\"SPRING10\" aria-label=\"Coupon code\" autocomplete=\"off\" spellcheck=\"false\">\n    <button type=\"button\" class=\"bb-coupon__apply\">Apply</button>\n  </div>\n  <div class=\"bb-coupon__chip\" role=\"status\"><code>SPRING10</code><span>−$4.80 applied</span><button type=\"button\" class=\"bb-coupon__remove\">Remove</button></div>\n  <p class=\"bb-coupon__error\" id=\"bb-coupon-error\">That code expired on 1 March.</p>\n</div>"
+  },
+  {
+   "id": "CM-06",
+   "slug": "size-picker",
+   "category": "commerce",
+   "name": "Size picker with sold-out sizes",
+   "tags": [
+    "size",
+    "radio",
+    "out of stock",
+    "fieldset",
+    "back in stock"
+   ],
+   "note": "Shoe sizes as native radio buttons, so arrow keys move between them and the choice is sent with the form. Sold-out sizes stay on the grid, crossed through and skipped by the arrow keys, and a sentence under the grid says which ones are gone, because a crossed-out box alone tells a screen reader nothing. The button under it asks to be told when they are back, and stays pressed once asked.",
+   "surface": "#f3f1ee",
+   "demo": null,
+   "file": "buttons/commerce/06-size-picker.html",
+   "css": ".bb-size { display: grid; gap: .6rem; max-width: 15.5rem; min-width: 0; margin: 0; padding: 0; border: 0; font: 400 .875rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #22201d; }\n.bb-size legend { padding: 0; margin-bottom: .55rem; font-weight: 700; }\n.bb-size__grid { display: grid; grid-template-columns: repeat(4, minmax(2.7em, 1fr)); gap: 6px; }\n.bb-size label {\n  position: relative;\n  display: grid;\n  place-items: center;\n  height: 2.6rem;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n  background: #fff;\n  border: 1px solid #9b958b;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-size input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }\n.bb-size label:hover { border-color: #22201d; }\n.bb-size label:has(:checked) { color: #fff; background: #22201d; border-color: #22201d; }\n.bb-size label:has(:focus-visible) { outline: 2px solid #22201d; outline-offset: 2px; }\n.bb-size label:has(:disabled) {\n  color: #6b655c;\n  background: linear-gradient(to top right, transparent calc(50% - 1px), #8a8378 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) #ebe8e3;\n  border-color: #c9c3b9;\n  cursor: not-allowed;\n}\n.bb-size__gone { margin: 0; color: #4d4840; }\n.bb-size__ask {\n  justify-self: start;\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding: .45em .8em .45em .6em;\n  font: 600 .875rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #22201d;\n  background: none;\n  border: 1px solid #9b958b;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-size__ask::before { content: \"\"; width: .9em; height: .9em; border: 2px solid currentColor; border-radius: 2px; }\n.bb-size__ask[aria-pressed=\"true\"]::before { background: currentColor; box-shadow: inset 0 0 0 2px #f3f1ee; }\n.bb-size__ask:hover { border-color: #22201d; }\n.bb-size__ask:focus-visible { outline: 2px solid #22201d; outline-offset: 2px; }\n@media (forced-colors: active) {\n  .bb-size label { border-color: ButtonText; }\n  .bb-size label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }\n  .bb-size label:has(:disabled) { forced-color-adjust: none; color: GrayText; background: linear-gradient(to top right, transparent calc(50% - 1px), GrayText calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) Canvas; border-color: GrayText; }\n  .bb-size__ask { border-color: ButtonText; }\n  .bb-size__ask[aria-pressed=\"true\"]::before { forced-color-adjust: none; background: ButtonText; box-shadow: none; }\n}",
+   "html": "<fieldset class=\"bb-size\" aria-describedby=\"bb-size-gone\">\n  <legend>Size (UK)</legend>\n  <div class=\"bb-size__grid\">\n    <label><input type=\"radio\" name=\"bb-size\" value=\"6\">6</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"7\">7</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"8\" checked>8</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"8.5\">8½</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"9\" disabled>9</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"10\" disabled>10</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"11\">11</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"12\">12</label>\n  </div>\n  <p class=\"bb-size__gone\" id=\"bb-size-gone\">9 and 10 are sold out.</p>\n  <button class=\"bb-size__ask\" type=\"button\" aria-pressed=\"false\">Email me when 9 or 10 is back</button>\n</fieldset>"
   },
   {
    "id": "RT-01",
@@ -2655,6 +2693,25 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-deploy\" type=\"button\" aria-describedby=\"bb-deploy-meta\">\n  <span>Deploy <code>a1b2c3d</code> to <span class=\"bb-deploy__env\">production</span></span>\n  <span class=\"bb-deploy__meta\" id=\"bb-deploy-meta\" aria-hidden=\"true\">3 commits since the last deploy</span>\n</button>"
   },
   {
+   "id": "DV-05",
+   "slug": "bisect",
+   "category": "dev",
+   "name": "Bisect good or bad",
+   "tags": [
+    "git",
+    "bisect",
+    "binary search",
+    "group",
+    "regression"
+   ],
+   "note": "The two answers for a git bisect: does the bug happen at this commit or not. The strip above the buttons shows the commits still in play, with the last good one on the left, the known bad one on the right and the one being tested marked, so you can see the range halve with each answer. The question names the commit, and the commits and steps left are read out after each answer. Your code runs the checkout and passes back the next commit.",
+   "surface": "#22262b",
+   "demo": "bisect",
+   "file": "buttons/dev/05-bisect.html",
+   "css": ".bb-bisect {\n  display: grid;\n  gap: .6rem;\n  max-width: 17rem;\n  font: 400 .875rem/1.4 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #e6e8ea;\n}\n.bb-bisect__range { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; height: 1.6rem; }\n.bb-bisect__range i { background: #4d5560; border-radius: 1px; }\n.bb-bisect__range i[data-out] { background: #30363d; }\n.bb-bisect__range i[data-good] { background: #5fb87a; }\n.bb-bisect__range i[data-bad] { background: #e5675c; }\n.bb-bisect__range i[data-at] { background: #f0c84b; translate: 0 -4px; box-shadow: 0 4px 0 #f0c84b; }\n.bb-bisect__q { margin: 0; }\n.bb-bisect code { font: 600 .875rem/1 Consolas, \"SFMono-Regular\", Menlo, monospace; color: #f0c84b; }\n.bb-bisect__row { display: flex; gap: .5rem; }\n.bb-bisect button {\n  flex: 1;\n  padding: .55em .8em .5em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #e6e8ea;\n  background: #2d333a;\n  border: 1px solid #59626d;\n  border-bottom: 3px solid var(--mark);\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-bisect button:first-child { --mark: #5fb87a; }\n.bb-bisect button:last-child { --mark: #e5675c; }\n.bb-bisect button:hover { background: #363d45; }\n.bb-bisect button:active { translate: 0 1px; }\n.bb-bisect button[aria-disabled=\"true\"] { color: #a4abb3; background: none; border-color: #444b53; cursor: default; translate: none; }\n.bb-bisect button:focus-visible { outline: 2px solid #f0c84b; outline-offset: 2px; }\n.bb-bisect__left { margin: 0; font-size: .8125rem; color: #b3bac2; }\n.bb-bisect__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n@media (prefers-reduced-motion: no-preference) { .bb-bisect__range i { transition: background .2s, translate .2s; } }\n@media (forced-colors: active) {\n  .bb-bisect__range i { forced-color-adjust: none; background: GrayText; }\n  .bb-bisect__range i[data-out] { background: Canvas; outline: 1px solid GrayText; }\n  .bb-bisect__range i[data-good], .bb-bisect__range i[data-bad] { background: CanvasText; }\n  .bb-bisect__range i[data-at] { background: Highlight; box-shadow: none; }\n  .bb-bisect button { border: 2px solid ButtonText; }\n  .bb-bisect button[aria-disabled=\"true\"] { color: GrayText; border-color: GrayText; }\n}",
+   "html": "<div class=\"bb-bisect\" role=\"group\" aria-labelledby=\"bb-bisect-q\">\n  <div class=\"bb-bisect__range\" aria-hidden=\"true\"><i data-good></i><i></i><i></i><i></i><i></i><i></i><i data-at></i><i></i><i></i><i></i><i></i><i></i><i data-bad></i></div>\n  <p class=\"bb-bisect__q\" id=\"bb-bisect-q\">Does the bug happen at <code>4e81b02</code>?</p>\n  <div class=\"bb-bisect__row\">\n    <button type=\"button\" data-mark=\"good\">Good</button>\n    <button type=\"button\" data-mark=\"bad\">Bad</button>\n  </div>\n  <p class=\"bb-bisect__left\">12 commits left, about 4 steps</p>\n  <p class=\"bb-bisect__live\" role=\"status\"></p>\n</div>"
+  },
+  {
    "id": "IC-01",
    "slug": "menu",
    "category": "icon",
@@ -2804,6 +2861,25 @@ window.BUTTON_BANK = {
    "html": "<ul class=\"bb-lang\" aria-label=\"Language\">\n  <li><a href=\"#\" lang=\"en\" hreflang=\"en\" aria-current=\"true\">English <small aria-hidden=\"true\">EN</small></a></li>\n  <li><a href=\"#\" lang=\"es\" hreflang=\"es\">Leer en español <small aria-hidden=\"true\">ES</small></a></li>\n  <li><a href=\"#\" lang=\"pl\" hreflang=\"pl\">Czytaj po polsku <small aria-hidden=\"true\">PL</small></a></li>\n</ul>"
   },
   {
+   "id": "RD-04",
+   "slug": "footnote",
+   "category": "reading",
+   "name": "Footnote reference",
+   "tags": [
+    "footnote",
+    "citation",
+    "disclosure",
+    "aria-expanded",
+    "reading"
+   ],
+   "note": "A superscript footnote number that opens its note right under the paragraph, so the reader never loses their place by jumping to the foot of the page. It is a real button with aria-expanded and aria-controls, and its name says which note it opens (\"Note 3\"), not just \"3\". The number is drawn larger than a normal superscript so it is a target you can hit. Your code can put the note anywhere; it only has to follow the paragraph in reading order.",
+   "surface": "#f7f6f2",
+   "demo": null,
+   "file": "buttons/reading/04-footnote.html",
+   "css": ".bb-fn { max-width: 21rem; font: 400 1rem/1.55 Georgia, \"Times New Roman\", serif; color: #2b2925; }\n.bb-fn p { margin: 0; }\n.bb-fn button {\n  display: inline-grid;\n  place-items: center;\n  min-width: 1.35rem;\n  height: 1.5rem;\n  margin-inline: 0 1px;\n  padding: 0 .25rem;\n  font: 700 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #8a2b16;\n  vertical-align: .45em;\n  background: none;\n  border: 1px solid transparent;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-fn button:hover { border-color: #c9a79c; }\n.bb-fn button[aria-expanded=\"true\"] { color: #fff; background: #8a2b16; }\n.bb-fn button:focus-visible { outline: 2px solid #2b2925; outline-offset: 2px; }\n.bb-fn__note {\n  display: none;\n  margin: .6rem 0 0;\n  padding: .45rem 0 .45rem .75rem;\n  font-size: .875rem;\n  line-height: 1.45;\n  color: #45413a;\n  border-inline-start: 2px solid #8a2b16;\n}\n.bb-fn__note b { font: 700 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #8a2b16; margin-inline-end: .35em; }\n.bb-fn__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-fn:has([aria-expanded=\"true\"]) .bb-fn__note { display: block; }\n@media (forced-colors: active) {\n  .bb-fn button { border-color: ButtonText; }\n  .bb-fn button[aria-expanded=\"true\"] { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n  .bb-fn__note { border-inline-start-color: CanvasText; }\n}",
+   "html": "<div class=\"bb-fn\">\n  <p>The recipe asks for bread flour, but plain flour works if you knead it for longer<button type=\"button\" aria-expanded=\"false\" aria-controls=\"bb-fn-3\"><span class=\"bb-fn__vh\">Note </span>3</button>.</p>\n  <p class=\"bb-fn__note\" id=\"bb-fn-3\"><b>3</b> Plain flour has less protein, so the dough takes longer to turn smooth and stretchy.</p>\n</div>"
+  },
+  {
    "id": "RB-01",
    "slug": "mirrored",
    "category": "robust",
@@ -2917,6 +2993,25 @@ window.BUTTON_BANK = {
    "file": "buttons/robust/08-vertical-text.html",
    "css": ".bb-vert { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }\n.bb-vert__btn {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding-block: .7em;\n  padding-inline: 1.1em .9em;\n  font: 600 1rem/1.3 \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic UI\", Meiryo, \"Noto Sans JP\", sans-serif;\n  color: #1f2622;\n  background: #faf9f5;\n  border: 1.5px solid #1f2622;\n  border-inline-start-width: 6px;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-vert__btn--tate { writing-mode: vertical-rl; letter-spacing: .1em; }\n.bb-vert__btn svg { flex: none; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate .15s; }\n.bb-vert__btn--tate svg { rotate: 90deg; }\n.bb-vert__btn:hover { background: #fff; }\n.bb-vert__btn:hover svg { translate: .15em 0; }\n.bb-vert__btn--tate:hover svg { translate: 0 .15em; } /* down the line, not across it */\n.bb-vert__btn:focus-visible { outline: 2px solid #1f2622; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-vert__btn svg { transition: none; } }",
    "html": "<div class=\"bb-vert\">\n  <button class=\"bb-vert__btn\" type=\"button\" lang=\"en\">Book a table<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>\n  <button class=\"bb-vert__btn bb-vert__btn--tate\" type=\"button\" lang=\"ja\">席を予約する<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>\n</div>"
+  },
+  {
+   "id": "RB-09",
+   "slug": "label-in-name",
+   "category": "robust",
+   "name": "Label in name, for voice control",
+   "tags": [
+    "voice control",
+    "label in name",
+    "wcag 2.5.3",
+    "aria-describedby",
+    "speech"
+   ],
+   "note": "People who drive a computer by voice say what they see: \"click Send invoice\". That only works if the button's accessible name starts with its printed label. This one has no aria-label; its name is its text, \"Send invoice\", and the recipient count under it is wired in as a description, so the extra words never get between the label and the voice command. The grey bubble shows what a voice user would say. The icon is hidden from assistive tech.",
+   "surface": "#e7e9ec",
+   "demo": "done",
+   "file": "buttons/robust/09-label-in-name.html",
+   "css": ".bb-voice { display: inline-grid; justify-items: start; gap: .5rem; }\n.bb-voice button {\n  display: inline-grid;\n  grid-template-columns: auto auto;\n  align-items: center;\n  column-gap: .6rem;\n  padding: .55rem 1rem .55rem .75rem;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  text-align: start;\n  background: #1d4f91;\n  border: 0;\n  border-radius: 4px;\n  box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25);\n  cursor: pointer;\n}\n.bb-voice svg { grid-row: span 2; width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }\n.bb-voice small { font-size: .75rem; font-weight: 400; color: #d6e2f3; }\n.bb-voice__sent { display: none; }\n.bb-voice button:hover { background: #163f75; }\n.bb-voice button[data-state=\"done\"] { background: #1f6a43; }\n.bb-voice button[data-state=\"done\"] .bb-voice__label { display: none; }\n.bb-voice button[data-state=\"done\"] .bb-voice__sent { display: inline; }\n.bb-voice button:focus-visible { outline: 3px solid #1d4f91; outline-offset: 3px; }\n.bb-voice__say {\n  position: relative;\n  margin: 0 0 0 1rem;\n  padding: .35rem .65rem;\n  font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2c3138;\n  background: #fff;\n  border: 1px solid #b8bec6;\n  border-radius: 10px;\n}\n.bb-voice__say::before { content: \"\"; position: absolute; top: -6px; left: 1rem; width: 10px; height: 10px; background: #fff; border: solid #b8bec6; border-width: 1px 0 0 1px; rotate: 45deg; }\n.bb-voice__say q { font-weight: 600; }\n@media (forced-colors: active) {\n  .bb-voice button { border: 2px solid ButtonText; }\n  .bb-voice small { color: inherit; }\n  .bb-voice__say, .bb-voice__say::before { border-color: CanvasText; }\n}",
+   "html": "<div class=\"bb-voice\">\n  <button type=\"button\" aria-describedby=\"bb-voice-to\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4M9 12h7M9 16h5\"/></svg>\n    <span class=\"bb-voice__label\">Send invoice</span><span class=\"bb-voice__sent\">Invoice sent</span>\n    <small id=\"bb-voice-to\" aria-hidden=\"true\">to 3 recipients</small>\n  </button>\n  <p class=\"bb-voice__say\" aria-hidden=\"true\">Say <q>click Send invoice</q></p>\n</div>"
   }
  ],
  "retired": [

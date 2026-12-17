@@ -1,0 +1,63 @@
+<!--
+name: Bisect good or bad
+tags: git, bisect, binary search, group, regression
+note: The two answers for a git bisect: does the bug happen at this commit or not. The strip above the buttons shows the commits still in play, with the last good one on the left, the known bad one on the right and the one being tested marked, so you can see the range halve with each answer. The question names the commit, and the commits and steps left are read out after each answer. Your code runs the checkout and passes back the next commit.
+surface: #22262b
+demo: bisect
+-->
+<style>
+.bb-bisect {
+  display: grid;
+  gap: .6rem;
+  max-width: 17rem;
+  font: 400 .875rem/1.4 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #e6e8ea;
+}
+.bb-bisect__range { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; height: 1.6rem; }
+.bb-bisect__range i { background: #4d5560; border-radius: 1px; }
+.bb-bisect__range i[data-out] { background: #30363d; }
+.bb-bisect__range i[data-good] { background: #5fb87a; }
+.bb-bisect__range i[data-bad] { background: #e5675c; }
+.bb-bisect__range i[data-at] { background: #f0c84b; translate: 0 -4px; box-shadow: 0 4px 0 #f0c84b; }
+.bb-bisect__q { margin: 0; }
+.bb-bisect code { font: 600 .875rem/1 Consolas, "SFMono-Regular", Menlo, monospace; color: #f0c84b; }
+.bb-bisect__row { display: flex; gap: .5rem; }
+.bb-bisect button {
+  flex: 1;
+  padding: .55em .8em .5em;
+  font: 600 .9375rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #e6e8ea;
+  background: #2d333a;
+  border: 1px solid #59626d;
+  border-bottom: 3px solid var(--mark);
+  border-radius: 4px;
+  cursor: pointer;
+}
+.bb-bisect button:first-child { --mark: #5fb87a; }
+.bb-bisect button:last-child { --mark: #e5675c; }
+.bb-bisect button:hover { background: #363d45; }
+.bb-bisect button:active { translate: 0 1px; }
+.bb-bisect button[aria-disabled="true"] { color: #a4abb3; background: none; border-color: #444b53; cursor: default; translate: none; }
+.bb-bisect button:focus-visible { outline: 2px solid #f0c84b; outline-offset: 2px; }
+.bb-bisect__left { margin: 0; font-size: .8125rem; color: #b3bac2; }
+.bb-bisect__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) { .bb-bisect__range i { transition: background .2s, translate .2s; } }
+@media (forced-colors: active) {
+  .bb-bisect__range i { forced-color-adjust: none; background: GrayText; }
+  .bb-bisect__range i[data-out] { background: Canvas; outline: 1px solid GrayText; }
+  .bb-bisect__range i[data-good], .bb-bisect__range i[data-bad] { background: CanvasText; }
+  .bb-bisect__range i[data-at] { background: Highlight; box-shadow: none; }
+  .bb-bisect button { border: 2px solid ButtonText; }
+  .bb-bisect button[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+}
+</style>
+<div class="bb-bisect" role="group" aria-labelledby="bb-bisect-q">
+  <div class="bb-bisect__range" aria-hidden="true"><i data-good></i><i></i><i></i><i></i><i></i><i></i><i data-at></i><i></i><i></i><i></i><i></i><i></i><i data-bad></i></div>
+  <p class="bb-bisect__q" id="bb-bisect-q">Does the bug happen at <code>4e81b02</code>?</p>
+  <div class="bb-bisect__row">
+    <button type="button" data-mark="good">Good</button>
+    <button type="button" data-mark="bad">Bad</button>
+  </div>
+  <p class="bb-bisect__left">12 commits left, about 4 steps</p>
+  <p class="bb-bisect__live" role="status"></p>
+</div>

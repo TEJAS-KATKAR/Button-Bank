@@ -1,0 +1,50 @@
+<!--
+name: Footnote reference
+tags: footnote, citation, disclosure, aria-expanded, reading
+note: A superscript footnote number that opens its note right under the paragraph, so the reader never loses their place by jumping to the foot of the page. It is a real button with aria-expanded and aria-controls, and its name says which note it opens ("Note 3"), not just "3". The number is drawn larger than a normal superscript so it is a target you can hit. Your code can put the note anywhere; it only has to follow the paragraph in reading order.
+surface: #f7f6f2
+-->
+<style>
+.bb-fn { max-width: 21rem; font: 400 1rem/1.55 Georgia, "Times New Roman", serif; color: #2b2925; }
+.bb-fn p { margin: 0; }
+.bb-fn button {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.35rem;
+  height: 1.5rem;
+  margin-inline: 0 1px;
+  padding: 0 .25rem;
+  font: 700 .75rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #8a2b16;
+  vertical-align: .45em;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.bb-fn button:hover { border-color: #c9a79c; }
+.bb-fn button[aria-expanded="true"] { color: #fff; background: #8a2b16; }
+.bb-fn button:focus-visible { outline: 2px solid #2b2925; outline-offset: 2px; }
+.bb-fn__note {
+  display: none;
+  margin: .6rem 0 0;
+  padding: .45rem 0 .45rem .75rem;
+  font-size: .875rem;
+  line-height: 1.45;
+  color: #45413a;
+  border-inline-start: 2px solid #8a2b16;
+}
+.bb-fn__note b { font: 700 .75rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #8a2b16; margin-inline-end: .35em; }
+.bb-fn__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.bb-fn:has([aria-expanded="true"]) .bb-fn__note { display: block; }
+@media (forced-colors: active) {
+  .bb-fn button { border-color: ButtonText; }
+  .bb-fn button[aria-expanded="true"] { forced-color-adjust: none; color: HighlightText; background: Highlight; }
+  .bb-fn__note { border-inline-start-color: CanvasText; }
+}
+</style>
+<div class="bb-fn">
+  <p>The recipe asks for bread flour, but plain flour works if you knead it for longer<button type="button" aria-expanded="false" aria-controls="bb-fn-3"><span class="bb-fn__vh">Note </span>3</button>.</p>
+  <p class="bb-fn__note" id="bb-fn-3"><b>3</b> Plain flour has less protein, so the dough takes longer to turn smooth and stretchy.</p>
+</div>
