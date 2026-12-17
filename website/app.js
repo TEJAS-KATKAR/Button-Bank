@@ -37,7 +37,18 @@
       b.html;
     host.style.background = b.surface;
     root.__button = b; // the sheet stage is reused, so look the button up at click time
+    root.__target = null;
+    scheduleReadout(host);
     if (!root.__wired) {
+      // keep the readout in step with whatever the demo or the visitor changes
+      new MutationObserver(() => scheduleReadout(host)).observe(root, { subtree: true, attributes: true, childList: true, characterData: true });
+      const aim = (e) => {
+        const el = e.target.closest && e.target.closest(CONTROL);
+        if (el) { root.__target = el; scheduleReadout(host); }
+      };
+      root.addEventListener("focusin", aim);
+      root.addEventListener("pointerdown", aim);
+      root.addEventListener("change", aim);
       root.addEventListener("click", (e) => demo(e, root, root.__button));
       root.addEventListener("change", (e) => {
         if (root.__button.demo === "slide") slide(e.target);
@@ -81,6 +92,114 @@
       });
       root.__wired = true;
     }
+  }
+
+  /* ---------- Readout: what a screen reader gets ---------- */
+
+  // A compact take on the accessible name and state rules, enough for these
+  // buttons: aria-labelledby, aria-label, labels, then the visible text, skipping
+  // aria-hidden and hidden content. It runs in idle time, never during a press.
+  const CONTROL = 'button, a[href], input:not([type="hidden"]), select, textarea, summary, [role="button"], [role="switch"], [role="slider"], [role="tab"], [role="checkbox"], [role="radio"], [role="menuitem"], [tabindex]:not([tabindex="-1"])';
+  const INPUT_ROLES = { checkbox: "checkbox", radio: "radio", range: "slider", button: "button", submit: "button", reset: "button", search: "searchbox", number: "spinbutton", file: "button" };
+
+  function roleOf(el) {
+    const r = el.getAttribute("role");
+    if (r) return r.split(/\s+/)[0];
+    const tag = el.localName;
+    if (tag === "a") return "link";
+    if (tag === "summary") return "button";
+    if (tag === "select") return el.multiple ? "listbox" : "combobox";
+    if (tag === "textarea") return "textbox";
+    if (tag === "input") return INPUT_ROLES[el.type] || "textbox";
+    return tag === "button" ? "button" : "generic";
+  }
+
+  // generated text counts, unless it carries its own alt text: content: "> " / ""
+  const pseudo = (el, which) => {
+    const m = getComputedStyle(el, which).content.match(/^"((?:[^"\\]|\\.)*)"(?:\s*\/\s*"((?:[^"\\]|\\.)*)")?$/);
+    return m ? (m[2] ?? m[1]) : "";
+  };
+  function textOf(node, referenced) {
+    if (node.nodeType === 3) return node.data;
+    if (node.nodeType !== 1 || node.localName === "style" || node.localName === "script") return "";
+    let cs = null;
+    if (!referenced) {
+      if (node.hidden || node.getAttribute("aria-hidden") === "true") return "";
+      cs = getComputedStyle(node);
+      if (cs.display === "none" || cs.visibility === "hidden") return "";
+    }
+    const label = node.getAttribute("aria-label");
+    if (label) return ` ${label} `;
+    if (node.localName === "img") return node.alt || "";
+    if (node.localName === "input" || node.localName === "select" || node.localName === "textarea") return node.type === "button" || node.type === "submit" ? node.value : "";
+    let text = [...node.childNodes].map((n) => textOf(n, false)).join("");
+    if (cs) text = pseudo(node, "::before") + text + pseudo(node, "::after");
+    return cs && !cs.display.startsWith("inline") ? ` ${text} ` : text;
+  }
+  const byIds = (root, ids) => ids.split(/\s+/).map((id) => { const t = root.getElementById(id); return t ? textOf(t, true) : ""; }).join(" ");
+  const tidy = (s) => s.replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+
+  function nameOf(el, root) {
+    const by = el.getAttribute("aria-labelledby");
+    if (by) return tidy(byIds(root, by));
+    const label = el.getAttribute("aria-label");
+    if (label) return tidy(label);
+    if (/^(input|select|textarea)$/.test(el.localName)) {
+      if (/^(button|submit|reset)$/.test(el.type)) return el.value || (el.type === "submit" ? "Submit" : "Reset");
+      const lab = (el.id && root.querySelector(`label[for="${el.id}"]`)) || el.closest("label");
+      return tidy(lab ? textOf(lab, false) : el.title || el.placeholder || "");
+    }
+    return tidy(textOf(el, false)) || el.title || "";
+  }
+
+  function stateOf(el, role) {
+    const at = (a) => el.getAttribute(a);
+    const out = [];
+    if (at("aria-pressed")) out.push(at("aria-pressed") === "true" ? "pressed" : at("aria-pressed") === "mixed" ? "partly pressed" : "not pressed");
+    if (role === "switch") out.push(at("aria-checked") === "true" ? "on" : "off");
+    else if (at("aria-checked")) out.push(at("aria-checked") === "true" ? "checked" : at("aria-checked") === "mixed" ? "partly checked" : "not checked");
+    else if (el.localName === "input" && (el.type === "checkbox" || el.type === "radio")) out.push(el.checked ? "checked" : "not checked");
+    if (at("aria-expanded")) out.push(at("aria-expanded") === "true" ? "expanded" : "collapsed");
+    if (el.localName === "summary" && el.parentElement) out.push(el.parentElement.open ? "expanded" : "collapsed");
+    if (at("aria-selected") === "true") out.push("selected");
+    if (at("aria-current") && at("aria-current") !== "false") out.push("current");
+    if (role === "slider") out.push(at("aria-valuetext") || at("aria-valuenow") || el.value);
+    if (at("aria-busy") === "true") out.push("busy");
+    if (at("aria-invalid") === "true") out.push("invalid");
+    if (el.disabled || at("aria-disabled") === "true") out.push("unavailable");
+    return out.join(", ") || "none";
+  }
+
+  const idle = window.requestIdleCallback || ((fn) => setTimeout(fn, 60));
+  function scheduleReadout(host) {
+    if (host.__readout) return;
+    host.__readout = true;
+    idle(() => { host.__readout = false; paintReadout(host); }, { timeout: 800 });
+  }
+
+  function paintReadout(host) {
+    const root = host.shadowRoot;
+    const dl = host.id === "sheet-stage" ? $("#sheet-readout") : host.nextElementSibling;
+    if (!root || !dl || !dl.matches(".readout") || !host.isConnected) return;
+    let el = root.__target && root.__target.isConnected ? root.__target : root.querySelector(CONTROL);
+    // in a group, start from the option that is chosen
+    if (el && !root.__target && el.type === "radio") el = root.querySelector('input[type="radio"]:checked') || el;
+    if (el && !root.__target && el.getAttribute("role") === "tab") el = root.querySelector('[role="tab"][aria-selected="true"]') || el;
+    const role = el ? roleOf(el) : "none";
+    const desc = el && el.getAttribute("aria-describedby");
+    const values = el ? [role, nameOf(el, root) || "(no name)", stateOf(el, role), desc ? tidy(byIds(root, desc)) : "none"] : ["none", "", "", ""];
+    if (!dl.firstElementChild) dl.innerHTML = "<div><dt>role</dt><dd></dd></div><div><dt>name</dt><dd></dd></div><div><dt>state</dt><dd></dd></div>";
+    dl.querySelectorAll("dd").forEach((dd, i) => {
+      const v = values[i];
+      if (dd.textContent === v) return;
+      if (dd.textContent && root.__shown === root.__button) {
+        dd.classList.add("changed");
+        clearTimeout(dd.__t);
+        dd.__t = setTimeout(() => dd.classList.remove("changed"), 1500);
+      } else dd.classList.remove("changed");
+      dd.textContent = v;
+    });
+    root.__shown = root.__button;
   }
 
   /* ---------- Demo states ---------- */

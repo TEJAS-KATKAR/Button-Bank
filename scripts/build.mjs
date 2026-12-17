@@ -177,9 +177,14 @@ const nextReadme = (
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 // a tile shows the note's first sentence, whole; the open entry shows all of it
 const firstSentence = (s) => (s.match(/^.*?[.!?](?=\s|$)/) || [s])[0];
+// The readout under each preview mirrors what a screen reader gets from the button.
+// It is an empty box of fixed height here; app.js fills in its rows when the preview
+// mounts. It is hidden from assistive tech, which hears the real thing.
+const readout = '<dl class="readout" aria-hidden="true"></dl>';
 const tile = (b) => `
         <li class="item" data-id="${b.id}">
           <div class="stage" role="group" aria-label="${esc(b.name)} preview" style="background: ${esc(b.surface)}"></div>
+          ${readout}
           <div class="item__caption">
             <div class="item__title"><p class="tag">${b.id}</p><h3 id="name-${b.id}">${esc(b.name)}</h3></div>
             <p class="item__note">${esc(firstSentence(b.note))}</p>
