@@ -1,0 +1,66 @@
+<!--
+name: Open and closed sign
+tags: switch, open, closed, flip, role=switch
+note: The card that hangs in a shop door, as a switch for whether a takeaway is taking orders. Pressing it turns the card over on its string to the other side. It has role="switch" and takes its name from the caption under it, "Taking orders", so the name stays put while the painted side changes, and aria-checked says which side is showing. The painted words are hidden from screen readers so they are not read twice. With reduced motion the card changes sides without turning.
+surface: #4a5a57
+-->
+<style>
+.bb-sign { display: inline-grid; justify-items: center; gap: .55rem; }
+.bb-sign button {
+  display: grid;
+  justify-items: center;
+  padding: 0 .4rem .4rem;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+  perspective: 30rem;
+}
+.bb-sign__string {
+  position: relative;
+  width: 5.5rem;
+  height: 1.6rem;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 1px), #d8d2c4 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) left / 50% 100% no-repeat,
+    linear-gradient(to top left, transparent calc(50% - 1px), #d8d2c4 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) right / 50% 100% no-repeat;
+}
+.bb-sign__string::before { content: ""; position: absolute; top: -3px; left: 50%; width: 7px; height: 7px; translate: -50% 0; background: #b9b2a2; border-radius: 50%; }
+.bb-sign__board { display: grid; width: 9rem; height: 4.6rem; transform-style: preserve-3d; transition: rotate .55s cubic-bezier(.4, 1.5, .5, 1); }
+.bb-sign__board > span {
+  grid-area: 1 / 1;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  background: #f6efd9;
+  border: 3px double #8a7f68;
+  border-radius: 5px;
+  box-shadow: 0 4px 6px rgb(0 0 0 / .35);
+  backface-visibility: hidden;
+}
+.bb-sign__board small { font: italic 400 .875rem/1 Georgia, "Times New Roman", serif; color: #3c3a35; }
+.bb-sign__board b { font: 700 1.75rem/1.05 Georgia, "Times New Roman", serif; letter-spacing: .02em; }
+.bb-sign__open b { color: #a61f1a; }
+.bb-sign__closed { rotate: y 180deg; }
+.bb-sign__closed b { color: #26313d; }
+.bb-sign button[aria-checked="false"] .bb-sign__board { rotate: y 180deg; }
+.bb-sign button:hover .bb-sign__board > span { background: #fffaea; }
+.bb-sign button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.bb-sign__cap { margin: 0; font: 600 .875rem/1.2 "Segoe UI", "Helvetica Neue", Arial, sans-serif; color: #fff; }
+@media (prefers-reduced-motion: reduce) { .bb-sign__board { transition: none; } }
+@media (forced-colors: active) {
+  .bb-sign button { border: 2px solid ButtonText; }
+  .bb-sign__board > span { border-color: CanvasText; }
+  .bb-sign__board b { color: CanvasText; }
+  .bb-sign__string { forced-color-adjust: none; background: linear-gradient(to top right, transparent calc(50% - 1px), CanvasText calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) left / 50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 1px), CanvasText calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) right / 50% 100% no-repeat; }
+}
+</style>
+<div class="bb-sign">
+  <button type="button" role="switch" aria-checked="true" aria-labelledby="bb-sign-cap">
+    <span class="bb-sign__string" aria-hidden="true"></span>
+    <span class="bb-sign__board" aria-hidden="true">
+      <span class="bb-sign__open"><small>Come in, we're</small><b>Open</b></span>
+      <span class="bb-sign__closed"><small>Sorry, we're</small><b>Closed</b></span>
+    </span>
+  </button>
+  <p class="bb-sign__cap" id="bb-sign-cap" aria-hidden="true">Taking orders</p>
+</div>

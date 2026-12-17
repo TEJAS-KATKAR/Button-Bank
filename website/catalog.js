@@ -397,6 +397,25 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-chalk\" type=\"button\">Today's specials</button>"
   },
   {
+   "id": "MT-12",
+   "slug": "shop-sign",
+   "category": "material",
+   "name": "Open and closed sign",
+   "tags": [
+    "switch",
+    "open",
+    "closed",
+    "flip",
+    "role=switch"
+   ],
+   "note": "The card that hangs in a shop door, as a switch for whether a takeaway is taking orders. Pressing it turns the card over on its string to the other side. It has role=\"switch\" and takes its name from the caption under it, \"Taking orders\", so the name stays put while the painted side changes, and aria-checked says which side is showing. The painted words are hidden from screen readers so they are not read twice. With reduced motion the card changes sides without turning.",
+   "surface": "#4a5a57",
+   "demo": null,
+   "file": "buttons/material/12-shop-sign.html",
+   "css": ".bb-sign { display: inline-grid; justify-items: center; gap: .55rem; }\n.bb-sign button {\n  display: grid;\n  justify-items: center;\n  padding: 0 .4rem .4rem;\n  background: none;\n  border: 0;\n  border-radius: 6px;\n  cursor: pointer;\n  perspective: 30rem;\n}\n.bb-sign__string {\n  position: relative;\n  width: 5.5rem;\n  height: 1.6rem;\n  background:\n    linear-gradient(to top right, transparent calc(50% - 1px), #d8d2c4 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) left / 50% 100% no-repeat,\n    linear-gradient(to top left, transparent calc(50% - 1px), #d8d2c4 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) right / 50% 100% no-repeat;\n}\n.bb-sign__string::before { content: \"\"; position: absolute; top: -3px; left: 50%; width: 7px; height: 7px; translate: -50% 0; background: #b9b2a2; border-radius: 50%; }\n.bb-sign__board { display: grid; width: 9rem; height: 4.6rem; transform-style: preserve-3d; transition: rotate .55s cubic-bezier(.4, 1.5, .5, 1); }\n.bb-sign__board > span {\n  grid-area: 1 / 1;\n  display: grid;\n  place-content: center;\n  text-align: center;\n  background: #f6efd9;\n  border: 3px double #8a7f68;\n  border-radius: 5px;\n  box-shadow: 0 4px 6px rgb(0 0 0 / .35);\n  backface-visibility: hidden;\n}\n.bb-sign__board small { font: italic 400 .875rem/1 Georgia, \"Times New Roman\", serif; color: #3c3a35; }\n.bb-sign__board b { font: 700 1.75rem/1.05 Georgia, \"Times New Roman\", serif; letter-spacing: .02em; }\n.bb-sign__open b { color: #a61f1a; }\n.bb-sign__closed { rotate: y 180deg; }\n.bb-sign__closed b { color: #26313d; }\n.bb-sign button[aria-checked=\"false\"] .bb-sign__board { rotate: y 180deg; }\n.bb-sign button:hover .bb-sign__board > span { background: #fffaea; }\n.bb-sign button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }\n.bb-sign__cap { margin: 0; font: 600 .875rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #fff; }\n@media (prefers-reduced-motion: reduce) { .bb-sign__board { transition: none; } }\n@media (forced-colors: active) {\n  .bb-sign button { border: 2px solid ButtonText; }\n  .bb-sign__board > span { border-color: CanvasText; }\n  .bb-sign__board b { color: CanvasText; }\n  .bb-sign__string { forced-color-adjust: none; background: linear-gradient(to top right, transparent calc(50% - 1px), CanvasText calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) left / 50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 1px), CanvasText calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) right / 50% 100% no-repeat; }\n}",
+   "html": "<div class=\"bb-sign\">\n  <button type=\"button\" role=\"switch\" aria-checked=\"true\" aria-labelledby=\"bb-sign-cap\">\n    <span class=\"bb-sign__string\" aria-hidden=\"true\"></span>\n    <span class=\"bb-sign__board\" aria-hidden=\"true\">\n      <span class=\"bb-sign__open\"><small>Come in, we're</small><b>Open</b></span>\n      <span class=\"bb-sign__closed\"><small>Sorry, we're</small><b>Closed</b></span>\n    </span>\n  </button>\n  <p class=\"bb-sign__cap\" id=\"bb-sign-cap\" aria-hidden=\"true\">Taking orders</p>\n</div>"
+  },
+  {
    "id": "HW-01",
    "slug": "emergency-stop",
    "category": "hardware",
@@ -544,6 +563,25 @@ window.BUTTON_BANK = {
    "file": "buttons/hardware/08-pixel.html",
    "css": ".bb-pixel {\n  --px: 4px;\n  --ink: #1b1a2e;\n  margin: var(--px);\n  padding: .7em 1.4em;\n  font: 700 1rem/1 \"Lucida Console\", \"Courier New\", monospace;\n  letter-spacing: .05em;\n  color: var(--ink);\n  background: #f2c14e;\n  border: 0;\n  cursor: pointer;\n  /* outline at the edges, stepped at the corners, plus a drop */\n  box-shadow:\n    0 calc(var(--px) * -1) 0 0 var(--ink),\n    0 var(--px) 0 0 var(--ink),\n    calc(var(--px) * -1) 0 0 0 var(--ink),\n    var(--px) 0 0 0 var(--ink),\n    inset 0 calc(var(--px) * -1) 0 0 #c48a1c,\n    0 calc(var(--px) * 2) 0 0 #000;\n}\n.bb-pixel:hover { background: #ffd36b; }\n.bb-pixel:active {\n  transform: translateY(var(--px));\n  box-shadow:\n    0 calc(var(--px) * -1) 0 0 var(--ink),\n    0 var(--px) 0 0 var(--ink),\n    calc(var(--px) * -1) 0 0 0 var(--ink),\n    var(--px) 0 0 0 var(--ink),\n    inset 0 var(--px) 0 0 #c48a1c;\n}\n.bb-pixel:focus-visible { outline: var(--px) solid #fff; outline-offset: calc(var(--px) * 2); }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-pixel { border: 2px solid ButtonText; }\n}",
    "html": "<button class=\"bb-pixel\" type=\"button\">Continue</button>"
+  },
+  {
+   "id": "HW-09",
+   "slug": "stop-request",
+   "category": "hardware",
+   "name": "Bus stop request",
+   "tags": [
+    "bus",
+    "transit",
+    "stop",
+    "aria-pressed",
+    "latch"
+   ],
+   "note": "The red push on a bus grab pole, with the sign above it that lights up. Like the real one, it latches: pressing it again does not cancel the request, so it stays aria-pressed until your code clears it when the bus reaches the stop. Its name is \"Request stop\", which still contains the printed word for voice control. The lit sign is drawn for sighted riders; the pressed state carries the same news to a screen reader.",
+   "surface": "#3b4651",
+   "demo": "stop",
+   "file": "buttons/hardware/09-stop-request.html",
+   "css": ".bb-stop { display: inline-grid; justify-items: center; gap: .9rem; }\n.bb-stop__sign {\n  margin: 0;\n  padding: .35rem .7rem;\n  font: 700 .8125rem/1 \"Courier New\", Courier, monospace;\n  letter-spacing: .12em;\n  color: #9a8656;\n  background: #15181b;\n  border: 2px solid #59636d;\n  border-radius: 3px;\n}\n.bb-stop__pole {\n  display: grid;\n  justify-items: center;\n  padding: .7rem 0;\n  background: linear-gradient(90deg, transparent 42%, #c99a17 42%, #f2c230 48%, #f7d86a 52%, #d9a81c 58%, transparent 58%);\n}\n.bb-stop button {\n  display: grid;\n  place-items: center;\n  width: 4.6rem;\n  height: 3.4rem;\n  font: 800 1rem/1 \"Arial Black\", Arial, sans-serif;\n  letter-spacing: .06em;\n  text-transform: uppercase;\n  color: #fff;\n  background: #c8261d;\n  border: 0;\n  border-radius: .9rem;\n  box-shadow: 0 0 0 .35rem #f2c230, 0 0 0 .5rem #b88d14, 0 4px 0 .5rem #8f6c0c;\n  cursor: pointer;\n}\n.bb-stop button span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-stop button:hover { background: #b0201a; }\n.bb-stop button:active { translate: 0 2px; box-shadow: 0 0 0 .35rem #f2c230, 0 0 0 .5rem #b88d14, 0 2px 0 .5rem #8f6c0c; }\n.bb-stop button[aria-pressed=\"true\"] { background: #8f1812; box-shadow: inset 0 3px 6px rgb(0 0 0 / .45), 0 0 0 .35rem #f2c230, 0 0 0 .5rem #b88d14, 0 2px 0 .5rem #8f6c0c; translate: 0 2px; }\n.bb-stop:has([aria-pressed=\"true\"]) .bb-stop__sign { color: #ffb627; text-shadow: 0 0 6px rgb(255 182 39 / .6); }\n.bb-stop button:focus-visible { outline: 3px solid #fff; outline-offset: .8rem; }\n@media (prefers-reduced-motion: no-preference) { .bb-stop__sign { transition: color .15s, text-shadow .15s; } }\n@media (forced-colors: active) {\n  .bb-stop__sign { border-color: CanvasText; }\n  .bb-stop:has([aria-pressed=\"true\"]) .bb-stop__sign { forced-color-adjust: none; color: HighlightText; background: Highlight; text-shadow: none; }\n  .bb-stop__pole { forced-color-adjust: none; background: linear-gradient(90deg, transparent 46%, CanvasText 46% 54%, transparent 54%); }\n  .bb-stop button { forced-color-adjust: none; color: ButtonText; background: ButtonFace; border: 2px solid ButtonText; box-shadow: none; }\n  .bb-stop button[aria-pressed=\"true\"] { color: HighlightText; background: Highlight; box-shadow: none; }\n}",
+   "html": "<div class=\"bb-stop\">\n  <p class=\"bb-stop__sign\" aria-hidden=\"true\">STOP REQUESTED</p>\n  <div class=\"bb-stop__pole\">\n    <button type=\"button\" aria-pressed=\"false\"><span>Request </span><span>Stop</span></button>\n  </div>\n</div>"
   },
   {
    "id": "CT-01",
@@ -755,6 +793,25 @@ window.BUTTON_BANK = {
    "html": "<button class=\"bb-carbon\" type=\"button\">Make a copy</button>"
   },
   {
+   "id": "PR-04",
+   "slug": "due-slip",
+   "category": "paper",
+   "name": "Library due slip",
+   "tags": [
+    "renew",
+    "library",
+    "loan",
+    "limit",
+    "aria-disabled"
+   ],
+   "note": "Renew, on the date-due slip from the back of a library book. Each renewal stamps a new date under the old one and crosses the old one out, so the history stays on the slip. The renewals left sit under the button as its description. When none are left, the button stays focusable with aria-disabled and its description says what to do instead. The dates are a real list, read in order. Your code stamps the dates and counts the renewals.",
+   "surface": "#6f5b45",
+   "demo": "renew",
+   "file": "buttons/paper/04-due-slip.html",
+   "css": ".bb-due { display: inline-grid; max-width: 100%; justify-items: center; gap: .7rem; }\n.bb-due__slip {\n  width: 10.5rem;\n  max-width: 100%;\n  box-sizing: border-box;\n  padding: .55rem .9rem .8rem;\n  color: #2f2a22;\n  background: #f1e9cf repeating-linear-gradient(180deg, transparent 0 1.55rem, #c9bd96 1.55rem calc(1.55rem + 1px)) 0 2.1rem / 100% calc(100% - 2.1rem) no-repeat;\n  box-shadow: 0 1px 0 #d6cba8, 0 3px 8px rgb(0 0 0 / .35);\n}\n.bb-due__head { margin: 0 0 .45rem; font: 700 .8125rem/1.2 Georgia, \"Times New Roman\", serif; text-align: center; border-bottom: 2px solid #2f2a22; padding-bottom: .3rem; }\n.bb-due ol { list-style: none; margin: 0; padding: 0; }\n.bb-due li {\n  height: 1.55rem;\n  font: 700 .9375rem/1.55rem \"Courier New\", Courier, monospace;\n  letter-spacing: .04em;\n  color: #4b2f86;\n  text-align: center;\n  rotate: -2deg;\n}\n.bb-due li:nth-child(even) { rotate: 1.5deg; translate: .4rem 0; }\n.bb-due li s { color: #5e4f86; text-decoration-thickness: 2px; text-decoration-color: #2f2a22; }\n.bb-due li.bb-due--new { animation: bb-due-stamp .3s ease-out; }\n.bb-due button {\n  padding: .5em 1.3em;\n  font: 700 .9375rem/1.2 Georgia, \"Times New Roman\", serif;\n  color: #2f2a22;\n  background: #f1e9cf;\n  border: 2px solid #2f2a22;\n  border-radius: 2px;\n  box-shadow: 0 2px 0 #2f2a22;\n  cursor: pointer;\n}\n.bb-due button:hover { background: #fff8de; }\n.bb-due button:active { translate: 0 2px; box-shadow: none; }\n.bb-due button[aria-disabled=\"true\"] { color: #5c5446; background: #d9d0b4; border-style: dashed; box-shadow: none; cursor: not-allowed; translate: none; }\n.bb-due button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }\n.bb-due__left { max-width: 12rem; margin: -.3rem 0 0; text-align: center; font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #fff; }\n.bb-due__live, .bb-due__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n@keyframes bb-due-stamp { from { scale: 1.35; opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .bb-due li.bb-due--new { animation: none; } }\n@media (forced-colors: active) {\n  .bb-due__slip { border: 1px solid CanvasText; }\n  .bb-due__head { border-bottom-color: CanvasText; }\n  .bb-due button { border-color: ButtonText; }\n  .bb-due button[aria-disabled=\"true\"] { color: GrayText; border-color: GrayText; }\n}",
+   "html": "<div class=\"bb-due\">\n  <div class=\"bb-due__slip\">\n    <p class=\"bb-due__head\" id=\"bb-due-head\">Date due</p>\n    <ol aria-labelledby=\"bb-due-head\">\n      <li><s><span class=\"bb-due__vh\">was </span>13 DEC</s></li>\n      <li>3 JAN</li>\n    </ol>\n  </div>\n  <button type=\"button\" aria-describedby=\"bb-due-left\">Renew</button>\n  <p class=\"bb-due__left\" id=\"bb-due-left\">2 renewals left</p>\n  <p class=\"bb-due__live\" role=\"status\"></p>\n</div>"
+  },
+  {
    "id": "GM-01",
    "slug": "cartridge",
    "category": "games",
@@ -829,6 +886,25 @@ window.BUTTON_BANK = {
    "file": "buttons/games/04-cooldown.html",
    "css": "@property --bb-cd {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 0;\n}\n.bb-ability {\n  position: relative;\n  width: 4rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  font: 800 1.125rem/1 \"Segoe UI\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #fff;\n  background: radial-gradient(circle at 50% 35%, #5d8ad6, #2b4c8c 70%);\n  border: 2px solid #c9a84a;\n  border-radius: 8px;\n  box-shadow: 0 0 0 2px #0b0c10, inset 0 0 0 1px rgb(255 255 255 / .2);\n  cursor: pointer;\n  overflow: hidden;\n}\n.bb-ability svg { width: 2rem; height: 2rem; fill: none; stroke: #eaf1ff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }\n.bb-ability__key, .bb-ability__cost { position: absolute; font: 700 .625rem/1 \"Segoe UI\", Arial, sans-serif; text-shadow: 0 1px 1px #000; }\n.bb-ability__key { top: .25rem; left: .3rem; color: #f3e3a8; }\n.bb-ability__cost { bottom: .25rem; right: .3rem; color: #9fd3ff; }\n.bb-ability__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-ability__left { position: absolute; z-index: 1; display: none; text-shadow: 0 1px 2px #000; }\n.bb-ability::after { /* the cooldown sweep */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: conic-gradient(transparent calc(var(--bb-cd) * 360deg), rgb(5 6 10 / .72) 0);\n  opacity: 0;\n}\n.bb-ability:active { scale: .95; }\n.bb-ability[data-state=\"cooldown\"] { cursor: not-allowed; }\n.bb-ability[data-state=\"cooldown\"]::after { opacity: 1; animation: bb-ability-sweep 6s linear forwards; }\n.bb-ability[data-state=\"cooldown\"] .bb-ability__left { display: block; }\n.bb-ability:focus-visible { outline: 2px solid #f3e3a8; outline-offset: 3px; }\n@keyframes bb-ability-sweep { to { --bb-cd: 1; } }\n@media (prefers-reduced-motion: reduce) { .bb-ability[data-state=\"cooldown\"]::after { animation-timing-function: steps(6, end); } }",
    "html": "<button class=\"bb-ability\" type=\"button\" aria-keyshortcuts=\"Q\">\n  <span class=\"bb-ability__name\">Frost shield, costs 30 energy</span>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z\"/><path d=\"M12 8v8M8.5 10l7 4M15.5 10l-7 4\"/></svg>\n  <span class=\"bb-ability__key\" aria-hidden=\"true\">Q</span>\n  <span class=\"bb-ability__cost\" aria-hidden=\"true\">30</span>\n  <span class=\"bb-ability__left\" aria-hidden=\"true\"></span>\n</button>"
+  },
+  {
+   "id": "GM-05",
+   "slug": "dice",
+   "category": "games",
+   "name": "Roll the die",
+   "tags": [
+    "dice",
+    "roll",
+    "random",
+    "board game",
+    "status"
+   ],
+   "note": "A six-sided die on the table felt, with Roll printed under it. The die tumbles when pressed and lands on the new face, which is drawn with pips, not digits. The pips are hidden from screen readers; the result goes to a status region as \"Rolled a 4\", and the button's name stays \"Roll\" so voice control users can say it. With reduced motion the face just changes. Your code picks the number.",
+   "surface": "#2f5d45",
+   "demo": "dice",
+   "file": "buttons/games/05-dice.html",
+   "css": ".bb-dice {\n  display: inline-grid;\n  justify-items: center;\n  gap: .55rem;\n  padding: .4rem .6rem .5rem;\n  font: 700 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: none;\n  border: 0;\n  border-radius: 8px;\n  cursor: pointer;\n}\n.bb-dice__face {\n  display: grid;\n  grid-template: repeat(3, 1fr) / repeat(3, 1fr);\n  width: 3.5rem;\n  height: 3.5rem;\n  padding: .45rem;\n  background: #f7f3e8;\n  border-radius: .7rem;\n  box-shadow: inset 0 -3px 0 #d8d0bd, inset -3px 0 0 #e6dfcf, 0 5px 0 #1c3a2b, 0 6px 10px rgb(0 0 0 / .35);\n}\n.bb-dice__face i { width: .62rem; aspect-ratio: 1; place-self: center; background: #1f1c18; border-radius: 50%; visibility: hidden; }\n/* pips by face: 1 2 3 / 4 5 6 / 7 8 9 */\n.bb-dice[data-face=\"1\"] i:nth-child(5),\n.bb-dice[data-face=\"2\"] i:is(:nth-child(3), :nth-child(7)),\n.bb-dice[data-face=\"3\"] i:is(:nth-child(3), :nth-child(5), :nth-child(7)),\n.bb-dice[data-face=\"4\"] i:is(:nth-child(1), :nth-child(3), :nth-child(7), :nth-child(9)),\n.bb-dice[data-face=\"5\"] i:is(:nth-child(1), :nth-child(3), :nth-child(5), :nth-child(7), :nth-child(9)),\n.bb-dice[data-face=\"6\"] i:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6), :nth-child(7), :nth-child(9)) { visibility: visible; }\n.bb-dice[data-face=\"1\"] i:nth-child(5) { width: .8rem; background: #a3211b; }\n.bb-dice__label { padding: .25rem .7rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 99px; }\n.bb-dice:hover .bb-dice__label { background: rgb(255 255 255 / .12); }\n.bb-dice:active .bb-dice__face { translate: 0 3px; box-shadow: inset 0 -3px 0 #d8d0bd, inset -3px 0 0 #e6dfcf, 0 2px 0 #1c3a2b; }\n.bb-dice[data-rolling] .bb-dice__face { animation: bb-dice-tumble .5s cubic-bezier(.25, .8, .35, 1); }\n.bb-dice:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }\n.bb-dice__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }\n@keyframes bb-dice-tumble {\n  0% { rotate: 0deg; translate: 0 0; }\n  40% { rotate: 200deg; translate: 0 -1.1rem; }\n  75% { rotate: 340deg; translate: 0 .15rem; }\n  100% { rotate: 360deg; translate: 0 0; }\n}\n@media (prefers-reduced-motion: reduce) { .bb-dice[data-rolling] .bb-dice__face { animation: none; } }\n@media (forced-colors: active) {\n  .bb-dice { border: 2px solid ButtonText; }\n  .bb-dice__face { forced-color-adjust: none; background: Canvas; border: 2px solid CanvasText; box-shadow: none; }\n  .bb-dice__face i, .bb-dice[data-face=\"1\"] i:nth-child(5) { background: CanvasText; }\n  .bb-dice__label { border-color: ButtonText; }\n}",
+   "html": "<button class=\"bb-dice\" type=\"button\" data-face=\"4\">\n  <span class=\"bb-dice__face\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>\n  <span class=\"bb-dice__label\">Roll</span>\n</button>\n<p class=\"bb-dice__live\" role=\"status\"></p>"
   },
   {
    "id": "TY-01",
@@ -2311,6 +2387,25 @@ window.BUTTON_BANK = {
    "file": "buttons/media/05-captions.html",
    "css": ".bb-cc {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  padding: .45em .6em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #e9eaec;\n  background: none;\n  border: 0;\n  border-radius: 3px;\n  box-shadow: inset 0 -2px 0 transparent;\n  cursor: pointer;\n  transition: box-shadow .15s;\n}\n.bb-cc:hover { background: rgb(255 255 255 / .1); }\n.bb-cc__box {\n  display: grid;\n  place-items: center;\n  min-width: 1.9em;\n  padding: .2em .25em;\n  font-size: .6875rem;\n  letter-spacing: .02em;\n  border: 1.5px solid currentColor;\n  border-radius: 3px;\n}\n.bb-cc__lang { font-size: .75rem; color: #b5b8bd; }\n.bb-cc__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-cc[aria-pressed=\"true\"] { box-shadow: inset 0 -2px 0 #f2c14b; }\n.bb-cc[aria-pressed=\"true\"] .bb-cc__box { color: #16181b; background: #e9eaec; border-color: #e9eaec; }\n.bb-cc[aria-pressed=\"true\"] .bb-cc__lang { color: #e9eaec; }\n.bb-cc:focus-visible { outline: 2px solid #f2c14b; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-cc { transition: none; } }\n@media (forced-colors: active) {\n  .bb-cc { border: 2px solid ButtonText; }\n  .bb-cc[aria-pressed=\"true\"] .bb-cc__box { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }\n}",
    "html": "<button class=\"bb-cc\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-cc__box\" aria-hidden=\"true\">CC</span>\n  <span class=\"bb-cc__name\">Closed captions (CC), English</span>\n  <span class=\"bb-cc__lang\" aria-hidden=\"true\">EN</span>\n</button>"
+  },
+  {
+   "id": "MD-06",
+   "slug": "tap-tempo",
+   "category": "media",
+   "name": "Tap tempo",
+   "tags": [
+    "tempo",
+    "bpm",
+    "tap",
+    "music",
+    "footswitch"
+   ],
+   "note": "The tap-tempo footswitch from a delay pedal. Tap it in time and it works out the beats per minute from the gaps between your taps, and the LED blinks at the new tempo. The reading is printed on the pedal, and once you stop tapping the new tempo is read out once, not after every tap. Its name is \"Tap tempo\", starting with the printed word. With reduced motion the LED stays lit. Your code does the timing.",
+   "surface": "#2b2622",
+   "demo": "tempo",
+   "file": "buttons/media/06-tap-tempo.html",
+   "css": ".bb-pedal {\n  --beat: .5s;\n  display: inline-grid;\n  justify-items: center;\n  gap: .55rem;\n  width: 8.5rem;\n  padding: .75rem .6rem .85rem;\n  font: 700 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #1f6f78 radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1.5px) 0 0 / 5px 5px;\n  border-radius: 8px;\n  box-shadow: inset 0 2px 0 rgb(255 255 255 / .15), inset 0 -3px 0 rgb(0 0 0 / .3), 0 4px 10px rgb(0 0 0 / .5);\n}\n.bb-pedal__led { width: .6rem; height: .6rem; background: #ff4130; border-radius: 50%; box-shadow: 0 0 0 2px #3a1512, 0 0 8px #ff4130; animation: bb-pedal-blink var(--beat) steps(1) infinite; }\n.bb-pedal__bpm { margin: 0; padding: .3rem .55rem; color: #1f2420; background: #ece6d3; border-radius: 2px; font-variant-numeric: tabular-nums; }\n.bb-pedal__bpm b { font-size: 1.125rem; }\n.bb-pedal button {\n  display: grid;\n  justify-items: center;\n  gap: .45rem;\n  padding: .2rem .5rem .1rem;\n  font: inherit;\n  letter-spacing: .1em;\n  text-transform: uppercase;\n  color: #fff;\n  background: none;\n  border: 0;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-pedal__switch {\n  width: 2.8rem;\n  height: 2.8rem;\n  background: radial-gradient(circle at 40% 35%, #fafafa, #b9bcbf 45%, #7d8185 75%, #5c6064);\n  border-radius: 50%;\n  box-shadow: 0 0 0 4px #2d3134, 0 0 0 6px #9aa0a5, 0 4px 6px rgb(0 0 0 / .45);\n}\n.bb-pedal button:hover .bb-pedal__switch { background: radial-gradient(circle at 40% 35%, #fff, #c9ccce 45%, #8a8e92 75%, #62666a); }\n.bb-pedal button:active .bb-pedal__switch { scale: .94; box-shadow: 0 0 0 4px #2d3134, 0 0 0 6px #9aa0a5, 0 1px 2px rgb(0 0 0 / .45); }\n.bb-pedal button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }\n.bb-pedal__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }\n@keyframes bb-pedal-blink { 50% { background: #5a1a14; box-shadow: 0 0 0 2px #3a1512; } }\n@media (prefers-reduced-motion: reduce) { .bb-pedal__led { animation: none; } }\n@media (forced-colors: active) {\n  .bb-pedal { border: 2px solid CanvasText; }\n  .bb-pedal__led { forced-color-adjust: none; background: Highlight; box-shadow: none; animation: none; }\n  .bb-pedal__bpm { border: 1px solid CanvasText; }\n  .bb-pedal button { border: 2px solid ButtonText; }\n  .bb-pedal__switch { forced-color-adjust: none; background: ButtonText; box-shadow: none; }\n}",
+   "html": "<div class=\"bb-pedal\">\n  <span class=\"bb-pedal__led\" aria-hidden=\"true\"></span>\n  <p class=\"bb-pedal__bpm\"><b>120</b> BPM</p>\n  <button type=\"button\"><span class=\"bb-pedal__switch\" aria-hidden=\"true\"></span><span>Tap<span class=\"bb-pedal__vh\"> tempo</span></span></button>\n  <p class=\"bb-pedal__vh\" role=\"status\"></p>\n</div>"
   },
   {
    "id": "SH-01",

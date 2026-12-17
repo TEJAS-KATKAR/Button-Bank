@@ -1,0 +1,65 @@
+<!--
+name: Tap tempo
+tags: tempo, bpm, tap, music, footswitch
+note: The tap-tempo footswitch from a delay pedal. Tap it in time and it works out the beats per minute from the gaps between your taps, and the LED blinks at the new tempo. The reading is printed on the pedal, and once you stop tapping the new tempo is read out once, not after every tap. Its name is "Tap tempo", starting with the printed word. With reduced motion the LED stays lit. Your code does the timing.
+surface: #2b2622
+demo: tempo
+-->
+<style>
+.bb-pedal {
+  --beat: .5s;
+  display: inline-grid;
+  justify-items: center;
+  gap: .55rem;
+  width: 8.5rem;
+  padding: .75rem .6rem .85rem;
+  font: 700 .8125rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  background: #1f6f78 radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1.5px) 0 0 / 5px 5px;
+  border-radius: 8px;
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .15), inset 0 -3px 0 rgb(0 0 0 / .3), 0 4px 10px rgb(0 0 0 / .5);
+}
+.bb-pedal__led { width: .6rem; height: .6rem; background: #ff4130; border-radius: 50%; box-shadow: 0 0 0 2px #3a1512, 0 0 8px #ff4130; animation: bb-pedal-blink var(--beat) steps(1) infinite; }
+.bb-pedal__bpm { margin: 0; padding: .3rem .55rem; color: #1f2420; background: #ece6d3; border-radius: 2px; font-variant-numeric: tabular-nums; }
+.bb-pedal__bpm b { font-size: 1.125rem; }
+.bb-pedal button {
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
+  padding: .2rem .5rem .1rem;
+  font: inherit;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: #fff;
+  background: none;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.bb-pedal__switch {
+  width: 2.8rem;
+  height: 2.8rem;
+  background: radial-gradient(circle at 40% 35%, #fafafa, #b9bcbf 45%, #7d8185 75%, #5c6064);
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px #2d3134, 0 0 0 6px #9aa0a5, 0 4px 6px rgb(0 0 0 / .45);
+}
+.bb-pedal button:hover .bb-pedal__switch { background: radial-gradient(circle at 40% 35%, #fff, #c9ccce 45%, #8a8e92 75%, #62666a); }
+.bb-pedal button:active .bb-pedal__switch { scale: .94; box-shadow: 0 0 0 4px #2d3134, 0 0 0 6px #9aa0a5, 0 1px 2px rgb(0 0 0 / .45); }
+.bb-pedal button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.bb-pedal__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+@keyframes bb-pedal-blink { 50% { background: #5a1a14; box-shadow: 0 0 0 2px #3a1512; } }
+@media (prefers-reduced-motion: reduce) { .bb-pedal__led { animation: none; } }
+@media (forced-colors: active) {
+  .bb-pedal { border: 2px solid CanvasText; }
+  .bb-pedal__led { forced-color-adjust: none; background: Highlight; box-shadow: none; animation: none; }
+  .bb-pedal__bpm { border: 1px solid CanvasText; }
+  .bb-pedal button { border: 2px solid ButtonText; }
+  .bb-pedal__switch { forced-color-adjust: none; background: ButtonText; box-shadow: none; }
+}
+</style>
+<div class="bb-pedal">
+  <span class="bb-pedal__led" aria-hidden="true"></span>
+  <p class="bb-pedal__bpm"><b>120</b> BPM</p>
+  <button type="button"><span class="bb-pedal__switch" aria-hidden="true"></span><span>Tap<span class="bb-pedal__vh"> tempo</span></span></button>
+  <p class="bb-pedal__vh" role="status"></p>
+</div>

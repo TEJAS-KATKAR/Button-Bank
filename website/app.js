@@ -146,6 +146,11 @@
       case "refresh": return refresh(btn);
       case "compass": return compass(btn);
       case "odometer": return odometer(btn);
+      case "renew": return renew(btn);
+      case "bisect": return bisect(btn);
+      case "dice": return dice(btn, root);
+      case "stop": return stopRequest(btn);
+      case "tempo": return tempo(btn);
     }
   }
 
@@ -242,6 +247,116 @@
     const digits = String(n).padStart(3, "0").split("");
     btn.querySelectorAll(".bb-odo__wheel").forEach((w, i) => w.style.setProperty("--d", digits[i]));
     btn.querySelector(".bb-odo__name").textContent = `Upvote, ${n} votes`;
+  }
+
+  // PR-04: stamp a new due date, cross out the old one, then run out of renewals
+  function renew(btn) {
+    const box = btn.closest(".bb-due");
+    const list = box.querySelector("ol");
+    const left = box.querySelector(".bb-due__left");
+    const live = box.querySelector(".bb-due__live[role=status]");
+    const dates = ["24 JAN", "14 FEB"];
+    const used = list.children.length - 2;
+    if (used >= dates.length) return;
+    const last = list.lastElementChild;
+    last.innerHTML = `<s><span class="bb-due__vh">was </span>${last.textContent}</s>`;
+    const li = document.createElement("li");
+    li.className = "bb-due--new";
+    li.textContent = dates[used];
+    list.append(li);
+    const n = dates.length - used - 1;
+    const due = dates[used].replace(/ (.)(.+)/, (m, a, b) => ` ${a}${b.toLowerCase()}`);
+    left.textContent = n ? `${n} renewal left` : `No renewals left. Bring it back by ${due} or ask at the desk.`;
+    live.textContent = `Renewed. Due ${due}.`;
+    if (n) return;
+    btn.setAttribute("aria-disabled", "true");
+    later(box, "__t", () => {
+      list.innerHTML = '<li><s><span class="bb-due__vh">was </span>13 DEC</s></li><li>3 JAN</li>';
+      left.textContent = "2 renewals left";
+      live.textContent = "";
+      btn.removeAttribute("aria-disabled");
+    }, 5000);
+  }
+
+  // DV-05: halve the range on each answer until one commit is left
+  function bisect(btn) {
+    const box = btn.closest(".bb-bisect");
+    const ticks = [...box.querySelectorAll(".bb-bisect__range i")];
+    const hashes = ["e02b7c1", "5d9a0f3", "b71c4e8", "0fa3d62", "c86e15b", "93d4a7e", "4e81b02", "a2f6c39", "7c0e9d4", "f15b82a", "3b97e60", "d4a21cf", "68e0b5d"];
+    const q = box.querySelector(".bb-bisect__q");
+    const left = box.querySelector(".bb-bisect__left");
+    const live = box.querySelector(".bb-bisect__live");
+    const st = box.__s || (box.__s = { good: 0, bad: 12 });
+    const at = st.good + Math.floor((st.bad - st.good) / 2);
+    if (btn.dataset.mark === "good") st.good = at; else st.bad = at;
+    const n = st.bad - st.good;
+    const draw = (mid) => ticks.forEach((t, i) => {
+      t.toggleAttribute("data-out", i < st.good || i > st.bad);
+      t.toggleAttribute("data-good", i === st.good);
+      t.toggleAttribute("data-bad", i === st.bad);
+      t.toggleAttribute("data-at", i === mid);
+    });
+    if (n === 1) {
+      draw(-1);
+      q.innerHTML = `First bad commit: <code>${hashes[st.bad]}</code>`;
+      left.textContent = "Done. Run git bisect reset to go back.";
+      live.textContent = `Found it. The first bad commit is ${hashes[st.bad]}.`;
+      box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-disabled", "true"));
+      later(box, "__t", () => {
+        box.__s = { good: 0, bad: 12 };
+        draw(6);
+        q.innerHTML = `Does the bug happen at <code>${hashes[6]}</code>?`;
+        left.textContent = "12 commits left, about 4 steps";
+        live.textContent = "";
+        box.querySelectorAll("button").forEach((b) => b.removeAttribute("aria-disabled"));
+      }, 5000);
+      return;
+    }
+    const next = st.good + Math.floor(n / 2);
+    const steps = Math.ceil(Math.log2(n));
+    draw(next);
+    q.innerHTML = `Does the bug happen at <code>${hashes[next]}</code>?`;
+    left.textContent = `${n} commits left, about ${steps} ${steps === 1 ? "step" : "steps"}`;
+    live.textContent = `${n} commits left. Now testing ${hashes[next]}.`;
+  }
+
+  // GM-05: tumble, land, then say the number
+  function dice(btn, root) {
+    const live = root.querySelector(".bb-dice__live");
+    const face = 1 + Math.floor(Math.random() * 6);
+    btn.removeAttribute("data-rolling");
+    void btn.offsetWidth;
+    btn.setAttribute("data-rolling", "");
+    live.textContent = "";
+    later(btn, "__t", () => {
+      btn.dataset.face = face;
+      live.textContent = `Rolled a ${face}`;
+    }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 250);
+  }
+
+  // HW-09: a stop request latches; the "bus" clears it at the stop
+  function stopRequest(btn) {
+    btn.setAttribute("aria-pressed", "true");
+    if (btn.__t) return;
+    btn.__t = setTimeout(() => {
+      btn.__t = 0;
+      btn.setAttribute("aria-pressed", "false");
+    }, 5000);
+  }
+
+  // MD-06: average the last few gaps; announce only once tapping stops
+  function tempo(btn) {
+    const box = btn.closest(".bb-pedal");
+    const now = performance.now();
+    const taps = (box.__taps || []).filter((t) => now - t < 2000);
+    taps.push(now);
+    box.__taps = taps.slice(-5);
+    if (box.__taps.length < 2) return;
+    const gaps = box.__taps.slice(1).map((t, i) => t - box.__taps[i]);
+    const bpm = Math.max(30, Math.min(300, Math.round(60000 / (gaps.reduce((a, b) => a + b) / gaps.length))));
+    box.querySelector(".bb-pedal__bpm b").textContent = bpm;
+    box.style.setProperty("--beat", `${(60 / bpm).toFixed(3)}s`);
+    later(box, "__t", () => (box.querySelector("[role=status]").textContent = `Tempo ${bpm} beats per minute`), 1200);
   }
 
   function run(btn) {

@@ -1,0 +1,64 @@
+<!--
+name: Roll the die
+tags: dice, roll, random, board game, status
+note: A six-sided die on the table felt, with Roll printed under it. The die tumbles when pressed and lands on the new face, which is drawn with pips, not digits. The pips are hidden from screen readers; the result goes to a status region as "Rolled a 4", and the button's name stays "Roll" so voice control users can say it. With reduced motion the face just changes. Your code picks the number.
+surface: #2f5d45
+demo: dice
+-->
+<style>
+.bb-dice {
+  display: inline-grid;
+  justify-items: center;
+  gap: .55rem;
+  padding: .4rem .6rem .5rem;
+  font: 700 .875rem/1 "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  color: #fff;
+  background: none;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.bb-dice__face {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: .45rem;
+  background: #f7f3e8;
+  border-radius: .7rem;
+  box-shadow: inset 0 -3px 0 #d8d0bd, inset -3px 0 0 #e6dfcf, 0 5px 0 #1c3a2b, 0 6px 10px rgb(0 0 0 / .35);
+}
+.bb-dice__face i { width: .62rem; aspect-ratio: 1; place-self: center; background: #1f1c18; border-radius: 50%; visibility: hidden; }
+/* pips by face: 1 2 3 / 4 5 6 / 7 8 9 */
+.bb-dice[data-face="1"] i:nth-child(5),
+.bb-dice[data-face="2"] i:is(:nth-child(3), :nth-child(7)),
+.bb-dice[data-face="3"] i:is(:nth-child(3), :nth-child(5), :nth-child(7)),
+.bb-dice[data-face="4"] i:is(:nth-child(1), :nth-child(3), :nth-child(7), :nth-child(9)),
+.bb-dice[data-face="5"] i:is(:nth-child(1), :nth-child(3), :nth-child(5), :nth-child(7), :nth-child(9)),
+.bb-dice[data-face="6"] i:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6), :nth-child(7), :nth-child(9)) { visibility: visible; }
+.bb-dice[data-face="1"] i:nth-child(5) { width: .8rem; background: #a3211b; }
+.bb-dice__label { padding: .25rem .7rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 99px; }
+.bb-dice:hover .bb-dice__label { background: rgb(255 255 255 / .12); }
+.bb-dice:active .bb-dice__face { translate: 0 3px; box-shadow: inset 0 -3px 0 #d8d0bd, inset -3px 0 0 #e6dfcf, 0 2px 0 #1c3a2b; }
+.bb-dice[data-rolling] .bb-dice__face { animation: bb-dice-tumble .5s cubic-bezier(.25, .8, .35, 1); }
+.bb-dice:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.bb-dice__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+@keyframes bb-dice-tumble {
+  0% { rotate: 0deg; translate: 0 0; }
+  40% { rotate: 200deg; translate: 0 -1.1rem; }
+  75% { rotate: 340deg; translate: 0 .15rem; }
+  100% { rotate: 360deg; translate: 0 0; }
+}
+@media (prefers-reduced-motion: reduce) { .bb-dice[data-rolling] .bb-dice__face { animation: none; } }
+@media (forced-colors: active) {
+  .bb-dice { border: 2px solid ButtonText; }
+  .bb-dice__face { forced-color-adjust: none; background: Canvas; border: 2px solid CanvasText; box-shadow: none; }
+  .bb-dice__face i, .bb-dice[data-face="1"] i:nth-child(5) { background: CanvasText; }
+  .bb-dice__label { border-color: ButtonText; }
+}
+</style>
+<button class="bb-dice" type="button" data-face="4">
+  <span class="bb-dice__face" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+  <span class="bb-dice__label">Roll</span>
+</button>
+<p class="bb-dice__live" role="status"></p>
