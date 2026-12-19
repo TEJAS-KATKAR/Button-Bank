@@ -9,7 +9,7 @@ import { lintButton, lintCatalog } from "./lint.mjs";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 // A button that meets every rule. Each failing case below changes one thing.
-const META = "name: Test\ntags: test\nnote: A test button.\nsurface: #fff";
+const META = "name: Test\ntags: test\nnote: A test button.\nsurface: #fff\ncontrast: native";
 const CSS = `.bb-t { color: #000; }
 .bb-t:focus-visible { outline: 2px solid; }`;
 const HTML = '<button class="bb-t" type="button">Go</button>';
@@ -42,6 +42,19 @@ test("metadata: required key missing", () => fails(file({ meta: "name: Test\ntag
 test("metadata: unknown key", () => fails(file({ meta: META + "\nsurfce: #000" }), /unknown metadata key "surfce"/));
 test("metadata: value wrapped onto a second line", () => fails(file({ meta: META.replace("note: A test button.", "note: A test\n  button.") }), /keep each value on one line/));
 test("metadata: optional demo is allowed", () => assert.deepEqual(errorsOf(file({ meta: META + "\ndemo: busy" })), []));
+
+test("contrast: neither a forced-colors rule nor contrast: native", () => fails(file({ meta: META.replace("\ncontrast: native", "") }), /no forced-colors rule/));
+test("contrast: a forced-colors rule is enough", () => {
+  const css = CSS + "\n@media (forced-colors: active) { .bb-t { border: 1px solid ButtonText; } }";
+  assert.deepEqual(errorsOf(file({ meta: META.replace("\ncontrast: native", ""), css })), []);
+});
+test("contrast: both a rule and contrast: native", () => {
+  fails(file({ css: CSS + "\n@media (forced-colors: active) { .bb-t { border: 1px solid ButtonText; } }" }), /drop "contrast: native"/);
+});
+test("contrast: a forced-colors rule only in a comment does not count", () => {
+  fails(file({ meta: META.replace("\ncontrast: native", ""), css: CSS + "\n/* @media (forced-colors: active) {} */" }), /no forced-colors rule/);
+});
+test("contrast: an unknown value", () => fails(file({ meta: META.replace("contrast: native", "contrast: yes") }), /contrast must be "native"/));
 
 test("style: missing", () => fails(`<!--\n${META}\n-->\n${HTML}`, /missing <style> block/));
 test("style: a second block", () => fails(file({ html: HTML + "\n<style>.bb-t{}</style>" }), /exactly one <style>/));

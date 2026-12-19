@@ -27,7 +27,7 @@ Every class starts with `bb-`, so pasting a button never restyles anything else 
 
 Each button has its own `:focus-visible` style, drawn for the surface it was designed for. Toggles use `aria-pressed` or `role="switch"`, choices use native radios and checkboxes, menus use `<details>`, and icon-only buttons have accessible names. Many need no JavaScript at all.
 
-Anything that moves stops or softens under `prefers-reduced-motion`; where the motion carries information, such as a timer bar, it steps instead. Under Windows contrast themes every button keeps a visible edge, and a pressed, checked or selected state stays visible in system colours.
+Anything that moves stops or softens under `prefers-reduced-motion`; where the motion carries information, such as a timer bar, it steps instead. Under Windows contrast themes every button stays recognisable, by an edge or by the brackets, underline or link colour it is drawn with, and a pressed, checked or selected state stays visible in system colours. 87 buttons do that with their own `forced-colors` rules; the other 63 were checked in a contrast theme and need none, and the build tells the two apart.
 
 ### States your code sets
 

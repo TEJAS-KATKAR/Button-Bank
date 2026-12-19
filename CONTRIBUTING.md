@@ -49,6 +49,7 @@ demo: busy
 | `note` | yes | Shown on the tile and in the README. Describes the button, not its marketing. |
 | `surface` | yes | Any CSS background. The tile previews the button on it, so choose the surface the button was designed for. |
 | `demo` | no | Names a demo handler in `website/app.js` when the site has to play the part of your app, for example to set `aria-busy` or `data-state`. Toggles with `aria-pressed`, `aria-checked` and `aria-expanded` work without one. A new demo name also needs a line in `DEMO_HINTS` in the same file, saying what the demo does and what your code sets; the build fails without it. |
+| `contrast` | no | `native`, when the button has no `forced-colors` rule because you checked it in a contrast theme and it keeps its edge and its states without one. Leave it out when the button has a rule. |
 
 To add a category, add a line to `categories` in `scripts/build.mjs` with a new two-letter code. Put it where it fits in the order; part numbers are counted per category, so existing ones do not change.
 
@@ -56,7 +57,7 @@ To add a category, add a line to `categories` in `scripts/build.mjs` with a new 
 
 `node scripts/build.mjs` lints every button and fails on any of these. The rules live in `scripts/lint.mjs`, and `node --test "scripts/*.test.mjs"` checks each one against passing and failing examples.
 
-1. **Metadata is complete and well formed.** `name`, `tags`, `note` and `surface` are all present, `demo` is the only other key, and each value sits on one line, however long.
+1. **Metadata is complete and well formed.** `name`, `tags`, `note` and `surface` are all present, `demo` and `contrast` are the only other keys, and each value sits on one line, however long.
 2. **Every class is prefixed with `bb-`,** in the CSS and in the markup. Use `bb-<slug>` and BEM-style children (`bb-slug__part`), so pasted buttons never collide with anything else. Dots inside `url()` and quoted strings are ignored. Every `id` and every radio group `name` is prefixed with `bb-` too.
 3. **Nothing collides across the catalog.** No two buttons share a block class, an `id` or a radio group name, so any two can be pasted into one page.
 4. **There is a `:focus-visible` style**, or `:has(:focus-visible)` for controls built on a hidden native input. A rule that only appears in a CSS comment does not count.
@@ -65,6 +66,7 @@ To add a category, add a line to `categories` in `scripts/build.mjs` with a new 
 7. **One `<style>` block.** Exactly one, before the markup.
 8. **No `inherit` inside a `font` shorthand.** `font: 600 1rem/1 inherit` is invalid CSS, and the browser drops the whole declaration.
 9. **A `demo` has a hint.** Its name must be a key of `DEMO_HINTS` in `website/app.js`.
+10. **Contrast themes are handled.** The CSS has an `@media (forced-colors: active)` rule, or the metadata says `contrast: native` (see the table above). Not both.
 
 The build also regenerates `website/catalog.js`, the pre-rendered tiles in `website/index.html`, the README catalog and the count badge. Commit those generated files with your button. CI runs the lint tests and the site tests (`scripts/site.test.mjs`, in headless Chrome), `node scripts/build.mjs --check` (which fails if the generated files are stale), a syntax check of `website/app.js` and `node scripts/smoke.mjs`, which checks that every tile, its data and the files the site loads agree.
 

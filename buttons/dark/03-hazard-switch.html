@@ -23,6 +23,12 @@ surface: #1a1b1d
 .bb-dash:focus-visible { outline: 2px solid #e9e6dc; outline-offset: 3px; }
 @keyframes bb-dash-blink { 50% { stroke: #7d2a22; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .bb-dash { transition: none; } .bb-dash[aria-pressed="true"] svg { animation: none; } }
+@media (forced-colors: active) {
+  .bb-dash { border-color: ButtonText; }
+  .bb-dash svg { stroke: ButtonText; }
+  .bb-dash[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; }
+  .bb-dash[aria-pressed="true"] svg { stroke: HighlightText; filter: none; animation: none; }
+}
 </style>
 <button class="bb-dash" type="button" aria-pressed="false" aria-label="Hazard lights">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5L21.5 20h-19z"/><path d="M12 9l4.6 8H7.4z"/></svg>

@@ -6,7 +6,7 @@ import { spawn } from "node:child_process";
 import { createServer } from "node:http";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { extname, join, normalize, sep } from "node:path";
+import { extname, join, normalize, resolve, sep } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".woff2": "font/woff2", ".txt": "text/plain" };
@@ -25,6 +25,7 @@ export function findChrome() {
 
 // Serves `root` on a free local port. Returns { url, close }.
 export async function serve(root) {
+  root = resolve(root); // one spelling of the path, so the containment check below holds on Windows
   const server = createServer((req, res) => {
     const path = normalize(join(root, decodeURIComponent(new URL(req.url, "http://x").pathname)));
     const file = path.endsWith(sep) ? join(path, "index.html") : path;
@@ -41,13 +42,14 @@ export async function serve(root) {
 
 // Starts headless Chrome and returns a page with goto(), evaluate() and the
 // uncaught errors it has seen.
-export async function launch(chromePath) {
+export async function launch(chromePath, extraArgs = []) {
   const profile = mkdtempSync(join(tmpdir(), "bb-chrome-"));
   const proc = spawn(chromePath, [
     "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`,
     "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--window-size=1280,900",
     // CI runners (Ubuntu 24.04) block the user namespaces Chrome's sandbox needs
     ...(process.env.CI ? ["--no-sandbox"] : []),
+    ...extraArgs,
     "about:blank",
   ], { stdio: ["ignore", "ignore", "pipe"] });
   const wsUrl = await new Promise((ok, fail) => {

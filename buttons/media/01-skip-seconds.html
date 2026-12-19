@@ -25,6 +25,7 @@ surface: #20252b
 .bb-seek__fwd:active svg { rotate: 40deg; }
 .bb-seek button:focus-visible { outline: 2px solid #e9edf1; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .bb-seek svg { transition: none; } .bb-seek button:active svg { rotate: none; } }
+@media (forced-colors: active) { .bb-seek button { border: 1px solid ButtonText; } }
 </style>
 <div class="bb-seek" role="group" aria-label="Seek">
   <button type="button" class="bb-seek__back" aria-label="Back 10 seconds"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 9.5A10 10 0 1 1 6 16"/><path d="M9 4v5.5h5.5"/></svg><b aria-hidden="true">10</b></button>

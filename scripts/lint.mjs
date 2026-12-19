@@ -2,7 +2,7 @@
 // build, and scripts/lint.test.mjs checks each rule with passing and failing
 // fixtures (`node --test scripts/`). The rules are listed in CONTRIBUTING.md.
 
-export const META_KEYS = ["name", "tags", "note", "surface", "demo"];
+export const META_KEYS = ["name", "tags", "note", "surface", "demo", "contrast"];
 const REQUIRED = ["name", "tags", "note", "surface"];
 
 // Reads one button file. Returns its parts and every rule it breaks, each
@@ -46,6 +46,12 @@ export function lintButton(src, where) {
   // comment does not count
   const code = css.replace(/\/\*[\s\S]*?\*\//g, "");
   if (!/:focus-visible/.test(code)) fail("no :focus-visible style");
+  // contrast themes: either a forced-colors rule, or a record that the button
+  // was checked in one and keeps its edge and its states without help
+  if (meta.contrast !== undefined && meta.contrast !== "native") fail(`contrast must be "native", not "${meta.contrast}"`);
+  const forced = /@media[^{]*forced-colors:\s*active/.test(code);
+  if (!forced && meta.contrast !== "native") fail('no forced-colors rule: add an @media (forced-colors: active) block, or "contrast: native" once you have checked the button in a contrast theme');
+  if (forced && meta.contrast === "native") fail('has a forced-colors rule, so drop "contrast: native"');
   if (/\b(transition|animation)(-[a-z-]+)?\s*:/.test(code) && !/prefers-reduced-motion/.test(code)) {
     fail("has motion but no prefers-reduced-motion rule");
   }

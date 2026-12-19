@@ -912,7 +912,7 @@
     if (/@media\s+print/.test(b.css)) return "Tick \"Preview print styles\" to see how it looks on paper.";
     if (/aria-keyshortcuts/.test(h)) return "The shortcut is shown on the button and declared with aria-keyshortcuts. Wiring the key itself is up to your app.";
     if (/animation-timeline/.test(b.css)) return "Scroll this page and the ring fills to match. It works with no script.";
-    // every button has a forced-colors block now; only the hard-conditions drawer is about it
+    // many buttons handle contrast themes; only the hard-conditions drawer is about them
     if (b.category === "robust" && /forced-colors/.test(b.css)) return "Turn on a Windows contrast theme to see what it keeps.";
     if (/dir="rtl"/.test(h)) return "The second copy is the same CSS inside dir=\"rtl\": compare the padding, the corners and the arrow.";
     if (/aria-disabled/.test(h)) return "It ignores clicks. Hover or focus it and the reason underneath is highlighted.";
