@@ -18,7 +18,7 @@ Buttons and button animations in plain HTML and CSS. Each one starts from a spec
 ## Use a button
 
 1. Find the button on the site and press **Open** to try its states. Every button has a part number, such as `MT-01`, and `…/Button-Bank/#MT-01` links straight to it.
-2. Press **Copy CSS** and paste it into your stylesheet. Press **Copy HTML** and paste it where the button goes. You can also copy the source file from [`buttons/`](buttons), which holds both.
+2. Press **Copy both** in the detail sheet to copy the CSS in a `<style>` tag followed by the HTML markup. Or use **Copy CSS** and **Copy HTML** separately, and copy the source file from [`buttons/`](buttons), which holds both.
 3. If the button shows a state only your app knows, such as busy, pressed or done, set the attribute listed under [States your code sets](#states-your-code-sets).
 
 ### What every button does
