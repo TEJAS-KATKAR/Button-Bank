@@ -906,28 +906,44 @@
   /* ---------- Copy ---------- */
 
   async function copy(text, trigger) {
+    let ok = true;
     try {
       await navigator.clipboard.writeText(text);
     } catch {
+      // While the sheet is open everything outside it is inert, so the
+      // fallback field has to go inside the dialog to be selectable.
+      const box = trigger.closest("dialog[open]") || document.body;
       const ta = Object.assign(document.createElement("textarea"), { value: text });
       ta.setAttribute("readonly", "");
       ta.style.cssText = "position:fixed;opacity:0";
-      document.body.append(ta);
+      box.append(ta);
       ta.select();
-      document.execCommand("copy");
+      try { ok = document.execCommand("copy"); } catch { ok = false; }
       ta.remove();
     }
     const label = trigger.dataset.label || (trigger.dataset.label = trigger.textContent);
-    trigger.textContent = "Copied";
     const what = trigger.dataset.copy === "css" ? "CSS" : "HTML";
     const b = trigger.dataset.id ? byId.get(trigger.dataset.id) : current;
-    $("#announcer").textContent = b ? `${what} for ${b.name} copied` : `${what} copied`;
-    trigger.dataset.done = "";
+    const name = b ? `${what} for ${b.name}` : what;
     clearTimeout(trigger.__t);
+    if (ok) {
+      trigger.textContent = "Copied";
+      $("#announcer").textContent = `${name} copied`;
+      trigger.dataset.done = "";
+    } else {
+      // Say so instead of claiming success. In the sheet, select the code so
+      // it can be copied by hand; on a tile, point to the sheet.
+      trigger.textContent = "Copy failed";
+      const code = !trigger.dataset.id && $(what === "CSS" ? "#sheet-css" : "#sheet-html");
+      if (code) getSelection().selectAllChildren(code);
+      $("#announcer").textContent = code
+        ? `Could not copy the ${name}. The code is selected instead.`
+        : `Could not copy the ${name}. Open the button to select the code.`;
+    }
     trigger.__t = setTimeout(() => {
       trigger.textContent = label;
       delete trigger.dataset.done;
-    }, 1400);
+    }, ok ? 1400 : 2400);
   }
 
   /* ---------- Catalog ---------- */
