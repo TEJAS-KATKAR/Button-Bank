@@ -192,22 +192,23 @@ a:hover { text-decoration-thickness: 2px; }
   contain-intrinsic-size: auto 900px;
 }
 .drawer[hidden] { display: none; }
-/* The way past a drawer: out of sight until it has keyboard focus. It stays
-   inside the drawer box, because content-visibility clips anything outside it. */
-.drawer { position: relative; }
+/* The way past a drawer: visually hidden until it has keyboard focus, then it
+   takes its place at the end of the heading row. Nothing here is positioned
+   relative to the drawer: a positioned ancestor inside content-visibility
+   makes contrast checkers read the wrong background for the headings. */
 .skip-drawer {
   position: absolute;
-  top: 0;
-  right: 0;
-  z-index: 2;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
   padding: .45rem .75rem;
   color: #fff;
   background: var(--accent);
   border-radius: var(--r-sm);
-  clip-path: inset(50%);
-  white-space: nowrap;
 }
-.skip-drawer:focus { clip-path: none; }
+.skip-drawer:focus { position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin-left: auto; }
 .skip-drawer, .drawer h2[tabindex], .colophon[tabindex] { scroll-margin-top: 8rem; }
 .drawer h2[tabindex]:focus, .colophon[tabindex]:focus { outline: none; }
 .drawer__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: 1rem; }

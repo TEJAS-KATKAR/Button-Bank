@@ -210,8 +210,8 @@ const drawers = categories
       <div class="drawer__head">
         <h2 id="drawer-${cat.dir}" tabindex="-1">${esc(cat.title)}</h2>
         <p>${esc(cat.blurb)}</p>
+        ${skipPast(i)}
       </div>
-      ${skipPast(i)}
       <ul class="grid">${buttons.filter((b) => b.category === cat.dir).map(tile).join("")}
       </ul>
     </section>`)
