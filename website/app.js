@@ -1041,7 +1041,11 @@
     q.focus();
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "/" && !e.target.closest("input, textarea, dialog")) {
+    // composedPath()[0] is where the key really went: e.target is only the
+    // preview's host when the key was typed in a field inside its shadow root
+    const t = e.composedPath()[0];
+    const typing = t instanceof Element && (t.isContentEditable || t.closest("input, textarea, select, dialog"));
+    if (e.key === "/" && !e.ctrlKey && !e.metaKey && !e.altKey && !typing) {
       e.preventDefault();
       q.focus();
     }
