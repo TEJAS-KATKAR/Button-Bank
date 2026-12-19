@@ -192,6 +192,24 @@ a:hover { text-decoration-thickness: 2px; }
   contain-intrinsic-size: auto 900px;
 }
 .drawer[hidden] { display: none; }
+/* The way past a drawer: out of sight until it has keyboard focus. It stays
+   inside the drawer box, because content-visibility clips anything outside it. */
+.drawer { position: relative; }
+.skip-drawer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  padding: .45rem .75rem;
+  color: #fff;
+  background: var(--accent);
+  border-radius: var(--r-sm);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-drawer:focus { clip-path: none; }
+.skip-drawer, .drawer h2[tabindex], .colophon[tabindex] { scroll-margin-top: 8rem; }
+.drawer h2[tabindex]:focus, .colophon[tabindex]:focus { outline: none; }
 .drawer__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; margin-bottom: 1rem; }
 .drawer__head h2 { margin: 0; font-size: 1.5rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; }
 .drawer__head p { margin: 0; color: var(--muted); }

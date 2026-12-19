@@ -195,13 +195,23 @@ const tile = (b) => `
             </div>
           </div>
         </li>`;
+// Each drawer opens with a link past it, shown only on focus, so keyboard users
+// don't have to tab through every tile to reach the next category. app.js
+// retargets it to the next drawer still shown when a filter hides some.
+const skipPast = (i) => {
+  const next = categories[i + 1];
+  return next
+    ? `<a class="skip-drawer" href="#drawer-${next.dir}" data-skip>Skip to ${esc(next.title)}</a>`
+    : `<a class="skip-drawer" href="#colophon" data-skip>Skip past the catalog</a>`;
+};
 const drawers = categories
-  .map((cat) => `
+  .map((cat, i) => `
     <section class="drawer" data-category="${cat.dir}" aria-labelledby="drawer-${cat.dir}">
       <div class="drawer__head">
-        <h2 id="drawer-${cat.dir}">${esc(cat.title)}</h2>
+        <h2 id="drawer-${cat.dir}" tabindex="-1">${esc(cat.title)}</h2>
         <p>${esc(cat.blurb)}</p>
       </div>
+      ${skipPast(i)}
       <ul class="grid">${buttons.filter((b) => b.category === cat.dir).map(tile).join("")}
       </ul>
     </section>`)

@@ -980,6 +980,15 @@
     for (const section of catalog.querySelectorAll(".drawer")) {
       section.hidden = !section.querySelector(".item:not([hidden])");
     }
+    // Point each drawer's skip link at the next drawer still shown.
+    const open = [...catalog.querySelectorAll(".drawer:not([hidden])")];
+    open.forEach((section, i) => {
+      const link = $("[data-skip]", section);
+      const next = open[i + 1];
+      const h = next && $("h2", next);
+      link.href = h ? `#${h.id}` : "#colophon";
+      link.textContent = h ? `Skip to ${h.textContent}` : "Skip past the catalog";
+    });
     $("#result-count").textContent =
       shown === buttons.length ? `${buttons.length} buttons` : `Showing ${shown} of ${buttons.length}`;
     const empty = $("#empty");
@@ -991,6 +1000,16 @@
         : cat ? cat.title : "";
     }
   }
+
+  catalog.addEventListener("click", (e) => {
+    const link = e.target.closest("[data-skip]");
+    if (!link) return;
+    // Move focus rather than the hash: the hash opens buttons by part number.
+    e.preventDefault();
+    const target = document.getElementById(link.getAttribute("href").slice(1));
+    target.focus();
+    target.scrollIntoView({ block: "start" });
+  });
 
   q.addEventListener("input", apply);
   filters.addEventListener("click", (e) => {
