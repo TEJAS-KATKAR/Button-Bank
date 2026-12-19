@@ -192,17 +192,33 @@
     idle(() => { host.__readout = false; paintReadout(host); }, { timeout: 800 });
   }
 
+  // The control a preview's readout describes: the one last used, or else the
+  // first control, or in a group the option that is chosen.
+  function controlOf(root) {
+    if (root.__target && root.__target.isConnected) return root.__target;
+    let el = root.querySelector(CONTROL);
+    if (el && el.type === "radio") el = root.querySelector('input[type="radio"]:checked') || el;
+    if (el && el.getAttribute("role") === "tab") el = root.querySelector('[role="tab"][aria-selected="true"]') || el;
+    return el;
+  }
+
+  // The readout rows for one control: role, name, state and description.
+  function readoutOf(el, root) {
+    if (!el) return ["none", "", "", ""];
+    const role = roleOf(el);
+    const desc = el.getAttribute("aria-describedby");
+    return [role, nameOf(el, root) || "(no name)", stateOf(el, role), desc ? tidy(byIds(root, desc)) : "none"];
+  }
+
+  // For scripts/site.test.mjs, which checks the readout against Chrome's own
+  // accessibility tree.
+  window.BBReadout = { controlOf, readoutOf };
+
   function paintReadout(host) {
     const root = host.shadowRoot;
     const dl = host.id === "sheet-stage" ? $("#sheet-readout") : host.nextElementSibling;
     if (!root || !dl || !dl.matches(".readout") || !host.isConnected) return;
-    let el = root.__target && root.__target.isConnected ? root.__target : root.querySelector(CONTROL);
-    // in a group, start from the option that is chosen
-    if (el && !root.__target && el.type === "radio") el = root.querySelector('input[type="radio"]:checked') || el;
-    if (el && !root.__target && el.getAttribute("role") === "tab") el = root.querySelector('[role="tab"][aria-selected="true"]') || el;
-    const role = el ? roleOf(el) : "none";
-    const desc = el && el.getAttribute("aria-describedby");
-    const values = el ? [role, nameOf(el, root) || "(no name)", stateOf(el, role), desc ? tidy(byIds(root, desc)) : "none"] : ["none", "", "", ""];
+    const values = readoutOf(controlOf(root), root);
     if (!dl.firstElementChild) dl.innerHTML = "<div><dt>role</dt><dd></dd></div><div><dt>name</dt><dd></dd></div><div><dt>state</dt><dd></dd></div>";
     dl.querySelectorAll("dd").forEach((dd, i) => {
       const v = values[i];

@@ -97,3 +97,86 @@ test("page: loads with no uncaught errors and hydrates every tile", { skip }, as
   assert.equal(r.count, `${r.data} buttons`);
   assert.deepEqual(page.errors, []);
 });
+
+// ---------- The readout: what a screen reader gets ----------
+
+// Each case is a snippet mounted in a shadow root, like a preview, and the
+// rows the readout should show for it: [role, name, state, description].
+const READOUT_CASES = [
+  ["plain button", "<button>Save</button>", ["button", "Save", "none", "none"]],
+  ["aria-label replaces the text", '<button aria-label="Close dialog">×</button>', ["button", "Close dialog", "none", "none"]],
+  ["aria-labelledby reaches an aria-hidden caption", '<span id="bb-l" aria-hidden="true">Taking orders</span><button role="switch" aria-checked="true" aria-labelledby="bb-l">x</button>', ["switch", "Taking orders", "on", "none"]],
+  ["a switch that is off", '<button role="switch" aria-checked="false">Wi-Fi</button>', ["switch", "Wi-Fi", "off", "none"]],
+  ["aria-hidden content is skipped", '<button><span aria-hidden="true">★</span> Star</button>', ["button", "Star", "none", "none"]],
+  ["generated text counts", '<style>.bb-g::before { content: "Go "; }</style><button class="bb-g">north</button>', ["button", "Go north", "none", "none"]],
+  ["generated text with empty alt is skipped", '<style>.bb-g::before { content: "> " / ""; }</style><button class="bb-g">run tests</button>', ["button", "run tests", "none", "none"]],
+  ["soft hyphens are dropped", "<button>Down\u00adload</button>", ["button", "Download", "none", "none"]],
+  ["a label wrapping a checkbox", "<label><input type=\"checkbox\" checked> Email me</label>", ["checkbox", "Email me", "checked", "none"]],
+  ["a label pointing at a text field", '<label for="bb-n">Name</label><input id="bb-n">', ["textbox", "Name", "none", "none"]],
+  ["a radio group starts from the chosen option", '<label><input type="radio" name="bb-r"> Small</label><label><input type="radio" name="bb-r" checked> Large</label>', ["radio", "Large", "checked", "none"]],
+  ["tabs start from the selected one", '<div role="tablist"><button role="tab" aria-selected="false">One</button><button role="tab" aria-selected="true">Two</button></div>', ["tab", "Two", "selected", "none"]],
+  ["a file input is a button", '<label>Attach <input type="file"></label>', ["button", "Attach", "none", "none"]],
+  ["a closed disclosure", "<details><summary>More</summary>Hidden</details>", ["button", "More", "collapsed", "none"]],
+  ["pressed, with a description", '<button aria-pressed="true" aria-describedby="bb-d">Mute</button><p id="bb-d">Mutes this channel only</p>', ["button", "Mute", "pressed", "Mutes this channel only"]],
+  ["unavailable but focusable", '<button aria-disabled="true">Renew</button>', ["button", "Renew", "unavailable", "none"]],
+  ["busy", '<button aria-busy="true">Saving</button>', ["button", "Saving", "busy", "none"]],
+  ["a range input reports its value", '<label>Volume <input type="range" min="0" max="10" value="7"></label>', ["slider", "Volume", "7", "none"]],
+  ["a link", '<a href="#bb-x">Read the guide</a>', ["link", "Read the guide", "none", "none"]],
+];
+
+test("readout: role, name, state and description for each case", { skip }, async () => {
+  await open();
+  const got = await page.evaluate((cases) => cases.map(([, html]) => {
+    const host = document.createElement("div");
+    document.body.append(host);
+    const root = host.attachShadow({ mode: "open" });
+    root.innerHTML = html;
+    const rows = window.BBReadout.readoutOf(window.BBReadout.controlOf(root), root);
+    host.remove();
+    return rows;
+  }), READOUT_CASES);
+  READOUT_CASES.forEach(([label, , expected], i) => assert.deepEqual(got[i], expected, label));
+});
+
+// Chrome's own accessibility tree is the reference: for every button in the
+// catalog, the readout's role and name must match what Chrome exposes.
+// Two known differences are allowed: Chrome calls <summary> DisclosureTriangle,
+// which screen readers announce as a button, as the readout does; and Chrome
+// applies CSS text-transform to names ("APPROVED"), which changes the letters'
+// case but not what is said, so names are compared ignoring case.
+const CHROME_ROLES = { DisclosureTriangle: "button", "disclosure triangle": "button" };
+
+test("readout: matches Chrome's accessibility tree for every button", { skip }, async () => {
+  await open();
+  const ours = await page.evaluate(() => {
+    const wrap = document.createElement("div");
+    wrap.style.cssText = "position:absolute;left:0;top:0;width:1200px";
+    document.body.append(wrap);
+    window.__controls = [];
+    return window.BUTTON_BANK.buttons.map((b) => {
+      const host = document.createElement("div");
+      wrap.append(host);
+      const root = host.attachShadow({ mode: "open" });
+      root.innerHTML = `<style>${b.css}</style>${b.html}`;
+      const el = window.BBReadout.controlOf(root);
+      window.__controls.push(el);
+      const [role, name] = window.BBReadout.readoutOf(el, root);
+      return { id: b.id, role, name };
+    });
+  });
+  await page.call("Accessibility.enable");
+  const tidy = (s) => String(s ?? "").replace(/\u00ad/g, "").replace(/\s+/g, " ").trim();
+  const mismatches = [];
+  for (const [i, o] of ours.entries()) {
+    const { result } = await page.call("Runtime.evaluate", { expression: `window.__controls[${i}]` });
+    if (!result.objectId) { mismatches.push(`${o.id}: no control found`); continue; }
+    const { nodes } = await page.call("Accessibility.getPartialAXTree", { objectId: result.objectId, fetchRelatives: false });
+    const node = nodes.find((n) => !n.ignored) || nodes[0];
+    const role = CHROME_ROLES[node.role?.value] || node.role?.value;
+    const name = tidy(node.name?.value);
+    if (role !== o.role || name.toLowerCase() !== tidy(o.name === "(no name)" ? "" : o.name).toLowerCase()) {
+      mismatches.push(`${o.id}: readout ${o.role} "${o.name}", Chrome ${node.role?.value} "${name}"`);
+    }
+  }
+  assert.deepEqual(mismatches, []);
+});
