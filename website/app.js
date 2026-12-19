@@ -1136,12 +1136,17 @@
 
   const sheet = $("#sheet");
   const rm = $("#sheet-rm");
+  const previousButton = $("#sheet-previous");
+  const nextButton = $("#sheet-next");
   let current = null;
 
   function open(id, { updateHash = true } = {}) {
     const b = byId.get(id);
     if (!b) return;
     current = b;
+    const index = buttons.indexOf(b);
+    previousButton.disabled = index <= 0;
+    nextButton.disabled = index >= buttons.length - 1;
     $("#sheet-id").textContent = b.id;
     $("#sheet-title").textContent = b.name;
     $("#sheet-note").textContent = b.note;
@@ -1170,6 +1175,22 @@
   }
 
   const pr = $("#sheet-print");
+  previousButton.addEventListener("click", () => {
+    const index = buttons.indexOf(current);
+    if (index > 0) open(buttons[index - 1].id);
+  });
+  nextButton.addEventListener("click", () => {
+    const index = buttons.indexOf(current);
+    if (index < buttons.length - 1) open(buttons[index + 1].id);
+  });
+  sheet.addEventListener("keydown", (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+    const target = e.composedPath()[0];
+    if (target instanceof Element && (target.isContentEditable || target.closest("input, textarea, select"))) return;
+    e.preventDefault();
+    (e.key === "ArrowLeft" ? previousButton : nextButton).click();
+  });
   const remount = () => current && mount($("#sheet-stage"), current, { reducedMotion: rm.checked, print: pr.checked });
   rm.addEventListener("change", remount);
   pr.addEventListener("change", remount);

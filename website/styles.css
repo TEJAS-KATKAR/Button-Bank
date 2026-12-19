@@ -298,6 +298,22 @@ a:hover { text-decoration-thickness: 2px; }
   box-shadow: 0 30px 70px rgb(10 25 20 / .35);
 }
 .sheet::backdrop { background: rgb(21 32 28 / .55); }
+.sheet__nav {
+  position: fixed;
+  top: 50%;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  transform: translateY(-50%);
+}
+.sheet__nav--previous { left: max(.5rem, calc((90vw - 74rem) / 2)); }
+.sheet__nav--next { right: max(.5rem, calc((90vw - 74rem) / 2)); }
+.sheet__nav:disabled { opacity: .45; cursor: not-allowed; }
 .sheet__head {
   position: sticky;
   top: 0;
