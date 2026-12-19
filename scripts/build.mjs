@@ -205,11 +205,17 @@ const tile = (b) => `
 // Each drawer opens with a link past it, shown only on focus, so keyboard users
 // don't have to tab through every tile to reach the next category. app.js
 // retargets it to the next drawer still shown when a filter hides some.
+// The wording and the last target are defined here only. They are also
+// written onto <main id="catalog"> as data attributes, which app.js reads when
+// a search or filter changes which drawer comes next.
+const SKIP_TO = "Skip to ";
+const SKIP_END = "Skip past the catalog";
+const SKIP_END_HREF = "#colophon";
 const skipPast = (i) => {
   const next = categories[i + 1];
   return next
-    ? `<a class="skip-drawer" href="#drawer-${next.dir}" data-skip>Skip to ${esc(next.title)}</a>`
-    : `<a class="skip-drawer" href="#colophon" data-skip>Skip past the catalog</a>`;
+    ? `<a class="skip-drawer" href="#drawer-${next.dir}" data-skip>${esc(SKIP_TO + next.title)}</a>`
+    : `<a class="skip-drawer" href="${SKIP_END_HREF}" data-skip>${esc(SKIP_END)}</a>`;
 };
 const drawers = categories
   .map((cat, i) => `
@@ -245,6 +251,9 @@ page = between(page, "filters", filterHtml, "index.html");
 page = between(page, "count", `${buttons.length} buttons`, "index.html");
 page = between(page, "catalog", drawers + "\n  ", "index.html");
 page = page.replace(/<span id="total-count">\d+<\/span>/, `<span id="total-count">${buttons.length}</span>`);
+const catalogTag = /<main id="catalog"[^>]*>/;
+if (!catalogTag.test(page)) { console.error('index.html has no <main id="catalog">'); process.exit(1); }
+page = page.replace(catalogTag, `<main id="catalog" class="catalog" tabindex="-1" data-skip-to="${esc(SKIP_TO)}" data-skip-end="${esc(SKIP_END)}" data-skip-end-href="${SKIP_END_HREF}">`);
 // Version each asset URL by its content. Pages caches every file for ten
 // minutes on its own, so without this a visitor can get a new index.html with
 // an old catalog.js, whose missing entries stop the whole page hydrating.

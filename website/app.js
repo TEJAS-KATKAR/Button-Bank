@@ -1072,14 +1072,16 @@
     for (const section of catalog.querySelectorAll(".drawer")) {
       section.hidden = !section.querySelector(".item:not([hidden])");
     }
-    // Point each drawer's skip link at the next drawer still shown.
+    // Point each drawer's skip link at the next drawer still shown. The wording
+    // and the last target come from scripts/build.mjs, via #catalog's data.
+    const { skipTo, skipEnd, skipEndHref } = catalog.dataset;
     const open = [...catalog.querySelectorAll(".drawer:not([hidden])")];
     open.forEach((section, i) => {
       const link = $("[data-skip]", section);
       const next = open[i + 1];
       const h = next && $("h2", next);
-      link.href = h ? `#${h.id}` : "#colophon";
-      link.textContent = h ? `Skip to ${h.textContent}` : "Skip past the catalog";
+      link.href = h ? `#${h.id}` : skipEndHref;
+      link.textContent = h ? skipTo + h.textContent : skipEnd;
     });
     $("#result-count").textContent =
       shown === buttons.length ? `${buttons.length} buttons` : `Showing ${shown} of ${buttons.length}`;

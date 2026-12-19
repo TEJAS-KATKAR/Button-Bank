@@ -134,6 +134,22 @@ test("catalog: scrolling through the page mounts every preview, one code file pe
   assert.deepEqual(page.errors, []);
 });
 
+test("skip links: app.js rewrites them to exactly what the build wrote, and filters retarget them", { skip }, async () => {
+  await open();
+  const r = await page.evaluate(async () => {
+    const links = (doc) => [...doc.querySelectorAll(".drawer [data-skip]")].map((a) => `${a.getAttribute("href")} ${a.textContent}`);
+    const built = links(new DOMParser().parseFromString(await (await fetch(location.pathname)).text(), "text/html"));
+    const live = links(document);
+    document.querySelector('[data-filter="hardware"]').click();
+    const shown = [...document.querySelectorAll(".drawer:not([hidden]) [data-skip]")].map((a) => `${a.getAttribute("href")} ${a.textContent}`);
+    document.querySelector('[data-filter="all"]').click();
+    return { same: JSON.stringify(built) === JSON.stringify(live), count: live.length, last: live.at(-1), shown };
+  });
+  assert.equal(r.same, true);
+  assert.equal(r.last, "#colophon Skip past the catalog");
+  assert.deepEqual(r.shown, ["#colophon Skip past the catalog"]);
+});
+
 test("page: loads with no uncaught errors and hydrates every tile", { skip }, async () => {
   await open();
   const r = await page.evaluate(() => ({
