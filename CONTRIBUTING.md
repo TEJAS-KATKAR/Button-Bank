@@ -54,16 +54,19 @@ To add a category, add a line to `categories` in `scripts/build.mjs` with a new 
 
 ## Rules the build checks
 
-`node scripts/build.mjs` lints every button and fails on any of these:
+`node scripts/build.mjs` lints every button and fails on any of these. The rules live in `scripts/lint.mjs`, and `node --test "scripts/*.test.mjs"` checks each one against passing and failing examples.
 
-1. **Metadata is complete.** `name`, `tags`, `note` and `surface` are all present.
-2. **Every class is prefixed with `bb-`.** Use `bb-<slug>` and BEM-style children (`bb-slug__part`), so pasted buttons never collide with anything else. Dots inside `url()` and quoted strings are ignored.
-3. **There is a `:focus-visible` style**, or `:has(:focus-visible)` for controls built on a hidden native input.
-4. **Motion has an off switch.** If the CSS has a `transition` or `animation`, it also has a `@media (prefers-reduced-motion: reduce)` rule. Stop decorative motion. If the motion carries information, such as a timer bar, make it step rather than vanish.
-5. **No `<script>`.** Buttons are HTML and CSS. State that only an app can know goes in an attribute your script sets (see the README's *States your code sets*).
-6. **No `inherit` inside a `font` shorthand.** `font: 600 1rem/1 inherit` is invalid CSS, and the browser drops the whole declaration.
+1. **Metadata is complete and well formed.** `name`, `tags`, `note` and `surface` are all present, `demo` is the only other key, and each value sits on one line, however long.
+2. **Every class is prefixed with `bb-`,** in the CSS and in the markup. Use `bb-<slug>` and BEM-style children (`bb-slug__part`), so pasted buttons never collide with anything else. Dots inside `url()` and quoted strings are ignored. Every `id` and every radio group `name` is prefixed with `bb-` too.
+3. **Nothing collides across the catalog.** No two buttons share a block class, an `id` or a radio group name, so any two can be pasted into one page.
+4. **There is a `:focus-visible` style**, or `:has(:focus-visible)` for controls built on a hidden native input. A rule that only appears in a CSS comment does not count.
+5. **Motion has an off switch.** If the CSS has a `transition` or `animation` (or any of their longhands), it also has a `prefers-reduced-motion` rule. Stop decorative motion. If the motion carries information, such as a timer bar, make it step rather than vanish.
+6. **No script, and nothing that loads or sends.** No `<script>`, inline event handlers (`onclick=`), `javascript:` URLs, `<iframe>`, `<object>`, `<embed>`, `<base>`, `<meta>` or `<link>`, and no `action`, `formaction` or `srcdoc`. Buttons are HTML and CSS. State that only an app can know goes in an attribute your script sets (see the README's *States your code sets*).
+7. **One `<style>` block.** Exactly one, before the markup.
+8. **No `inherit` inside a `font` shorthand.** `font: 600 1rem/1 inherit` is invalid CSS, and the browser drops the whole declaration.
+9. **A `demo` has a hint.** Its name must be a key of `DEMO_HINTS` in `website/app.js`.
 
-The build also regenerates `website/catalog.js`, the pre-rendered tiles in `website/index.html`, the README catalog and the count badge. Commit those generated files with your button. CI runs `node scripts/build.mjs --check` and fails if they are stale.
+The build also regenerates `website/catalog.js`, the pre-rendered tiles in `website/index.html`, the README catalog and the count badge. Commit those generated files with your button. CI runs the lint tests and `node scripts/build.mjs --check`, and fails if the generated files are stale.
 
 ## Conventions checked in review
 
@@ -82,6 +85,7 @@ These are not automated, but a pull request will be asked to meet them:
 
 ```sh
 node scripts/build.mjs          # lint and regenerate
+node --test "scripts/*.test.mjs"  # if you changed the lint rules
 python -m http.server 8000      # from the repo root, then open http://localhost:8000/website/
 ```
 

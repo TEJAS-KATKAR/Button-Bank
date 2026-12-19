@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { createHash } from "node:crypto";
+import { lintButton, lintCatalog } from "./lint.mjs";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -64,37 +65,11 @@ const errors = [];
 const buttons = [];
 
 function parse(file, cat) {
-  const src = readFileSync(join(root, "buttons", cat.dir, file), "utf8").replace(/\r\n/g, "\n");
+  const src = readFileSync(join(root, "buttons", cat.dir, file), "utf8");
   const where = `buttons/${cat.dir}/${file}`;
-  const meta = {};
-  const head = src.match(/^<!--\n([\s\S]*?)\n-->\n/);
-  if (!head) { errors.push(`${where}: missing metadata comment at top`); return; }
-  for (const line of head[1].split("\n")) {
-    const m = line.match(/^(\w+):\s*(.*)$/);
-    if (m) meta[m[1]] = m[2].trim();
-  }
-  const style = src.match(/<style>\n([\s\S]*?)\n<\/style>\n/);
-  if (!style) { errors.push(`${where}: missing <style> block`); return; }
-  const css = style[1];
-  const html = src.slice(style.index + style[0].length).trim();
-
-  for (const key of ["name", "tags", "note", "surface"]) {
-    if (!meta[key]) errors.push(`${where}: metadata "${key}" is missing`);
-  }
-  if (!/:focus-visible|:has\(:focus-visible\)/.test(css)) errors.push(`${where}: no :focus-visible style`);
-  if (/\b(transition|animation)\s*:/.test(css) && !/prefers-reduced-motion/.test(css)) {
-    errors.push(`${where}: has motion but no prefers-reduced-motion rule`);
-  }
-  // ignore url(...) and quoted strings, which can contain dots (data URIs, font names)
-  const selectorsOnly = css.replace(/url\([^)]*\)/g, "").replace(/"[^"]*"|'[^']*'/g, "");
-  for (const [, cls] of selectorsOnly.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)) {
-    if (!cls.startsWith("bb-")) errors.push(`${where}: class .${cls} is not prefixed with bb-`);
-  }
-  if (/<script/i.test(html)) errors.push(`${where}: buttons must not contain script`);
-  // "font: 600 1rem/1 inherit" is invalid CSS and silently drops the whole declaration
-  for (const [decl] of css.matchAll(/\bfont:\s*[^;]+;/g)) {
-    if (/\binherit\b/.test(decl) && !/^font:\s*inherit;$/.test(decl)) errors.push(`${where}: invalid font shorthand: ${decl}`);
-  }
+  const { meta, css, html, errors: found } = lintButton(src, where);
+  errors.push(...found);
+  if (css === null) return;
 
   const slug = file.replace(/^\d+-/, "").replace(/\.html$/, "");
   buttons.push({
@@ -116,6 +91,8 @@ for (const cat of categories) {
   const files = readdirSync(join(root, "buttons", cat.dir)).filter((f) => /^\d+-.+\.html$/.test(f)).sort();
   files.forEach((f) => parse(f, cat));
 }
+
+errors.push(...lintCatalog(buttons));
 
 // a part number is never reused, and every retired one points somewhere real
 const ids = new Set();

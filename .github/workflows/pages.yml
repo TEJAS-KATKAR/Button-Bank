@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Test the lint rules
+        run: node --test "scripts/*.test.mjs"
       - name: Lint buttons and check the generated catalog is current
         run: node scripts/build.mjs --check
       - uses: actions/upload-pages-artifact@v5
