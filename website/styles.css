@@ -6,6 +6,7 @@
 
 /* Atkinson Hyperlegible Next and Mono, drawn for readers with low vision.
    Self-hosted, Latin subset, variable weight (SIL OFL, see fonts/OFL.txt).
+   Where the files came from and how to update them: CONTRIBUTING.md, Site fonts.
    Both are preloaded and "optional": they normally arrive before the first
    paint; if they don't, the fallback stays for that visit instead of the whole
    page re-flowing when the font swaps in. */

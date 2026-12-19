@@ -1,10 +1,14 @@
 // Builds the Button Bank catalog from buttons/<category>/<nn-slug>.html.
 //
-//   node scripts/build.mjs          write website/catalog.js and the README catalog
-//   node scripts/build.mjs --check  fail if either is out of date (used in CI)
+//   node scripts/build.mjs          write the generated files below
+//   node scripts/build.mjs --check  fail if any of them is out of date (used in CI)
+//
+// It writes three things: website/catalog.js (every button's data), the
+// pre-rendered tiles, filters and counts in website/index.html (with each
+// asset URL versioned by its content), and the README catalog and count badge.
 //
 // Each button file is self-contained: a metadata comment, one <style> block and
-// the markup. The build also lints every button for the library's rules.
+// the markup. Every button is linted first (scripts/lint.mjs).
 
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";

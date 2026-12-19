@@ -1,6 +1,8 @@
-// Button Bank showcase. Renders the catalog from catalog.js, runs search and
-// filters, copies snippets, and drives the demo states that a real app would
-// set (aria-pressed, aria-busy, data-state and so on).
+// Button Bank showcase. Hydrates the tiles that scripts/build.mjs pre-renders
+// into index.html: mounts each preview in a shadow root, paints the screen
+// reader readout, runs search and filters, the detail sheet and copying, and
+// drives the demo states that a real app would set (aria-pressed, aria-busy,
+// data-state and so on).
 (() => {
   "use strict";
 
