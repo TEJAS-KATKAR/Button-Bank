@@ -86,6 +86,119 @@ test("routing: closing the sheet clears the hash", { skip }, async () => {
   assert.equal(hash, "");
 });
 
+// ---------- Real keys and the accessibility tree ----------
+
+const KEYS = {
+  Enter: { code: "Enter", windowsVirtualKeyCode: 13, text: "\r" },
+  Tab: { code: "Tab", windowsVirtualKeyCode: 9 },
+  " ": { code: "Space", windowsVirtualKeyCode: 32, text: " " },
+};
+const press = async (key, modifiers = 0) => {
+  const k = KEYS[key];
+  await page.call("Input.dispatchKeyEvent", { type: "keyDown", key, modifiers, ...k });
+  await page.call("Input.dispatchKeyEvent", { type: "keyUp", key, modifiers, code: k.code, windowsVirtualKeyCode: k.windowsVirtualKeyCode });
+};
+const type = (text) => page.call("Input.insertText", { text });
+const wait = (ms) => new Promise((ok) => setTimeout(ok, ms));
+// What a screen reader gets for an element: Chrome's own accessibility node.
+const ax = async (selector) => {
+  const { root } = await page.call("DOM.getDocument", { depth: 0 });
+  const { nodeId } = await page.call("DOM.querySelector", { nodeId: root.nodeId, selector });
+  const { nodes } = await page.call("Accessibility.getPartialAXTree", { nodeId, fetchRelatives: false });
+  const n = nodes.find((x) => !x.ignored) || nodes[0];
+  const props = Object.fromEntries((n.properties || []).map((p) => [p.name, p.value.value]));
+  return { role: n.role?.value, name: n.name?.value, value: n.value?.value, ...props };
+};
+const focused = () => page.evaluate(() => {
+  const a = document.activeElement;
+  return a ? a.id || a.dataset.filter || a.dataset.step || a.tagName : null;
+});
+
+// ---------- Search and filter in the URL ----------
+
+const view = () => page.evaluate(() => ({
+  q: document.getElementById("q").value,
+  pressed: [...document.querySelectorAll('[data-filter][aria-pressed="true"]')].map((f) => f.dataset.filter),
+  cats: [...new Set([...document.querySelectorAll("li.item:not([hidden])")].map((li) => window.BUTTON_BANK.buttons.find((b) => b.id === li.dataset.id).category))],
+  shown: document.querySelectorAll("li.item:not([hidden])").length,
+  count: document.getElementById("result-count").textContent,
+  search: location.search,
+  hash: location.hash,
+}));
+
+test("url: ?cat= and ?q= on load set the filter and the search", { skip }, async () => {
+  await open("&cat=paper&q=stamp");
+  const v = await view();
+  assert.equal(v.q, "stamp");
+  assert.deepEqual(v.pressed, ["paper"]);
+  assert.deepEqual(v.cats, ["paper"]);
+  assert.ok(v.shown > 0);
+  assert.equal(v.count, `Showing ${v.shown} of 150`);
+  assert.match(v.search, /^\?visit=\d+&cat=paper&q=stamp$/, "other parameters are kept");
+  assert.deepEqual(page.errors, []);
+});
+
+test("url: an unknown category is ignored and dropped from the URL", { skip }, async () => {
+  await open("&cat=nope");
+  await wait(400);
+  const v = await view();
+  assert.deepEqual(v.pressed, ["all"]);
+  assert.equal(v.shown, 150);
+  assert.match(v.search, /^\?visit=\d+$/);
+});
+
+test("url: typing and pressing a filter with the keyboard write the URL, and a sheet keeps it", { skip }, async () => {
+  await open();
+  await page.evaluate(() => document.getElementById("q").focus());
+  await type("switch");
+  await page.evaluate(() => document.querySelector('[data-filter="hardware"]').focus());
+  await press("Enter");
+  await wait(400);
+  let v = await view();
+  assert.deepEqual(v.pressed, ["hardware"]);
+  assert.deepEqual(v.cats, ["hardware"]);
+  assert.match(v.search, /^\?visit=\d+&q=switch&cat=hardware$/);
+
+  // what a screen reader hears for the two controls
+  const filter = await ax('[data-filter="hardware"]');
+  assert.equal(filter.role, "button");
+  assert.equal(filter.pressed, "true");
+  const box = await ax("#q");
+  assert.equal(box.value, "switch");
+
+  // a sheet opened from the filtered view keeps the filter in its URL, and closing it keeps it too
+  await page.evaluate(() => document.querySelector("li.item:not([hidden]) [data-open]").click());
+  v = await view();
+  assert.match(v.search, /q=switch&cat=hardware$/);
+  assert.match(v.hash, /^#HW-\d\d$/);
+  await page.evaluate(() => document.getElementById("sheet").close());
+  await wait(50);
+  v = await view();
+  assert.equal(v.hash, "");
+  assert.match(v.search, /q=switch&cat=hardware$/);
+});
+
+test("url: Clear in the empty state resets the search, the filter and the URL", { skip }, async () => {
+  await open("&q=zzzz&cat=paper");
+  assert.equal((await view()).shown, 0);
+  await page.evaluate(() => document.getElementById("clear").focus());
+  await press("Enter");
+  await wait(400);
+  const v = await view();
+  assert.equal(v.q, "");
+  assert.deepEqual(v.pressed, ["all"]);
+  assert.equal(v.shown, 150);
+  assert.match(v.search, /^\?visit=\d+$/);
+  assert.equal(await focused(), "q");
+});
+
+test("url: a part number and a filter together open the sheet over the filtered view", { skip }, async () => {
+  await open("&cat=games#GM-02");
+  const v = await view();
+  assert.deepEqual(v.pressed, ["games"]);
+  assert.equal((await sheet()).id, "GM-02");
+});
+
 test("catalog: a category's code loads once, when a button of it is opened", { skip }, async () => {
   await open("#DV-05");
   const r = await page.evaluate(() => new Promise((done) => setTimeout(() => {

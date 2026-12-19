@@ -1061,6 +1061,32 @@
   const filters = $(".filters");
   let active = "all";
 
+  const pressFilter = () =>
+    filters.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.filter === active)));
+
+  // The search and the category live in the query string (?q=…&cat=…), so a
+  // filtered view can be shared, bookmarked and reloaded. Defaults are left out,
+  // other parameters and the part-number hash are kept.
+  const params = new URLSearchParams(location.search);
+  q.value = params.get("q") || "";
+  if (categories.some((c) => c.dir === params.get("cat"))) active = params.get("cat");
+  pressFilter();
+
+  const writeUrl = () => {
+    const p = new URLSearchParams(location.search);
+    const term = q.value.trim();
+    term ? p.set("q", term) : p.delete("q");
+    active === "all" ? p.delete("cat") : p.set("cat", active);
+    const search = String(p) ? `?${p}` : "";
+    // Safari throws past 100 history writes in 30 seconds; the URL is a nicety
+    try {
+      if (search !== location.search) history.replaceState(history.state, "", location.pathname + search + location.hash);
+    } catch {}
+  };
+  // once typing pauses, not on every key
+  let urlTimer;
+  const writeUrlSoon = () => { clearTimeout(urlTimer); urlTimer = setTimeout(writeUrl, 300); };
+
   function apply() {
     const terms = q.value.toLowerCase().split(/\s+/).filter(Boolean);
     let shown = 0;
@@ -1093,6 +1119,7 @@
         ? `“${q.value.trim()}”${cat ? ` in ${cat.title}` : ""}`
         : cat ? cat.title : "";
     }
+    writeUrlSoon();
   }
 
   catalog.addEventListener("click", (e) => {
@@ -1110,13 +1137,13 @@
     const f = e.target.closest("[data-filter]");
     if (!f) return;
     active = f.dataset.filter;
-    filters.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x === f)));
+    pressFilter();
     apply();
   });
   $("#clear").addEventListener("click", () => {
     q.value = "";
     active = "all";
-    filters.querySelectorAll("[data-filter]").forEach((x) => x.setAttribute("aria-pressed", String(x.dataset.filter === "all")));
+    pressFilter();
     apply();
     q.focus();
   });

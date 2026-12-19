@@ -72,7 +72,7 @@ The catalog below is generated from the files in [`buttons/`](buttons). Each nam
 
 ### Material
 
-Borrowed from objects: paper, ink, brass, tape.
+Borrowed from objects: paper, ink, brass, tape. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=material).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -91,7 +91,7 @@ Borrowed from objects: paper, ink, brass, tape.
 
 ### Hardware
 
-Switches, keys and controls from machines and old desktops.
+Switches, keys and controls from machines and old desktops. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=hardware).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -107,7 +107,7 @@ Switches, keys and controls from machines and old desktops.
 
 ### Dials and sliders
 
-Knobs, faders and slides that act like buttons.
+Knobs, faders and slides that act like buttons. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=controls).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ Knobs, faders and slides that act like buttons.
 
 ### Dark surfaces
 
-Made for dark interfaces, with no neon.
+Made for dark interfaces, with no neon. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=dark).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -130,7 +130,7 @@ Made for dark interfaces, with no neon.
 
 ### Print and paper
 
-Printers, folders and carbon copies.
+Printers, folders and carbon copies. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=paper).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -141,7 +141,7 @@ Printers, folders and carbon copies.
 
 ### Game and retro UI
 
-Cartridges, pads and face buttons.
+Cartridges, pads and face buttons. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=games).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -153,7 +153,7 @@ Cartridges, pads and face buttons.
 
 ### Typographic
 
-No fill. The type does the work.
+No fill. The type does the work. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=type).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -165,7 +165,7 @@ No fill. The type does the work.
 
 ### Brutalist
 
-Hard edges, plain fonts, instant state changes.
+Hard edges, plain fonts, instant state changes. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=brutalist).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -176,7 +176,7 @@ Hard edges, plain fonts, instant state changes.
 
 ### Loading and progress
 
-Busy, progress and done, shown on the button itself.
+Busy, progress and done, shown on the button itself. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=loading).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -188,7 +188,7 @@ Busy, progress and done, shown on the button itself.
 
 ### Form submit
 
-Errors, success and disabled states that say what happened.
+Errors, success and disabled states that say what happened. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=forms).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -200,7 +200,7 @@ Errors, success and disabled states that say what happened.
 
 ### Files and upload
 
-Picking, dropping and uploading files.
+Picking, dropping and uploading files. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=files).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -210,7 +210,7 @@ Picking, dropping and uploading files.
 
 ### Account and sign-in
 
-Passkeys, passwords and knowing which account you are in.
+Passkeys, passwords and knowing which account you are in. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=account).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -220,7 +220,7 @@ Passkeys, passwords and knowing which account you are in.
 
 ### Calendar and dates
 
-Picking a day and a time.
+Picking a day and a time. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=calendar).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -230,7 +230,7 @@ Picking a day and a time.
 
 ### Destructive confirm
 
-Ways to make deleting hard to do by accident.
+Ways to make deleting hard to do by accident. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=destructive).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -241,7 +241,7 @@ Ways to make deleting hard to do by accident.
 
 ### Pricing and checkout
 
-Buying buttons that show the price and the progress.
+Buying buttons that show the price and the progress. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=commerce).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -254,7 +254,7 @@ Buying buttons that show the price and the progress.
 
 ### Rating and feedback
 
-Scores and answers with their meaning written out.
+Scores and answers with their meaning written out. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=rating).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -264,7 +264,7 @@ Scores and answers with their meaning written out.
 
 ### Micro-interactions
 
-Small, specific replies to a press or a hover.
+Small, specific replies to a press or a hover. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=micro).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -275,7 +275,7 @@ Small, specific replies to a press or a hover.
 
 ### Notification actions
 
-Snooze, mark as read, and asking first.
+Snooze, mark as read, and asking first. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=notify).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -285,7 +285,7 @@ Snooze, mark as read, and asking first.
 
 ### Toggles
 
-On and off, with the state shown in more than colour.
+On and off, with the state shown in more than colour. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=toggle).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -298,7 +298,7 @@ On and off, with the state shown in more than colour.
 
 ### Groups and split
 
-Buttons that work as a set.
+Buttons that work as a set. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=group).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -310,7 +310,7 @@ Buttons that work as a set.
 
 ### Data-dense UI
 
-Row actions, sorting, bulk selection and dense paging.
+Row actions, sorting, bulk selection and dense paging. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=data).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -322,7 +322,7 @@ Row actions, sorting, bulk selection and dense paging.
 
 ### Navigation
 
-Back, next and up, each naming where it goes.
+Back, next and up, each naming where it goes. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=navigation).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -333,7 +333,7 @@ Back, next and up, each naming where it goes.
 
 ### Onboarding
 
-Next steps, checklists and tour hotspots.
+Next steps, checklists and tour hotspots. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=onboarding).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -343,7 +343,7 @@ Next steps, checklists and tour hotspots.
 
 ### Maps and location
 
-Map controls that show where you are and what it costs.
+Map controls that show where you are and what it costs. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=location).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -354,7 +354,7 @@ Map controls that show where you are and what it costs.
 
 ### Media controls
 
-Seek, record, mute and speed.
+Seek, record, mute and speed. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=media).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -367,7 +367,7 @@ Seek, record, mute and speed.
 
 ### Share
 
-Sharing without a row of logo circles.
+Sharing without a row of logo circles. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=share).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -377,7 +377,7 @@ Sharing without a row of logo circles.
 
 ### Chat and compose
 
-Sending, retrying and catching up.
+Sending, retrying and catching up. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=chat).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -387,7 +387,7 @@ Sending, retrying and catching up.
 
 ### Keyboard shortcuts
 
-Buttons that teach their own shortcut.
+Buttons that teach their own shortcut. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=shortcuts).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -397,7 +397,7 @@ Buttons that teach their own shortcut.
 
 ### Developer tools
 
-Commands, code review and notebooks.
+Commands, code review and notebooks. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=dev).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -409,7 +409,7 @@ Commands, code review and notebooks.
 
 ### Icon buttons
 
-Icon first, with a real accessible name.
+Icon first, with a real accessible name. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=icon).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -421,7 +421,7 @@ Icon first, with a real accessible name.
 
 ### Reading and language
 
-Text size, listening and switching language.
+Text size, listening and switching language. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=reading).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |
@@ -432,7 +432,7 @@ Text size, listening and switching language.
 
 ### Hard conditions
 
-Translation, 200% text, right-to-left, contrast themes and print.
+Translation, 200% text, right-to-left, contrast themes and print. [Show only these on the site](https://tmhsdigital.github.io/Button-Bank/?cat=robust).
 
 | No. | Button | What it does | Source |
 | --- | --- | --- | --- |

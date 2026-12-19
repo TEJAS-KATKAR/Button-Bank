@@ -149,7 +149,7 @@ const site = "https://tmhsdigital.github.io/Button-Bank/";
 let table = "";
 for (const cat of categories) {
   const list = buttons.filter((b) => b.category === cat.dir);
-  table += `\n### ${cat.title}\n\n${cat.blurb}\n\n| No. | Button | What it does | Source |\n| --- | --- | --- | --- |\n`;
+  table += `\n### ${cat.title}\n\n${cat.blurb} [Show only these on the site](${site}?cat=${cat.dir}).\n\n| No. | Button | What it does | Source |\n| --- | --- | --- | --- |\n`;
   for (const b of list) {
     const note = b.note.replace(/\|/g, "\\|");
     table += `| ${b.id} | [${b.name}](${site}#${b.id}) | ${note} | [\`${b.file.split("/").slice(1).join("/")}\`](${b.file}) |\n`;
