@@ -822,52 +822,63 @@
     pages[next].setAttribute("aria-current", "page");
   }
 
+  // One hint per demo name. scripts/build.mjs reads these keys and fails on a
+  // button whose demo: has no entry here, so a demo cannot ship without one.
+  const DEMO_HINTS = {
+    latch: "Press Play and it latches down. Stop, Rewind or Fast forward releases it.",
+    busy: "Click it to see the busy state. Your code sets aria-busy; here it lasts two seconds.",
+    progress: "Click it to run a pretend upload. Your code sets --progress from 0 to 100 and updates the label.",
+    done: "Click it to see the confirmation. Your code sets data-state=\"done\" after the copy succeeds.",
+    error: "Click it to see the error state. Your code sets data-state=\"error\".",
+    stepper: "Use minus and plus to change the count. Minus disables itself at zero.",
+    dial: "Click it to turn the knob one detent. Your code sets data-pos from 0 to 3 and writes the setting.",
+    slide: "Drag the handle all the way, or focus it and press End. Anything short of the end springs back.",
+    undo: "Delete, then undo within five seconds, or let the bar run out.",
+    armed: "Click once to arm it, then again within three seconds to delete.",
+    cart: "Each click adds one item to the bag.",
+    countdown: "Click it to see the wait state. Your code sets data-state=\"wait\"; here it lasts five seconds.",
+    invalid: "Click it to switch the validation error on and off. Your code sets data-state=\"invalid\".",
+    "done-long": "Click it to send. Your code sets data-state=\"done\".",
+    run: "Click it to start an eight-second exposure. Your code sets data-state=\"running\".",
+    form: "Type field-notes in the box. The button arms only on an exact match.",
+    passkey: "Click it to see the waiting state. Your code sets data-state=\"waiting\" while the device prompt is open.",
+    reveal: "Click the eye to show and hide the password. Your code switches the input type to match aria-pressed.",
+    hunk: "Keep or drop the change, then Undo. Your code sets data-state on the wrapper.",
+    "run-cell": "Run the cell. The count goes up by one when it finishes.",
+    ticket: "Each press takes the next ticket.",
+    coupon: "Apply SPRING10 to see the applied chip, or type anything else to see the error.",
+    cooldown: "Use the ability to start its six-second cooldown. Your code sets data-state and aria-disabled.",
+    skip: "Tab into this preview: the link is hidden until it has focus, then drops in from the top edge.",
+    elapsed: "Start the export to watch the elapsed time, or cancel it. Your code sets data-state and writes the time.",
+    unsaved: "Save, then wait: a pretend edit makes one change unsaved again. Your code sets data-state and the count.",
+    refresh: "Refresh to see loading and then fresh data. After a while the preview goes stale again.",
+    compass: "Press it to turn the map back to north. Your code sets --bearing from the map.",
+    odometer: "Vote and unvote: only the last wheel turns. Your code sets aria-pressed and each wheel's --d.",
+    target: "Hover an icon to see the 44px circle that takes the click.",
+    bulk: "Tick a row or two. The CSS counts them, and the demo clears aria-disabled and announces the count, as your code would.",
+    listen: "Click it to play and pause. The state lives in aria-pressed.",
+    sort: "Click a column header to sort it. Your code sets aria-sort on the header cell.",
+    range: "Step through the pages. The arrows disable at either end.",
+    locate: "Click it to see searching and then found. Your code sets data-state.",
+    zoom: "Zoom in and out. Each button disables at its limit.",
+    resend: "Press Retry to see sending, then delivered.",
+    helpful: "Choose Yes or No. Choosing one releases the other.",
+    drop: "Drag a file from your desktop over it, or click to browse. The preview never uploads anything.",
+    upload: "Press cancel: the upload stops, then the preview starts it again and runs it to done.",
+    record: "Click it to start and stop recording. Your code sets aria-pressed and updates the time.",
+    speed: "Each press steps to the next speed. Your code sets data-speed and the number.",
+    tabs: "Click a tab, or focus one and use the arrow keys, Home and End.",
+    stop: "Press it once and the sign lights. Like the real one, a second press does not cancel it. Your code sets aria-pressed back to false at the stop; here the bus arrives after five seconds.",
+    renew: "Renew twice to stamp new dates and cross out the old ones. With no renewals left, your code sets aria-disabled and the reason under the button.",
+    dice: "Roll it. The die tumbles and lands; your code picks the number, sets data-face and writes \"Rolled a 4\" to the status region.",
+    tempo: "Tap it in time, at least twice. Your code works out the tempo from the gaps, sets --beat for the LED and announces it once tapping stops.",
+    bisect: "Answer Good or Bad until one commit is left. Your code runs the checkout, then moves data-good, data-bad and data-at on the range and names the next commit.",
+  };
+
   function hintFor(b) {
+    if (b.demo && DEMO_HINTS[b.demo]) return DEMO_HINTS[b.demo];
     const h = b.html;
-    if (b.demo === "latch") return "Press Play and it latches down. Stop, Rewind or Fast forward releases it.";
-    if (b.demo === "busy") return "Click it to see the busy state. Your code sets aria-busy; here it lasts two seconds.";
-    if (b.demo === "progress") return "Click it to run a pretend upload. Your code sets --progress from 0 to 100 and updates the label.";
-    if (b.demo === "done") return "Click it to see the confirmation. Your code sets data-state=\"done\" after the copy succeeds.";
-    if (b.demo === "error") return "Click it to see the error state. Your code sets data-state=\"error\".";
-    if (b.demo === "stepper") return "Use minus and plus to change the count. Minus disables itself at zero.";
-    if (b.demo === "dial") return "Click it to turn the knob one detent. Your code sets data-pos from 0 to 3 and writes the setting.";
-    if (b.demo === "slide") return "Drag the handle all the way, or focus it and press End. Anything short of the end springs back.";
-    if (b.demo === "undo") return "Delete, then undo within five seconds, or let the bar run out.";
-    if (b.demo === "armed") return "Click once to arm it, then again within three seconds to delete.";
-    if (b.demo === "cart") return "Each click adds one item to the bag.";
-    if (b.demo === "countdown") return "Click it to see the wait state. Your code sets data-state=\"wait\"; here it lasts five seconds.";
-    if (b.demo === "invalid") return "Click it to switch the validation error on and off. Your code sets data-state=\"invalid\".";
-    if (b.demo === "done-long") return "Click it to send. Your code sets data-state=\"done\".";
-    if (b.demo === "run") return "Click it to start an eight-second exposure. Your code sets data-state=\"running\".";
-    if (b.demo === "form") return "Type field-notes in the box. The button arms only on an exact match.";
-    if (b.demo === "passkey") return "Click it to see the waiting state. Your code sets data-state=\"waiting\" while the device prompt is open.";
-    if (b.demo === "reveal") return "Click the eye to show and hide the password. Your code switches the input type to match aria-pressed.";
-    if (b.demo === "hunk") return "Keep or drop the change, then Undo. Your code sets data-state on the wrapper.";
-    if (b.demo === "run-cell") return "Run the cell. The count goes up by one when it finishes.";
-    if (b.demo === "ticket") return "Each press takes the next ticket.";
-    if (b.demo === "coupon") return "Apply SPRING10 to see the applied chip, or type anything else to see the error.";
-    if (b.demo === "cooldown") return "Use the ability to start its six-second cooldown. Your code sets data-state and aria-disabled.";
-    if (b.demo === "skip") return "Tab into this preview: the link is hidden until it has focus, then drops in from the top edge.";
-    if (b.demo === "elapsed") return "Start the export to watch the elapsed time, or cancel it. Your code sets data-state and writes the time.";
-    if (b.demo === "unsaved") return "Save, then wait: a pretend edit makes one change unsaved again. Your code sets data-state and the count.";
-    if (b.demo === "refresh") return "Refresh to see loading and then fresh data. After a while the preview goes stale again.";
-    if (b.demo === "compass") return "Press it to turn the map back to north. Your code sets --bearing from the map.";
-    if (b.demo === "odometer") return "Vote and unvote: only the last wheel turns. Your code sets aria-pressed and each wheel's --d.";
-    if (b.demo === "target") return "Hover an icon to see the 44px circle that takes the click.";
-    if (b.demo === "bulk")return "Tick a row or two. The CSS counts them, and the demo clears aria-disabled and announces the count, as your code would.";
-    if (b.demo === "listen")return "Click it to play and pause. The state lives in aria-pressed.";
-    if (b.demo === "sort") return "Click a column header to sort it. Your code sets aria-sort on the header cell.";
-    if (b.demo === "range") return "Step through the pages. The arrows disable at either end.";
-    if (b.demo === "locate") return "Click it to see searching and then found. Your code sets data-state.";
-    if (b.demo === "zoom") return "Zoom in and out. Each button disables at its limit.";
-    if (b.demo === "resend") return "Press Retry to see sending, then delivered.";
-    if (b.demo === "helpful") return "Choose Yes or No. Choosing one releases the other.";
     if (/@media\s+print/.test(b.css)) return "Tick \"Preview print styles\" to see how it looks on paper.";
-    if (b.demo === "drop") return "Drag a file from your desktop over it, or click to browse. The preview never uploads anything.";
-    if (b.demo === "upload") return "Press cancel: the upload stops, then the preview starts it again and runs it to done.";
-    if (b.demo === "record") return "Click it to start and stop recording. Your code sets aria-pressed and updates the time.";
-    if (b.demo === "speed") return "Each press steps to the next speed. Your code sets data-speed and the number.";
-    if (b.demo === "tabs") return "Click a tab, or focus one and use the arrow keys, Home and End.";
     if (/aria-keyshortcuts/.test(h)) return "The shortcut is shown on the button and declared with aria-keyshortcuts. Wiring the key itself is up to your app.";
     if (/animation-timeline/.test(b.css)) return "Scroll this page and the ring fills to match. It works with no script.";
     // every button has a forced-colors block now; only the hard-conditions drawer is about it

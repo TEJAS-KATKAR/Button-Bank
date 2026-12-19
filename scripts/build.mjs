@@ -128,6 +128,17 @@ for (const r of retired) {
   if (!ids.has(r.see)) errors.push(`${r.id} points to ${r.see}, which does not exist`);
 }
 
+// every demo: name needs a hint in website/app.js, which is also where its
+// handler lives; an unknown name would ship a button that tells visitors its
+// states need no script
+const appSrc = readFileSync(join(root, "website", "app.js"), "utf8");
+const hintBlock = appSrc.match(/const DEMO_HINTS = \{\n([\s\S]*?)\n  \};/);
+if (!hintBlock) errors.push("website/app.js: DEMO_HINTS not found");
+const demoNames = new Set([...(hintBlock ? hintBlock[1] : "").matchAll(/^\s+"?([\w-]+)"?:/gm)].map((m) => m[1]));
+for (const b of buttons) {
+  if (b.demo && !demoNames.has(b.demo)) errors.push(`${b.file}: demo "${b.demo}" has no entry in DEMO_HINTS in website/app.js`);
+}
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);

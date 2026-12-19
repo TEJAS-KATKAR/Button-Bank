@@ -48,7 +48,7 @@ demo: busy
 | `tags` | yes | Comma-separated. Used by the site's search. |
 | `note` | yes | Shown on the tile and in the README. Describes the button, not its marketing. |
 | `surface` | yes | Any CSS background. The tile previews the button on it, so choose the surface the button was designed for. |
-| `demo` | no | Names a demo handler in `website/app.js` when the site has to play the part of your app, for example to set `aria-busy` or `data-state`. Toggles with `aria-pressed`, `aria-checked` and `aria-expanded` work without one. |
+| `demo` | no | Names a demo handler in `website/app.js` when the site has to play the part of your app, for example to set `aria-busy` or `data-state`. Toggles with `aria-pressed`, `aria-checked` and `aria-expanded` work without one. A new demo name also needs a line in `DEMO_HINTS` in the same file, saying what the demo does and what your code sets; the build fails without it. |
 
 To add a category, add a line to `categories` in `scripts/build.mjs` with a new two-letter code. Put it where it fits in the order; part numbers are counted per category, so existing ones do not change.
 
