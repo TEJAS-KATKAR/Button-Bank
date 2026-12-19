@@ -1083,7 +1083,17 @@
   rm.addEventListener("change", remount);
   pr.addEventListener("change", remount);
   $("#sheet-close").addEventListener("click", () => sheet.close());
-  sheet.addEventListener("click", (e) => { if (e.target === sheet) sheet.close(); });
+  // Close on the backdrop only when the press both started and ended there: a
+  // drag that selects code and is released past the sheet's edge (or the
+  // reverse) also fires a click on the dialog, and must not close it.
+  let downOnBackdrop = false;
+  let upOnBackdrop = false;
+  sheet.addEventListener("pointerdown", (e) => { downOnBackdrop = e.target === sheet; });
+  sheet.addEventListener("pointerup", (e) => { upOnBackdrop = e.target === sheet; });
+  sheet.addEventListener("click", (e) => {
+    if (e.target === sheet && downOnBackdrop && upOnBackdrop) sheet.close();
+    downOnBackdrop = upOnBackdrop = false;
+  });
   sheet.addEventListener("close", () => {
     current = null;
     history.replaceState(null, "", location.pathname + location.search);
