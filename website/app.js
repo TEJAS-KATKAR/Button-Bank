@@ -39,6 +39,14 @@
         .replace(/@media\s*\(prefers-reduced-motion:\s*no-preference\)/g, reducedMotion ? "@media not all" : "@media all");
     }
     if (print) css = css.replace(/@media\s+print\b/g, "@media all");
+    // Demos keep their timers on the elements they drive (__t timeouts, __i
+    // and __tick intervals). Stop them before the old markup is thrown away,
+    // or intervals keep writing to detached nodes for the life of the page.
+    for (const el of root.querySelectorAll("*")) {
+      clearTimeout(el.__t);
+      clearInterval(el.__i);
+      clearInterval(el.__tick);
+    }
     root.innerHTML =
       `<style>:host{all:initial;display:grid;place-items:center;font-size:16px;line-height:normal;color:#000}\n${css}</style>` +
       b.html;
