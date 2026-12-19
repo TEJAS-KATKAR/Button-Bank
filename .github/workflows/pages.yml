@@ -9,9 +9,12 @@ on:
 permissions:
   contents: read
 
+# Pull requests get a group per branch, and a newer push cancels the older
+# check. Runs on main share one deploy group that is never cancelled, so a
+# pull request can't stop a deploy and a deploy finishes before the next starts.
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: ${{ github.event_name == 'pull_request' && format('check-{0}', github.ref) || 'pages-deploy' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   check:
