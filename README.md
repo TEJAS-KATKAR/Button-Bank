@@ -35,19 +35,29 @@ Some buttons show state that only your application knows. The CSS reacts to an a
 
 | Attribute | Used by | Meaning |
 | --- | --- | --- |
-| `aria-pressed="true"` | Elevator call, Emergency stop, Burst, Bookmark, Push pin, Toolbar, Play, Push-pull knob, Caps lock key, Dashboard hazard switch, Record, Level mute, Unread dot, Was this helpful | Toggle is on |
-| `aria-checked="true"` with `role="switch"` | Rocker switch, Slide switch | Switch is on |
-| `aria-expanded="true"` | Menu to close | Controlled menu is open |
+| `aria-pressed="true"` | Elevator call; Emergency stop; Tape deck keys; Bus stop request; Push-pull knob; Caps lock key; Dashboard hazard switch; Show password; Size picker with sold-out sizes (the Email me button); Was this helpful; Burst; Rolling count; Unread dot; Bookmark ribbon; Push pin; Format toolbar; Record; Level mute; Captions, with the language; Play and pause; Read aloud | Toggle is on |
+| `aria-checked="true"` with `role="switch"` | Rocker switch; Slide switch; Open and closed sign | Switch is on |
+| `aria-expanded="true"` | Menu to close; Footnote reference | Menu or note is open |
 | `aria-selected="true"` with `role="tab"` | Folder tabs | Selected tab (your code also handles the arrow keys) |
+| `aria-current="page"` / `"true"` | Ledger pager; Read in your language | Current page, language in use |
 | `aria-sort` on the header cell | Sortable column | Sort direction |
-| `aria-busy="true"` | In-place spinner, Typing dots | Work in progress |
-| `aria-disabled="true"` | Disabled, with a reason; Retry countdown; Bulk selection count | Unavailable but still focusable, so the reason can be read |
-| `style="--progress: 0..100"` | Progress fill, Upload chip | Percent complete |
+| `aria-busy="true"` | Progress fill; In-place spinner; Typing dots | Work in progress |
+| `aria-disabled="true"` | Disabled, with a reason; Retry countdown; Bulk selection count; Library due slip; Bisect good or bad; Cooldown ability | Unavailable but still focusable, so the reason can be read |
+| `style="--progress: 0..100"` | Progress fill; Upload chip | Percent complete |
 | `data-pos="0..3"` | Rotary selector | Knob position |
 | `data-speed` and the number | Playback speed | Current speed |
-| `data-bump` and the badge text | Bag counter | Item count, with the bump restarted on each add |
-| `data-state="done"` / `"error"` | Wrong answer, Postmark, Link field, Copy command | Result of an action |
-| `data-state="invalid"` / `"wait"` / `"armed"` / `"running"` | Fields need attention, Retry countdown, Click twice, Darkroom timer | Validation failed, rate limited, armed for a second click, timer running |
+| `data-bump` and the shown number | Bag counter; Take a number | Item count or ticket number, with the bump restarted on each press |
+| `data-face="1..6"` and `data-rolling` | Roll the die | Face shown, die tumbling |
+| `data-good` / `data-bad` / `data-at` / `data-out` on the range ticks | Bisect good or bad | Known good, known bad, being tested, out of range |
+| `data-state="done"` / `"error"` | Wrong answer; Postmark; Link field; Copy command; Upload chip; Slide to pay; Label in name, for voice control | Result of an action |
+| `data-state="invalid"` / `"wait"` / `"armed"` / `"running"` | Fields need attention; Retry countdown; Click twice; Darkroom timer; Run cell | Validation failed, rate limited, armed for a second click, running |
+| `data-state="applied"` / `"invalid"` | Coupon code | Code accepted, code rejected |
+| `data-state="waiting"` | Passkey sign-in | Device prompt is open |
+| `data-state="working"` | Elapsed, not a guess | Work in progress, with the time so far |
+| `data-state="cooldown"` | Cooldown ability | Recharging |
+| `data-state="saving"` / `"saved"` | Unsaved changes | Saving, saved |
+| `data-state="stale"` / `"loading"` | Refresh, with its age | Data out of date, refreshing |
+| `data-state="accepted"` / `"rejected"` on the wrapper | Accept or reject change | Change kept, change dropped |
 | `data-state="pending"` / `"gone"` on the wrapper | Undo window | Undo window open, delete made permanent |
 | `data-state="sending"` / `"sent"` on the wrapper | Failed message, retry | Retry in progress, delivered |
 | `data-state="searching"` / `"found"` | Locate me | Finding the position, position shown |
