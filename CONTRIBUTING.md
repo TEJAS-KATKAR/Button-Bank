@@ -73,7 +73,7 @@ Part numbers are permalinks, so a removed button's number is never given to anot
 10. **Contrast themes are handled.** The CSS has an `@media (forced-colors: active)` rule, or the metadata says `contrast: native` (see the table above). Not both.
 11. **Part numbers stay unique and lead somewhere.** No two files make the same part number, no retired number is used again, and every retired number points to a button that exists.
 
-The build also regenerates `website/catalog.js`, the pre-rendered tiles in `website/index.html`, the README catalog and the count badge. Commit those generated files with your button. CI runs the lint tests and the site tests (`scripts/site.test.mjs`, in headless Chrome), `node scripts/build.mjs --check` (which fails if the generated files are stale), a syntax check of `website/app.js` and `node scripts/smoke.mjs`, which checks that every tile, its data and the files the site loads agree.
+The build also regenerates `website/catalog.js` (every button's name, note and tags), `website/catalog/<category>.json` (each category's HTML and CSS, loaded when the site needs it), the pre-rendered tiles in `website/index.html`, the README catalog and the count badge. Commit those generated files with your button. CI runs the lint tests and the site tests (`scripts/site.test.mjs`, in headless Chrome), `node scripts/build.mjs --check` (which fails if the generated files are stale), a syntax check of `website/app.js` and `node scripts/smoke.mjs`, which checks that every tile, its data and the files the site loads agree.
 
 ## Conventions checked in review
 

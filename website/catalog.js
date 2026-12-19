@@ -5,193 +5,225 @@ window.BUTTON_BANK = {
    "dir": "material",
    "code": "MT",
    "title": "Material",
-   "blurb": "Borrowed from objects: paper, ink, brass, tape."
+   "blurb": "Borrowed from objects: paper, ink, brass, tape.",
+   "codeUrl": "catalog/material.json?v=997c9ebc"
   },
   {
    "dir": "hardware",
    "code": "HW",
    "title": "Hardware",
-   "blurb": "Switches, keys and controls from machines and old desktops."
+   "blurb": "Switches, keys and controls from machines and old desktops.",
+   "codeUrl": "catalog/hardware.json?v=c64363b7"
   },
   {
    "dir": "controls",
    "code": "CT",
    "title": "Dials and sliders",
-   "blurb": "Knobs, faders and slides that act like buttons."
+   "blurb": "Knobs, faders and slides that act like buttons.",
+   "codeUrl": "catalog/controls.json?v=9f52f9f6"
   },
   {
    "dir": "dark",
    "code": "DK",
    "title": "Dark surfaces",
-   "blurb": "Made for dark interfaces, with no neon."
+   "blurb": "Made for dark interfaces, with no neon.",
+   "codeUrl": "catalog/dark.json?v=4012d273"
   },
   {
    "dir": "paper",
    "code": "PR",
    "title": "Print and paper",
-   "blurb": "Printers, folders and carbon copies."
+   "blurb": "Printers, folders and carbon copies.",
+   "codeUrl": "catalog/paper.json?v=37cbf9be"
   },
   {
    "dir": "games",
    "code": "GM",
    "title": "Game and retro UI",
-   "blurb": "Cartridges, pads and face buttons."
+   "blurb": "Cartridges, pads and face buttons.",
+   "codeUrl": "catalog/games.json?v=2965d4c1"
   },
   {
    "dir": "type",
    "code": "TY",
    "title": "Typographic",
-   "blurb": "No fill. The type does the work."
+   "blurb": "No fill. The type does the work.",
+   "codeUrl": "catalog/type.json?v=7a02e817"
   },
   {
    "dir": "brutalist",
    "code": "BR",
    "title": "Brutalist",
-   "blurb": "Hard edges, plain fonts, instant state changes."
+   "blurb": "Hard edges, plain fonts, instant state changes.",
+   "codeUrl": "catalog/brutalist.json?v=c845c637"
   },
   {
    "dir": "loading",
    "code": "LD",
    "title": "Loading and progress",
-   "blurb": "Busy, progress and done, shown on the button itself."
+   "blurb": "Busy, progress and done, shown on the button itself.",
+   "codeUrl": "catalog/loading.json?v=db122298"
   },
   {
    "dir": "forms",
    "code": "FM",
    "title": "Form submit",
-   "blurb": "Errors, success and disabled states that say what happened."
+   "blurb": "Errors, success and disabled states that say what happened.",
+   "codeUrl": "catalog/forms.json?v=3c217cba"
   },
   {
    "dir": "files",
    "code": "FL",
    "title": "Files and upload",
-   "blurb": "Picking, dropping and uploading files."
+   "blurb": "Picking, dropping and uploading files.",
+   "codeUrl": "catalog/files.json?v=3cf84300"
   },
   {
    "dir": "account",
    "code": "AC",
    "title": "Account and sign-in",
-   "blurb": "Passkeys, passwords and knowing which account you are in."
+   "blurb": "Passkeys, passwords and knowing which account you are in.",
+   "codeUrl": "catalog/account.json?v=993cc05b"
   },
   {
    "dir": "calendar",
    "code": "CL",
    "title": "Calendar and dates",
-   "blurb": "Picking a day and a time."
+   "blurb": "Picking a day and a time.",
+   "codeUrl": "catalog/calendar.json?v=4debf6fd"
   },
   {
    "dir": "destructive",
    "code": "DX",
    "title": "Destructive confirm",
-   "blurb": "Ways to make deleting hard to do by accident."
+   "blurb": "Ways to make deleting hard to do by accident.",
+   "codeUrl": "catalog/destructive.json?v=5c7dfa17"
   },
   {
    "dir": "commerce",
    "code": "CM",
    "title": "Pricing and checkout",
-   "blurb": "Buying buttons that show the price and the progress."
+   "blurb": "Buying buttons that show the price and the progress.",
+   "codeUrl": "catalog/commerce.json?v=6be271c4"
   },
   {
    "dir": "rating",
    "code": "RT",
    "title": "Rating and feedback",
-   "blurb": "Scores and answers with their meaning written out."
+   "blurb": "Scores and answers with their meaning written out.",
+   "codeUrl": "catalog/rating.json?v=c33686ec"
   },
   {
    "dir": "micro",
    "code": "MI",
    "title": "Micro-interactions",
-   "blurb": "Small, specific replies to a press or a hover."
+   "blurb": "Small, specific replies to a press or a hover.",
+   "codeUrl": "catalog/micro.json?v=e74d54e4"
   },
   {
    "dir": "notify",
    "code": "NT",
    "title": "Notification actions",
-   "blurb": "Snooze, mark as read, and asking first."
+   "blurb": "Snooze, mark as read, and asking first.",
+   "codeUrl": "catalog/notify.json?v=f26041b6"
   },
   {
    "dir": "toggle",
    "code": "TG",
    "title": "Toggles",
-   "blurb": "On and off, with the state shown in more than colour."
+   "blurb": "On and off, with the state shown in more than colour.",
+   "codeUrl": "catalog/toggle.json?v=dec452ef"
   },
   {
    "dir": "group",
    "code": "GR",
    "title": "Groups and split",
-   "blurb": "Buttons that work as a set."
+   "blurb": "Buttons that work as a set.",
+   "codeUrl": "catalog/group.json?v=9dcfebf8"
   },
   {
    "dir": "data",
    "code": "DT",
    "title": "Data-dense UI",
-   "blurb": "Row actions, sorting, bulk selection and dense paging."
+   "blurb": "Row actions, sorting, bulk selection and dense paging.",
+   "codeUrl": "catalog/data.json?v=e137dac1"
   },
   {
    "dir": "navigation",
    "code": "NV",
    "title": "Navigation",
-   "blurb": "Back, next and up, each naming where it goes."
+   "blurb": "Back, next and up, each naming where it goes.",
+   "codeUrl": "catalog/navigation.json?v=1970f31f"
   },
   {
    "dir": "onboarding",
    "code": "OB",
    "title": "Onboarding",
-   "blurb": "Next steps, checklists and tour hotspots."
+   "blurb": "Next steps, checklists and tour hotspots.",
+   "codeUrl": "catalog/onboarding.json?v=0c52c169"
   },
   {
    "dir": "location",
    "code": "LC",
    "title": "Maps and location",
-   "blurb": "Map controls that show where you are and what it costs."
+   "blurb": "Map controls that show where you are and what it costs.",
+   "codeUrl": "catalog/location.json?v=e41a4800"
   },
   {
    "dir": "media",
    "code": "MD",
    "title": "Media controls",
-   "blurb": "Seek, record, mute and speed."
+   "blurb": "Seek, record, mute and speed.",
+   "codeUrl": "catalog/media.json?v=425ebbc7"
   },
   {
    "dir": "share",
    "code": "SH",
    "title": "Share",
-   "blurb": "Sharing without a row of logo circles."
+   "blurb": "Sharing without a row of logo circles.",
+   "codeUrl": "catalog/share.json?v=030b4043"
   },
   {
    "dir": "chat",
    "code": "CH",
    "title": "Chat and compose",
-   "blurb": "Sending, retrying and catching up."
+   "blurb": "Sending, retrying and catching up.",
+   "codeUrl": "catalog/chat.json?v=6db35e3c"
   },
   {
    "dir": "shortcuts",
    "code": "KB",
    "title": "Keyboard shortcuts",
-   "blurb": "Buttons that teach their own shortcut."
+   "blurb": "Buttons that teach their own shortcut.",
+   "codeUrl": "catalog/shortcuts.json?v=855fab2d"
   },
   {
    "dir": "dev",
    "code": "DV",
    "title": "Developer tools",
-   "blurb": "Commands, code review and notebooks."
+   "blurb": "Commands, code review and notebooks.",
+   "codeUrl": "catalog/dev.json?v=340d9ccd"
   },
   {
    "dir": "icon",
    "code": "IC",
    "title": "Icon buttons",
-   "blurb": "Icon first, with a real accessible name."
+   "blurb": "Icon first, with a real accessible name.",
+   "codeUrl": "catalog/icon.json?v=c6dcd3b6"
   },
   {
    "dir": "reading",
    "code": "RD",
    "title": "Reading and language",
-   "blurb": "Text size, listening and switching language."
+   "blurb": "Text size, listening and switching language.",
+   "codeUrl": "catalog/reading.json?v=46407d0d"
   },
   {
    "dir": "robust",
    "code": "RB",
    "title": "Hard conditions",
-   "blurb": "Translation, 200% text, right-to-left, contrast themes and print."
+   "blurb": "Translation, 200% text, right-to-left, contrast themes and print.",
+   "codeUrl": "catalog/robust.json?v=677f7e8a"
   }
  ],
  "buttons": [
@@ -209,9 +241,7 @@ window.BUTTON_BANK = {
    "note": "A cabinet button on a dark bezel. The cap sinks 8px into the housing while the housing stays put. In contrast themes, which drop all those shadows, it draws a plain edge instead.",
    "surface": "#3a3532",
    "demo": null,
-   "file": "buttons/material/01-arcade.html",
-   "css": ".bb-arcade {\n  font: 700 1.375rem/1 Helvetica, Arial, sans-serif;\n  color: #2b1500;\n  text-shadow: 0 1px 0 rgb(255 229 196 / .7);\n  background: #ffa12b;\n  border: 0;\n  border-radius: 6px;\n  padding: .8em 1.5em;\n  cursor: pointer;\n  /* face highlight, cap side, bezel, floor shadow */\n  box-shadow:\n    inset 0 1px 0 #ffe5c4,\n    0 10px 0 #915100,\n    0 10px 0 6px #2b1800,\n    0 16px 14px 6px rgb(0 0 0 / .35);\n  transition: transform .06s ease-out, box-shadow .06s ease-out, background-color .06s;\n}\n.bb-arcade:hover { background: #ffad45; }\n.bb-arcade:active {\n  /* offset + translate stay equal, so the bezel does not move */\n  transform: translateY(8px);\n  background: #f78900;\n  box-shadow:\n    inset 0 1px 0 #ffd29a,\n    0 2px 0 #915100,\n    0 2px 0 6px #2b1800,\n    0 8px 10px 6px rgb(0 0 0 / .3);\n}\n.bb-arcade:focus-visible { outline: 3px solid #fff; outline-offset: 12px; }\n@media (prefers-reduced-motion: reduce) { .bb-arcade { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-arcade { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-arcade\" type=\"button\">Insert coin</button>"
+   "file": "buttons/material/01-arcade.html"
   },
   {
    "id": "MT-02",
@@ -227,9 +257,7 @@ window.BUTTON_BANK = {
    "note": "A sculpted keycap with a dished top and the legend in the corner, the way it is printed on a real board. Bottoms out 3px on press.",
    "surface": "#6f7377",
    "demo": null,
-   "file": "buttons/material/02-keycap.html",
-   "css": ".bb-keycap {\n  position: relative;\n  min-width: 8.5rem;\n  height: 3.75rem;\n  padding: .6rem .8rem;\n  display: inline-flex;\n  align-items: flex-start;\n  font: 500 .8125rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #34332f;\n  text-align: left;\n  background: #c9c4b8; /* the skirt */\n  border: 1px solid #8e897e;\n  border-radius: 8px;\n  box-shadow: 0 4px 0 #57534b, 0 6px 8px rgb(0 0 0 / .35);\n  cursor: pointer;\n  transition: transform .05s, box-shadow .05s;\n}\n.bb-keycap::before { /* the top surface */\n  content: \"\";\n  position: absolute;\n  inset: 2px 6px 8px;\n  border-radius: 6px;\n  background: radial-gradient(120% 90% at 50% 0%, #f6f3ec, #e3dfd5 70%);\n  box-shadow: inset 0 -1px 0 #fff, 0 1px 2px rgb(0 0 0 / .15);\n}\n.bb-keycap span { position: relative; }\n.bb-keycap:active {\n  transform: translateY(3px);\n  box-shadow: 0 1px 0 #57534b, 0 2px 3px rgb(0 0 0 / .35);\n}\n.bb-keycap:focus-visible { outline: 2px solid #ffd257; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-keycap { transition: none; } }",
-   "html": "<button class=\"bb-keycap\" type=\"button\"><span>Return</span></button>"
+   "file": "buttons/material/02-keycap.html"
   },
   {
    "id": "MT-03",
@@ -245,9 +273,7 @@ window.BUTTON_BANK = {
    "note": "A brushed steel call button in a brass ring. Pressing it latches the amber lamp until your code sets aria-pressed back to false.",
    "surface": "linear-gradient(90deg, #b9bcbe, #d7d9da 30%, #aeb1b3 60%, #cfd1d2)",
    "demo": null,
-   "file": "buttons/material/03-elevator.html",
-   "css": ".bb-elevator {\n  width: 4.5rem;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  border: 0;\n  cursor: pointer;\n  font: 600 1.5rem/1 Georgia, \"Times New Roman\", serif;\n  color: #3b3d40;\n  background:\n    repeating-linear-gradient(90deg, rgb(255 255 255 / .08) 0 1px, transparent 1px 3px),\n    radial-gradient(circle at 50% 35%, #f1f2f2, #a9acae 75%);\n  /* brass ring, ring shadow, plate recess */\n  box-shadow:\n    0 0 0 5px #b8913f,\n    0 0 0 6px #6d5520,\n    0 3px 6px 6px rgb(0 0 0 / .25),\n    inset 0 -3px 4px rgb(0 0 0 / .2);\n  transition: box-shadow .25s, color .25s, transform .05s;\n}\n.bb-elevator:active { transform: scale(.97); }\n.bb-elevator[aria-pressed=\"true\"] {\n  color: #8a4a00;\n  box-shadow:\n    0 0 0 5px #ffb43a,\n    0 0 0 6px #b36b00,\n    0 0 18px 8px rgb(255 166 40 / .55),\n    inset 0 -3px 4px rgb(0 0 0 / .2);\n}\n.bb-elevator:focus-visible { outline: 3px solid #1d3b6e; outline-offset: 10px; }\n@media (prefers-reduced-motion: reduce) { .bb-elevator { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-elevator { border: 2px solid ButtonText; }\n  .bb-elevator[aria-pressed=\"true\"] { forced-color-adjust: none; color: HighlightText; background: Highlight; box-shadow: none; } /* the lit lamp */\n}",
-   "html": "<button class=\"bb-elevator\" type=\"button\" aria-pressed=\"false\" aria-label=\"Call to floor 3\">3</button>"
+   "file": "buttons/material/03-elevator.html"
   },
   {
    "id": "MT-04",
@@ -263,9 +289,7 @@ window.BUTTON_BANK = {
    "note": "A double-ruled stamp set a few degrees off true. It thumps down on press, and the ink multiplies into whatever paper it sits on.",
    "surface": "#efe9dc",
    "demo": null,
-   "file": "buttons/material/04-rubber-stamp.html",
-   "css": ".bb-stamp {\n  font: 800 1.25rem/1 \"Arial Narrow\", \"Helvetica Neue\", Arial, sans-serif;\n  letter-spacing: .12em;\n  text-transform: uppercase;\n  color: #b3202d;\n  background: transparent;\n  padding: .6em 1em;\n  border: 3px solid currentColor;\n  border-radius: 4px;\n  outline: 1px solid currentColor;\n  outline-offset: -8px;\n  mix-blend-mode: multiply;\n  opacity: .85;\n  transform: rotate(-4deg);\n  cursor: pointer;\n  transition: transform .12s cubic-bezier(.3, 1.6, .5, 1), opacity .12s;\n}\n.bb-stamp:hover { opacity: 1; }\n.bb-stamp:active { transform: rotate(-4deg) scale(.93); opacity: 1; }\n.bb-stamp:focus-visible { outline: 2px dashed #1f2a44; outline-offset: 6px; }\n@media (prefers-reduced-motion: reduce) { .bb-stamp { transition: none; } }\n@media (forced-colors: active) {\n  .bb-stamp { mix-blend-mode: normal; opacity: 1; } /* multiply turns light ink on a dark theme black */\n}",
-   "html": "<button class=\"bb-stamp\" type=\"button\">Approved</button>"
+   "file": "buttons/material/04-rubber-stamp.html"
   },
   {
    "id": "MT-05",
@@ -281,9 +305,7 @@ window.BUTTON_BANK = {
    "note": "Type pressed blind into thick cotton paper. On hover the impression takes ink. Good for a quiet secondary action.",
    "surface": "#f2f0ea",
    "demo": null,
-   "file": "buttons/material/05-letterpress.html",
-   "css": ".bb-letterpress {\n  font: 600 1.125rem/1 Georgia, \"Times New Roman\", serif;\n  letter-spacing: .02em;\n  color: #69634f;\n  text-shadow: 0 1px 0 rgb(255 255 255 / .9), 0 -1px 0 rgb(0 0 0 / .18);\n  background: #ece9e1;\n  border: 0;\n  border-radius: 3px;\n  padding: .9em 1.6em;\n  box-shadow: inset 0 2px 3px rgb(0 0 0 / .12), inset 0 -1px 0 rgb(255 255 255 / .8);\n  cursor: pointer;\n  transition: color .3s, text-shadow .3s;\n}\n.bb-letterpress:hover,\n.bb-letterpress:focus-visible {\n  color: #1f3a5f;\n  text-shadow: 0 1px 0 rgb(255 255 255 / .6);\n}\n.bb-letterpress:active { box-shadow: inset 0 3px 5px rgb(0 0 0 / .18); }\n.bb-letterpress:focus-visible { outline: 2px solid #1f3a5f; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-letterpress { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-letterpress { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-letterpress\" type=\"button\">Request a proof</button>"
+   "file": "buttons/material/05-letterpress.html"
   },
   {
    "id": "MT-06",
@@ -299,9 +321,7 @@ window.BUTTON_BANK = {
    "note": "Embossed plastic tape with raised white letters and notched ends. The tape squeezes a little when pressed, like the real thing under a thumb.",
    "surface": "#8d8a84",
    "demo": null,
-   "file": "buttons/material/06-label-maker.html",
-   "css": ".bb-dymo {\n  position: relative;\n  isolation: isolate;\n  font: 700 1.0625rem/1 \"Arial Rounded MT Bold\", \"Helvetica Neue\", Arial, sans-serif;\n  letter-spacing: .22em;\n  text-transform: uppercase;\n  color: #f4f4f0;\n  text-shadow: 0 1px 0 rgb(255 255 255 / .35), 0 -1px 0 rgb(0 0 0 / .8);\n  background: none;\n  border: 0;\n  padding: .7em 1.8em .7em 2em;\n  transform: rotate(-1.5deg);\n  cursor: pointer;\n  filter: drop-shadow(0 2px 1px rgb(0 0 0 / .35));\n  transition: transform .1s;\n}\n.bb-dymo::before { /* the tape, notched at both ends */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: linear-gradient(180deg, #1d2a3a, #0f1a27 45%, #1a2635);\n  clip-path: polygon(0 0, 100% 0, 97% 50%, 100% 100%, 0 100%, 3% 50%);\n}\n.bb-dymo:active { transform: rotate(-1.5deg) scaleY(.94); }\n.bb-dymo:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-dymo { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-dymo { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-dymo\" type=\"button\">Print</button>"
+   "file": "buttons/material/06-label-maker.html"
   },
   {
    "id": "MT-07",
@@ -317,9 +337,7 @@ window.BUTTON_BANK = {
    "note": "A strip of masking tape with torn ends and a marker label. On hover one end peels up from the page.",
    "surface": "#dfe3e6",
    "demo": null,
-   "file": "buttons/material/07-masking-tape.html",
-   "css": ".bb-tape {\n  position: relative;\n  isolation: isolate;\n  font: 400 1.25rem/1 \"Segoe Print\", \"Bradley Hand\", \"Comic Sans MS\", cursive;\n  color: #2a2a2a;\n  background: none;\n  border: 0;\n  padding: .55em 1.8em;\n  cursor: pointer;\n  transform: rotate(2deg);\n  transform-origin: 0 50%;\n  filter: drop-shadow(0 1px 1px rgb(0 0 0 / .18));\n  transition: transform .25s cubic-bezier(.2, .8, .3, 1.2), filter .25s;\n}\n.bb-tape::before { /* the tape, with torn ends */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: rgb(232 214 170 / .92);\n  clip-path: polygon(2% 0, 98% 0, 100% 12%, 97% 30%, 99% 52%, 96% 74%, 100% 90%, 98% 100%, 2% 100%, 0 86%, 3% 66%, 0 47%, 3% 28%, 0 10%);\n}\n.bb-tape:hover {\n  transform: rotate(-1deg) skewY(-2deg);\n  filter: drop-shadow(2px 5px 3px rgb(0 0 0 / .2));\n}\n.bb-tape:focus-visible { outline: 2px solid #3a5f8a; outline-offset: 6px; }\n@media (prefers-reduced-motion: reduce) { .bb-tape { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-tape { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-tape\" type=\"button\">Pin to board</button>"
+   "file": "buttons/material/07-masking-tape.html"
   },
   {
    "id": "MT-08",
@@ -335,9 +353,7 @@ window.BUTTON_BANK = {
    "note": "A thermal paper slip with a dotted leader and a torn bottom edge. It tears up a few pixels when pressed. A checkout button that shows the total.",
    "surface": "#4b5560",
    "demo": null,
-   "file": "buttons/material/08-receipt.html",
-   "css": ".bb-receipt {\n  --tooth: 8px;\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  gap: .5em;\n  align-items: baseline;\n  min-width: 14rem;\n  font: 600 .9375rem/1 \"Courier New\", Courier, monospace;\n  color: #2b2b2b;\n  background: none;\n  border: 0;\n  padding: .9em 1.1em 1.3em;\n  cursor: pointer;\n  transition: transform .1s;\n}\n.bb-receipt::before { /* the paper, torn along the bottom */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: #faf9f6;\n  -webkit-mask:\n    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,\n    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;\n  mask:\n    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,\n    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;\n}\n.bb-receipt__leader { flex: 1; border-bottom: 2px dotted #9a9a96; transform: translateY(-.2em); }\n.bb-receipt:hover::before { background: #fff; }\n.bb-receipt:active { transform: translateY(-3px); }\n.bb-receipt:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-receipt { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-receipt { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-receipt\" type=\"button\"><span>Pay</span><span class=\"bb-receipt__leader\" aria-hidden=\"true\"></span><span>$24.00</span></button>"
+   "file": "buttons/material/08-receipt.html"
   },
   {
    "id": "MT-09",
@@ -354,9 +370,7 @@ window.BUTTON_BANK = {
    "note": "\"Seal and send\" set beside a disc of red sealing wax with an embossed monogram. On press the wax squashes and spreads under the stamp, and springs back a little on release. The wax is drawn with radial gradients, with no image.",
    "surface": "#e9e1d0",
    "demo": null,
-   "file": "buttons/material/09-wax-seal.html",
-   "css": ".bb-seal {\n  display: inline-flex;\n  align-items: center;\n  gap: .9rem;\n  padding: .4rem 1.2rem .4rem .4rem;\n  font: italic 400 1.125rem/1 Georgia, \"Times New Roman\", serif;\n  color: #3b2a1e;\n  background: #f6efe0;\n  border: 1px solid #cbbda2;\n  border-radius: 99px;\n  cursor: pointer;\n}\n.bb-seal:hover { background: #fbf6ea; }\n.bb-seal__wax {\n  width: 3rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  font: 700 1.125rem/1 Georgia, \"Times New Roman\", serif;\n  font-style: normal;\n  color: #6b1410;\n  text-shadow: 0 1px 0 rgb(255 150 140 / .45), 0 -1px 0 rgb(0 0 0 / .35);\n  background:\n    radial-gradient(circle at 50% 50%, transparent 52%, rgb(0 0 0 / .18) 55%, transparent 60%),\n    radial-gradient(circle at 38% 32%, #d3473a, #a3231a 55%, #7a150f);\n  border-radius: 47% 53% 50% 50% / 52% 48% 52% 48%; /* wax is never quite round */\n  box-shadow: 0 2px 3px rgb(60 20 10 / .4);\n  transition: scale .3s cubic-bezier(.3, 1.6, .5, 1), border-radius .3s;\n}\n.bb-seal:active .bb-seal__wax { scale: 1.12 .9; border-radius: 55% 45% 52% 48% / 48% 52% 46% 54%; transition-duration: .08s; }\n.bb-seal:focus-visible { outline: 2px solid #3b2a1e; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-seal__wax { transition: none; } .bb-seal:active .bb-seal__wax { scale: none; } }",
-   "html": "<button class=\"bb-seal\" type=\"button\"><span class=\"bb-seal__wax\" aria-hidden=\"true\">M</span>Seal and send</button>"
+   "file": "buttons/material/09-wax-seal.html"
   },
   {
    "id": "MT-10",
@@ -373,9 +387,7 @@ window.BUTTON_BANK = {
    "note": "A deli-counter ticket dispenser for joining a queue. The ticket shows your number and how many people are ahead. Each press tears off a ticket and the next number feeds out. The ticket is drawn for sighted users; the same news goes to a status region, so the button's name stays \"Take a number\". Your code sets the numbers.",
    "surface": "#c9372c",
    "demo": "ticket",
-   "file": "buttons/material/10-take-a-number.html",
-   "css": ".bb-queue {\n  position: relative;\n  display: inline-grid;\n  justify-items: center;\n  width: 9rem;\n  padding: .9rem .6rem 0;\n  font: 600 .8125rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: linear-gradient(180deg, #e9e6df, #cfcbc2);\n  border: 0;\n  border-radius: 1.4rem 1.4rem .5rem .5rem;\n  box-shadow: inset 0 -3px 0 rgb(0 0 0 / .15), 0 3px 6px rgb(0 0 0 / .35);\n  cursor: pointer;\n  overflow: hidden;\n}\n.bb-queue__slot { width: 80%; height: .45rem; background: #2a2622; border-radius: 99px; }\n.bb-queue__ticket {\n  display: grid;\n  justify-items: center;\n  gap: .15rem;\n  width: 74%;\n  margin-top: -.2rem;\n  padding: .55rem 0 .8rem;\n  color: #3a2a1e;\n  background: #fff6d8;\n  border-inline: 1px solid #e1d4a8;\n  /* perforated bottom edge */\n  -webkit-mask: radial-gradient(circle at 50% 100%, transparent 3px, #000 3.5px) 0 0 / 8px 100%;\n  mask: radial-gradient(circle at 50% 100%, transparent 3px, #000 3.5px) 0 0 / 8px 100%;\n  transition: translate .25s cubic-bezier(.3, 1.4, .5, 1);\n}\n.bb-queue__ticket b { font: 800 1.75rem/1 \"Arial Black\", Arial, sans-serif; font-variant-numeric: tabular-nums; color: #b3261e; }\n.bb-queue__ticket small { font-weight: 400; color: #6a5a40; }\n.bb-queue__label { padding: .55rem 0 .65rem; color: #2a2622; }\n.bb-queue[data-bump] .bb-queue__ticket { animation: bb-queue-feed .45s cubic-bezier(.3, 1.3, .5, 1); }\n.bb-queue:hover .bb-queue__ticket { translate: 0 2px; }\n.bb-queue__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }\n.bb-queue:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }\n@keyframes bb-queue-feed { from { translate: 0 -100%; } }\n@media (prefers-reduced-motion: reduce) { .bb-queue__ticket { transition: none; } .bb-queue[data-bump] .bb-queue__ticket { animation: none; } }\n@media (forced-colors: active) {\n  .bb-queue { border: 2px solid ButtonText; }\n  .bb-queue__slot { forced-color-adjust: none; background: CanvasText; }\n  .bb-queue__ticket { border: 1px solid CanvasText; }\n}",
-   "html": "<button class=\"bb-queue\" type=\"button\">\n  <span class=\"bb-queue__slot\" aria-hidden=\"true\"></span>\n  <span class=\"bb-queue__ticket\" aria-hidden=\"true\"><small>Your number</small><b>47</b><small class=\"bb-queue__ahead\">3 ahead of you</small></span>\n  <span class=\"bb-queue__label\">Take a number</span>\n</button>\n<p class=\"bb-queue__status\" role=\"status\">Your number is 47, with 3 ahead of you.</p>"
+   "file": "buttons/material/10-take-a-number.html"
   },
   {
    "id": "MT-11",
@@ -392,9 +404,7 @@ window.BUTTON_BANK = {
    "note": "A label written in chalk on slate, with a hand-drawn chalk box around it. The box is masked with a fine diagonal grain so it reads as chalk, not a border. On hover a duster wipe brightens the box, as if it has just been redrawn.",
    "surface": "#2f3a35",
    "demo": null,
-   "file": "buttons/material/11-chalk.html",
-   "css": ".bb-chalk {\n  position: relative;\n  padding: .8em 1.5em;\n  font: 400 1.25rem/1 \"Segoe Print\", \"Bradley Hand\", \"Comic Sans MS\", cursive;\n  color: #f1efe6;\n  background: none;\n  border: 0;\n  cursor: pointer;\n  text-shadow: 0 0 1px rgb(241 239 230 / .6);\n}\n.bb-chalk::before { /* the hand-drawn box: two offset outlines, slightly skewed */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  border: 2px solid rgb(241 239 230 / .7);\n  border-radius: 6px 12px 5px 14px / 12px 5px 14px 6px;\n  box-shadow: 2px -1px 0 -1px rgb(241 239 230 / .35);\n  rotate: -1deg;\n  -webkit-mask: repeating-linear-gradient(115deg, #000 0 2px, rgb(0 0 0 / .55) 2px 3px);\n  mask: repeating-linear-gradient(115deg, #000 0 2px, rgb(0 0 0 / .55) 2px 3px);\n  transition: border-color .3s, rotate .3s;\n}\n.bb-chalk:hover::before { border-color: #fff; rotate: .5deg; }\n.bb-chalk:active { color: #fff; }\n.bb-chalk:focus-visible { outline: 2px dashed #f1efe6; outline-offset: 6px; }\n@media (prefers-reduced-motion: reduce) { .bb-chalk::before { transition: none; } }",
-   "html": "<button class=\"bb-chalk\" type=\"button\">Today's specials</button>"
+   "file": "buttons/material/11-chalk.html"
   },
   {
    "id": "MT-12",
@@ -411,9 +421,7 @@ window.BUTTON_BANK = {
    "note": "The card that hangs in a shop door, as a switch for whether a takeaway is taking orders. Pressing it turns the card over on its string to the other side. It has role=\"switch\" and takes its name from the caption under it, \"Taking orders\", so the name stays put while the painted side changes, and aria-checked says which side is showing. The painted words are hidden from screen readers so they are not read twice. With reduced motion the card changes sides without turning.",
    "surface": "#4a5a57",
    "demo": null,
-   "file": "buttons/material/12-shop-sign.html",
-   "css": ".bb-sign { display: inline-grid; justify-items: center; gap: .55rem; }\n.bb-sign button {\n  display: grid;\n  justify-items: center;\n  padding: 0 .4rem .4rem;\n  background: none;\n  border: 0;\n  border-radius: 6px;\n  cursor: pointer;\n  perspective: 30rem;\n}\n.bb-sign__string {\n  position: relative;\n  width: 5.5rem;\n  height: 1.6rem;\n  background:\n    linear-gradient(to top right, transparent calc(50% - 1px), #d8d2c4 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) left / 50% 100% no-repeat,\n    linear-gradient(to top left, transparent calc(50% - 1px), #d8d2c4 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) right / 50% 100% no-repeat;\n}\n.bb-sign__string::before { content: \"\"; position: absolute; top: -3px; left: 50%; width: 7px; height: 7px; translate: -50% 0; background: #b9b2a2; border-radius: 50%; }\n.bb-sign__board { display: grid; width: 9rem; height: 4.6rem; transform-style: preserve-3d; transition: rotate .55s cubic-bezier(.4, 1.5, .5, 1); }\n.bb-sign__board > span {\n  grid-area: 1 / 1;\n  display: grid;\n  place-content: center;\n  text-align: center;\n  background: #f6efd9;\n  border: 3px double #8a7f68;\n  border-radius: 5px;\n  box-shadow: 0 4px 6px rgb(0 0 0 / .35);\n  backface-visibility: hidden;\n}\n.bb-sign__board small { font: italic 400 .875rem/1 Georgia, \"Times New Roman\", serif; color: #3c3a35; }\n.bb-sign__board b { font: 700 1.75rem/1.05 Georgia, \"Times New Roman\", serif; letter-spacing: .02em; }\n.bb-sign__open b { color: #a61f1a; }\n.bb-sign__closed { rotate: y 180deg; }\n.bb-sign__closed b { color: #26313d; }\n.bb-sign button[aria-checked=\"false\"] .bb-sign__board { rotate: y 180deg; }\n.bb-sign button:hover .bb-sign__board > span { background: #fffaea; }\n.bb-sign button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }\n.bb-sign__cap { margin: 0; font: 600 .875rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #fff; }\n@media (prefers-reduced-motion: reduce) { .bb-sign__board { transition: none; } }\n@media (forced-colors: active) {\n  .bb-sign button { border: 2px solid ButtonText; }\n  .bb-sign__board > span { border-color: CanvasText; }\n  .bb-sign__board b { color: CanvasText; }\n  .bb-sign__string { forced-color-adjust: none; background: linear-gradient(to top right, transparent calc(50% - 1px), CanvasText calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) left / 50% 100% no-repeat, linear-gradient(to top left, transparent calc(50% - 1px), CanvasText calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) right / 50% 100% no-repeat; }\n}",
-   "html": "<div class=\"bb-sign\">\n  <button type=\"button\" role=\"switch\" aria-checked=\"true\" aria-labelledby=\"bb-sign-cap\">\n    <span class=\"bb-sign__string\" aria-hidden=\"true\"></span>\n    <span class=\"bb-sign__board\" aria-hidden=\"true\">\n      <span class=\"bb-sign__open\"><small>Come in, we're</small><b>Open</b></span>\n      <span class=\"bb-sign__closed\"><small>Sorry, we're</small><b>Closed</b></span>\n    </span>\n  </button>\n  <p class=\"bb-sign__cap\" id=\"bb-sign-cap\" aria-hidden=\"true\">Taking orders</p>\n</div>"
+   "file": "buttons/material/12-shop-sign.html"
   },
   {
    "id": "HW-01",
@@ -430,9 +438,7 @@ window.BUTTON_BANK = {
    "note": "A red mushroom head on a yellow collar. It latches down when struck, the way a real e-stop does, until your code clears aria-pressed. Use it for one irreversible action.",
    "surface": "#5d6166",
    "demo": null,
-   "file": "buttons/hardware/01-emergency-stop.html",
-   "css": ".bb-estop {\n  width: 5.5rem;\n  aspect-ratio: 1;\n  border-radius: 50%;\n  border: 0;\n  cursor: pointer;\n  font: 800 .875rem/1 \"Arial Black\", Arial, sans-serif;\n  letter-spacing: .08em;\n  color: #fff;\n  text-shadow: 0 1px 1px rgb(0 0 0 / .4);\n  background: radial-gradient(circle at 40% 30%, #ff6b5a, #d01f12 45%, #8a0d05 100%);\n  box-shadow:\n    0 6px 0 #6a0a03,\n    0 0 0 16px #f2c200,\n    0 0 0 17px #8a6d00,\n    0 8px 10px 16px rgb(0 0 0 / .35);\n  transition: transform .08s, box-shadow .08s, background .08s;\n}\n.bb-estop:active,\n.bb-estop[aria-pressed=\"true\"] {\n  /* the head sinks 5px; the collar is offset -5px so it stays put */\n  transform: translateY(5px);\n  background: radial-gradient(circle at 40% 30%, #e85445, #b8180c 45%, #700a04 100%);\n  box-shadow:\n    0 1px 0 #6a0a03,\n    0 -5px 0 16px #f2c200,\n    0 -5px 0 17px #8a6d00,\n    0 3px 10px 16px rgb(0 0 0 / .35);\n}\n.bb-estop:focus-visible { outline: 3px solid #fff; outline-offset: 22px; }\n@media (prefers-reduced-motion: reduce) { .bb-estop { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-estop { border: 2px solid ButtonText; }\n  .bb-estop[aria-pressed=\"true\"] { forced-color-adjust: none; color: HighlightText; background: Highlight; box-shadow: none; } /* latched down */\n}",
-   "html": "<button class=\"bb-estop\" type=\"button\" aria-pressed=\"false\">Stop</button>"
+   "file": "buttons/hardware/01-emergency-stop.html"
   },
   {
    "id": "HW-02",
@@ -448,9 +454,7 @@ window.BUTTON_BANK = {
    "note": "A power rocker with I and O stamped on the paddle. The paddle tilts toward whichever side is down. It uses role=\"switch\" with aria-checked, so screen readers announce on or off.",
    "surface": "#2f3236",
    "demo": null,
-   "file": "buttons/hardware/02-rocker.html",
-   "css": ".bb-rocker {\n  position: relative;\n  width: 3.25rem;\n  height: 5rem;\n  padding: 0;\n  border: 0;\n  border-radius: 6px;\n  background: #15171a; /* the bezel */\n  box-shadow: inset 0 0 0 3px #3b3f44, 0 2px 4px rgb(0 0 0 / .5);\n  cursor: pointer;\n}\n.bb-rocker__paddle {\n  position: absolute;\n  inset: 6px;\n  display: grid;\n  grid-template-rows: 1fr 1fr;\n  place-items: center;\n  border-radius: 3px;\n  font: 700 .875rem/1 Arial, sans-serif;\n  color: #d8d8d8;\n  /* off: the bottom (O) half is pressed in */\n  background: linear-gradient(180deg, #4a4f55 0%, #3a3e43 50%, #24272b 51%, #1d1f22 100%);\n  box-shadow: inset 0 2px 0 rgb(255 255 255 / .12);\n  transition: background .12s;\n}\n.bb-rocker[aria-checked=\"true\"] .bb-rocker__paddle {\n  background: linear-gradient(180deg, #1d1f22 0%, #24272b 49%, #3a3e43 50%, #4a4f55 100%);\n  box-shadow: inset 0 -2px 0 rgb(255 255 255 / .12);\n}\n.bb-rocker[aria-checked=\"true\"] .bb-rocker__on { color: #ff5a3c; }\n.bb-rocker:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-rocker__paddle { transition: none; } }\n@media (forced-colors: active) {\n  /* the paddle's tilt is a gradient, which contrast themes drop: mark the half that is down */\n  .bb-rocker { border: 2px solid ButtonText; }\n  .bb-rocker__paddle { border: 1px solid ButtonText; }\n  .bb-rocker__paddle > span { align-self: stretch; justify-self: stretch; display: grid; place-items: center; }\n  .bb-rocker:not([aria-checked=\"true\"]) .bb-rocker__paddle > span:last-child,\n  .bb-rocker[aria-checked=\"true\"] .bb-rocker__paddle > span:first-child { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n}",
-   "html": "<button class=\"bb-rocker\" type=\"button\" role=\"switch\" aria-checked=\"false\" aria-label=\"Power\">\n  <span class=\"bb-rocker__paddle\" aria-hidden=\"true\"><span class=\"bb-rocker__on\">I</span><span>O</span></span>\n</button>"
+   "file": "buttons/hardware/02-rocker.html"
   },
   {
    "id": "HW-03",
@@ -467,9 +471,7 @@ window.BUTTON_BANK = {
    "note": "Chrome transport keys from a cassette deck. Play latches down and Stop releases it. Each key is a real button with an accessible label.",
    "surface": "#23211f",
    "demo": "latch",
-   "file": "buttons/hardware/03-tape-deck.html",
-   "css": ".bb-deck { display: inline-flex; gap: 3px; padding: 6px; background: #0e0d0c; border-radius: 4px; }\n.bb-deck button {\n  width: 3.25rem;\n  height: 4.25rem;\n  display: grid;\n  place-items: end center;\n  padding: 0 0 .7rem;\n  border: 0;\n  border-radius: 2px 2px 4px 4px;\n  color: #26292c;\n  background: linear-gradient(180deg, #f4f5f6 0%, #c6c9cc 55%, #9da1a5 100%);\n  box-shadow: 0 6px 0 #5d6165, 0 7px 0 #000;\n  cursor: pointer;\n  transition: transform .06s, box-shadow .06s;\n}\n.bb-deck svg { width: 1.125rem; height: 1.125rem; fill: currentColor; }\n.bb-deck button:active,\n.bb-deck button[aria-pressed=\"true\"] {\n  transform: translateY(5px);\n  box-shadow: 0 1px 0 #5d6165, 0 2px 0 #000;\n  background: linear-gradient(180deg, #dfe1e3 0%, #b4b7ba 55%, #8d9195 100%);\n}\n.bb-deck button[aria-pressed=\"true\"] { color: #b5261e; }\n.bb-deck button:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 2px; position: relative; z-index: 1; }\n@media (prefers-reduced-motion: reduce) { .bb-deck button { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-deck button { border: 2px solid ButtonText; }\n  .bb-deck button[aria-pressed=\"true\"] { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n}",
-   "html": "<div class=\"bb-deck\" role=\"group\" aria-label=\"Transport\">\n  <button type=\"button\" aria-label=\"Rewind\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M11 6v12L2 12zM21 6v12l-9-6z\"/></svg></button>\n  <button type=\"button\" aria-label=\"Play\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 5v14l13-7z\"/></svg></button>\n  <button type=\"button\" aria-label=\"Stop\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6h12v12H6z\"/></svg></button>\n  <button type=\"button\" aria-label=\"Fast forward\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 6v12l9-6zM13 6v12l9-6z\"/></svg></button>\n</div>"
+   "file": "buttons/hardware/03-tape-deck.html"
   },
   {
    "id": "HW-04",
@@ -485,9 +487,7 @@ window.BUTTON_BANK = {
    "note": "Soft rubber keys from a desk calculator, with cream legends on brown and a brick-red equals key. Each one squashes on press instead of moving down.",
    "surface": "#b9ad97",
    "demo": null,
-   "file": "buttons/hardware/04-calculator.html",
-   "css": ".bb-calc { display: inline-grid; grid-template-columns: repeat(4, 3rem); gap: .5rem; }\n.bb-calc button {\n  height: 2.6rem;\n  border: 0;\n  border-radius: .5rem .5rem .7rem .7rem;\n  font: 600 1.125rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #f1e7d0;\n  background: linear-gradient(180deg, #5a4a3d, #46392f);\n  box-shadow: inset 0 1px 0 rgb(255 255 255 / .15), inset 0 -3px 0 rgb(0 0 0 / .3), 0 2px 2px rgb(0 0 0 / .35);\n  cursor: pointer;\n  transition: transform .08s cubic-bezier(.3, 1.5, .5, 1);\n}\n.bb-calc .bb-calc__eq { background: linear-gradient(180deg, #a8463a, #8c362c); }\n.bb-calc button:active { transform: scale(.92, .86); }\n.bb-calc button:focus-visible { outline: 2px solid #1f2a44; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-calc button { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-calc button { border: 2px solid ButtonText; }\n}",
-   "html": "<div class=\"bb-calc\" role=\"group\" aria-label=\"Keypad\">\n  <button type=\"button\">7</button><button type=\"button\">8</button><button type=\"button\">9</button>\n  <button type=\"button\" class=\"bb-calc__eq\" aria-label=\"Equals\">=</button>\n</div>"
+   "file": "buttons/hardware/04-calculator.html"
   },
   {
    "id": "HW-05",
@@ -504,9 +504,7 @@ window.BUTTON_BANK = {
    "note": "Late-90s desktop dialog buttons. The default action carries a thick outer ring so Return has an obvious target, and the button inverts to dark while pressed.",
    "surface": "#dddddd",
    "demo": null,
-   "file": "buttons/hardware/05-platinum.html",
-   "css": ".bb-platinum { display: inline-flex; gap: 1.25rem; align-items: center; }\n.bb-platinum button {\n  min-width: 5.5rem;\n  padding: .35em 1em;\n  font: 400 .8125rem/1.4 Charcoal, Chicago, Geneva, \"Segoe UI\", sans-serif;\n  color: #000;\n  background: linear-gradient(180deg, #fff, #dcdcdc 60%, #c8c8c8);\n  border: 1px solid #000;\n  border-radius: 6px;\n  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #a0a0a0;\n  cursor: pointer;\n}\n.bb-platinum button:active { color: #fff; background: #3a3a3a; box-shadow: inset 1px 1px 0 #000; }\n.bb-platinum .bb-platinum__default {\n  /* the default-button ring */\n  outline: 3px solid #000;\n  outline-offset: 2px;\n}\n.bb-platinum button:focus-visible { outline: 2px dotted #000; outline-offset: 4px; }\n.bb-platinum .bb-platinum__default:focus-visible { outline: 3px solid #2c5bd6; outline-offset: 2px; }",
-   "html": "<div class=\"bb-platinum\">\n  <button type=\"button\">Cancel</button>\n  <button type=\"button\" class=\"bb-platinum__default\">Save</button>\n</div>"
+   "file": "buttons/hardware/05-platinum.html"
   },
   {
    "id": "HW-06",
@@ -523,9 +521,7 @@ window.BUTTON_BANK = {
    "note": "A two-pixel outset bevel that flips to inset while held. It uses the dotted focus rectangle inside the face that desktop software used for keyboard focus.",
    "surface": "#008080",
    "demo": null,
-   "file": "buttons/hardware/06-bevel.html",
-   "css": ".bb-bevel {\n  min-width: 6rem;\n  padding: .45em 1.1em;\n  font: 400 .875rem/1.3 Tahoma, \"MS Sans Serif\", Geneva, sans-serif;\n  color: #000;\n  background: #c0c0c0;\n  border: 0;\n  border-radius: 0;\n  box-shadow: inset -1px -1px 0 #0a0a0a, inset 1px 1px 0 #fff, inset -2px -2px 0 #808080, inset 2px 2px 0 #dfdfdf;\n  cursor: pointer;\n}\n.bb-bevel:active {\n  box-shadow: inset 1px 1px 0 #0a0a0a, inset -1px -1px 0 #fff, inset 2px 2px 0 #808080, inset -2px -2px 0 #dfdfdf;\n  padding: calc(.45em + 1px) calc(1.1em - 1px) calc(.45em - 1px) calc(1.1em + 1px);\n}\n.bb-bevel:focus-visible { outline: 1px dotted #000; outline-offset: -5px; }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-bevel { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-bevel\" type=\"button\">Apply</button>"
+   "file": "buttons/hardware/06-bevel.html"
   },
   {
    "id": "HW-07",
@@ -542,9 +538,7 @@ window.BUTTON_BANK = {
    "note": "An amber phosphor prompt behind scanlines. A block cursor blinks when you hover or focus it, and holds still when reduced motion is on.",
    "surface": "#1a120a",
    "demo": null,
-   "file": "buttons/hardware/07-terminal.html",
-   "css": ".bb-term {\n  font: 400 1rem/1 \"Cascadia Mono\", Consolas, \"Courier New\", monospace;\n  color: #ffb000;\n  text-shadow: 0 0 4px rgb(255 176 0 / .55);\n  background:\n    repeating-linear-gradient(180deg, rgb(0 0 0 / .25) 0 1px, transparent 1px 3px),\n    #241708;\n  border: 1px solid #5a3a10;\n  border-radius: 3px;\n  padding: .75em 1.1em;\n  cursor: pointer;\n}\n.bb-term::before { content: \"> \"; content: \"> \" / \"\"; opacity: .7; }\n.bb-term::after {\n  content: \"\";\n  display: inline-block;\n  width: .6em;\n  height: 1em;\n  margin-left: .3em;\n  vertical-align: -.15em;\n  background: currentColor;\n  opacity: 0;\n}\n.bb-term:hover::after,\n.bb-term:focus-visible::after { opacity: 1; animation: bb-term-blink 1s steps(1) infinite; }\n.bb-term:active { color: #241708; background: #ffb000; text-shadow: none; }\n.bb-term:focus-visible { outline: 1px solid #ffb000; outline-offset: 3px; }\n@keyframes bb-term-blink { 50% { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .bb-term:hover::after, .bb-term:focus-visible::after { animation: none; } }",
-   "html": "<button class=\"bb-term\" type=\"button\">run diagnostics</button>"
+   "file": "buttons/hardware/07-terminal.html"
   },
   {
    "id": "HW-08",
@@ -560,9 +554,7 @@ window.BUTTON_BANK = {
    "note": "Stepped pixel corners drawn with box-shadow, with no border-radius anywhere. The button drops four pixels on press, a whole step of the grid.",
    "surface": "#2c2a4a",
    "demo": null,
-   "file": "buttons/hardware/08-pixel.html",
-   "css": ".bb-pixel {\n  --px: 4px;\n  --ink: #1b1a2e;\n  margin: var(--px);\n  padding: .7em 1.4em;\n  font: 700 1rem/1 \"Lucida Console\", \"Courier New\", monospace;\n  letter-spacing: .05em;\n  color: var(--ink);\n  background: #f2c14e;\n  border: 0;\n  cursor: pointer;\n  /* outline at the edges, stepped at the corners, plus a drop */\n  box-shadow:\n    0 calc(var(--px) * -1) 0 0 var(--ink),\n    0 var(--px) 0 0 var(--ink),\n    calc(var(--px) * -1) 0 0 0 var(--ink),\n    var(--px) 0 0 0 var(--ink),\n    inset 0 calc(var(--px) * -1) 0 0 #c48a1c,\n    0 calc(var(--px) * 2) 0 0 #000;\n}\n.bb-pixel:hover { background: #ffd36b; }\n.bb-pixel:active {\n  transform: translateY(var(--px));\n  box-shadow:\n    0 calc(var(--px) * -1) 0 0 var(--ink),\n    0 var(--px) 0 0 var(--ink),\n    calc(var(--px) * -1) 0 0 0 var(--ink),\n    var(--px) 0 0 0 var(--ink),\n    inset 0 var(--px) 0 0 #c48a1c;\n}\n.bb-pixel:focus-visible { outline: var(--px) solid #fff; outline-offset: calc(var(--px) * 2); }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-pixel { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-pixel\" type=\"button\">Continue</button>"
+   "file": "buttons/hardware/08-pixel.html"
   },
   {
    "id": "HW-09",
@@ -579,9 +571,7 @@ window.BUTTON_BANK = {
    "note": "The red push on a bus grab pole, with the sign above it that lights up. Like the real one, it latches: pressing it again does not cancel the request, so it stays aria-pressed until your code clears it when the bus reaches the stop. Its name is \"Request stop\", which still contains the printed word for voice control. The lit sign is drawn for sighted riders; the pressed state carries the same news to a screen reader.",
    "surface": "#3b4651",
    "demo": "stop",
-   "file": "buttons/hardware/09-stop-request.html",
-   "css": ".bb-stop { display: inline-grid; justify-items: center; gap: .9rem; }\n.bb-stop__sign {\n  margin: 0;\n  padding: .35rem .7rem;\n  font: 700 .8125rem/1 \"Courier New\", Courier, monospace;\n  letter-spacing: .12em;\n  color: #9a8656;\n  background: #15181b;\n  border: 2px solid #59636d;\n  border-radius: 3px;\n}\n.bb-stop__pole {\n  display: grid;\n  justify-items: center;\n  padding: .7rem 0;\n  background: linear-gradient(90deg, transparent 42%, #c99a17 42%, #f2c230 48%, #f7d86a 52%, #d9a81c 58%, transparent 58%);\n}\n.bb-stop button {\n  display: grid;\n  place-items: center;\n  width: 4.6rem;\n  height: 3.4rem;\n  font: 800 1rem/1 \"Arial Black\", Arial, sans-serif;\n  letter-spacing: .06em;\n  text-transform: uppercase;\n  color: #fff;\n  background: #c8261d;\n  border: 0;\n  border-radius: .9rem;\n  box-shadow: 0 0 0 .35rem #f2c230, 0 0 0 .5rem #b88d14, 0 4px 0 .5rem #8f6c0c;\n  cursor: pointer;\n}\n.bb-stop button span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-stop button:hover { background: #b0201a; }\n.bb-stop button:active { translate: 0 2px; box-shadow: 0 0 0 .35rem #f2c230, 0 0 0 .5rem #b88d14, 0 2px 0 .5rem #8f6c0c; }\n.bb-stop button[aria-pressed=\"true\"] { background: #8f1812; box-shadow: inset 0 3px 6px rgb(0 0 0 / .45), 0 0 0 .35rem #f2c230, 0 0 0 .5rem #b88d14, 0 2px 0 .5rem #8f6c0c; translate: 0 2px; }\n.bb-stop:has([aria-pressed=\"true\"]) .bb-stop__sign { color: #ffb627; text-shadow: 0 0 6px rgb(255 182 39 / .6); }\n.bb-stop button:focus-visible { outline: 3px solid #fff; outline-offset: .8rem; }\n@media (prefers-reduced-motion: no-preference) { .bb-stop__sign { transition: color .15s, text-shadow .15s; } }\n@media (forced-colors: active) {\n  .bb-stop__sign { border-color: CanvasText; }\n  .bb-stop:has([aria-pressed=\"true\"]) .bb-stop__sign { forced-color-adjust: none; color: HighlightText; background: Highlight; text-shadow: none; }\n  .bb-stop__pole { forced-color-adjust: none; background: linear-gradient(90deg, transparent 46%, CanvasText 46% 54%, transparent 54%); }\n  .bb-stop button { forced-color-adjust: none; color: ButtonText; background: ButtonFace; border: 2px solid ButtonText; box-shadow: none; }\n  .bb-stop button[aria-pressed=\"true\"] { color: HighlightText; background: Highlight; box-shadow: none; }\n}",
-   "html": "<div class=\"bb-stop\">\n  <p class=\"bb-stop__sign\" aria-hidden=\"true\">STOP REQUESTED</p>\n  <div class=\"bb-stop__pole\">\n    <button type=\"button\" aria-pressed=\"false\"><span>Request </span><span>Stop</span></button>\n  </div>\n</div>"
+   "file": "buttons/hardware/09-stop-request.html"
   },
   {
    "id": "CT-01",
@@ -598,9 +588,7 @@ window.BUTTON_BANK = {
    "note": "A knurled bakelite knob that clicks round four detents, Off to 3, one per press. The position is a data-pos attribute your code sets, and the setting is written out next to the knob so it is read and seen.",
    "surface": "#e6dcc6",
    "demo": "dial",
-   "file": "buttons/controls/01-rotary.html",
-   "css": ".bb-rotary {\n  display: inline-flex;\n  align-items: center;\n  gap: .9rem;\n  font: 600 .9375rem/1.2 \"Helvetica Neue\", Arial, sans-serif;\n  color: #2b2620;\n  background: none;\n  border: 0;\n  padding: .25rem;\n  cursor: pointer;\n  text-align: left;\n}\n.bb-rotary__face { position: relative; width: 4.5rem; aspect-ratio: 1; flex: none; }\n.bb-rotary__face i { /* detent ticks at -60, -20, 20, 60 degrees */\n  position: absolute;\n  left: calc(50% - 1px);\n  top: 0;\n  width: 2px;\n  height: 50%;\n  transform-origin: 50% 100%;\n  background: linear-gradient(#2b2620 0 5px, transparent 5px);\n}\n.bb-rotary__face i:nth-child(1) { rotate: -60deg; }\n.bb-rotary__face i:nth-child(2) { rotate: -20deg; }\n.bb-rotary__face i:nth-child(3) { rotate: 20deg; }\n.bb-rotary__face i:nth-child(4) { rotate: 60deg; }\n.bb-rotary__knob {\n  position: absolute;\n  inset: 9px;\n  border-radius: 50%;\n  background:\n    linear-gradient(#f2ead8 0 0) 50% 4px / 3px 38% no-repeat, /* pointer line */\n    radial-gradient(circle, #3a3631 0 55%, transparent 56%),\n    repeating-conic-gradient(#1d1b18 0 6deg, #4a453e 6deg 12deg);\n  box-shadow: 0 3px 4px rgb(0 0 0 / .4), inset 0 1px 1px rgb(255 255 255 / .15);\n  rotate: -60deg;\n  transition: rotate .18s cubic-bezier(.3, 1.5, .5, 1);\n}\n.bb-rotary[data-pos=\"1\"] .bb-rotary__knob { rotate: -20deg; }\n.bb-rotary[data-pos=\"2\"] .bb-rotary__knob { rotate: 20deg; }\n.bb-rotary[data-pos=\"3\"] .bb-rotary__knob { rotate: 60deg; }\n.bb-rotary__value { display: block; font: 400 1.25rem/1.1 Georgia, \"Times New Roman\", serif; }\n.bb-rotary:focus-visible { outline: 2px solid #2b2620; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-rotary__knob { transition: none; } }\n@media (forced-colors: active) {\n  /* the knob is all gradients, which contrast themes drop: redraw it in system colours */\n  .bb-rotary { border: 2px solid ButtonText; }\n  .bb-rotary__face i { forced-color-adjust: none; background: linear-gradient(CanvasText 0 5px, transparent 5px); }\n  .bb-rotary__knob { forced-color-adjust: none; background: linear-gradient(Canvas 0 0) 50% 4px / 3px 38% no-repeat, CanvasText; }\n}",
-   "html": "<button class=\"bb-rotary\" type=\"button\" data-pos=\"0\">\n  <span class=\"bb-rotary__face\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><span class=\"bb-rotary__knob\"></span></span>\n  <span>Fan speed <span class=\"bb-rotary__value\">Off</span></span>\n</button>"
+   "file": "buttons/controls/01-rotary.html"
   },
   {
    "id": "CT-02",
@@ -617,9 +605,7 @@ window.BUTTON_BANK = {
    "note": "A native range input dressed as a mixing-desk fader, with a ridged cap riding in a dark slot over printed dB marks. Arrow keys, Page Up and Page Down, and Home and End all work because it is still a real input.",
    "surface": "#2e3033",
    "demo": null,
-   "file": "buttons/controls/02-fader.html",
-   "css": ".bb-fader { display: inline-grid; gap: .5rem; font: 600 .75rem/1 \"Helvetica Neue\", Arial, sans-serif; color: #c9ccd0; }\n.bb-fader__scale {\n  display: flex;\n  justify-content: space-between;\n  padding-inline: .6rem;\n  font: 500 .625rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #aeb3b9;\n  font-variant-numeric: tabular-nums;\n}\n.bb-fader input {\n  -webkit-appearance: none;\n  appearance: none;\n  width: 14rem;\n  height: 2.75rem;\n  margin: 0;\n  background:\n    linear-gradient(#0c0d0e 0 0) 50% 50% / calc(100% - 1.2rem) 6px no-repeat,\n    repeating-linear-gradient(90deg, #6d7278 0 1px, transparent 1px calc((100% - 1.2rem - 1px) / 10)) .6rem 85% / calc(100% - 1.2rem) 5px no-repeat;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-fader input::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 1.2rem;\n  height: 2.6rem;\n  border-radius: 2px;\n  background:\n    linear-gradient(#f4f4f2 0 0) 50% 50% / 100% 2px no-repeat,\n    repeating-linear-gradient(180deg, #b9bcbf 0 2px, #8d9195 2px 4px);\n  box-shadow: 0 3px 4px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(0 0 0 / .35);\n}\n.bb-fader input::-moz-range-thumb {\n  width: 1.2rem;\n  height: 2.6rem;\n  border: 0;\n  border-radius: 2px;\n  background:\n    linear-gradient(#f4f4f2 0 0) 50% 50% / 100% 2px no-repeat,\n    repeating-linear-gradient(180deg, #b9bcbf 0 2px, #8d9195 2px 4px);\n  box-shadow: 0 3px 4px rgb(0 0 0 / .6), inset 0 0 0 1px rgb(0 0 0 / .35);\n}\n.bb-fader input:focus-visible { outline: 2px solid #ffcf4a; outline-offset: 4px; }\n@media (forced-colors: active) {\n  /* the slot, the dB ticks and the cap are gradients, which contrast themes drop */\n  .bb-fader input {\n    forced-color-adjust: none;\n    background:\n      linear-gradient(CanvasText 0 0) 50% 50% / calc(100% - 1.2rem) 4px no-repeat,\n      repeating-linear-gradient(90deg, CanvasText 0 1px, transparent 1px calc((100% - 1.2rem - 1px) / 10)) .6rem 85% / calc(100% - 1.2rem) 5px no-repeat,\n      Canvas;\n  }\n  .bb-fader input::-webkit-slider-thumb { background: linear-gradient(Canvas 0 0) 50% 50% / 100% 2px no-repeat, ButtonText; box-shadow: none; }\n  .bb-fader input::-moz-range-thumb { background: linear-gradient(Canvas 0 0) 50% 50% / 100% 2px no-repeat, ButtonText; box-shadow: none; }\n  .bb-fader input:focus-visible { outline-color: Highlight; }\n}",
-   "html": "<label class=\"bb-fader\">\n  Channel 3\n  <input type=\"range\" min=\"0\" max=\"10\" value=\"7\">\n  <span class=\"bb-fader__scale\" aria-hidden=\"true\"><span>-∞</span><span>-20</span><span>-10</span><span>0</span><span>+6</span></span>\n</label>"
+   "file": "buttons/controls/02-fader.html"
   },
   {
    "id": "CT-03",
@@ -636,9 +622,7 @@ window.BUTTON_BANK = {
    "note": "A deliberate gesture for paying. It is a native range input, so keyboard users press End or the arrow keys. Treat value 100 as confirmed and snap anything less back to 0 on release.",
    "surface": "#e4e8e3",
    "demo": "slide",
-   "file": "buttons/controls/03-slide-confirm.html",
-   "css": ".bb-slidepay {\n  position: relative;\n  display: inline-grid;\n  width: min(16rem, 100%);\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n}\n.bb-slidepay__label {\n  grid-area: 1 / 1;\n  place-self: center;\n  padding-left: 2.5rem;\n  color: #2f5140;\n  pointer-events: none;\n}\n.bb-slidepay input {\n  grid-area: 1 / 1;\n  -webkit-appearance: none;\n  appearance: none;\n  box-sizing: border-box;\n  width: 100%;\n  height: 3.25rem;\n  margin: 0;\n  padding: 0 4px;\n  background: #fff;\n  border: 1.5px solid #2f5140;\n  border-radius: 99px;\n  cursor: grab;\n}\n.bb-slidepay input:active { cursor: grabbing; }\n.bb-slidepay input::-webkit-slider-thumb {\n  -webkit-appearance: none;\n  width: 2.6rem;\n  height: 2.6rem;\n  border-radius: 50%;\n  background: #2f5140 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E\") center / 55% no-repeat;\n}\n.bb-slidepay input::-moz-range-thumb {\n  width: 2.6rem;\n  height: 2.6rem;\n  border: 0;\n  border-radius: 50%;\n  background: #2f5140 url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 6l6 6-6 6M12 6l6 6-6 6'/%3E%3C/svg%3E\") center / 55% no-repeat;\n}\n.bb-slidepay[data-state=\"done\"] input { background: #2f5140; }\n.bb-slidepay[data-state=\"done\"] .bb-slidepay__label { color: #fff; padding: 0 2.5rem 0 0; }\n.bb-slidepay input:focus-visible { outline: 2px solid #2f5140; outline-offset: 3px; }",
-   "html": "<div class=\"bb-slidepay\">\n  <input type=\"range\" min=\"0\" max=\"100\" value=\"0\" aria-label=\"Slide to pay $24.00\">\n  <span class=\"bb-slidepay__label\" aria-hidden=\"true\">Slide to pay $24.00</span>\n</div>"
+   "file": "buttons/controls/03-slide-confirm.html"
   },
   {
    "id": "CT-04",
@@ -655,9 +639,7 @@ window.BUTTON_BANK = {
    "note": "An amp's push-pull pot, seen from above. Pulled out, the knob rises toward you: it grows, its shadow lengthens and a red collar shows round the shaft. Pressed state is aria-pressed.",
    "surface": "#1f1e1c",
    "demo": null,
-   "file": "buttons/controls/04-push-pull.html",
-   "css": ".bb-pull {\n  display: inline-flex;\n  align-items: center;\n  gap: 1rem;\n  font: 600 .875rem/1.2 \"Helvetica Neue\", Arial, sans-serif;\n  color: #ddd6c6;\n  background: none;\n  border: 0;\n  padding: .5rem;\n  cursor: pointer;\n  text-align: left;\n}\n.bb-pull__knob {\n  position: relative;\n  width: 3.5rem;\n  aspect-ratio: 1;\n  flex: none;\n  border-radius: 50%;\n  background:\n    radial-gradient(circle at 50% 50%, #e9e4d6 0 8%, transparent 9%),\n    radial-gradient(circle at 40% 35%, #f6f2e8, #c9c2b0 70%, #9f9886);\n  box-shadow: 0 0 0 3px #111, 0 2px 2px rgb(0 0 0 / .6);\n  transition: scale .2s cubic-bezier(.3, 1.4, .5, 1), box-shadow .2s;\n}\n.bb-pull[aria-pressed=\"true\"] .bb-pull__knob {\n  scale: 1.12;\n  box-shadow: 0 0 0 3px #111, 0 0 0 6px #c23a2b, 0 12px 14px rgb(0 0 0 / .7);\n}\n.bb-pull__state { display: block; font-weight: 400; color: #9b9484; }\n.bb-pull__state::after { content: \"Pushed in\"; }\n.bb-pull[aria-pressed=\"true\"] .bb-pull__state::after { content: \"Pulled out\"; color: #e36b5c; }\n.bb-pull:focus-visible { outline: 2px solid #ddd6c6; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-pull__knob { transition: none; } }\n@media (forced-colors: active) {\n  .bb-pull { border: 2px solid ButtonText; }\n  .bb-pull__knob { forced-color-adjust: none; background: Canvas; border: 3px solid CanvasText; }\n  .bb-pull[aria-pressed=\"true\"] .bb-pull__knob { border-color: Highlight; outline: 3px solid Highlight; outline-offset: 2px; }\n}",
-   "html": "<button class=\"bb-pull\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-pull__knob\" aria-hidden=\"true\"></span>\n  <span>Bright boost <span class=\"bb-pull__state\" aria-hidden=\"true\"></span></span>\n</button>"
+   "file": "buttons/controls/04-push-pull.html"
   },
   {
    "id": "CT-05",
@@ -674,9 +656,7 @@ window.BUTTON_BANK = {
    "note": "An automatic gear selector: Park, Reverse, Neutral, Drive, in a gated plate with the lever beside the chosen one. It is a set of native radio buttons, so the up and down arrows move the lever and no script is needed. Each position prints its letter large and its word small, and the name is both, \"P Park\", so neither a screen reader nor a voice command has to guess what a letter means. The chosen letter lights up and gets the lever, so it is not shown by colour alone.",
    "surface": "#2a2b2e",
    "demo": null,
-   "file": "buttons/controls/05-gear-selector.html",
-   "css": ".bb-gear { margin: 0; padding: .7rem .9rem .7rem .7rem; border: 0; background: #17181a; border-radius: 10px; box-shadow: inset 0 1px 0 #3a3c40, 0 3px 8px rgb(0 0 0 / .5); }\n.bb-gear legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-gear__gate { position: relative; display: grid; gap: 2px; padding-left: 1.6rem; }\n.bb-gear__gate::before { content: \"\"; position: absolute; left: .55rem; top: .4rem; bottom: .4rem; width: 4px; background: #050506; border-radius: 2px; }\n.bb-gear label {\n  position: relative;\n  display: grid;\n  grid-template-columns: 1.3rem auto;\n  align-items: baseline;\n  gap: .45rem;\n  padding: .3rem .55rem .3rem .4rem;\n  font: 700 1.25rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #8b9096;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-gear label small { font: 500 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-gear input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }\n.bb-gear label:hover { color: #c9ccd0; }\n.bb-gear label:has(:checked) { color: #fff; }\n.bb-gear label:has(:checked) b { color: #ffb02e; }\n/* the lever sits in the slot beside the chosen gear */\n.bb-gear label:has(:checked)::before {\n  content: \"\";\n  position: absolute;\n  left: -1.35rem;\n  top: 50%;\n  width: .95rem;\n  height: .95rem;\n  translate: 0 -50%;\n  background: radial-gradient(circle at 35% 30%, #8c9096, #3b3e42 70%);\n  border-radius: 50%;\n  box-shadow: 0 2px 3px rgb(0 0 0 / .6);\n}\n.bb-gear label:has(:focus-visible) { outline: 2px solid #ffb02e; outline-offset: 1px; }\n@media (prefers-reduced-motion: no-preference) { .bb-gear label { transition: color .12s; } }\n@media (forced-colors: active) {\n  .bb-gear { border: 1px solid CanvasText; }\n  .bb-gear__gate::before { forced-color-adjust: none; background: GrayText; }\n  .bb-gear label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n  .bb-gear label:has(:checked) b { color: inherit; }\n  .bb-gear label:has(:checked)::before { forced-color-adjust: none; background: CanvasText; box-shadow: none; }\n}",
-   "html": "<fieldset class=\"bb-gear\">\n  <legend>Gear</legend>\n  <div class=\"bb-gear__gate\">\n    <label><input type=\"radio\" name=\"bb-gear\" value=\"P\" checked><b>P</b> <small>Park</small></label>\n    <label><input type=\"radio\" name=\"bb-gear\" value=\"R\"><b>R</b> <small>Reverse</small></label>\n    <label><input type=\"radio\" name=\"bb-gear\" value=\"N\"><b>N</b> <small>Neutral</small></label>\n    <label><input type=\"radio\" name=\"bb-gear\" value=\"D\"><b>D</b> <small>Drive</small></label>\n  </div>\n</fieldset>"
+   "file": "buttons/controls/05-gear-selector.html"
   },
   {
    "id": "DK-01",
@@ -693,9 +673,7 @@ window.BUTTON_BANK = {
    "note": "A primary action for dark interfaces that does not glow. It is a slab of off-white vitreous enamel with a thick chamfered edge, sitting proud of a slate panel. Contrast comes from value, not saturation.",
    "surface": "#23272b",
    "demo": null,
-   "file": "buttons/dark/01-enamel.html",
-   "css": ".bb-enamel {\n  font: 700 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  letter-spacing: .01em;\n  color: #1f2326;\n  background: linear-gradient(180deg, #f3efe6, #e1dbcf);\n  border: 0;\n  border-radius: 7px;\n  padding: .9em 1.6em;\n  box-shadow:\n    inset 0 1px 0 #fff,\n    inset 0 -2px 0 #c7bfb0,\n    0 0 0 1px #0f1113,\n    0 4px 0 #0f1113,\n    0 6px 10px rgb(0 0 0 / .5);\n  cursor: pointer;\n  transition: transform .08s, box-shadow .08s;\n}\n.bb-enamel:hover { background: linear-gradient(180deg, #fbf8f1, #e8e2d6); }\n.bb-enamel:active {\n  transform: translateY(3px);\n  box-shadow: inset 0 1px 0 #fff, inset 0 -1px 0 #c7bfb0, 0 0 0 1px #0f1113, 0 1px 0 #0f1113, 0 2px 4px rgb(0 0 0 / .5);\n}\n.bb-enamel:focus-visible { outline: 2px solid #f3efe6; outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { .bb-enamel { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-enamel { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-enamel\" type=\"button\">Start recording</button>"
+   "file": "buttons/dark/01-enamel.html"
   },
   {
    "id": "DK-02",
@@ -712,9 +690,7 @@ window.BUTTON_BANK = {
    "note": "A dark keycap with a pinhole LED above the legend, the way caps lock shows on a real board. The LED is the state, with aria-pressed behind it. The legend is backlit just enough to read in a dark room.",
    "surface": "#141517",
    "demo": null,
-   "file": "buttons/dark/02-caps-lock.html",
-   "css": ".bb-capslock {\n  position: relative;\n  width: 7.5rem;\n  height: 3.75rem;\n  padding: .55rem .7rem;\n  display: flex;\n  flex-direction: column;\n  justify-content: space-between;\n  align-items: flex-start;\n  font: 500 .75rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #e9e6dc;\n  text-shadow: 0 0 6px rgb(255 240 210 / .35);\n  background: linear-gradient(180deg, #34373c, #26282c);\n  border: 1px solid #0a0a0b;\n  border-radius: 7px;\n  box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 4px 0 #0a0a0b, 0 6px 8px rgb(0 0 0 / .6);\n  cursor: pointer;\n  transition: transform .05s, box-shadow .05s;\n}\n.bb-capslock::before { /* the LED */\n  content: \"\";\n  width: .4rem;\n  height: .4rem;\n  border-radius: 50%;\n  background: #2b3a2c;\n  box-shadow: inset 0 1px 1px rgb(0 0 0 / .6);\n}\n.bb-capslock[aria-pressed=\"true\"]::before { background: #9be37a; box-shadow: 0 0 6px 1px rgb(155 227 122 / .7); }\n.bb-capslock:active { transform: translateY(3px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08), 0 1px 0 #0a0a0b, 0 2px 3px rgb(0 0 0 / .6); }\n.bb-capslock:focus-visible { outline: 2px solid #9be37a; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-capslock { transition: none; } }\n@media (forced-colors: active) {\n  .bb-capslock::before { forced-color-adjust: none; background: Canvas; border: 1px solid ButtonText; }\n  .bb-capslock[aria-pressed=\"true\"]::before { background: Highlight; border-color: Highlight; box-shadow: none; }\n}",
-   "html": "<button class=\"bb-capslock\" type=\"button\" aria-pressed=\"false\">Caps Lock</button>"
+   "file": "buttons/dark/02-caps-lock.html"
   },
   {
    "id": "DK-03",
@@ -731,9 +707,7 @@ window.BUTTON_BANK = {
    "note": "The square push switch from a car dashboard. Pressed on, the red triangle blinks at the same rate as real hazard lights. With reduced motion it stays lit instead of blinking.",
    "surface": "#1a1b1d",
    "demo": null,
-   "file": "buttons/dark/03-hazard-switch.html",
-   "css": ".bb-dash {\n  width: 3.5rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  background: linear-gradient(180deg, #2c2e31, #202224);\n  border: 1px solid #0b0b0c;\n  border-radius: 6px;\n  box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 3px 0 #0b0b0c;\n  cursor: pointer;\n  transition: transform .05s, box-shadow .05s;\n}\n.bb-dash svg { width: 1.9rem; height: 1.9rem; fill: none; stroke: #7d2a22; stroke-width: 2.6; stroke-linejoin: round; }\n.bb-dash:active { transform: translateY(2px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .07), 0 1px 0 #0b0b0c; }\n.bb-dash[aria-pressed=\"true\"] svg { stroke: #ff4b37; filter: drop-shadow(0 0 4px rgb(255 75 55 / .7)); animation: bb-dash-blink .8s steps(1) infinite; }\n.bb-dash:focus-visible { outline: 2px solid #e9e6dc; outline-offset: 3px; }\n@keyframes bb-dash-blink { 50% { stroke: #7d2a22; filter: none; } }\n@media (prefers-reduced-motion: reduce) { .bb-dash { transition: none; } .bb-dash[aria-pressed=\"true\"] svg { animation: none; } }\n@media (forced-colors: active) {\n  .bb-dash { border-color: ButtonText; }\n  .bb-dash svg { stroke: ButtonText; }\n  .bb-dash[aria-pressed=\"true\"] { forced-color-adjust: none; background: Highlight; border-color: Highlight; }\n  .bb-dash[aria-pressed=\"true\"] svg { stroke: HighlightText; filter: none; animation: none; }\n}",
-   "html": "<button class=\"bb-dash\" type=\"button\" aria-pressed=\"false\" aria-label=\"Hazard lights\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5L21.5 20h-19z\"/><path d=\"M12 9l4.6 8H7.4z\"/></svg>\n</button>"
+   "file": "buttons/dark/03-hazard-switch.html"
   },
   {
    "id": "DK-04",
@@ -750,9 +724,7 @@ window.BUTTON_BANK = {
    "note": "Built for a room lit only by a red safelight. It is deep red on black with no white anywhere. While data-state=\"running\", the exposure bar fills over the eight seconds. With reduced motion it fills in eight steps, because the bar carries information and should not just vanish.",
    "surface": "#0d0807",
    "demo": "run",
-   "file": "buttons/dark/04-darkroom.html",
-   "css": ".bb-darkroom {\n  position: relative;\n  overflow: hidden;\n  min-width: 11rem;\n  font: 600 .9375rem/1 \"Cascadia Mono\", Consolas, \"Courier New\", monospace;\n  color: #f0544b;\n  background: #1e0d0b;\n  border: 1px solid #6e1d17;\n  border-radius: 3px;\n  padding: .9em 1.3em 1.1em;\n  cursor: pointer;\n}\n.bb-darkroom::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  height: 4px;\n  width: 100%;\n  background: #e0413a;\n  transform: scaleX(0);\n  transform-origin: left;\n}\n.bb-darkroom:hover { background: #2a110e; }\n.bb-darkroom[data-state=\"running\"] { color: #1e0d0b; background: #b8322b; }\n.bb-darkroom[data-state=\"running\"]::after { background: #1e0d0b; animation: bb-darkroom-expose 8s linear forwards; }\n.bb-darkroom:focus-visible { outline: 2px solid #e0413a; outline-offset: 3px; }\n@keyframes bb-darkroom-expose { to { transform: scaleX(1); } }\n@media (prefers-reduced-motion: reduce) { .bb-darkroom[data-state=\"running\"]::after { animation-timing-function: steps(8, end); } }",
-   "html": "<button class=\"bb-darkroom\" type=\"button\">Expose 8 s</button>"
+   "file": "buttons/dark/04-darkroom.html"
   },
   {
    "id": "PR-01",
@@ -769,9 +741,7 @@ window.BUTTON_BANK = {
    "note": "A print button whose icon feeds a sheet out of the printer on hover, with three lines of type already on it. It names what is printed, here the invoice.",
    "surface": "#eceae5",
    "demo": null,
-   "file": "buttons/paper/01-printer-feed.html",
-   "css": ".bb-print {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  padding: .7em 1.1em .7em .9em;\n  font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2b2b28;\n  background: #fff;\n  border: 1px solid #b9b6ae;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-print:hover { border-color: #2b2b28; }\n.bb-print__icon { position: relative; width: 1.5em; height: 1.5em; flex: none; }\n.bb-print__sheet {\n  position: absolute;\n  left: 22%;\n  right: 22%;\n  top: 48%;\n  height: 40%;\n  background:\n    linear-gradient(#2b2b28 0 0) 22% 30% / 56% 1.5px no-repeat,\n    linear-gradient(#2b2b28 0 0) 22% 55% / 56% 1.5px no-repeat,\n    linear-gradient(#2b2b28 0 0) 22% 80% / 36% 1.5px no-repeat,\n    #fff;\n  border: 1.5px solid #2b2b28;\n  border-top: 0;\n  transition: height .35s cubic-bezier(.3, .7, .2, 1);\n}\n.bb-print__body {\n  position: absolute;\n  inset: 22% 0 28%;\n  border: 2px solid #2b2b28;\n  border-radius: 3px;\n  background: #fff;\n  z-index: 1;\n}\n.bb-print__body::before { /* paper tray slot */\n  content: \"\";\n  position: absolute;\n  left: 18%;\n  right: 18%;\n  bottom: -2px;\n  height: 2px;\n  background: #fff;\n}\n.bb-print:hover .bb-print__sheet,\n.bb-print:focus-visible .bb-print__sheet { height: 72%; }\n.bb-print:focus-visible { outline: 2px solid #2b2b28; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-print__sheet { transition: none; } }",
-   "html": "<button class=\"bb-print\" type=\"button\">\n  <span class=\"bb-print__icon\" aria-hidden=\"true\"><span class=\"bb-print__sheet\"></span><span class=\"bb-print__body\"></span></span>\n  Print invoice\n</button>"
+   "file": "buttons/paper/01-printer-feed.html"
   },
   {
    "id": "PR-02",
@@ -788,9 +758,7 @@ window.BUTTON_BANK = {
    "note": "Manila file-folder tabs with real tablist roles. The selected tab joins the folder body with no seam under it, which is the reason folder tabs read so clearly. Unselected tabs sit a shade darker, further back. Your code moves aria-selected and handles the arrow keys, as the ARIA tabs pattern asks.",
    "surface": "#5d6b74",
    "demo": "tabs",
-   "file": "buttons/paper/02-folder-tabs.html",
-   "css": ".bb-folder { width: min(19rem, 100%); font: 500 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-folder [role=\"tablist\"] { display: flex; gap: .2rem; padding-inline: .5rem; }\n.bb-folder [role=\"tab\"] {\n  position: relative;\n  padding: .6em .95em .7em;\n  font: inherit;\n  color: #5b4a2b;\n  background: #d9c08f;\n  border: 0;\n  border-radius: 6px 6px 0 0;\n  box-shadow: inset 0 -3px 4px -2px rgb(0 0 0 / .2);\n  cursor: pointer;\n}\n.bb-folder [role=\"tab\"]:hover { background: #e2cb9e; }\n.bb-folder [role=\"tab\"][aria-selected=\"true\"] {\n  z-index: 1;\n  color: #2f2513;\n  font-weight: 700;\n  background: #ecd7ab;\n  box-shadow: none;\n  margin-bottom: -1px;\n  padding-bottom: calc(.7em + 1px);\n}\n.bb-folder [role=\"tabpanel\"] {\n  position: relative;\n  padding: 1rem;\n  color: #2f2513;\n  background: #ecd7ab;\n  border-radius: 0 4px 4px 4px;\n  box-shadow: 0 4px 8px rgb(0 0 0 / .3);\n}\n.bb-folder [role=\"tab\"]:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }\n@media (forced-colors: active) {\n  .bb-folder [role=\"tab\"] { border: 1px solid ButtonText; border-bottom: 0; }\n  .bb-folder [role=\"tab\"][aria-selected=\"true\"] { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n  .bb-folder [role=\"tabpanel\"] { border: 1px solid CanvasText; }\n}",
-   "html": "<div class=\"bb-folder\">\n  <div role=\"tablist\" aria-label=\"Records\">\n    <button type=\"button\" role=\"tab\" id=\"bb-folder-t1\" aria-selected=\"true\" aria-controls=\"bb-folder-p\">Receipts</button>\n    <button type=\"button\" role=\"tab\" id=\"bb-folder-t2\" aria-selected=\"false\" aria-controls=\"bb-folder-p\" tabindex=\"-1\">Contracts</button>\n    <button type=\"button\" role=\"tab\" id=\"bb-folder-t3\" aria-selected=\"false\" aria-controls=\"bb-folder-p\" tabindex=\"-1\">Tax</button>\n  </div>\n  <div role=\"tabpanel\" id=\"bb-folder-p\" aria-labelledby=\"bb-folder-t1\">14 receipts this quarter</div>\n</div>"
+   "file": "buttons/paper/02-folder-tabs.html"
   },
   {
    "id": "PR-03",
@@ -807,9 +775,7 @@ window.BUTTON_BANK = {
    "note": "A \"Make a copy\" button with a faint blue carbon duplicate sitting behind it, slightly off-register. On hover the carbon slides further out, showing what the action makes before you click.",
    "surface": "#f4f2ed",
    "demo": null,
-   "file": "buttons/paper/03-carbon-copy.html",
-   "css": ".bb-carbon {\n  position: relative;\n  isolation: isolate;\n  padding: .75em 1.3em;\n  font: 700 1rem/1 \"Courier New\", Courier, monospace;\n  color: #1f1f1d;\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n/* A negative z-index layer still paints above its parent's own background,\n   so the face lives on ::after and the carbon on ::before, behind it. */\n.bb-carbon::before,\n.bb-carbon::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  border-radius: 2px;\n}\n.bb-carbon::after { background: #fffefa; border: 1.5px solid #1f1f1d; }\n.bb-carbon::before {\n  background: #eef1fb;\n  border: 1.5px solid rgb(47 73 160 / .45);\n  translate: 4px 4px;\n  rotate: .8deg;\n  transition: translate .25s cubic-bezier(.3, 1.3, .5, 1), rotate .25s;\n}\n.bb-carbon:hover::before,\n.bb-carbon:focus-visible::before { translate: 10px 9px; rotate: 2deg; }\n.bb-carbon:active::before { translate: 2px 2px; rotate: 0deg; }\n.bb-carbon:focus-visible { outline: 2px solid #2f49a0; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-carbon::before { transition: none; } }",
-   "html": "<button class=\"bb-carbon\" type=\"button\">Make a copy</button>"
+   "file": "buttons/paper/03-carbon-copy.html"
   },
   {
    "id": "PR-04",
@@ -826,9 +792,7 @@ window.BUTTON_BANK = {
    "note": "Renew, on the date-due slip from the back of a library book. Each renewal stamps a new date under the old one and crosses the old one out, so the history stays on the slip. The renewals left sit under the button as its description. When none are left, the button stays focusable with aria-disabled and its description says what to do instead. The dates are a real list, read in order. Your code stamps the dates and counts the renewals.",
    "surface": "#6f5b45",
    "demo": "renew",
-   "file": "buttons/paper/04-due-slip.html",
-   "css": ".bb-due { display: inline-grid; max-width: 100%; justify-items: center; gap: .7rem; }\n.bb-due__slip {\n  width: 10.5rem;\n  max-width: 100%;\n  box-sizing: border-box;\n  padding: .55rem .9rem .8rem;\n  color: #2f2a22;\n  background: #f1e9cf repeating-linear-gradient(180deg, transparent 0 1.55rem, #c9bd96 1.55rem calc(1.55rem + 1px)) 0 2.1rem / 100% calc(100% - 2.1rem) no-repeat;\n  box-shadow: 0 1px 0 #d6cba8, 0 3px 8px rgb(0 0 0 / .35);\n}\n.bb-due__head { margin: 0 0 .45rem; font: 700 .8125rem/1.2 Georgia, \"Times New Roman\", serif; text-align: center; border-bottom: 2px solid #2f2a22; padding-bottom: .3rem; }\n.bb-due ol { list-style: none; margin: 0; padding: 0; }\n.bb-due li {\n  height: 1.55rem;\n  font: 700 .9375rem/1.55rem \"Courier New\", Courier, monospace;\n  letter-spacing: .04em;\n  color: #4b2f86;\n  text-align: center;\n  rotate: -2deg;\n}\n.bb-due li:nth-child(even) { rotate: 1.5deg; translate: .4rem 0; }\n.bb-due li s { color: #5e4f86; text-decoration-thickness: 2px; text-decoration-color: #2f2a22; }\n.bb-due li.bb-due--new { animation: bb-due-stamp .3s ease-out; }\n.bb-due button {\n  padding: .5em 1.3em;\n  font: 700 .9375rem/1.2 Georgia, \"Times New Roman\", serif;\n  color: #2f2a22;\n  background: #f1e9cf;\n  border: 2px solid #2f2a22;\n  border-radius: 2px;\n  box-shadow: 0 2px 0 #2f2a22;\n  cursor: pointer;\n}\n.bb-due button:hover { background: #fff8de; }\n.bb-due button:active { translate: 0 2px; box-shadow: none; }\n.bb-due button[aria-disabled=\"true\"] { color: #5c5446; background: #d9d0b4; border-style: dashed; box-shadow: none; cursor: not-allowed; translate: none; }\n.bb-due button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }\n.bb-due__left { max-width: 12rem; margin: -.3rem 0 0; text-align: center; font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #fff; }\n.bb-due__live, .bb-due__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n@keyframes bb-due-stamp { from { scale: 1.35; opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .bb-due li.bb-due--new { animation: none; } }\n@media (forced-colors: active) {\n  .bb-due__slip { border: 1px solid CanvasText; }\n  .bb-due__head { border-bottom-color: CanvasText; }\n  .bb-due button { border-color: ButtonText; }\n  .bb-due button[aria-disabled=\"true\"] { color: GrayText; border-color: GrayText; }\n}",
-   "html": "<div class=\"bb-due\">\n  <div class=\"bb-due__slip\">\n    <p class=\"bb-due__head\" id=\"bb-due-head\">Date due</p>\n    <ol aria-labelledby=\"bb-due-head\">\n      <li><s><span class=\"bb-due__vh\">was </span>13 DEC</s></li>\n      <li>3 JAN</li>\n    </ol>\n  </div>\n  <button type=\"button\" aria-describedby=\"bb-due-left\">Renew</button>\n  <p class=\"bb-due__left\" id=\"bb-due-left\">2 renewals left</p>\n  <p class=\"bb-due__live\" role=\"status\"></p>\n</div>"
+   "file": "buttons/paper/04-due-slip.html"
   },
   {
    "id": "GM-01",
@@ -845,9 +809,7 @@ window.BUTTON_BANK = {
    "note": "A ridged plastic cartridge standing in a console slot. Press it and it sinks into the slot, the label sliding down past the slot's lip. The label carries the action.",
    "surface": "#4a4d52",
    "demo": null,
-   "file": "buttons/games/01-cartridge.html",
-   "css": ".bb-cart {\n  position: relative;\n  width: 9rem;\n  height: 7.5rem;\n  padding: 0;\n  overflow: hidden;\n  background: none;\n  border: 0;\n  cursor: pointer;\n  /* the slot lip sits on top of the cartridge */\n  border-bottom: 14px solid #1d1f22;\n  border-radius: 4px 4px 6px 6px;\n}\n.bb-cart__body {\n  position: absolute;\n  inset: 0 .6rem;\n  display: grid;\n  place-items: center;\n  padding-bottom: 1.6rem;\n  background:\n    repeating-linear-gradient(180deg, transparent 0 5px, rgb(0 0 0 / .12) 5px 7px) top / 100% 1.6rem no-repeat,\n    linear-gradient(90deg, #8f9298, #a9acb2 20%, #9a9da3);\n  border-radius: 6px 6px 0 0;\n  transition: translate .12s ease-in;\n}\n.bb-cart__label {\n  padding: .55rem .6rem;\n  margin-top: 1.4rem;\n  font: 900 .8125rem/1.1 \"Arial Black\", Arial, sans-serif;\n  text-transform: uppercase;\n  letter-spacing: .04em;\n  color: #fdf6e3;\n  background: linear-gradient(135deg, #2e4d7a, #1d2f4d);\n  border: 2px solid #e8dcc0;\n  border-radius: 3px;\n}\n.bb-cart:hover .bb-cart__body { translate: 0 -3px; }\n.bb-cart:active .bb-cart__body { translate: 0 1.4rem; }\n.bb-cart:focus-visible { outline: 2px solid #f2c94c; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-cart__body { transition: none; } }",
-   "html": "<button class=\"bb-cart\" type=\"button\">\n  <span class=\"bb-cart__body\"><span class=\"bb-cart__label\">Load game</span></span>\n</button>"
+   "file": "buttons/games/01-cartridge.html"
   },
   {
    "id": "GM-02",
@@ -864,9 +826,7 @@ window.BUTTON_BANK = {
    "note": "A cross-shaped directional pad of four real buttons, each named for its direction. The arm you press sinks while the hub stays level. Map it to the arrow keys in your app, so keyboard players never need it.",
    "surface": "#c9c3b8",
    "demo": null,
-   "file": "buttons/games/02-dpad.html",
-   "css": ".bb-dpad {\n  display: grid;\n  grid-template: repeat(3, 2.4rem) / repeat(3, 2.4rem);\n  filter: drop-shadow(0 3px 0 #111);\n}\n.bb-dpad button {\n  display: grid;\n  place-items: center;\n  padding: 0;\n  color: #6e7075;\n  background: #2b2d31;\n  border: 0;\n  cursor: pointer;\n  transition: background .05s;\n}\n.bb-dpad svg { width: .9rem; height: .9rem; fill: currentColor; }\n.bb-dpad__up { grid-area: 1 / 2; border-radius: 5px 5px 0 0; }\n.bb-dpad__left { grid-area: 2 / 1; border-radius: 5px 0 0 5px; }\n.bb-dpad__right { grid-area: 2 / 3; border-radius: 0 5px 5px 0; }\n.bb-dpad__down { grid-area: 3 / 2; border-radius: 0 0 5px 5px; }\n.bb-dpad::before { /* the hub */\n  content: \"\";\n  grid-area: 2 / 2;\n  background: radial-gradient(circle, #232528 0 35%, #2b2d31 36%);\n}\n.bb-dpad button:active { color: #c8cace; background: #1c1d20; box-shadow: inset 0 2px 3px rgb(0 0 0 / .6); }\n.bb-dpad button:focus-visible { outline: 2px solid #fff; outline-offset: -3px; }\n@media (prefers-reduced-motion: reduce) { .bb-dpad button { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-dpad button { border: 2px solid ButtonText; }\n}",
-   "html": "<div class=\"bb-dpad\" role=\"group\" aria-label=\"Direction pad\">\n  <button type=\"button\" class=\"bb-dpad__up\" aria-label=\"Up\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 2l4 6H1z\"/></svg></button>\n  <button type=\"button\" class=\"bb-dpad__left\" aria-label=\"Left\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M2 5l6-4v8z\"/></svg></button>\n  <button type=\"button\" class=\"bb-dpad__right\" aria-label=\"Right\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M8 5L2 9V1z\"/></svg></button>\n  <button type=\"button\" class=\"bb-dpad__down\" aria-label=\"Down\"><svg viewBox=\"0 0 10 10\" aria-hidden=\"true\"><path d=\"M5 8L1 2h8z\"/></svg></button>\n</div>"
+   "file": "buttons/games/02-dpad.html"
   },
   {
    "id": "GM-03",
@@ -883,9 +843,7 @@ window.BUTTON_BANK = {
    "note": "Two convex face buttons set on a slant in a recessed well, the way a handheld's thumb falls across them. Each has its letter moulded in and a plain-language name, like \"Jump\", for screen readers.",
    "surface": "#b9b2a5",
    "demo": null,
-   "file": "buttons/games/03-face-buttons.html",
-   "css": ".bb-face {\n  display: inline-flex;\n  gap: .9rem;\n  padding: .7rem 1rem;\n  background: #a39b8d;\n  border-radius: 99px;\n  box-shadow: inset 0 2px 4px rgb(0 0 0 / .35);\n  rotate: -22deg;\n}\n.bb-face button {\n  width: 3rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  font: 800 1.125rem/1 \"Arial Rounded MT Bold\", \"Helvetica Neue\", Arial, sans-serif;\n  color: rgb(0 0 0 / .45);\n  text-shadow: 0 1px 0 rgb(255 255 255 / .35);\n  background: radial-gradient(circle at 40% 30%, #c8584c, #8e2a22 75%);\n  border: 0;\n  border-radius: 50%;\n  box-shadow: 0 3px 0 #5a1a14, 0 4px 4px rgb(0 0 0 / .4);\n  rotate: 22deg; /* keep the letters upright */\n  cursor: pointer;\n  transition: translate .05s, box-shadow .05s;\n}\n.bb-face button:active { translate: 0 2px; box-shadow: 0 1px 0 #5a1a14, 0 1px 2px rgb(0 0 0 / .4); }\n.bb-face button:focus-visible { outline: 2px solid #1d1b18; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-face button { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-face button { border: 2px solid ButtonText; }\n}",
-   "html": "<div class=\"bb-face\" role=\"group\" aria-label=\"Actions\">\n  <button type=\"button\" aria-label=\"B, run\">B</button>\n  <button type=\"button\" aria-label=\"A, jump\">A</button>\n</div>"
+   "file": "buttons/games/03-face-buttons.html"
   },
   {
    "id": "GM-04",
@@ -902,9 +860,7 @@ window.BUTTON_BANK = {
    "note": "An ability button from a game's action bar. It shows its key and its energy cost, and after use a dark sweep runs round the icon clockwise until it is ready again, with the seconds left in the middle. Its name is hidden text inside the button, not an aria-label, so it includes what is printed on it. It uses aria-disabled while it recharges. With reduced motion the sweep steps once a second.",
    "surface": "#1c1e24",
    "demo": "cooldown",
-   "file": "buttons/games/04-cooldown.html",
-   "css": "@property --bb-cd {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 0;\n}\n.bb-ability {\n  position: relative;\n  width: 4rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  font: 800 1.125rem/1 \"Segoe UI\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #fff;\n  background: radial-gradient(circle at 50% 35%, #5d8ad6, #2b4c8c 70%);\n  border: 2px solid #c9a84a;\n  border-radius: 8px;\n  box-shadow: 0 0 0 2px #0b0c10, inset 0 0 0 1px rgb(255 255 255 / .2);\n  cursor: pointer;\n  overflow: hidden;\n}\n.bb-ability svg { width: 2rem; height: 2rem; fill: none; stroke: #eaf1ff; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }\n.bb-ability__key, .bb-ability__cost { position: absolute; font: 700 .625rem/1 \"Segoe UI\", Arial, sans-serif; text-shadow: 0 1px 1px #000; }\n.bb-ability__key { top: .25rem; left: .3rem; color: #f3e3a8; }\n.bb-ability__cost { bottom: .25rem; right: .3rem; color: #9fd3ff; }\n.bb-ability__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-ability__left { position: absolute; z-index: 1; display: none; text-shadow: 0 1px 2px #000; }\n.bb-ability::after { /* the cooldown sweep */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: conic-gradient(transparent calc(var(--bb-cd) * 360deg), rgb(5 6 10 / .72) 0);\n  opacity: 0;\n}\n.bb-ability:active { scale: .95; }\n.bb-ability[data-state=\"cooldown\"] { cursor: not-allowed; }\n.bb-ability[data-state=\"cooldown\"]::after { opacity: 1; animation: bb-ability-sweep 6s linear forwards; }\n.bb-ability[data-state=\"cooldown\"] .bb-ability__left { display: block; }\n.bb-ability:focus-visible { outline: 2px solid #f3e3a8; outline-offset: 3px; }\n@keyframes bb-ability-sweep { to { --bb-cd: 1; } }\n@media (prefers-reduced-motion: reduce) { .bb-ability[data-state=\"cooldown\"]::after { animation-timing-function: steps(6, end); } }",
-   "html": "<button class=\"bb-ability\" type=\"button\" aria-keyshortcuts=\"Q\">\n  <span class=\"bb-ability__name\">Frost shield, costs 30 energy</span>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z\"/><path d=\"M12 8v8M8.5 10l7 4M15.5 10l-7 4\"/></svg>\n  <span class=\"bb-ability__key\" aria-hidden=\"true\">Q</span>\n  <span class=\"bb-ability__cost\" aria-hidden=\"true\">30</span>\n  <span class=\"bb-ability__left\" aria-hidden=\"true\"></span>\n</button>"
+   "file": "buttons/games/04-cooldown.html"
   },
   {
    "id": "GM-05",
@@ -921,9 +877,7 @@ window.BUTTON_BANK = {
    "note": "A six-sided die on the table felt, with Roll printed under it. The die tumbles when pressed and lands on the new face, which is drawn with pips, not digits. The pips are hidden from screen readers; the result goes to a status region as \"Rolled a 4\", and the button's name stays \"Roll\" so voice control users can say it. With reduced motion the face just changes. Your code picks the number.",
    "surface": "#2f5d45",
    "demo": "dice",
-   "file": "buttons/games/05-dice.html",
-   "css": ".bb-dice {\n  display: inline-grid;\n  justify-items: center;\n  gap: .55rem;\n  padding: .4rem .6rem .5rem;\n  font: 700 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: none;\n  border: 0;\n  border-radius: 8px;\n  cursor: pointer;\n}\n.bb-dice__face {\n  display: grid;\n  grid-template: repeat(3, 1fr) / repeat(3, 1fr);\n  width: 3.5rem;\n  height: 3.5rem;\n  padding: .45rem;\n  background: #f7f3e8;\n  border-radius: .7rem;\n  box-shadow: inset 0 -3px 0 #d8d0bd, inset -3px 0 0 #e6dfcf, 0 5px 0 #1c3a2b, 0 6px 10px rgb(0 0 0 / .35);\n}\n.bb-dice__face i { width: .62rem; aspect-ratio: 1; place-self: center; background: #1f1c18; border-radius: 50%; visibility: hidden; }\n/* pips by face: 1 2 3 / 4 5 6 / 7 8 9 */\n.bb-dice[data-face=\"1\"] i:nth-child(5),\n.bb-dice[data-face=\"2\"] i:is(:nth-child(3), :nth-child(7)),\n.bb-dice[data-face=\"3\"] i:is(:nth-child(3), :nth-child(5), :nth-child(7)),\n.bb-dice[data-face=\"4\"] i:is(:nth-child(1), :nth-child(3), :nth-child(7), :nth-child(9)),\n.bb-dice[data-face=\"5\"] i:is(:nth-child(1), :nth-child(3), :nth-child(5), :nth-child(7), :nth-child(9)),\n.bb-dice[data-face=\"6\"] i:is(:nth-child(1), :nth-child(3), :nth-child(4), :nth-child(6), :nth-child(7), :nth-child(9)) { visibility: visible; }\n.bb-dice[data-face=\"1\"] i:nth-child(5) { width: .8rem; background: #a3211b; }\n.bb-dice__label { padding: .25rem .7rem; border: 1px solid rgb(255 255 255 / .6); border-radius: 99px; }\n.bb-dice:hover .bb-dice__label { background: rgb(255 255 255 / .12); }\n.bb-dice:active .bb-dice__face { translate: 0 3px; box-shadow: inset 0 -3px 0 #d8d0bd, inset -3px 0 0 #e6dfcf, 0 2px 0 #1c3a2b; }\n.bb-dice[data-rolling] .bb-dice__face { animation: bb-dice-tumble .5s cubic-bezier(.25, .8, .35, 1); }\n.bb-dice:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }\n.bb-dice__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }\n@keyframes bb-dice-tumble {\n  0% { rotate: 0deg; translate: 0 0; }\n  40% { rotate: 200deg; translate: 0 -1.1rem; }\n  75% { rotate: 340deg; translate: 0 .15rem; }\n  100% { rotate: 360deg; translate: 0 0; }\n}\n@media (prefers-reduced-motion: reduce) { .bb-dice[data-rolling] .bb-dice__face { animation: none; } }\n@media (forced-colors: active) {\n  .bb-dice { border: 2px solid ButtonText; }\n  .bb-dice__face { forced-color-adjust: none; background: Canvas; border: 2px solid CanvasText; box-shadow: none; }\n  .bb-dice__face i, .bb-dice[data-face=\"1\"] i:nth-child(5) { background: CanvasText; }\n  .bb-dice__label { border-color: ButtonText; }\n}",
-   "html": "<button class=\"bb-dice\" type=\"button\" data-face=\"4\">\n  <span class=\"bb-dice__face\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>\n  <span class=\"bb-dice__label\">Roll</span>\n</button>\n<p class=\"bb-dice__live\" role=\"status\"></p>"
+   "file": "buttons/games/05-dice.html"
   },
   {
    "id": "TY-01",
@@ -939,9 +893,7 @@ window.BUTTON_BANK = {
    "note": "A serif text button with a hairline rule that grows to full width and full weight on hover and focus. Use it inside running copy, where a filled button would shout.",
    "surface": "#f6f4ef",
    "demo": null,
-   "file": "buttons/type/01-ink-underline.html",
-   "css": ".bb-ink {\n  font: italic 400 1.25rem/1.2 Georgia, \"Iowan Old Style\", \"Times New Roman\", serif;\n  color: #1d2b4a;\n  background:\n    linear-gradient(currentColor 0 0) 0 100% / 100% 1px no-repeat,\n    linear-gradient(currentColor 0 0) 0 100% / 0 3px no-repeat;\n  border: 0;\n  padding: .15em 0;\n  cursor: pointer;\n  transition: background-size .35s cubic-bezier(.6, 0, .2, 1);\n}\n.bb-ink:hover,\n.bb-ink:focus-visible { background-size: 100% 1px, 100% 3px; }\n.bb-ink:focus-visible { outline: 2px solid #1d2b4a; outline-offset: 6px; }\n@media (prefers-reduced-motion: reduce) { .bb-ink { transition: none; } }\n@media (forced-colors: active) {\n  /* the rule is a background, which contrast themes drop: use a real underline */\n  .bb-ink { text-decoration: underline 1px; text-underline-offset: .2em; }\n  .bb-ink:hover, .bb-ink:focus-visible { text-decoration-thickness: 3px; }\n}",
-   "html": "<button class=\"bb-ink\" type=\"button\">Read the full report</button>"
+   "file": "buttons/type/01-ink-underline.html"
   },
   {
    "id": "TY-02",
@@ -957,9 +909,7 @@ window.BUTTON_BANK = {
    "note": "The label sits loosely between square brackets that close in on hover. Works as plain text in a nav bar or a footer.",
    "surface": "#e9ecef",
    "demo": null,
-   "file": "buttons/type/02-brackets.html",
-   "css": ".bb-brackets {\n  font: 500 1.0625rem/1 \"Century Gothic\", Futura, \"Avenir Next\", sans-serif;\n  letter-spacing: .04em;\n  color: #1c1f23;\n  background: none;\n  border: 0;\n  padding: .5em .25em;\n  cursor: pointer;\n}\n.bb-brackets::before,\n.bb-brackets::after {\n  display: inline-block;\n  font-weight: 300;\n  color: #6b7480;\n  transition: transform .25s cubic-bezier(.3, .7, .2, 1), color .25s;\n}\n.bb-brackets::before { content: \"[\"; content: \"[\" / \"\"; transform: translateX(-.5em); }\n.bb-brackets::after { content: \"]\"; content: \"]\" / \"\"; transform: translateX(.5em); }\n.bb-brackets:hover::before,\n.bb-brackets:focus-visible::before { transform: translateX(-.1em); color: #1c1f23; }\n.bb-brackets:hover::after,\n.bb-brackets:focus-visible::after { transform: translateX(.1em); color: #1c1f23; }\n.bb-brackets:focus-visible { outline: 2px solid #1c1f23; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-brackets::before, .bb-brackets::after { transition: none; } }",
-   "html": "<button class=\"bb-brackets\" type=\"button\">Archive</button>"
+   "file": "buttons/type/02-brackets.html"
   },
   {
    "id": "TY-03",
@@ -976,9 +926,7 @@ window.BUTTON_BANK = {
    "note": "The label rolls up to reveal the same words in italic. The copy underneath is aria-hidden, so screen readers hear the label once.",
    "surface": "#1f2421",
    "demo": null,
-   "file": "buttons/type/03-rolling.html",
-   "css": ".bb-roll {\n  font: 400 1.375rem/1.2 Georgia, \"Times New Roman\", serif;\n  color: #f3efe4;\n  background: none;\n  border: 1px solid #5c665f;\n  border-radius: 2px;\n  padding: .55em 1.1em;\n  cursor: pointer;\n}\n.bb-roll__window { display: block; height: 1.2em; overflow: hidden; }\n.bb-roll__track { display: flex; flex-direction: column; transition: transform .45s cubic-bezier(.7, 0, .2, 1); }\n.bb-roll__track span:last-child { font-style: italic; color: #e7c98e; }\n.bb-roll:hover .bb-roll__track,\n.bb-roll:focus-visible .bb-roll__track { transform: translateY(-50%); }\n.bb-roll:focus-visible { outline: 2px solid #e7c98e; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-roll__track { transition: none; } }",
-   "html": "<button class=\"bb-roll\" type=\"button\">\n  <span class=\"bb-roll__window\"><span class=\"bb-roll__track\"><span>Read the essay</span><span aria-hidden=\"true\">Read the essay</span></span></span>\n</button>"
+   "file": "buttons/type/03-rolling.html"
   },
   {
    "id": "TY-04",
@@ -995,9 +943,7 @@ window.BUTTON_BANK = {
    "note": "Condensed display type drawn as an outline. Ink rises from the baseline to fill the letters on hover. Meant for one big action on a poster-like page.",
    "surface": "#ddd6c8",
    "demo": null,
-   "file": "buttons/type/04-hollow.html",
-   "css": ".bb-hollow {\n  font: 900 2.75rem/1 Impact, \"Haettenschweiler\", \"Arial Narrow Bold\", sans-serif;\n  letter-spacing: .01em;\n  text-transform: uppercase;\n  color: transparent;\n  -webkit-text-stroke: 1.5px #222;\n  background: linear-gradient(#222 0 0) 0 100% / 100% 0 no-repeat;\n  -webkit-background-clip: text;\n  background-clip: text;\n  border: 0;\n  padding: 0 .1em;\n  cursor: pointer;\n  transition: background-size .4s cubic-bezier(.5, 0, .2, 1);\n}\n.bb-hollow:hover,\n.bb-hollow:focus-visible { background-size: 100% 100%; }\n.bb-hollow:focus-visible { outline: 3px solid #222; outline-offset: 6px; }\n@media (prefers-reduced-motion: reduce) { .bb-hollow { transition: none; } }\n@media (forced-colors: active) { .bb-hollow { color: ButtonText; -webkit-text-stroke: 0; } }",
-   "html": "<button class=\"bb-hollow\" type=\"button\">Get tickets</button>"
+   "file": "buttons/type/04-hollow.html"
   },
   {
    "id": "TY-05",
@@ -1013,9 +959,7 @@ window.BUTTON_BANK = {
    "note": "A marker swipe runs in behind the label on hover. It is skewed and a little ragged, like a pen stroke, not a box.",
    "surface": "#fbfbf8",
    "demo": null,
-   "file": "buttons/type/05-highlighter.html",
-   "css": ".bb-marker {\n  position: relative;\n  isolation: isolate;\n  font: 600 1.125rem/1 \"Trebuchet MS\", \"Gill Sans\", sans-serif;\n  color: #1a1a1a;\n  background: none;\n  border: 0;\n  padding: .35em .3em;\n  cursor: pointer;\n}\n.bb-marker::before {\n  content: \"\";\n  position: absolute;\n  z-index: -1;\n  inset: .3em -.15em .1em;\n  background: #ffe45c;\n  border-radius: .25em .6em .3em .5em;\n  transform: skewX(-12deg) scaleX(0);\n  transform-origin: 0 50%;\n  transition: transform .3s cubic-bezier(.5, 0, .3, 1);\n}\n.bb-marker:hover::before,\n.bb-marker:focus-visible::before { transform: skewX(-12deg) scaleX(1); }\n.bb-marker:focus-visible { outline: 2px solid #1a1a1a; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-marker::before { transition: none; } }\n@media (forced-colors: active) {\n  .bb-marker { text-decoration: underline; text-underline-offset: .2em; }\n  .bb-marker:hover, .bb-marker:focus-visible { forced-color-adjust: none; color: HighlightText; }\n  .bb-marker::before { forced-color-adjust: none; background: Highlight; }\n}",
-   "html": "<button class=\"bb-marker\" type=\"button\">Save this quote</button>"
+   "file": "buttons/type/05-highlighter.html"
   },
   {
    "id": "BR-01",
@@ -1031,9 +975,7 @@ window.BUTTON_BANK = {
    "note": "A thick black border and a solid offset shadow, with no blur and no gradient. On press the button closes the gap and the shadow disappears.",
    "surface": "#f1efe9",
    "demo": null,
-   "file": "buttons/brutalist/01-slab.html",
-   "css": ".bb-slab {\n  font: 900 1.125rem/1 \"Arial Black\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #000;\n  background: #fff;\n  border: 3px solid #000;\n  border-radius: 0;\n  padding: .8em 1.4em;\n  box-shadow: 6px 6px 0 #000;\n  cursor: pointer;\n  transition: transform .08s, box-shadow .08s;\n}\n.bb-slab:hover { transform: translate(2px, 2px); box-shadow: 4px 4px 0 #000; }\n.bb-slab:active { transform: translate(6px, 6px); box-shadow: 0 0 0 #000; }\n.bb-slab:focus-visible { outline: 3px solid #0047ff; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-slab { transition: none; } }",
-   "html": "<button class=\"bb-slab\" type=\"button\">Publish</button>"
+   "file": "buttons/brutalist/01-slab.html"
   },
   {
    "id": "BR-02",
@@ -1049,9 +991,7 @@ window.BUTTON_BANK = {
    "note": "A delete button whose border turns to yellow and black hazard stripes, crawling while the pointer is over it. With reduced motion on, the stripes stay but hold still. Contrast themes erase the stripes; Hazard tape, contrast theme (RB-06) keeps the warning.",
    "surface": "#ececec",
    "demo": null,
-   "file": "buttons/brutalist/02-hazard.html",
-   "css": ".bb-hazard {\n  font: 800 1rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #111;\n  background: linear-gradient(#fff 0 0) padding-box, #111;\n  border: 6px solid transparent;\n  padding: .8em 1.3em;\n  cursor: pointer;\n}\n.bb-hazard:hover,\n.bb-hazard:focus-visible {\n  background:\n    linear-gradient(#fff 0 0) padding-box,\n    repeating-linear-gradient(-45deg, #ffcc00 0 10px, #111 10px 20px) border-box;\n  background-size: auto, 28.28px 28.28px;\n  animation: bb-hazard-crawl .8s linear infinite;\n}\n.bb-hazard:active { background: linear-gradient(#ffcc00 0 0) padding-box, #111; animation: none; }\n.bb-hazard:focus-visible { outline: 2px solid #111; outline-offset: 3px; }\n@keyframes bb-hazard-crawl { to { background-position: 0 0, 28.28px 0; } }\n@media (prefers-reduced-motion: reduce) { .bb-hazard:hover, .bb-hazard:focus-visible { animation: none; } }",
-   "html": "<button class=\"bb-hazard\" type=\"button\">Delete project</button>"
+   "file": "buttons/brutalist/02-hazard.html"
   },
   {
    "id": "BR-03",
@@ -1067,9 +1007,7 @@ window.BUTTON_BANK = {
    "note": "Times, a 2px rule and no transitions. Hover inverts it instantly. The point is that nothing about it looks designed.",
    "surface": "#ffffff",
    "demo": null,
-   "file": "buttons/brutalist/03-raw.html",
-   "css": ".bb-raw {\n  font: 400 1.125rem/1 \"Times New Roman\", Times, serif;\n  color: #000;\n  background: #fff;\n  border: 2px solid #000;\n  border-radius: 0;\n  padding: .5em 1em;\n  cursor: pointer;\n}\n.bb-raw:hover { color: #fff; background: #000; }\n.bb-raw:active { color: #000; background: #ff0; }\n.bb-raw:focus-visible { outline: 2px solid #000; outline-offset: 3px; }",
-   "html": "<button class=\"bb-raw\" type=\"button\">Send</button>"
+   "file": "buttons/brutalist/03-raw.html"
   },
   {
    "id": "BR-04",
@@ -1085,9 +1023,7 @@ window.BUTTON_BANK = {
    "note": "One very large word in condensed type, with no padding to speak of. The red block cuts in instantly on hover. Use it once per page, and only when the page is about that one action.",
    "surface": "#e8e4da",
    "demo": null,
-   "file": "buttons/brutalist/04-poster.html",
-   "css": ".bb-poster {\n  font: 400 3.5rem/.85 Impact, \"Haettenschweiler\", \"Arial Narrow Bold\", sans-serif;\n  letter-spacing: -.01em;\n  text-transform: lowercase;\n  color: #111;\n  background: transparent;\n  border: 0;\n  border-bottom: .12em solid #111;\n  padding: .05em .08em 0;\n  cursor: pointer;\n}\n.bb-poster:hover { color: #e8e4da; background: #d6281b; border-color: #d6281b; }\n.bb-poster:active { background: #111; border-color: #111; }\n.bb-poster:focus-visible { outline: 4px solid #111; outline-offset: 6px; }",
-   "html": "<button class=\"bb-poster\" type=\"button\">Join</button>"
+   "file": "buttons/brutalist/04-poster.html"
   },
   {
    "id": "LD-01",
@@ -1103,9 +1039,7 @@ window.BUTTON_BANK = {
    "note": "The button becomes its own progress bar. Set --progress from 0 to 100 as the work advances, and update the label with it so the number is read out as well as shown.",
    "surface": "#e3e7e4",
    "demo": "progress",
-   "file": "buttons/loading/01-progress-fill.html",
-   "css": ".bb-fill {\n  --progress: 0;\n  min-width: 13rem;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #12352a;\n  background:\n    linear-gradient(90deg, #8fc7a9 calc(var(--progress) * 1%), #fff 0);\n  border: 2px solid #12352a;\n  border-radius: 4px;\n  padding: .85em 1.4em;\n  cursor: pointer;\n}\n.bb-fill:hover { background: linear-gradient(90deg, #8fc7a9 calc(var(--progress) * 1%), #f1f7f3 0); }\n.bb-fill[aria-busy=\"true\"] { cursor: progress; }\n.bb-fill:focus-visible { outline: 3px solid #12352a; outline-offset: 3px; }",
-   "html": "<button class=\"bb-fill\" type=\"button\" style=\"--progress: 0\"><span class=\"bb-fill__label\">Upload file</span></button>"
+   "file": "buttons/loading/01-progress-fill.html"
   },
   {
    "id": "LD-02",
@@ -1121,9 +1055,7 @@ window.BUTTON_BANK = {
    "note": "A ring turns where the label was while the request runs, and the button keeps its width. Set aria-busy=\"true\" for the wait: the label hides but still holds its space.",
    "surface": "#26303a",
    "demo": "busy",
-   "file": "buttons/loading/02-spinner.html",
-   "css": ".bb-spin {\n  position: relative;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1a232c;\n  background: #e8edf1;\n  border: 0;\n  border-radius: 3px;\n  padding: .9em 1.6em;\n  cursor: pointer;\n}\n.bb-spin:hover { background: #fff; }\n.bb-spin[aria-busy=\"true\"] { color: transparent; cursor: progress; }\n.bb-spin[aria-busy=\"true\"]::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  margin: auto;\n  width: 1.1em;\n  height: 1.1em;\n  border: 2px solid #1a232c;\n  border-right-color: transparent;\n  border-radius: 50%;\n  animation: bb-spin-turn .7s linear infinite;\n}\n.bb-spin:focus-visible { outline: 2px solid #e8edf1; outline-offset: 3px; }\n@keyframes bb-spin-turn { to { transform: rotate(1turn); } }\n@media (prefers-reduced-motion: reduce) {\n  .bb-spin[aria-busy=\"true\"]::after { animation: bb-spin-fade 1.4s ease-in-out infinite alternate; border-right-color: #1a232c; }\n  @keyframes bb-spin-fade { to { opacity: .3; } }\n}\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-spin { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-spin\" type=\"button\">Sign in</button>"
+   "file": "buttons/loading/02-spinner.html"
   },
   {
    "id": "LD-03",
@@ -1139,9 +1071,7 @@ window.BUTTON_BANK = {
    "note": "The verb changes tense while it works, from \"Save draft\" to \"Saving\", and three dots rise in turn. Toggle aria-busy and the CSS swaps the label.",
    "surface": "#f4efe6",
    "demo": "busy",
-   "file": "buttons/loading/03-ellipsis.html",
-   "css": ".bb-dots {\n  font: 500 1rem/1 Georgia, \"Times New Roman\", serif;\n  color: #f4efe6;\n  background: #2d3a33;\n  border: 0;\n  border-radius: 999px;\n  padding: .85em 1.5em;\n  min-width: 9.5rem;\n  cursor: pointer;\n}\n.bb-dots:hover { background: #3a4a41; }\n.bb-dots__busy { display: none; }\n.bb-dots[aria-busy=\"true\"] { cursor: progress; }\n.bb-dots[aria-busy=\"true\"] .bb-dots__idle { display: none; }\n.bb-dots[aria-busy=\"true\"] .bb-dots__busy { display: inline; }\n.bb-dots__busy i {\n  display: inline-block;\n  font-style: normal;\n  animation: bb-dots-rise 1s ease-in-out infinite;\n}\n.bb-dots__busy i:nth-child(2) { animation-delay: .15s; }\n.bb-dots__busy i:nth-child(3) { animation-delay: .3s; }\n.bb-dots:focus-visible { outline: 2px solid #2d3a33; outline-offset: 3px; }\n@keyframes bb-dots-rise { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-.25em); opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { .bb-dots__busy i { animation: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-dots { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-dots\" type=\"button\">\n  <span class=\"bb-dots__idle\">Save draft</span>\n  <span class=\"bb-dots__busy\">Saving<i>.</i><i>.</i><i>.</i></span>\n</button>"
+   "file": "buttons/loading/03-ellipsis.html"
   },
   {
    "id": "LD-04",
@@ -1157,9 +1087,7 @@ window.BUTTON_BANK = {
    "note": "A fill creeps across while the pointer or Space is held down and snaps back on release. It is CSS only; listen for transitionend on the fill to know the hold went the full length.",
    "surface": "#2a2423",
    "demo": null,
-   "file": "buttons/loading/04-hold.html",
-   "css": ".bb-hold {\n  position: relative;\n  overflow: hidden;\n  isolation: isolate;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #f7e9e6;\n  background: #4a2e2a;\n  border: 1px solid #a8483a;\n  border-radius: 3px;\n  padding: .9em 1.6em;\n  cursor: pointer;\n  user-select: none;\n  -webkit-touch-callout: none;\n}\n.bb-hold::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: #b8402f;\n  transform: scaleX(0);\n  transform-origin: left;\n  transition: transform .25s ease-out;\n}\n.bb-hold:active::before { transform: scaleX(1); transition: transform 1.4s linear; }\n.bb-hold:focus-visible { outline: 2px solid #f7e9e6; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-hold::before { transition-duration: .01s; } .bb-hold:active::before { transition: transform 1.4s steps(4); } }",
-   "html": "<button class=\"bb-hold\" type=\"button\">Hold to delete</button>"
+   "file": "buttons/loading/04-hold.html"
   },
   {
    "id": "LD-06",
@@ -1176,9 +1104,7 @@ window.BUTTON_BANK = {
    "note": "For work whose length nobody can know, such as an export, a progress bar is a guess. This shows what can be known: how long the work has been running, with a stopwatch hand going round, and a Cancel beside it. Set data-state=\"working\" on the wrapper and aria-disabled on the main button, write the elapsed time into the label each second, and announce only the start and the finish through the status line. With reduced motion the hand steps once a second, like a real stopwatch.",
    "surface": "#e9ece6",
    "demo": "elapsed",
-   "file": "buttons/loading/06-elapsed.html",
-   "css": ".bb-elapsed { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .4rem 1rem; font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-elapsed__go {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  padding: .65em 1.1em .65em .8em;\n  font: inherit;\n  font-variant-numeric: tabular-nums;\n  color: #1f4434;\n  background: #fbfcf9;\n  border: 1.5px solid #1f4434;\n  border-radius: 5px;\n  cursor: pointer;\n}\n.bb-elapsed__go:hover { background: #fff; }\n.bb-elapsed__dial { /* a stopwatch face; the hand is ::after */\n  position: relative;\n  flex: none;\n  width: 1.2em;\n  aspect-ratio: 1;\n  border: 2px solid currentColor;\n  border-radius: 50%;\n}\n.bb-elapsed__dial::before { /* the crown */\n  content: \"\";\n  position: absolute;\n  inset-block-start: -.3em;\n  inset-inline-start: calc(50% - .15em);\n  width: .3em;\n  height: .2em;\n  background: currentColor;\n  border-radius: 1px;\n}\n.bb-elapsed__dial::after {\n  content: \"\";\n  position: absolute;\n  left: calc(50% - 1px);\n  bottom: 50%;\n  width: 2px;\n  height: 38%;\n  background: currentColor;\n  border-radius: 1px;\n  transform-origin: 50% 100%;\n}\n.bb-elapsed[data-state=\"working\"] .bb-elapsed__dial::after { animation: bb-elapsed-sweep 60s linear infinite; }\n.bb-elapsed__cancel {\n  display: none;\n  padding: .65em .3em;\n  font: inherit;\n  font-weight: 500;\n  color: #3b3f3a;\n  background: none;\n  border: 0;\n  text-decoration: underline;\n  text-underline-offset: .2em;\n  cursor: pointer;\n}\n.bb-elapsed[data-state=\"working\"] .bb-elapsed__go { cursor: default; background: #eef3ec; }\n.bb-elapsed[data-state=\"working\"] .bb-elapsed__cancel { display: inline-block; }\n.bb-elapsed__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-elapsed__go:focus-visible, .bb-elapsed__cancel:focus-visible { outline: 2px solid #1f4434; outline-offset: 3px; }\n@keyframes bb-elapsed-sweep { to { rotate: 1turn; } }\n@media (prefers-reduced-motion: reduce) { .bb-elapsed[data-state=\"working\"] .bb-elapsed__dial::after { animation-timing-function: steps(60, end); } }\n@media (forced-colors: active) {\n  .bb-elapsed__go { border-color: ButtonText; }\n  .bb-elapsed__dial::before, .bb-elapsed__dial::after { forced-color-adjust: none; background: ButtonText; }\n}",
-   "html": "<div class=\"bb-elapsed\">\n  <button class=\"bb-elapsed__go\" type=\"button\"><span class=\"bb-elapsed__dial\" aria-hidden=\"true\"></span><span class=\"bb-elapsed__label\">Export the 2026 ledger</span></button>\n  <button class=\"bb-elapsed__cancel\" type=\"button\">Cancel export</button>\n  <span class=\"bb-elapsed__live\" role=\"status\"></span>\n</div>"
+   "file": "buttons/loading/06-elapsed.html"
   },
   {
    "id": "FM-01",
@@ -1195,9 +1121,7 @@ window.BUTTON_BANK = {
    "note": "When the submit fails validation, the button says how many fields need fixing instead of shaking or turning red with no words. Set data-state=\"invalid\" and write the count into the label, then move focus to the first bad field.",
    "surface": "#f3f1ec",
    "demo": "invalid",
-   "file": "buttons/forms/01-needs-attention.html",
-   "css": ".bb-attn {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #2c3e5c;\n  border: 2px solid #2c3e5c;\n  border-radius: 4px;\n  padding: .85em 1.4em;\n  cursor: pointer;\n}\n.bb-attn:hover { background: #34496b; }\n.bb-attn svg { display: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }\n.bb-attn__error { display: none; }\n.bb-attn[data-state=\"invalid\"] { color: #8c1d18; background: #fff; border-color: #b3261e; }\n.bb-attn[data-state=\"invalid\"] svg { display: block; }\n.bb-attn[data-state=\"invalid\"] .bb-attn__idle { display: none; }\n.bb-attn[data-state=\"invalid\"] .bb-attn__error { display: inline; }\n.bb-attn:focus-visible { outline: 3px solid #2c3e5c; outline-offset: 3px; }",
-   "html": "<button class=\"bb-attn\" type=\"submit\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7.5v5.5M12 16.5v.01\"/></svg>\n  <span class=\"bb-attn__idle\">Send application</span>\n  <span class=\"bb-attn__error\">2 fields need attention</span>\n</button>"
+   "file": "buttons/forms/01-needs-attention.html"
   },
   {
    "id": "FM-02",
@@ -1214,9 +1138,7 @@ window.BUTTON_BANK = {
    "note": "It looks unavailable, with hatching and no fill, and it says why. It uses aria-disabled instead of disabled so it stays focusable, and the reason under it is wired up with aria-describedby. Your click handler must ignore it while aria-disabled is true.",
    "surface": "#f4f4f1",
    "demo": null,
-   "file": "buttons/forms/02-disabled-reason.html",
-   "css": ".bb-why { display: inline-grid; gap: .55rem; justify-items: start; font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-why button {\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #6b6a64;\n  background: repeating-linear-gradient(-45deg, #ebeae5 0 6px, #f7f7f4 6px 12px);\n  border: 1.5px dashed #9c9a91;\n  border-radius: 4px;\n  padding: .85em 1.4em;\n  cursor: not-allowed;\n}\n.bb-why p { display: flex; gap: .4em; align-items: center; margin: 0; font-size: .875rem; color: #57564f; }\n.bb-why svg { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }\n.bb-why button:hover + p,\n.bb-why button:focus-visible + p { color: #1e1e1b; text-decoration: underline; text-underline-offset: 3px; }\n.bb-why button:focus-visible { outline: 2px solid #1e1e1b; outline-offset: 3px; }",
-   "html": "<div class=\"bb-why\">\n  <button type=\"button\" aria-disabled=\"true\" aria-describedby=\"bb-why-reason\">Publish site</button>\n  <p id=\"bb-why-reason\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"5\" y=\"11\" width=\"14\" height=\"9\" rx=\"1.5\"/><path d=\"M8 11V8a4 4 0 0 1 8 0v3\"/></svg>Add a custom domain to publish.</p>\n</div>"
+   "file": "buttons/forms/02-disabled-reason.html"
   },
   {
    "id": "FM-03",
@@ -1233,9 +1155,7 @@ window.BUTTON_BANK = {
    "note": "When the message is sent, a round postmark with the date lands across the corner of the button and the label changes to \"Sent\". Set data-state=\"done\", and fill in the date when you render it.",
    "surface": "#ece6d8",
    "demo": "done-long",
-   "file": "buttons/forms/03-postmark.html",
-   "css": ".bb-post {\n  position: relative;\n  min-width: 11rem;\n  font: 600 1rem/1 Georgia, \"Times New Roman\", serif;\n  color: #f6f1e5;\n  background: #33465e;\n  border: 0;\n  border-radius: 3px;\n  padding: .95em 1.6em;\n  cursor: pointer;\n}\n.bb-post:hover { background: #3c526e; }\n.bb-post__done { display: none; }\n.bb-post__mark {\n  position: absolute;\n  right: -1.2rem;\n  top: -1.1rem;\n  width: 3.6rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  font: 700 .5625rem/1.15 \"Arial Narrow\", Arial, sans-serif;\n  letter-spacing: .06em;\n  text-align: center;\n  text-transform: uppercase;\n  color: #9e2a22;\n  border: 2px solid currentColor;\n  border-radius: 50%;\n  outline: 1px solid currentColor;\n  outline-offset: -5px;\n  mix-blend-mode: multiply;\n  opacity: 0;\n  transform: rotate(-18deg) scale(1.6);\n  pointer-events: none;\n}\n.bb-post[data-state=\"done\"] { background: #5f6f62; }\n.bb-post[data-state=\"done\"] .bb-post__idle { display: none; }\n.bb-post[data-state=\"done\"] .bb-post__done { display: inline; }\n.bb-post[data-state=\"done\"] .bb-post__mark {\n  opacity: .9;\n  transform: rotate(-18deg) scale(1);\n  transition: transform .18s cubic-bezier(.5, 0, .7, 1.4), opacity .1s;\n}\n.bb-post:focus-visible { outline: 2px solid #33465e; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-post[data-state=\"done\"] .bb-post__mark { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-post { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-post\" type=\"submit\">\n  <span class=\"bb-post__idle\">Send letter</span>\n  <span class=\"bb-post__done\" role=\"status\">Sent</span>\n  <span class=\"bb-post__mark\" aria-hidden=\"true\">Sent<br>16 Dec</span>\n</button>"
+   "file": "buttons/forms/03-postmark.html"
   },
   {
    "id": "FM-04",
@@ -1252,9 +1172,7 @@ window.BUTTON_BANK = {
    "note": "After a failed or rate-limited request, the button says exactly when it will work again and a ring drains to show it. Set data-state=\"wait\" and aria-disabled while it counts, update the seconds in the label, and clear both when the wait is over.",
    "surface": "#e9ecef",
    "demo": "countdown",
-   "file": "buttons/forms/04-retry-countdown.html",
-   "css": "@property --bb-retry-t {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 0;\n}\n.bb-retry {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #fff;\n  background: #22313f;\n  border: 0;\n  border-radius: 4px;\n  padding: .85em 1.3em;\n  cursor: pointer;\n}\n.bb-retry__ring { display: none; width: 1.1em; height: 1.1em; border-radius: 50%; }\n.bb-retry[data-state=\"wait\"] { color: #3b4753; background: #d5dbe1; cursor: not-allowed; }\n.bb-retry[data-state=\"wait\"] .bb-retry__ring {\n  display: block;\n  background: conic-gradient(#3b4753 calc((1 - var(--bb-retry-t)) * 360deg), transparent 0);\n  box-shadow: inset 0 0 0 1.5px #3b4753;\n  animation: bb-retry-drain 5s linear forwards;\n}\n.bb-retry:focus-visible { outline: 2px solid #22313f; outline-offset: 3px; }\n@keyframes bb-retry-drain { to { --bb-retry-t: 1; } }\n@media (prefers-reduced-motion: reduce) { .bb-retry[data-state=\"wait\"] .bb-retry__ring { animation-timing-function: steps(5, end); } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-retry { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-retry\" type=\"button\">\n  <span class=\"bb-retry__ring\" aria-hidden=\"true\"></span>\n  <span class=\"bb-retry__label\">Try again</span>\n</button>"
+   "file": "buttons/forms/04-retry-countdown.html"
   },
   {
    "id": "FM-05",
@@ -1271,9 +1189,7 @@ window.BUTTON_BANK = {
    "note": "Save says what it would save. A filled dot and \"3 unsaved changes\" sit on the button while there is work to lose. Once saved, the dot becomes a tick, the label reads \"Saved\" with the time, and the button goes quiet with aria-disabled, because there is nothing left to save. The count is the button's description, not its name, so its name stays a plain \"Save\". Your code moves data-state between dirty, saving and saved, updates the count, and writes \"Saved at 14:02\" into the status line.",
    "surface": "#eceae5",
    "demo": "unsaved",
-   "file": "buttons/forms/05-unsaved.html",
-   "css": ".bb-unsaved { display: inline-flex; align-items: center; }\n.bb-unsaved button {\n  display: inline-grid;\n  grid-template-columns: auto auto;\n  align-items: center;\n  column-gap: .55em;\n  padding: .55em 1em .6em .8em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #26231f;\n  text-align: start;\n  background: #fff;\n  border: 1px solid #a9a296;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-unsaved button:hover { border-color: #26231f; }\n.bb-unsaved__mark { /* filled dot while dirty, tick once saved */\n  grid-row: span 2;\n  width: .6em;\n  aspect-ratio: 1;\n  background: #c46a14;\n  border-radius: 50%;\n}\n.bb-unsaved__count { font-size: .75rem; font-weight: 500; color: #7a4510; }\n.bb-unsaved__saved, .bb-unsaved__time { display: none; }\n.bb-unsaved[data-state=\"saving\"] .bb-unsaved__mark { background: none; border: 2px solid #8a8378; border-top-color: transparent; animation: bb-unsaved-turn .7s linear infinite; }\n.bb-unsaved[data-state=\"saved\"] button { color: #4b5a4f; border-color: #c9c4ba; cursor: default; }\n.bb-unsaved[data-state=\"saved\"] .bb-unsaved__mark { width: .75em; height: .4em; aspect-ratio: auto; background: none; border: solid #2f6b45; border-width: 0 0 2px 2px; border-radius: 0; rotate: -45deg; translate: 0 -.1em; }\n.bb-unsaved[data-state=\"saved\"] .bb-unsaved__label, .bb-unsaved[data-state=\"saved\"] .bb-unsaved__count { display: none; }\n.bb-unsaved[data-state=\"saved\"] .bb-unsaved__saved, .bb-unsaved[data-state=\"saved\"] .bb-unsaved__time { display: block; }\n.bb-unsaved__time { font-size: .75rem; font-weight: 500; color: #5d675f; }\n.bb-unsaved__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-unsaved button:focus-visible { outline: 2px solid #26231f; outline-offset: 3px; }\n@keyframes bb-unsaved-turn { to { rotate: 1turn; } }\n@media (prefers-reduced-motion: reduce) { .bb-unsaved[data-state=\"saving\"] .bb-unsaved__mark { animation: none; border-style: dotted; } }\n@media (forced-colors: active) {\n  .bb-unsaved button { border: 2px solid ButtonText; }\n  .bb-unsaved__mark { forced-color-adjust: none; background: ButtonText; }\n  .bb-unsaved[data-state=\"saved\"] .bb-unsaved__mark { background: none; border-color: ButtonText; }\n  .bb-unsaved[data-state=\"saved\"] button { border-color: GrayText; }\n}",
-   "html": "<div class=\"bb-unsaved\" data-state=\"dirty\">\n  <button type=\"button\" aria-describedby=\"bb-unsaved-count\">\n    <span class=\"bb-unsaved__mark\" aria-hidden=\"true\"></span>\n    <span class=\"bb-unsaved__label\">Save</span><span class=\"bb-unsaved__saved\">Saved</span>\n    <span class=\"bb-unsaved__count\" id=\"bb-unsaved-count\" aria-hidden=\"true\">3 unsaved changes</span><span class=\"bb-unsaved__time\" aria-hidden=\"true\">at 14:02</span>\n  </button>\n  <span class=\"bb-unsaved__live\" role=\"status\"></span>\n</div>"
+   "file": "buttons/forms/05-unsaved.html"
   },
   {
    "id": "FL-01",
@@ -1290,9 +1206,7 @@ window.BUTTON_BANK = {
    "note": "A drop target that is a real file input inside its label, so click, keyboard and drag all work. It states the accepted types and the size limit up front. Set data-state=\"over\" on dragenter to raise the tray, and clear it on dragleave and drop.",
    "surface": "#f1f3f0",
    "demo": "drop",
-   "file": "buttons/files/01-drop-zone.html",
-   "css": ".bb-drop {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: .35rem;\n  box-sizing: border-box;\n  width: min(18rem, 100%);\n  padding: 1.4rem 1rem;\n  font: 400 .875rem/1.35 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #4b5650;\n  text-align: center;\n  background: repeating-linear-gradient(-45deg, transparent 0 8px, rgb(36 67 58 / .04) 8px 16px), #fff;\n  border: 2px dashed #8b9890;\n  border-radius: 6px;\n  cursor: pointer;\n  transition: transform .15s, border-color .15s, background-color .15s;\n}\n.bb-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }\n.bb-drop svg { width: 1.8rem; height: 1.8rem; fill: none; stroke: #24433a; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }\n.bb-drop strong { font-size: 1rem; color: #1d2b25; }\n.bb-drop u { text-underline-offset: .15em; color: #24433a; }\n.bb-drop:hover { border-color: #24433a; }\n.bb-drop[data-state=\"over\"] { border-style: solid; border-color: #24433a; background-color: #e3efe8; transform: scale(1.02); }\n.bb-drop:has(input:focus-visible) { outline: 2px solid #24433a; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-drop { transition: none; } .bb-drop[data-state=\"over\"] { transform: none; } }",
-   "html": "<label class=\"bb-drop\">\n  <input type=\"file\" accept=\".pdf,.png\" multiple>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V4M7.5 8.5L12 4l4.5 4.5M4 15v4h16v-4\"/></svg>\n  <strong>Drop files here, or <u>browse</u></strong>\n  <span>PDF or PNG, up to 10 MB each</span>\n</label>"
+   "file": "buttons/files/01-drop-zone.html"
   },
   {
    "id": "FL-02",
@@ -1309,9 +1223,7 @@ window.BUTTON_BANK = {
    "note": "One file in flight: its name and size, a hairline progress rule along the bottom, and a cancel button that names what it cancels. Set --progress from 0 to 100, and data-state=\"done\" swaps the cancel for a check.",
    "surface": "#e9ebee",
    "demo": "upload",
-   "file": "buttons/files/02-upload-chip.html",
-   "css": ".bb-chipfile {\n  --progress: 0;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: .7rem;\n  box-sizing: border-box;\n  width: min(17rem, 100%);\n  padding: .6rem .5rem .7rem .8rem;\n  font: 400 .875rem/1.25 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2a3038;\n  background: #fff;\n  border: 1px solid #c3c9d1;\n  border-radius: 5px;\n  overflow: hidden;\n}\n.bb-chipfile::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  height: 3px;\n  width: calc(var(--progress) * 1%);\n  background: #2f5aa8;\n}\n.bb-chipfile__type { flex: none; padding: .3em .35em; font: 700 .625rem/1 \"Segoe UI\", Arial, sans-serif; color: #fff; background: #a8402f; border-radius: 2px; }\n.bb-chipfile__name { flex: 1; min-width: 0; }\n.bb-chipfile__name b { display: block; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.bb-chipfile__name span { color: #5c6570; font-variant-numeric: tabular-nums; }\n.bb-chipfile button {\n  flex: none;\n  width: 2rem;\n  height: 2rem;\n  display: grid;\n  place-items: center;\n  color: #2a3038;\n  background: none;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.bb-chipfile button:hover { background: #eef0f3; }\n.bb-chipfile svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n.bb-chipfile__ok { display: none; color: #1d7a4a; }\n.bb-chipfile[data-state=\"done\"]::after { background: #1d7a4a; }\n.bb-chipfile[data-state=\"done\"] button { display: none; }\n.bb-chipfile[data-state=\"done\"] .bb-chipfile__ok { display: block; margin-inline-end: .5rem; }\n.bb-chipfile button:focus-visible { outline: 2px solid #2a3038; outline-offset: 1px; }",
-   "html": "<div class=\"bb-chipfile\" style=\"--progress: 35\">\n  <span class=\"bb-chipfile__type\" aria-hidden=\"true\">PDF</span>\n  <span class=\"bb-chipfile__name\"><b>site-survey-march.pdf</b><span class=\"bb-chipfile__status\">0.8 of 2.4 MB</span></span>\n  <button type=\"button\" aria-label=\"Cancel upload of site-survey-march.pdf\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 6l12 12M18 6L6 18\"/></svg></button>\n  <svg class=\"bb-chipfile__ok\" viewBox=\"0 0 24 24\" role=\"img\" aria-label=\"Uploaded\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>\n</div>"
+   "file": "buttons/files/02-upload-chip.html"
   },
   {
    "id": "FL-03",
@@ -1328,9 +1240,7 @@ window.BUTTON_BANK = {
    "note": "An attach button that knows when it is holding something, with no script. A required file input becomes :valid once a file is picked, and :has() switches the clip for a \"File attached\" tag.",
    "surface": "#f3efe9",
    "demo": null,
-   "file": "buttons/files/03-attach.html",
-   "css": ".bb-clip {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  padding: .6em 1em .6em .8em;\n  font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #3a3128;\n  background: #fff;\n  border: 1px solid #b8ab9b;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-clip input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }\n.bb-clip svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; rotate: -20deg; }\n.bb-clip__done { display: none; }\n.bb-clip:hover { border-color: #3a3128; }\n.bb-clip:has(input:valid) { color: #fff; background: #4a5d3f; border-color: #4a5d3f; }\n.bb-clip:has(input:valid) .bb-clip__idle { display: none; }\n.bb-clip:has(input:valid) .bb-clip__done { display: inline; }\n.bb-clip:has(input:focus-visible) { outline: 2px solid #3a3128; outline-offset: 3px; }",
-   "html": "<label class=\"bb-clip\">\n  <input type=\"file\" required>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16.5 7.5l-7.8 7.8a2 2 0 0 0 2.8 2.8l8.2-8.2a4 4 0 0 0-5.7-5.7L5.8 12.4a6 6 0 0 0 8.5 8.5l6.2-6.2\"/></svg>\n  <span class=\"bb-clip__idle\">Attach a file</span><span class=\"bb-clip__done\">File attached</span>\n</label>"
+   "file": "buttons/files/03-attach.html"
   },
   {
    "id": "AC-01",
@@ -1347,9 +1257,7 @@ window.BUTTON_BANK = {
    "note": "Signing in with a passkey hands off to the device, so the button says so. While it waits (data-state=\"waiting\") the label changes to \"Check your device\" and a fingerprint glyph traces itself. A password link stays beside it for people without a passkey.",
    "surface": "#eef0ec",
    "demo": "passkey",
-   "file": "buttons/account/01-passkey.html",
-   "css": ".bb-passkey { display: inline-grid; justify-items: center; gap: .6rem; font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #4a514c; }\n.bb-passkey button {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  min-width: 15rem;\n  justify-content: center;\n  padding: .8em 1.2em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #1d2b24;\n  border: 0;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-passkey button:hover { background: #2a3c33; }\n.bb-passkey svg { width: 1.3em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }\n.bb-passkey svg path { stroke-dasharray: 60; stroke-dashoffset: 0; }\n.bb-passkey__wait { display: none; }\n.bb-passkey button[data-state=\"waiting\"] { background: #3d4b44; cursor: progress; }\n.bb-passkey button[data-state=\"waiting\"] .bb-passkey__idle { display: none; }\n.bb-passkey button[data-state=\"waiting\"] .bb-passkey__wait { display: inline; }\n.bb-passkey button[data-state=\"waiting\"] svg path { animation: bb-passkey-trace 1.6s ease-in-out infinite; }\n.bb-passkey a { color: #2c3a33; text-underline-offset: .2em; }\n.bb-passkey button:focus-visible, .bb-passkey a:focus-visible { outline: 2px solid #1d2b24; outline-offset: 3px; }\n@keyframes bb-passkey-trace { from { stroke-dashoffset: 60; } to { stroke-dashoffset: -60; } }\n@media (prefers-reduced-motion: reduce) { .bb-passkey button[data-state=\"waiting\"] svg path { animation: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-passkey button { border: 2px solid ButtonText; }\n}",
-   "html": "<div class=\"bb-passkey\">\n  <button type=\"button\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 19c1-2 1.5-4.5 1.5-7a3.5 3.5 0 0 1 7 0c0 2.5-.3 4.5-1 6.5M12 12c0 3.5-.7 6.3-2 8.5M5.5 15.5c.4-1.2.6-2.4.6-3.5a5.9 5.9 0 0 1 11.8 0c0 1.3-.1 2.6-.3 3.8M18.5 18.5c.2-.7.4-1.4.5-2.2\"/></svg>\n    <span class=\"bb-passkey__idle\">Sign in with a passkey</span><span class=\"bb-passkey__wait\" role=\"status\">Check your device</span>\n  </button>\n  <a href=\"#\">Use a password instead</a>\n</div>"
+   "file": "buttons/account/01-passkey.html"
   },
   {
    "id": "AC-02",
@@ -1366,9 +1274,7 @@ window.BUTTON_BANK = {
    "note": "The reveal toggle sits inside the password field. Its accessible name, \"Show password\", stays the same while aria-pressed reports the state, and the eye gets a slash when the text is visible. Your code switches the input between type=\"password\" and type=\"text\".",
    "surface": "#f2f3f5",
    "demo": "reveal",
-   "file": "buttons/account/02-show-password.html",
-   "css": ".bb-reveal {\n  display: flex;\n  align-items: center;\n  width: min(16rem, 100%);\n  box-sizing: border-box;\n  padding-inline-start: .8rem;\n  background: #fff;\n  border: 1px solid #a8b0ba;\n  border-radius: 5px;\n}\n.bb-reveal:focus-within { border-color: #1f2833; box-shadow: 0 0 0 1px #1f2833; }\n.bb-reveal input { flex: 1; min-width: 0; padding: .7em 0; font: 400 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #1f2833; background: none; border: 0; outline: none; }\n.bb-reveal button {\n  flex: none;\n  width: 2.6rem;\n  height: 2.6rem;\n  display: grid;\n  place-items: center;\n  color: #46505c;\n  background: none;\n  border: 0;\n  border-radius: 0 4px 4px 0;\n  cursor: pointer;\n}\n.bb-reveal button:hover { color: #1f2833; background: #eef0f3; }\n.bb-reveal svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-reveal__slash { opacity: 0; }\n.bb-reveal button[aria-pressed=\"true\"] .bb-reveal__slash { opacity: 1; }\n.bb-reveal button:focus-visible { outline: 2px solid #1f2833; outline-offset: -3px; }",
-   "html": "<div class=\"bb-reveal\">\n  <input type=\"password\" value=\"correct horse\" aria-label=\"Password\" autocomplete=\"current-password\">\n  <button type=\"button\" aria-pressed=\"false\" aria-label=\"Show password\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><path class=\"bb-reveal__slash\" d=\"M4 4l16 16\"/></svg></button>\n</div>"
+   "file": "buttons/account/02-show-password.html"
   },
   {
    "id": "AC-03",
@@ -1385,9 +1291,7 @@ window.BUTTON_BANK = {
    "note": "For people with more than one account, \"Sign out\" alone is a guess. This button shows which account it signs out of, with the initials and address, and the door icon sits on the trailing side so the account is read first. The address wraps instead of being cut short, because it is the part people check.",
    "surface": "#ecebe7",
    "demo": null,
-   "file": "buttons/account/03-sign-out-named.html",
-   "css": ".bb-signout {\n  display: flex;\n  align-items: center;\n  gap: .75rem;\n  width: min(17rem, 100%);\n  box-sizing: border-box;\n  padding: .6rem .8rem;\n  font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #55524b;\n  text-align: start;\n  background: #fff;\n  border: 1px solid #c9c5bc;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-signout:hover { border-color: #2a2824; background: #faf9f6; }\n.bb-signout__avatar { flex: none; width: 2.2rem; aspect-ratio: 1; display: grid; place-items: center; font: 700 .8125rem/1 \"Segoe UI\", Arial, sans-serif; color: #fff; background: #6a4c93; border-radius: 50%; }\n.bb-signout__text { flex: 1; min-width: 0; }\n.bb-signout__text b { display: block; font-weight: 600; font-size: .9375rem; color: #2a2824; }\n.bb-signout__text > span { display: block; overflow-wrap: anywhere; } /* the address is what people check: wrap it, never cut it */\n.bb-signout svg { flex: none; width: 1.15rem; height: 1.15rem; fill: none; stroke: #2a2824; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-signout:focus-visible { outline: 2px solid #2a2824; outline-offset: 2px; }\n.bb-signout__of { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }",
-   "html": "<button class=\"bb-signout\" type=\"button\">\n  <span class=\"bb-signout__avatar\" aria-hidden=\"true\">RA</span>\n  <span class=\"bb-signout__text\"><b>Sign out<span class=\"bb-signout__of\"> of</span></b><span>r.adeyemi@workmail.example</span></span>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10\"/></svg>\n</button>"
+   "file": "buttons/account/03-sign-out-named.html"
   },
   {
    "id": "CL-01",
@@ -1403,9 +1307,7 @@ window.BUTTON_BANK = {
    "note": "The trigger for a date picker shows the chosen date as a small tear-off calendar page, with the month on the red binding and the day in big figures. The full date is in the accessible name, as visually hidden text after the weekday, so the name starts with the words people can see.",
    "surface": "#efebe4",
    "demo": null,
-   "file": "buttons/calendar/01-date-chip.html",
-   "css": ".bb-datechip {\n  display: inline-flex;\n  align-items: center;\n  gap: .8em;\n  padding: .45em 1em .45em .45em;\n  font: 500 .9375rem/1.25 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2a2622;\n  text-align: start;\n  background: #fff;\n  border: 1px solid #c2b9ad;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-datechip:hover { border-color: #2a2622; }\n.bb-datechip__page {\n  display: grid;\n  width: 2.6em;\n  overflow: hidden;\n  text-align: center;\n  background: #fdfcf9;\n  border: 1px solid #c2b9ad;\n  border-radius: 4px;\n  box-shadow: 0 2px 0 -1px #fdfcf9, 0 2px 0 0 #c2b9ad; /* the page under it */\n}\n.bb-datechip__page span { padding: .2em 0; font: 700 .5625rem/1 \"Segoe UI\", Arial, sans-serif; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: #b3382c; }\n.bb-datechip__page b { padding: .1em 0 .15em; font: 700 1.25rem/1 Georgia, \"Times New Roman\", serif; font-variant-numeric: lining-nums; }\n.bb-datechip__full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-datechip small { display: block; color: #6c635a; font-size: .8125rem; }\n.bb-datechip:focus-visible { outline: 2px solid #2a2622; outline-offset: 3px; }",
-   "html": "<button class=\"bb-datechip\" type=\"button\" aria-haspopup=\"dialog\">\n  <span class=\"bb-datechip__page\" aria-hidden=\"true\"><span>Mar</span><b>14</b></span>\n  <span>Thursday<span class=\"bb-datechip__full\"> 14 March 2027,</span> <small>Change date</small></span>\n</button>"
+   "file": "buttons/calendar/01-date-chip.html"
   },
   {
    "id": "CL-02",
@@ -1423,9 +1325,7 @@ window.BUTTON_BANK = {
    "note": "A week of day buttons built on native radios. Arrow keys move between days, and the browser handles the form value. Today carries a dot, the chosen day is filled, and past days are disabled, which is also written into each day's name.",
    "surface": "#f5f4f1",
    "demo": null,
-   "file": "buttons/calendar/02-week-strip.html",
-   "css": ".bb-week { display: inline-flex; gap: .3rem; margin: 0; padding: 0; border: 0; font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-week legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-week label {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: .2rem;\n  width: 2.6rem;\n  padding: .45rem 0 .55rem;\n  font: 500 .6875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #5b5850;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-week label b { font: 600 1.0625rem/1 \"Segoe UI\", Arial, sans-serif; font-variant-numeric: tabular-nums; color: #24221e; }\n.bb-week input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.bb-week label:hover { background: #e9e6df; }\n.bb-week label:has(:checked) { color: #e8f0ec; background: #2c5442; }\n.bb-week label:has(:checked) b { color: #fff; }\n.bb-week label:has(:disabled) { color: #a29e95; cursor: not-allowed; background: none; }\n.bb-week label:has(:disabled) b { color: #a29e95; text-decoration: line-through; text-decoration-thickness: 1px; }\n.bb-week__today::after { content: \"\"; position: absolute; bottom: .2rem; width: .3rem; height: .3rem; border-radius: 50%; background: currentColor; }\n.bb-week label:has(:focus-visible) { outline: 2px solid #24221e; outline-offset: 1px; }\n@media (forced-colors: active) {\n  .bb-week label { border: 1px solid ButtonText; }\n  .bb-week label:has(:checked), .bb-week label:has(:checked) b { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n  .bb-week label:has(:disabled) { border-style: dashed; }\n}",
-   "html": "<fieldset class=\"bb-week\">\n  <legend>Delivery day</legend>\n  <label><input type=\"radio\" name=\"bb-week-day\" value=\"mon\" disabled aria-label=\"Monday 11, past\">Mon<b>11</b></label>\n  <label><input type=\"radio\" name=\"bb-week-day\" value=\"tue\" disabled aria-label=\"Tuesday 12, past\">Tue<b>12</b></label>\n  <label class=\"bb-week__today\"><input type=\"radio\" name=\"bb-week-day\" value=\"wed\" aria-label=\"Wednesday 13, today\">Wed<b>13</b></label>\n  <label><input type=\"radio\" name=\"bb-week-day\" value=\"thu\" checked aria-label=\"Thursday 14\">Thu<b>14</b></label>\n  <label><input type=\"radio\" name=\"bb-week-day\" value=\"fri\" aria-label=\"Friday 15\">Fri<b>15</b></label>\n</fieldset>"
+   "file": "buttons/calendar/02-week-strip.html"
   },
   {
    "id": "CL-03",
@@ -1443,9 +1343,7 @@ window.BUTTON_BANK = {
    "note": "Appointment times as native radios. Full slots stay in the grid, struck through and marked \"Full\", so the schedule keeps its shape and people can see the time was taken rather than never offered. The slot with only a few places left says so.",
    "surface": "#eef1ef",
    "demo": null,
-   "file": "buttons/calendar/03-time-slots.html",
-   "css": ".bb-slots { display: grid; grid-template-columns: repeat(3, 5.2rem); gap: .4rem; margin: 0; padding: 0; border: 0; }\n.bb-slots legend { margin-bottom: .5rem; padding: 0; font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #22302b; }\n.bb-slots label {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: .15rem;\n  padding: .5rem 0;\n  font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #22302b;\n  background: #fff;\n  border: 1px solid #a9b8b1;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-slots small { font-weight: 400; font-size: .6875rem; color: #5d6b65; }\n.bb-slots input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.bb-slots label:hover { border-color: #22302b; }\n.bb-slots label:has(:checked) { color: #fff; background: #22302b; border-color: #22302b; }\n.bb-slots label:has(:checked) small { color: #c8d6d0; }\n.bb-slots label:has(:disabled) { color: #8e9893; background: repeating-linear-gradient(-45deg, #f3f5f4 0 5px, #e7ebe9 5px 10px); border-style: dashed; cursor: not-allowed; }\n.bb-slots label:has(:disabled) span { text-decoration: line-through; }\n.bb-slots .bb-slots__few small { color: #8c4a12; }\n.bb-slots label:has(:focus-visible) { outline: 2px solid #22302b; outline-offset: 2px; }\n@media (forced-colors: active) {\n  .bb-slots label:has(:checked), .bb-slots label:has(:checked) small { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n}",
-   "html": "<fieldset class=\"bb-slots\">\n  <legend>Thursday 14 March</legend>\n  <label><input type=\"radio\" name=\"bb-slot\" value=\"0900\"><span>9:00</span><small>Open</small></label>\n  <label><input type=\"radio\" name=\"bb-slot\" value=\"0930\" disabled><span>9:30</span><small>Full</small></label>\n  <label class=\"bb-slots__few\"><input type=\"radio\" name=\"bb-slot\" value=\"1000\" checked><span>10:00</span><small>2 left</small></label>\n  <label><input type=\"radio\" name=\"bb-slot\" value=\"1030\" disabled><span>10:30</span><small>Full</small></label>\n  <label><input type=\"radio\" name=\"bb-slot\" value=\"1100\"><span>11:00</span><small>Open</small></label>\n  <label><input type=\"radio\" name=\"bb-slot\" value=\"1130\"><span>11:30</span><small>Open</small></label>\n</fieldset>"
+   "file": "buttons/calendar/03-time-slots.html"
   },
   {
    "id": "DX-01",
@@ -1462,9 +1360,7 @@ window.BUTTON_BANK = {
    "note": "Delete runs at once, with no confirm dialog, and offers five seconds to take it back. A bar drains under the Undo button, and when it runs out your code makes the delete permanent. The wrapper's data-state goes idle, then pending, then gone.",
    "surface": "#f1efea",
    "demo": "undo",
-   "file": "buttons/destructive/01-undo-window.html",
-   "css": ".bb-undo { display: inline-block; font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-undo button { font: inherit; cursor: pointer; }\n.bb-undo__delete {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  color: #8f1d1d;\n  background: #fff;\n  border: 1px solid #d9b8b4;\n  border-radius: 4px;\n  padding: .75em 1.1em;\n}\n.bb-undo__delete:hover { border-color: #8f1d1d; }\n.bb-undo__delete svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-undo__toast {\n  position: relative;\n  display: none;\n  align-items: center;\n  gap: 1.1em;\n  margin: 0;\n  padding: .55em .55em .55em 1em;\n  color: #f3f1ec;\n  background: #2b2a27;\n  border-radius: 4px;\n  overflow: hidden;\n}\n.bb-undo__toast::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  width: 100%;\n  height: 3px;\n  background: #e5b94f;\n  transform-origin: left;\n}\n.bb-undo__undo {\n  color: #2b2a27;\n  background: #e5b94f;\n  border: 0;\n  border-radius: 3px;\n  padding: .55em .9em;\n  font-weight: 700 !important;\n}\n.bb-undo__undo:hover { background: #f0c860; }\n.bb-undo__gone { display: none; color: #6b6964; }\n.bb-undo[data-state=\"pending\"] .bb-undo__delete { display: none; }\n.bb-undo[data-state=\"pending\"] .bb-undo__toast { display: inline-flex; }\n.bb-undo[data-state=\"pending\"] .bb-undo__toast::after { animation: bb-undo-drain 5s linear forwards; }\n.bb-undo[data-state=\"gone\"] .bb-undo__delete { display: none; }\n.bb-undo[data-state=\"gone\"] .bb-undo__gone { display: inline; }\n.bb-undo button:focus-visible { outline: 2px solid #2b2a27; outline-offset: 3px; }\n.bb-undo__undo:focus-visible { outline-color: #e5b94f !important; }\n@keyframes bb-undo-drain { to { transform: scaleX(0); } }\n@media (prefers-reduced-motion: reduce) { .bb-undo[data-state=\"pending\"] .bb-undo__toast::after { animation-timing-function: steps(5, end); } }",
-   "html": "<div class=\"bb-undo\" data-state=\"idle\">\n  <button type=\"button\" class=\"bb-undo__delete\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 6h16M9 6V4h6v2M6 9l1 11h10l1-11\"/></svg>\n    Delete message\n  </button>\n  <p class=\"bb-undo__toast\" role=\"status\"><span>Message deleted.</span><button type=\"button\" class=\"bb-undo__undo\">Undo</button></p>\n  <span class=\"bb-undo__gone\" role=\"status\">Deleted for good.</span>\n</div>"
+   "file": "buttons/destructive/01-undo-window.html"
   },
   {
    "id": "DX-02",
@@ -1481,9 +1377,7 @@ window.BUTTON_BANK = {
    "note": "The delete button arms only when the project name is typed exactly. A pattern attribute does the matching, so the browser refuses the submit without JS, and :has(:valid) is what changes the button's look.",
    "surface": "#f5f3f0",
    "demo": "form",
-   "file": "buttons/destructive/02-type-to-confirm.html",
-   "css": ".bb-typeok { display: inline-grid; gap: .55rem; width: min(17rem, 100%); font: 400 .875rem/1.4 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #2b2a27; }\n.bb-typeok label code { font: 600 .8125rem/1 \"Cascadia Mono\", Consolas, monospace; padding: .1em .3em; background: #e7e3dc; border-radius: 2px; }\n.bb-typeok input {\n  font: 500 .9375rem/1 \"Cascadia Mono\", Consolas, monospace;\n  padding: .6em .7em;\n  color: #2b2a27;\n  background: #fff;\n  border: 1px solid #a9a59c;\n  border-radius: 3px;\n}\n.bb-typeok input:focus-visible { outline: 2px solid #2b2a27; outline-offset: 1px; }\n.bb-typeok button {\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  padding: .8em 1em;\n  color: #67635b;\n  background: #ebe8e2;\n  border: 1px solid #cfcac1;\n  border-radius: 3px;\n  cursor: not-allowed;\n}\n.bb-typeok:has(input:valid) button { color: #fff; background: #a3231b; border-color: #a3231b; cursor: pointer; }\n.bb-typeok:has(input:valid) button:hover { background: #8a1c15; }\n.bb-typeok button:focus-visible { outline: 2px solid #2b2a27; outline-offset: 2px; }",
-   "html": "<form class=\"bb-typeok\">\n  <label for=\"bb-typeok-name\">Type <code>field-notes</code> to delete this project.</label>\n  <input id=\"bb-typeok-name\" name=\"confirm\" required pattern=\"field-notes\" autocomplete=\"off\" spellcheck=\"false\">\n  <button type=\"submit\">Delete field-notes</button>\n</form>"
+   "file": "buttons/destructive/02-type-to-confirm.html"
   },
   {
    "id": "DX-03",
@@ -1500,9 +1394,7 @@ window.BUTTON_BANK = {
    "note": "The first click arms it: it turns red, says \"Click again to delete\" and starts a three-second fuse. A second click inside the window deletes. If the fuse runs out, it disarms, so nobody is caught by a stray double press later.",
    "surface": "#eeeeec",
    "demo": "armed",
-   "file": "buttons/destructive/03-arm-fire.html",
-   "css": ".bb-arm {\n  position: relative;\n  overflow: hidden;\n  min-width: 12rem;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2b2a27;\n  background: #fff;\n  border: 1.5px solid #2b2a27;\n  border-radius: 4px;\n  padding: .85em 1.2em;\n  cursor: pointer;\n}\n.bb-arm::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  bottom: 0;\n  width: 100%;\n  height: 3px;\n  background: #fff;\n  transform: scaleX(0);\n  transform-origin: left;\n}\n.bb-arm__armed, .bb-arm__done { display: none; }\n.bb-arm[data-state=\"armed\"] { color: #fff; background: #b3261e; border-color: #b3261e; }\n.bb-arm[data-state=\"armed\"]::after { transform: scaleX(1); animation: bb-arm-fuse 3s linear forwards; }\n.bb-arm[data-state=\"armed\"] .bb-arm__idle,\n.bb-arm[data-state=\"done\"] .bb-arm__idle { display: none; }\n.bb-arm[data-state=\"armed\"] .bb-arm__armed { display: inline; }\n.bb-arm[data-state=\"done\"] .bb-arm__done { display: inline; }\n.bb-arm[data-state=\"done\"] { color: #6b6a64; border-color: #b9b7af; }\n.bb-arm:focus-visible { outline: 2px solid #2b2a27; outline-offset: 3px; }\n@keyframes bb-arm-fuse { to { transform: scaleX(0); } }\n@media (prefers-reduced-motion: reduce) { .bb-arm[data-state=\"armed\"]::after { animation-timing-function: steps(3, end); } }",
-   "html": "<button class=\"bb-arm\" type=\"button\">\n  <span class=\"bb-arm__idle\">Delete branch</span>\n  <span class=\"bb-arm__armed\" role=\"status\">Click again to delete</span>\n  <span class=\"bb-arm__done\" role=\"status\">Branch deleted</span>\n</button>"
+   "file": "buttons/destructive/03-arm-fire.html"
   },
   {
    "id": "DX-04",
@@ -1519,9 +1411,7 @@ window.BUTTON_BANK = {
    "note": "A hinged guard over the real button, like the cover on an aircraft switch. The cover is a summary element, so lifting it is a native disclosure with Enter or Space and no script. The button under it can only be reached once the cover is up.",
    "surface": "#3b3f3a",
    "demo": null,
-   "file": "buttons/destructive/04-safety-cover.html",
-   "css": ".bb-cover {\n  position: relative;\n  width: 11rem;\n  height: 3.5rem;\n  perspective: 500px;\n  font: 700 .9375rem/1 \"Helvetica Neue\", Arial, sans-serif;\n}\n.bb-cover summary {\n  position: absolute;\n  inset: -4px;\n  z-index: 1;\n  display: grid;\n  place-items: center;\n  list-style: none;\n  color: #fff;\n  background:\n    repeating-linear-gradient(90deg, rgb(255 255 255 / .06) 0 2px, transparent 2px 10px),\n    rgb(176 38 30 / .82);\n  border: 2px solid #6b1610;\n  border-radius: 6px;\n  box-shadow: 0 4px 8px rgb(0 0 0 / .45);\n  transform-origin: 50% 0;\n  cursor: pointer;\n  transition: transform .35s cubic-bezier(.3, 1.2, .5, 1);\n}\n.bb-cover summary::-webkit-details-marker { display: none; }\n.bb-cover summary::before { /* hinge */\n  content: \"\";\n  position: absolute;\n  top: -7px;\n  left: 20%;\n  right: 20%;\n  height: 6px;\n  background: #8e928c;\n  border-radius: 3px;\n}\n.bb-cover[open] summary { transform: rotateX(110deg); }\n.bb-cover[open] summary span { color: transparent; } /* keeps its accessible name */\n.bb-cover button {\n  box-sizing: border-box;\n  width: 100%;\n  height: 3.5rem; /* details content has no definite height, so no 100% */\n  font: inherit;\n  color: #fff;\n  background: #2a2c29;\n  border: 2px solid #1a1b19;\n  border-radius: 4px;\n  box-shadow: inset 0 0 0 2px #e8b730;\n  cursor: pointer;\n}\n.bb-cover button:active { background: #1e201d; }\n.bb-cover summary:focus-visible,\n.bb-cover button:focus-visible { outline: 2px solid #f2f0e9; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-cover summary { transition: none; } }",
-   "html": "<details class=\"bb-cover\">\n  <summary><span>Safety cover</span></summary>\n  <button type=\"button\">Erase device</button>\n</details>"
+   "file": "buttons/destructive/04-safety-cover.html"
   },
   {
    "id": "CM-01",
@@ -1538,9 +1428,7 @@ window.BUTTON_BANK = {
    "note": "A kraft-paper hang tag with a punched hole, and the price is the label. On hover it swings a little on its string. The price is in the accessible name, so \"Buy for $48\" is read out whole.",
    "surface": "#f1ede6",
    "demo": null,
-   "file": "buttons/commerce/01-price-tag.html",
-   "css": ".bb-tag {\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  align-items: baseline;\n  gap: .45em;\n  padding: .8em 1.3em .8em 2.4em;\n  font: 500 .9375rem/1 Georgia, \"Times New Roman\", serif;\n  color: #3a2a18;\n  background: none;\n  border: 0;\n  cursor: pointer;\n  transform-origin: 1rem 50%;\n  transition: rotate .5s cubic-bezier(.3, 2.2, .5, .8);\n}\n.bb-tag::before { /* the tag, cut to a point and punched */\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: -1;\n  background: linear-gradient(180deg, #d4ae84, #c69b6c);\n  clip-path: polygon(1.1rem 0, 100% 0, 100% 100%, 1.1rem 100%, 0 50%);\n  -webkit-mask: radial-gradient(circle at 1.15rem 50%, transparent .28rem, #000 .32rem);\n  mask: radial-gradient(circle at 1.15rem 50%, transparent .28rem, #000 .32rem);\n  filter: drop-shadow(0 1px 0 rgb(0 0 0 / .2));\n}\n.bb-tag strong { font: 700 1.25rem/1 Georgia, \"Times New Roman\", serif; font-variant-numeric: lining-nums; }\n.bb-tag:hover { rotate: -4deg; }\n.bb-tag:active { rotate: -1deg; transition-duration: .1s; }\n.bb-tag:focus-visible { outline: 2px solid #3a2a18; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-tag { transition: none; } .bb-tag:hover { rotate: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-tag { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-tag\" type=\"button\">Buy for <strong>$48</strong></button>"
+   "file": "buttons/commerce/01-price-tag.html"
   },
   {
    "id": "CM-02",
@@ -1557,9 +1445,7 @@ window.BUTTON_BANK = {
    "note": "The continue button carries the checkout's progress along its bottom edge, two of three segments filled, and names the next step instead of a bare \"Next\". The step count is in the text too, not only in the bars.",
    "surface": "#eef1ee",
    "demo": null,
-   "file": "buttons/commerce/02-checkout-step.html",
-   "css": ".bb-step-cta {\n  display: inline-grid;\n  gap: .3rem;\n  min-width: 15rem;\n  font: 600 1rem/1.15 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  text-align: left;\n  color: #fff;\n  background: #1d4a3a;\n  border: 0;\n  border-radius: 4px;\n  padding: .85em 1.1em .7em;\n  cursor: pointer;\n}\n.bb-step-cta:hover { background: #235a47; }\n.bb-step-cta small { font-weight: 400; font-size: .8125rem; color: #bcd6cb; }\n.bb-step-cta__bars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: .35rem; }\n.bb-step-cta__bars i { height: 3px; border-radius: 1px; background: rgb(255 255 255 / .25); }\n.bb-step-cta__bars i:nth-child(-n + 2) { background: #e6f0eb; }\n.bb-step-cta:hover .bb-step-cta__bars i:nth-child(3) { background: rgb(255 255 255 / .5); }\n.bb-step-cta:focus-visible { outline: 3px solid #1d4a3a; outline-offset: 3px; }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-step-cta { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-step-cta\" type=\"submit\">\n  Continue to payment\n  <small>Step 2 of 3, delivery details saved</small>\n  <span class=\"bb-step-cta__bars\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n</button>"
+   "file": "buttons/commerce/02-checkout-step.html"
   },
   {
    "id": "CM-03",
@@ -1576,9 +1462,7 @@ window.BUTTON_BANK = {
    "note": "Each add bumps the count badge on the bag, so the result shows where it will be needed later. Restart the bump by removing and re-adding data-bump. The live region tells screen readers how many items are in the bag.",
    "surface": "#f6f2ee",
    "demo": "cart",
-   "file": "buttons/commerce/03-bag-counter.html",
-   "css": ".bb-bag {\n  display: inline-flex;\n  align-items: center;\n  gap: .65em;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #3b2f4a;\n  border: 0;\n  border-radius: 4px;\n  padding: .8em 1.2em .8em 1em;\n  cursor: pointer;\n}\n.bb-bag:hover { background: #47395a; }\n.bb-bag__icon { position: relative; display: block; width: 1.3em; height: 1.3em; }\n.bb-bag svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }\n.bb-bag__count {\n  position: absolute;\n  top: -.55em;\n  right: -.7em;\n  min-width: 1.35em;\n  padding: .2em .3em;\n  font: 700 .6875rem/1 \"Segoe UI\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  text-align: center;\n  color: #3b2f4a;\n  background: #f2c94c;\n  border: 2px solid #3b2f4a;\n  border-radius: 99px;\n}\n.bb-bag__count:empty { display: none; }\n.bb-bag[data-bump] .bb-bag__count { animation: bb-bag-bump .4s cubic-bezier(.3, 1.8, .5, 1); }\n.bb-bag__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-bag:focus-visible { outline: 3px solid #3b2f4a; outline-offset: 3px; }\n@keyframes bb-bag-bump { 0% { scale: .4; } 60% { scale: 1.35; } }\n@media (prefers-reduced-motion: reduce) { .bb-bag[data-bump] .bb-bag__count { animation: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-bag { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-bag\" type=\"button\">\n  <span class=\"bb-bag__icon\" aria-hidden=\"true\">\n    <svg viewBox=\"0 0 24 24\"><path d=\"M5 8h14l-1 12H6z\"/><path d=\"M9 10V7a3 3 0 0 1 6 0v3\"/></svg>\n    <span class=\"bb-bag__count\"></span>\n  </span>\n  Add to bag\n</button>\n<span class=\"bb-bag__live\" role=\"status\"></span>"
+   "file": "buttons/commerce/03-bag-counter.html"
   },
   {
    "id": "CM-04",
@@ -1595,9 +1479,7 @@ window.BUTTON_BANK = {
    "note": "A ticket with notched sides and a perforated stub that carries the seat number. On hover the stub tips down along the perforation as if it is about to be torn off. The seat is in the accessible name.",
    "surface": "#2d3a4a",
    "demo": null,
-   "file": "buttons/commerce/04-ticket-stub.html",
-   "css": ".bb-ticket {\n  position: relative;\n  isolation: isolate;\n  display: inline-flex;\n  align-items: stretch;\n  padding: 0;\n  font: 600 1rem/1 \"Trebuchet MS\", \"Gill Sans\", sans-serif;\n  color: #2a2116;\n  background: none;\n  border: 0;\n  cursor: pointer;\n  filter: drop-shadow(0 3px 4px rgb(0 0 0 / .35));\n}\n.bb-ticket > span { display: grid; place-items: center; background: #f3e4c4; }\n.bb-ticket__main {\n  padding: 1em 1.4em 1em 1.6em;\n  -webkit-mask: radial-gradient(circle at 0 50%, transparent .5rem, #000 .55rem);\n  mask: radial-gradient(circle at 0 50%, transparent .5rem, #000 .55rem);\n}\n.bb-ticket__stub {\n  padding: .6em 1.1em .6em .9em;\n  font: 700 1.125rem/1 \"Arial Narrow\", Arial, sans-serif;\n  border-left: 2px dashed #b69c6c;\n  transform-origin: 0 0;\n  -webkit-mask: radial-gradient(circle at 100% 50%, transparent .5rem, #000 .55rem);\n  mask: radial-gradient(circle at 100% 50%, transparent .5rem, #000 .55rem);\n  transition: rotate .3s cubic-bezier(.3, 1.4, .5, 1);\n}\n.bb-ticket__stub small { display: block; font: 400 .625rem/1.4 \"Trebuchet MS\", sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #5f4c2f; }\n.bb-ticket:hover .bb-ticket__stub,\n.bb-ticket:focus-visible .bb-ticket__stub { rotate: 9deg; }\n.bb-ticket:focus-visible { outline: 2px solid #f3e4c4; outline-offset: 5px; }\n@media (prefers-reduced-motion: reduce) { .bb-ticket__stub { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-ticket { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-ticket\" type=\"button\">\n  <span class=\"bb-ticket__main\">Book seat</span>\n  <span class=\"bb-ticket__stub\"><span><small aria-hidden=\"true\">Seat</small>14C</span></span>\n</button>"
+   "file": "buttons/commerce/04-ticket-stub.html"
   },
   {
    "id": "CM-05",
@@ -1614,9 +1496,7 @@ window.BUTTON_BANK = {
    "note": "A coupon field that shows its result where the code was typed. Applied, it becomes a chip with the code, the amount saved and a Remove button, so the discount is checkable at a glance. A bad code gets a reason, not a red border alone; point the field's aria-describedby at the reason only while it shows, because screen readers read a description even when it is hidden.",
    "surface": "#f0ede7",
    "demo": "coupon",
-   "file": "buttons/commerce/05-coupon.html",
-   "css": ".bb-coupon { width: min(17rem, 100%); font: 400 .875rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #2d2a25; }\n.bb-coupon__field { display: flex; }\n.bb-coupon input {\n  flex: 1;\n  min-width: 0;\n  padding: .6em .7em;\n  font: 600 .875rem/1 \"Cascadia Mono\", Consolas, monospace;\n  text-transform: uppercase;\n  color: #2d2a25;\n  background: #fff;\n  border: 1px solid #a9a296;\n  border-right: 0;\n  border-radius: 4px 0 0 4px;\n}\n.bb-coupon input:focus-visible { outline: 2px solid #2d2a25; outline-offset: -2px; }\n.bb-coupon button {\n  padding: 0 1em;\n  font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #2d2a25;\n  border: 1px solid #2d2a25;\n  border-radius: 0 4px 4px 0;\n  cursor: pointer;\n}\n.bb-coupon button:hover { background: #45413a; }\n.bb-coupon__chip { display: none; align-items: center; gap: .6rem; padding: .45rem .45rem .45rem .7rem; background: #e3efe6; border: 1px dashed #3b7a52; border-radius: 4px; }\n.bb-coupon__chip code { font: 700 .8125rem/1 \"Cascadia Mono\", Consolas, monospace; color: #1f5134; }\n.bb-coupon__chip span { flex: 1; color: #1f5134; font-variant-numeric: tabular-nums; }\n.bb-coupon__chip button { padding: .4em .7em; color: #1f5134; background: #fff; border: 1px solid #8ab79a; border-radius: 3px; }\n.bb-coupon__chip button:hover { background: #f4faf6; }\n.bb-coupon__error { display: none; margin: .4rem 0 0; color: #8c1d18; }\n.bb-coupon[data-state=\"applied\"] .bb-coupon__field { display: none; }\n.bb-coupon[data-state=\"applied\"] .bb-coupon__chip { display: flex; }\n.bb-coupon[data-state=\"invalid\"] input { border-color: #b3261e; }\n.bb-coupon[data-state=\"invalid\"] .bb-coupon__error { display: block; }\n.bb-coupon button:focus-visible { outline: 2px solid #2d2a25; outline-offset: 2px; }",
-   "html": "<div class=\"bb-coupon\">\n  <div class=\"bb-coupon__field\">\n    <input type=\"text\" value=\"SPRING10\" aria-label=\"Coupon code\" autocomplete=\"off\" spellcheck=\"false\">\n    <button type=\"button\" class=\"bb-coupon__apply\">Apply</button>\n  </div>\n  <div class=\"bb-coupon__chip\" role=\"status\"><code>SPRING10</code><span>−$4.80 applied</span><button type=\"button\" class=\"bb-coupon__remove\">Remove</button></div>\n  <p class=\"bb-coupon__error\" id=\"bb-coupon-error\">That code expired on 1 March.</p>\n</div>"
+   "file": "buttons/commerce/05-coupon.html"
   },
   {
    "id": "CM-06",
@@ -1633,9 +1513,7 @@ window.BUTTON_BANK = {
    "note": "Shoe sizes as native radio buttons, so arrow keys move between them and the choice is sent with the form. Sold-out sizes stay on the grid, crossed through and skipped by the arrow keys, and a sentence under the grid says which ones are gone, because a crossed-out box alone tells a screen reader nothing. The button under it asks to be told when they are back, and stays pressed once asked.",
    "surface": "#f3f1ee",
    "demo": null,
-   "file": "buttons/commerce/06-size-picker.html",
-   "css": ".bb-shoe { display: grid; gap: .6rem; max-width: 15.5rem; min-width: 0; margin: 0; padding: 0; border: 0; font: 400 .875rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #22201d; }\n.bb-shoe legend { padding: 0; margin-bottom: .55rem; font-weight: 700; }\n.bb-shoe__grid { display: grid; grid-template-columns: repeat(4, minmax(2.7em, 1fr)); gap: 6px; }\n.bb-shoe label {\n  position: relative;\n  display: grid;\n  place-items: center;\n  height: 2.6rem;\n  font-weight: 600;\n  font-variant-numeric: tabular-nums;\n  background: #fff;\n  border: 1px solid #9b958b;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-shoe input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: inherit; }\n.bb-shoe label:hover { border-color: #22201d; }\n.bb-shoe label:has(:checked) { color: #fff; background: #22201d; border-color: #22201d; }\n.bb-shoe label:has(:focus-visible) { outline: 2px solid #22201d; outline-offset: 2px; }\n.bb-shoe label:has(:disabled) {\n  color: #6b655c;\n  background: linear-gradient(to top right, transparent calc(50% - 1px), #8a8378 calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) #ebe8e3;\n  border-color: #c9c3b9;\n  cursor: not-allowed;\n}\n.bb-shoe__gone { margin: 0; color: #4d4840; }\n.bb-shoe__ask {\n  justify-self: start;\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding: .45em .8em .45em .6em;\n  font: 600 .875rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #22201d;\n  background: none;\n  border: 1px solid #9b958b;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-shoe__ask::before { content: \"\"; width: .9em; height: .9em; border: 2px solid currentColor; border-radius: 2px; }\n.bb-shoe__ask[aria-pressed=\"true\"]::before { background: currentColor; box-shadow: inset 0 0 0 2px #f3f1ee; }\n.bb-shoe__ask:hover { border-color: #22201d; }\n.bb-shoe__ask:focus-visible { outline: 2px solid #22201d; outline-offset: 2px; }\n@media (forced-colors: active) {\n  .bb-shoe label { border-color: ButtonText; }\n  .bb-shoe label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }\n  .bb-shoe label:has(:disabled) { forced-color-adjust: none; color: GrayText; background: linear-gradient(to top right, transparent calc(50% - 1px), GrayText calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)) Canvas; border-color: GrayText; }\n  .bb-shoe__ask { border-color: ButtonText; }\n  .bb-shoe__ask[aria-pressed=\"true\"]::before { forced-color-adjust: none; background: ButtonText; box-shadow: none; }\n}",
-   "html": "<fieldset class=\"bb-shoe\" aria-describedby=\"bb-shoe-gone\">\n  <legend>Size (UK)</legend>\n  <div class=\"bb-shoe__grid\">\n    <label><input type=\"radio\" name=\"bb-shoe\" value=\"6\">6</label>\n    <label><input type=\"radio\" name=\"bb-shoe\" value=\"7\">7</label>\n    <label><input type=\"radio\" name=\"bb-shoe\" value=\"8\" checked>8</label>\n    <label><input type=\"radio\" name=\"bb-shoe\" value=\"8.5\">8½</label>\n    <label><input type=\"radio\" name=\"bb-shoe\" value=\"9\" disabled>9</label>\n    <label><input type=\"radio\" name=\"bb-shoe\" value=\"10\" disabled>10</label>\n    <label><input type=\"radio\" name=\"bb-shoe\" value=\"11\">11</label>\n    <label><input type=\"radio\" name=\"bb-shoe\" value=\"12\">12</label>\n  </div>\n  <p class=\"bb-shoe__gone\" id=\"bb-shoe-gone\">9 and 10 are sold out.</p>\n  <button class=\"bb-shoe__ask\" type=\"button\" aria-pressed=\"false\">Email me when 9 or 10 is back</button>\n</fieldset>"
+   "file": "buttons/commerce/06-size-picker.html"
   },
   {
    "id": "RT-01",
@@ -1652,9 +1530,7 @@ window.BUTTON_BANK = {
    "note": "Five native radios drawn as stars. Hovering previews the score you are about to give, and the chosen score stays filled. The meaning of each point (\"Poor\" to \"Excellent\") is shown under the stars, not left to the shape. It needs no script.",
    "surface": "#f6f3ec",
    "demo": null,
-   "file": "buttons/rating/01-five-point.html",
-   "css": ".bb-stars { display: inline-grid; gap: .35rem; margin: 0; padding: 0; border: 0; font: 400 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #4a4339; }\n.bb-stars legend { padding: 0 0 .4rem; font-weight: 600; font-size: .875rem; color: #2a251e; }\n.bb-stars__row { display: flex; }\n.bb-stars label { position: relative; padding: .1rem; cursor: pointer; }\n.bb-stars input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.bb-stars label::before {\n  content: \"\";\n  display: block;\n  width: 1.9rem;\n  height: 1.9rem;\n  background: #d9d2c4;\n  clip-path: polygon(50% 4%, 61% 37%, 96% 37%, 68% 58%, 79% 92%, 50% 71%, 21% 92%, 32% 58%, 4% 37%, 39% 37%);\n}\n/* filled up to the checked star; while hovering, up to the hovered star instead */\n.bb-stars__row:has(:checked) label::before { background: #c9861b; }\n.bb-stars__row label:has(:checked) ~ label::before { background: #d9d2c4; }\n.bb-stars__row:hover label::before { background: #e0a13a; }\n.bb-stars__row label:hover ~ label::before { background: #d9d2c4; }\n.bb-stars__word::after { content: \"Choose a score\"; }\n.bb-stars:has([value=\"1\"]:checked) .bb-stars__word::after { content: \"Poor\"; }\n.bb-stars:has([value=\"2\"]:checked) .bb-stars__word::after { content: \"Fair\"; }\n.bb-stars:has([value=\"3\"]:checked) .bb-stars__word::after { content: \"Good\"; }\n.bb-stars:has([value=\"4\"]:checked) .bb-stars__word::after { content: \"Very good\"; }\n.bb-stars:has([value=\"5\"]:checked) .bb-stars__word::after { content: \"Excellent\"; }\n.bb-stars label:has(:focus-visible) { outline: 2px solid #2a251e; outline-offset: 1px; border-radius: 3px; }\n/* Contrast themes replace backgrounds, which would erase the stars: opt them out and use system colours. */\n@media (forced-colors: active) {\n  .bb-stars label::before { forced-color-adjust: none; background: CanvasText; }\n  .bb-stars__row label:has(:checked) ~ label::before,\n  .bb-stars__row label:hover ~ label::before { background: GrayText; }\n}",
-   "html": "<fieldset class=\"bb-stars\">\n  <legend>Rate this recipe</legend>\n  <div class=\"bb-stars__row\">\n    <label><input type=\"radio\" name=\"bb-stars\" value=\"1\" aria-label=\"1 star, poor\"></label>\n    <label><input type=\"radio\" name=\"bb-stars\" value=\"2\" aria-label=\"2 stars, fair\"></label>\n    <label><input type=\"radio\" name=\"bb-stars\" value=\"3\" aria-label=\"3 stars, good\"></label>\n    <label><input type=\"radio\" name=\"bb-stars\" value=\"4\" checked aria-label=\"4 stars, very good\"></label>\n    <label><input type=\"radio\" name=\"bb-stars\" value=\"5\" aria-label=\"5 stars, excellent\"></label>\n  </div>\n  <span class=\"bb-stars__word\" aria-hidden=\"true\"></span>\n</fieldset>"
+   "file": "buttons/rating/01-five-point.html"
   },
   {
    "id": "RT-02",
@@ -1671,9 +1547,7 @@ window.BUTTON_BANK = {
    "note": "The pair at the bottom of a help article. It asks a real question and answers it in words. Picking one presses it and releases the other, and the reply under the pair thanks people and offers a next step instead of a bare \"Thanks!\".",
    "surface": "#f2f4f2",
    "demo": "helpful",
-   "file": "buttons/rating/02-helpful.html",
-   "css": ".bb-helpful { display: inline-grid; gap: .55rem; font: 400 .875rem/1.35 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #2a312d; }\n.bb-helpful p { margin: 0; }\n.bb-helpful__pair { display: flex; gap: .4rem; }\n.bb-helpful button {\n  display: inline-flex;\n  align-items: center;\n  gap: .4em;\n  padding: .5em .9em;\n  font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2a312d;\n  background: #fff;\n  border: 1px solid #a7b1ab;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-helpful button:hover { border-color: #2a312d; }\n.bb-helpful svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-helpful button[aria-pressed=\"true\"] { color: #fff; background: #2a312d; border-color: #2a312d; }\n.bb-helpful button[aria-pressed=\"true\"] svg { fill: currentColor; }\n.bb-helpful__reply { display: none; color: #4b5650; }\n.bb-helpful__reply a { color: #1e3a2c; text-underline-offset: .2em; }\n.bb-helpful__reply a:focus-visible { outline: 2px solid #2a312d; outline-offset: 2px; }\n.bb-helpful:has([aria-pressed=\"true\"]) .bb-helpful__reply { display: block; }\n.bb-helpful button:focus-visible { outline: 2px solid #2a312d; outline-offset: 2px; }",
-   "html": "<div class=\"bb-helpful\">\n  <p>Did this answer your question?</p>\n  <div class=\"bb-helpful__pair\" role=\"group\" aria-label=\"Did this answer your question?\">\n    <button type=\"button\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 11v9H4v-9zM7 11l4-7c1.5 0 2.5 1 2.2 2.6L12.6 10H19a2 2 0 0 1 2 2.3l-1.2 6A2 2 0 0 1 17.8 20H7\"/></svg>Yes</button>\n    <button type=\"button\" aria-pressed=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 13V4H4v9zM7 13l4 7c1.5 0 2.5-1 2.2-2.6L12.6 14H19a2 2 0 0 0 2-2.3l-1.2-6A2 2 0 0 0 17.8 4H7\"/></svg>No</button>\n  </div>\n  <p class=\"bb-helpful__reply\" role=\"status\">Thanks. <a href=\"#\">Tell us what was missing</a></p>\n</div>"
+   "file": "buttons/rating/02-helpful.html"
   },
   {
    "id": "RT-03",
@@ -1690,9 +1564,7 @@ window.BUTTON_BANK = {
    "note": "The 0 to 10 survey question as eleven native radios in one strip. The two ends are labelled with what they mean, so the numbers are not left to interpretation. On narrow screens the strip wraps into two rows instead of shrinking the targets.",
    "surface": "#eef0f4",
    "demo": null,
-   "file": "buttons/rating/03-scale.html",
-   "css": ".bb-scale { display: grid; gap: .4rem; width: min(21rem, 100%); margin: 0; padding: 0; border: 0; font: 400 .75rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #4b5260; }\n.bb-scale legend { padding: 0 0 .5rem; font-weight: 600; font-size: .875rem; color: #1f2430; }\n.bb-scale__row { display: flex; flex-wrap: wrap; gap: 2px; }\n.bb-scale label {\n  position: relative;\n  flex: 1 0 1.75rem;\n  min-height: 2.25rem;\n  display: grid;\n  place-items: center;\n  font: 600 .875rem/1 \"Segoe UI\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #1f2430;\n  background: #fff;\n  border: 1px solid #b7bdca;\n  cursor: pointer;\n}\n.bb-scale input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.bb-scale label:hover { background: #e4e8f1; }\n.bb-scale label:has(:checked) { color: #fff; background: #2d3a5c; border-color: #2d3a5c; }\n.bb-scale label:has(:focus-visible) { outline: 2px solid #1f2430; outline-offset: 1px; z-index: 1; }\n.bb-scale__ends { display: flex; justify-content: space-between; }\n@media (forced-colors: active) {\n  .bb-scale label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n}",
-   "html": "<fieldset class=\"bb-scale\">\n  <legend>How likely are you to recommend us?</legend>\n  <div class=\"bb-scale__row\">\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"0\" aria-label=\"0, not at all likely\">0</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"1\">1</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"2\">2</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"3\">3</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"4\">4</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"5\">5</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"6\">6</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"7\">7</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"8\">8</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"9\">9</label>\n    <label><input type=\"radio\" name=\"bb-scale\" value=\"10\" aria-label=\"10, extremely likely\">10</label>\n  </div>\n  <div class=\"bb-scale__ends\" aria-hidden=\"true\"><span>Not at all likely</span><span>Extremely likely</span></div>\n</fieldset>"
+   "file": "buttons/rating/03-scale.html"
   },
   {
    "id": "MI-01",
@@ -1709,9 +1581,7 @@ window.BUTTON_BANK = {
    "note": "Eight short strokes fly out of the heart each time it is pressed. There is no JS in the effect. The rays snap to the centre on :active and transition back out on release, so they never play on page load.",
    "surface": "#fbeeee",
    "demo": null,
-   "file": "buttons/micro/01-burst.html",
-   "css": ".bb-burst {\n  position: relative;\n  width: 3.5rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  border: 2px solid #e6203b;\n  border-radius: 50%;\n  color: #e6203b;\n  background: #fff;\n  cursor: pointer;\n  transition: transform .15s cubic-bezier(.3, 1.8, .5, 1);\n}\n.bb-burst svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; }\n.bb-burst[aria-pressed=\"true\"] svg { fill: currentColor; }\n.bb-burst:active { transform: scale(.88); }\n.bb-burst__rays { position: absolute; inset: 0; pointer-events: none; }\n.bb-burst__rays i {\n  position: absolute;\n  left: calc(50% - 1px);\n  top: calc(50% - 5px);\n  width: 2px;\n  height: 10px;\n  border-radius: 1px;\n  background: #e6203b;\n  pointer-events: none;\n  opacity: 0;\n  transform: rotate(var(--a)) translateY(-2.9rem) scaleY(.2);\n  transition: transform .45s cubic-bezier(.1, .7, .3, 1), opacity .45s ease-in;\n}\n.bb-burst:active .bb-burst__rays i {\n  opacity: 1;\n  transform: rotate(var(--a)) translateY(-1.6rem) scaleY(1);\n  transition: none;\n}\n.bb-burst__rays i:nth-child(1) { --a: 0deg; }\n.bb-burst__rays i:nth-child(2) { --a: 45deg; }\n.bb-burst__rays i:nth-child(3) { --a: 90deg; }\n.bb-burst__rays i:nth-child(4) { --a: 135deg; }\n.bb-burst__rays i:nth-child(5) { --a: 180deg; }\n.bb-burst__rays i:nth-child(6) { --a: 225deg; }\n.bb-burst__rays i:nth-child(7) { --a: 270deg; }\n.bb-burst__rays i:nth-child(8) { --a: 315deg; }\n.bb-burst:focus-visible { outline: 2px solid #8a1022; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) {\n  .bb-burst, .bb-burst__rays { position: absolute; inset: 0; pointer-events: none; }\n.bb-burst__rays i { transition: none; }\n  .bb-burst__rays { display: none; }\n}",
-   "html": "<button class=\"bb-burst\" type=\"button\" aria-pressed=\"false\" aria-label=\"Like\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z\"/></svg>\n  <span class=\"bb-burst__rays\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>\n</button>"
+   "file": "buttons/micro/01-burst.html"
   },
   {
    "id": "MI-05",
@@ -1727,9 +1597,7 @@ window.BUTTON_BANK = {
    "note": "The button shakes \"no\" twice and its rule turns red when an answer is rejected. Set data-state=\"error\" to show it. With reduced motion on, it keeps the colour change and skips the shake.",
    "surface": "#f3f1ee",
    "demo": "error",
-   "file": "buttons/micro/05-shake.html",
-   "css": ".bb-shake {\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1e1e1e;\n  background: #fff;\n  border: 2px solid #1e1e1e;\n  border-radius: 3px;\n  padding: .85em 1.5em;\n  cursor: pointer;\n}\n.bb-shake[data-state=\"error\"] {\n  color: #a31a1a;\n  border-color: #c62828;\n  background: #fff4f3;\n  animation: bb-shake-no .45s cubic-bezier(.36, .07, .19, .97);\n}\n.bb-shake:focus-visible { outline: 2px solid #1e1e1e; outline-offset: 3px; }\n@keyframes bb-shake-no {\n  15%, 55% { transform: translateX(-6px); }\n  35%, 75% { transform: translateX(6px); }\n  90% { transform: translateX(-2px); }\n}\n@media (prefers-reduced-motion: reduce) { .bb-shake[data-state=\"error\"] { animation: none; } }",
-   "html": "<button class=\"bb-shake\" type=\"button\">Check answer</button>"
+   "file": "buttons/micro/05-shake.html"
   },
   {
    "id": "MI-06",
@@ -1745,9 +1613,7 @@ window.BUTTON_BANK = {
    "note": "The bell swings from its top on hover, like it is hanging from something. The unread count is part of the accessible name, not only a dot.",
    "surface": "#2b2f3a",
    "demo": null,
-   "file": "buttons/micro/06-bell.html",
-   "css": ".bb-bell {\n  position: relative;\n  width: 3rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #e9ebf0;\n  background: #3a4050;\n  border: 0;\n  border-radius: 8px;\n  cursor: pointer;\n}\n.bb-bell:hover { background: #454c5e; }\n.bb-bell svg {\n  width: 1.4rem;\n  height: 1.4rem;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transform-origin: 50% 2px;\n}\n.bb-bell:hover svg,\n.bb-bell:focus-visible svg { animation: bb-bell-swing .9s cubic-bezier(.4, 0, .3, 1); }\n.bb-bell__count {\n  position: absolute;\n  top: -.35rem;\n  right: -.35rem;\n  min-width: 1.25rem;\n  padding: .2rem .3rem;\n  font: 700 .6875rem/1 \"Segoe UI\", Arial, sans-serif;\n  color: #2b2f3a;\n  background: #ffc857;\n  border: 2px solid #2b2f3a;\n  border-radius: 99px;\n}\n.bb-bell:focus-visible { outline: 2px solid #ffc857; outline-offset: 3px; }\n@keyframes bb-bell-swing { 15% { transform: rotate(16deg); } 35% { transform: rotate(-12deg); } 55% { transform: rotate(7deg); } 75% { transform: rotate(-3deg); } }\n@media (prefers-reduced-motion: reduce) { .bb-bell:hover svg, .bb-bell:focus-visible svg { animation: none; } }\n@media (forced-colors: active) { .bb-bell { border: 1px solid ButtonText; } }",
-   "html": "<button class=\"bb-bell\" type=\"button\" aria-label=\"Notifications, 3 unread\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z\"/><path d=\"M10 20.5a2 2 0 0 0 4 0\"/></svg>\n  <span class=\"bb-bell__count\" aria-hidden=\"true\">3</span>\n</button>"
+   "file": "buttons/micro/06-bell.html"
   },
   {
    "id": "MI-07",
@@ -1764,9 +1630,7 @@ window.BUTTON_BANK = {
    "note": "An upvote whose count turns over like the wheels of a tally counter, so a change of one reads as one: only the wheels whose digit changes move. Each wheel is a column of digits drawn by CSS and moved by a --d custom property from 0 to 9, which your code sets along with aria-pressed. The figures are decoration; the name carries the count as text (\"Upvote, 128 votes\"), so screen readers never hear the wheels.",
    "surface": "#e8e4da",
    "demo": "odometer",
-   "file": "buttons/micro/07-odometer.html",
-   "css": ".bb-odo {\n  display: inline-flex;\n  align-items: center;\n  gap: .55rem;\n  padding: .4rem .55rem .4rem .45rem;\n  font: 700 1.125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2d2a25;\n  background: #f7f4ee;\n  border: 1px solid #b3aa99;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-odo:hover { border-color: #2d2a25; }\n.bb-odo svg { width: 1.3rem; height: 1.3rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; transition: translate .15s; }\n.bb-odo:active svg { translate: 0 -2px; }\n.bb-odo[aria-pressed=\"true\"] svg { fill: #d06a1b; stroke: #a4500f; }\n.bb-odo__count { /* the counter window */\n  display: inline-flex;\n  gap: 1px;\n  padding: 2px;\n  background: #3a352d;\n  border-radius: 3px;\n  font-variant-numeric: tabular-nums;\n}\n.bb-odo__wheel {\n  height: 1.3em;\n  width: 1ch;\n  padding-inline: .2em;\n  overflow: hidden;\n  color: #2d2a25;\n  line-height: 1.3;\n  background: linear-gradient(#d9d3c6, #fbf8f1 30% 70%, #d9d3c6);\n}\n.bb-odo__wheel::before {\n  content: \"0\\A 1\\A 2\\A 3\\A 4\\A 5\\A 6\\A 7\\A 8\\A 9\";\n  display: block;\n  white-space: pre;\n  text-align: center;\n  translate: 0 calc(var(--d, 0) * -10%); /* ten lines: each digit is a tenth, so pixel rounding never drifts */\n  transition: translate .4s cubic-bezier(.3, 1.2, .5, 1);\n}\n.bb-odo__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-odo:focus-visible { outline: 2px solid #2d2a25; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-odo svg, .bb-odo__wheel::before { transition: none; } }\n@media (forced-colors: active) {\n  .bb-odo { border: 2px solid ButtonText; }\n  .bb-odo[aria-pressed=\"true\"] svg { forced-color-adjust: none; fill: Highlight; stroke: Highlight; }\n  .bb-odo__wheel { border-inline: 1px solid CanvasText; }\n}",
-   "html": "<button class=\"bb-odo\" type=\"button\" aria-pressed=\"false\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4l8 9h-5v7H9v-7H4z\"/></svg>\n  <span class=\"bb-odo__name\">Upvote, 128 votes</span>\n  <span class=\"bb-odo__count\" aria-hidden=\"true\"><span class=\"bb-odo__wheel\" style=\"--d: 1\"></span><span class=\"bb-odo__wheel\" style=\"--d: 2\"></span><span class=\"bb-odo__wheel\" style=\"--d: 8\"></span></span>\n</button>"
+   "file": "buttons/micro/07-odometer.html"
   },
   {
    "id": "NT-01",
@@ -1783,9 +1647,7 @@ window.BUTTON_BANK = {
    "note": "Snooze answers the question people actually have, \"until when?\". The menu offers real times written out (\"Tomorrow, 9:00\"), not \"Later\". It is a details menu, so it needs no script.",
    "surface": "#edeff2",
    "demo": null,
-   "file": "buttons/notify/01-snooze.html",
-   "css": ".bb-snooze { position: relative; display: inline-block; font: 500 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-snooze summary {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  padding: .6em .9em .6em .7em;\n  list-style: none;\n  color: #2a3038;\n  background: #fff;\n  border: 1px solid #b6bec8;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-snooze summary::-webkit-details-marker { display: none; }\n.bb-snooze summary:hover { border-color: #2a3038; }\n.bb-snooze svg { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-snooze ul {\n  position: absolute;\n  left: 50%;\n  translate: -50% 0; /* centred under the button, so it fits narrow screens */\n  top: calc(100% + 4px);\n  z-index: 10;\n  min-width: 13rem;\n  margin: 0;\n  padding: 4px;\n  list-style: none;\n  background: #fff;\n  border: 1px solid #c4cbd3;\n  border-radius: 4px;\n  box-shadow: 0 6px 16px rgb(20 30 40 / .15);\n}\n.bb-snooze ul button {\n  display: flex;\n  justify-content: space-between;\n  gap: 1rem;\n  width: 100%;\n  box-sizing: border-box;\n  padding: .6em .7em;\n  font: inherit;\n  color: #1f252c;\n  background: none;\n  border: 0;\n  border-radius: 2px;\n  cursor: pointer;\n}\n.bb-snooze ul button span { color: #5d6670; font-variant-numeric: tabular-nums; }\n.bb-snooze ul button:hover { background: #eef1f5; }\n.bb-snooze summary:focus-visible,\n.bb-snooze ul button:focus-visible { outline: 2px solid #2a3038; outline-offset: 1px; }",
-   "html": "<details class=\"bb-snooze\">\n  <summary><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"13\" r=\"7.5\"/><path d=\"M12 9.5V13l2.5 1.5M5 3.5L2.5 6M19 3.5L21.5 6\"/></svg>Snooze</summary>\n  <ul>\n    <li><button type=\"button\">In 1 hour <span>15:40</span></button></li>\n    <li><button type=\"button\">This evening <span>18:00</span></button></li>\n    <li><button type=\"button\">Tomorrow <span>9:00</span></button></li>\n    <li><button type=\"button\">Next week <span>Mon 9:00</span></button></li>\n  </ul>\n</details>"
+   "file": "buttons/notify/01-snooze.html"
   },
   {
    "id": "NT-02",
@@ -1802,9 +1664,7 @@ window.BUTTON_BANK = {
    "note": "The page's own pre-prompt, shown before the browser's permission dialog. It says exactly what will be sent, so \"Allow\" is an informed choice, and \"Not now\" is a full button of equal size, because declining should be as easy as agreeing.",
    "surface": "#f1efe9",
    "demo": null,
-   "file": "buttons/notify/02-permission-ask.html",
-   "css": ".bb-ask {\n  display: grid;\n  gap: .8rem;\n  width: min(18rem, 100%);\n  box-sizing: border-box;\n  padding: 1rem;\n  font: 400 .875rem/1.4 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #36322b;\n  background: #fff;\n  border: 1px solid #cfc8bb;\n  border-radius: 6px;\n}\n.bb-ask p { margin: 0; }\n.bb-ask strong { display: block; margin-bottom: .2rem; color: #1f1c17; font-size: .9375rem; }\n.bb-ask__pair { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }\n.bb-ask button { padding: .7em .5em; font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; border-radius: 4px; cursor: pointer; }\n.bb-ask__no { color: #1f1c17; background: #fff; border: 1.5px solid #1f1c17; }\n.bb-ask__no:hover { background: #f3f0ea; }\n.bb-ask__yes { color: #fff; background: #1f1c17; border: 1.5px solid #1f1c17; }\n.bb-ask__yes:hover { background: #3a352d; }\n.bb-ask button:focus-visible { outline: 2px solid #1f1c17; outline-offset: 2px; }",
-   "html": "<div class=\"bb-ask\" role=\"group\" aria-labelledby=\"bb-ask-title\">\n  <p><strong id=\"bb-ask-title\">Get a note when your order ships?</strong>One notification per order, nothing else. You can turn it off in Settings.</p>\n  <div class=\"bb-ask__pair\">\n    <button type=\"button\" class=\"bb-ask__no\">Not now</button>\n    <button type=\"button\" class=\"bb-ask__yes\">Allow notifications</button>\n  </div>\n</div>"
+   "file": "buttons/notify/02-permission-ask.html"
   },
   {
    "id": "NT-03",
@@ -1821,9 +1681,7 @@ window.BUTTON_BANK = {
    "note": "The unread dot beside a notification is itself the \"mark as read\" control. Filled means unread and a hollow ring means read, a shape change as well as a colour one. The name says what pressing it will do.",
    "surface": "#f4f5f7",
    "demo": null,
-   "file": "buttons/notify/03-read-dot.html",
-   "css": ".bb-readdot {\n  position: relative;\n  width: 1.75rem;\n  height: 1.75rem;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  background: none;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.bb-readdot::before {\n  content: \"\";\n  width: .65rem;\n  height: .65rem;\n  border-radius: 50%;\n  background: #1f5fbf;\n  box-shadow: 0 0 0 2px #1f5fbf;\n  transition: background .15s, scale .15s;\n}\n.bb-readdot:hover { background: #e3e8f0; }\n.bb-readdot[aria-pressed=\"true\"]::before { background: transparent; box-shadow: 0 0 0 1.5px #8a96a6; scale: .85; }\n.bb-readdot:focus-visible { outline: 2px solid #1f2a38; outline-offset: 1px; }\n@media (prefers-reduced-motion: reduce) { .bb-readdot::before { transition: none; } }\n@media (forced-colors: active) { .bb-readdot::before { forced-color-adjust: none; background: CanvasText; box-shadow: 0 0 0 2px CanvasText; } .bb-readdot[aria-pressed=\"true\"]::before { background: Canvas; } }",
-   "html": "<button class=\"bb-readdot\" type=\"button\" aria-pressed=\"false\" aria-label=\"Mark as read: Invoice INV-2041 was paid\"></button>"
+   "file": "buttons/notify/03-read-dot.html"
   },
   {
    "id": "TG-01",
@@ -1839,9 +1697,7 @@ window.BUTTON_BANK = {
    "note": "A recessed track with a square, ridged slider, closer to a hardware slide switch than a phone pill. The state is written out as On or Off, so it doesn't rely on colour alone.",
    "surface": "#e4e2dc",
    "demo": null,
-   "file": "buttons/toggle/01-slide-switch.html",
-   "css": ".bb-slide {\n  display: inline-flex;\n  align-items: center;\n  gap: .75rem;\n  font: 500 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #22221f;\n  background: none;\n  border: 0;\n  padding: .25rem;\n  cursor: pointer;\n}\n.bb-slide__track {\n  position: relative;\n  width: 3.75rem;\n  height: 1.75rem;\n  border-radius: 3px;\n  background: #b9b6ad;\n  box-shadow: inset 0 2px 3px rgb(0 0 0 / .3);\n  transition: background .2s;\n}\n.bb-slide__track::before { /* state text */\n  content: \"Off\";\n  position: absolute;\n  right: .45rem;\n  top: 50%;\n  translate: 0 -50%;\n  font: 700 .625rem/1 \"Segoe UI\", Arial, sans-serif;\n  color: #4e4c45;\n}\n.bb-slide__knob {\n  position: absolute;\n  top: 3px;\n  left: 3px;\n  width: 1.4rem;\n  height: calc(100% - 6px);\n  border-radius: 2px;\n  background:\n    repeating-linear-gradient(90deg, transparent 0 4px, rgb(0 0 0 / .18) 4px 5px) center / 11px 60% no-repeat,\n    linear-gradient(#fbfaf7, #dedbd3);\n  box-shadow: 0 1px 2px rgb(0 0 0 / .4);\n  transition: transform .2s cubic-bezier(.4, 0, .2, 1);\n}\n.bb-slide[aria-checked=\"true\"] .bb-slide__track { background: #2f6a4f; }\n.bb-slide[aria-checked=\"true\"] .bb-slide__track::before { content: \"On\"; right: auto; left: .55rem; color: #e6f2ea; }\n.bb-slide[aria-checked=\"true\"] .bb-slide__knob { transform: translateX(calc(3.75rem - 1.4rem - 6px)); }\n.bb-slide:focus-visible { outline: 2px solid #22221f; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-slide__track, .bb-slide__knob { transition: none; } }\n@media (forced-colors: active) {\n  .bb-slide__track { border: 1px solid ButtonText; }\n  .bb-slide__knob { forced-color-adjust: none; background: ButtonText; }\n  .bb-slide[aria-checked=\"true\"] .bb-slide__track { forced-color-adjust: none; background: Highlight; }\n  .bb-slide[aria-checked=\"true\"] .bb-slide__track::before { color: HighlightText; }\n  .bb-slide[aria-checked=\"true\"] .bb-slide__knob { background: HighlightText; }\n}",
-   "html": "<button class=\"bb-slide\" type=\"button\" role=\"switch\" aria-checked=\"false\">\n  <span class=\"bb-slide__track\" aria-hidden=\"true\"><span class=\"bb-slide__knob\"></span></span>\n  Autosave\n</button>"
+   "file": "buttons/toggle/01-slide-switch.html"
   },
   {
    "id": "TG-02",
@@ -1857,9 +1713,7 @@ window.BUTTON_BANK = {
    "note": "Native radio buttons inside a fieldset, so arrow keys and form submission work with no JS. The checked segment rises out of the tray.",
    "surface": "#f2f2ef",
    "demo": null,
-   "file": "buttons/toggle/02-segmented.html",
-   "css": ".bb-seg { display: inline-flex; margin: 0; padding: 3px; border: 0; border-radius: 6px; background: #d9d8d2; box-shadow: inset 0 1px 2px rgb(0 0 0 / .15); }\n.bb-seg legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-seg label {\n  position: relative;\n  padding: .55em 1.1em;\n  font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #57564f;\n  border-radius: 4px;\n  cursor: pointer;\n  transition: background .15s, color .15s, box-shadow .15s;\n}\n.bb-seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }\n.bb-seg label:hover { color: #1e1e1b; }\n.bb-seg label:has(:checked) { color: #1e1e1b; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 0 0 1px rgb(0 0 0 / .06); }\n.bb-seg label:has(:focus-visible) { outline: 2px solid #1e1e1b; outline-offset: 1px; }\n@media (prefers-reduced-motion: reduce) { .bb-seg label { transition: none; } }\n@media (forced-colors: active) {\n  .bb-seg { border: 1px solid CanvasText; }\n  .bb-seg label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n}",
-   "html": "<fieldset class=\"bb-seg\">\n  <legend>Range</legend>\n  <label><input type=\"radio\" name=\"bb-seg-range\" value=\"day\">Day</label>\n  <label><input type=\"radio\" name=\"bb-seg-range\" value=\"week\" checked>Week</label>\n  <label><input type=\"radio\" name=\"bb-seg-range\" value=\"month\">Month</label>\n</fieldset>"
+   "file": "buttons/toggle/02-segmented.html"
   },
   {
    "id": "TG-03",
@@ -1875,9 +1729,7 @@ window.BUTTON_BANK = {
    "note": "An outlined ribbon that fills and drops a few pixels when saved, like a ribbon marker pulled down into a book.",
    "surface": "#f7f3ec",
    "demo": null,
-   "file": "buttons/toggle/03-bookmark.html",
-   "css": ".bb-ribbon {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  font: 500 .9375rem/1 Georgia, \"Times New Roman\", serif;\n  color: #5b2333;\n  background: none;\n  border: 1px solid #d3c5c0;\n  border-radius: 3px;\n  padding: .6em .9em .6em .7em;\n  cursor: pointer;\n}\n.bb-ribbon:hover { border-color: #5b2333; }\n.bb-ribbon svg {\n  width: 1.15em;\n  height: 1.15em;\n  fill: transparent;\n  stroke: currentColor;\n  stroke-width: 2;\n  stroke-linejoin: round;\n  transition: transform .3s cubic-bezier(.3, 1.6, .5, 1), fill .2s;\n}\n.bb-ribbon[aria-pressed=\"true\"] svg { fill: currentColor; transform: translateY(3px); }\n.bb-ribbon:focus-visible { outline: 2px solid #5b2333; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-ribbon svg { transition: none; } }",
-   "html": "<button class=\"bb-ribbon\" type=\"button\" aria-pressed=\"false\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h12v18l-6-4.5L6 21z\"/></svg>\n  Save for later\n</button>"
+   "file": "buttons/toggle/03-bookmark.html"
   },
   {
    "id": "TG-04",
@@ -1893,9 +1745,7 @@ window.BUTTON_BANK = {
    "note": "The pin leans at 45 degrees and stands up straight when pinned, with its shadow tightening underneath. Icon only, named \"Pin note\" for screen readers.",
    "surface": "#c9a77c",
    "demo": null,
-   "file": "buttons/toggle/04-pin.html",
-   "css": ".bb-pin {\n  position: relative;\n  width: 2.75rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #6d6a64;\n  background: rgb(255 255 255 / .55);\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.bb-pin:hover { background: rgb(255 255 255 / .8); }\n.bb-pin svg {\n  width: 1.4rem;\n  height: 1.4rem;\n  fill: currentColor;\n  transform: rotate(45deg);\n  filter: drop-shadow(3px 3px 1px rgb(0 0 0 / .2));\n  transition: transform .25s cubic-bezier(.3, 1.6, .5, 1), filter .25s, color .2s;\n}\n.bb-pin[aria-pressed=\"true\"] { color: #b3261e; }\n.bb-pin[aria-pressed=\"true\"] svg { transform: none; filter: drop-shadow(0 1px 0 rgb(0 0 0 / .3)); }\n.bb-pin:focus-visible { outline: 2px solid #3a2a18; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-pin svg { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-pin { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-pin\" type=\"button\" aria-pressed=\"false\" aria-label=\"Pin note\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 2h6l-1 6 3 3v2h-4v8l-1 1-1-1v-8H7v-2l3-3z\"/></svg>\n</button>"
+   "file": "buttons/toggle/04-pin.html"
   },
   {
    "id": "TG-05",
@@ -1911,9 +1761,7 @@ window.BUTTON_BANK = {
    "note": "A real checkbox dressed as a chip. A tick slides in when it is on, so the state is not carried by colour alone. Works in a form with no JS.",
    "surface": "#fafaf8",
    "demo": null,
-   "file": "buttons/toggle/05-filter-chip.html",
-   "css": ".bb-chip {\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: .4em;\n  font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #33322e;\n  background: #fff;\n  border: 1px solid #a9a79f;\n  border-radius: 99px;\n  padding: .55em 1em;\n  cursor: pointer;\n  transition: background .15s, border-color .15s;\n}\n.bb-chip input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.bb-chip svg {\n  width: 0;\n  height: 1em;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 3;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transition: width .2s cubic-bezier(.3, .7, .2, 1);\n}\n.bb-chip:hover { border-color: #33322e; }\n.bb-chip:has(:checked) { color: #173d2c; background: #dcefe3; border-color: #2f6a4f; }\n.bb-chip:has(:checked) svg { width: 1em; }\n.bb-chip:has(:focus-visible) { outline: 2px solid #33322e; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-chip, .bb-chip svg { transition: none; } }",
-   "html": "<label class=\"bb-chip\">\n  <input type=\"checkbox\" name=\"diet\" value=\"vegetarian\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>\n  Vegetarian\n</label>"
+   "file": "buttons/toggle/05-filter-chip.html"
   },
   {
    "id": "TG-06",
@@ -1930,9 +1778,7 @@ window.BUTTON_BANK = {
    "note": "Theme pickers usually need three settings, because \"follow my system\" is a real choice, not a missing one. This is a three-position slide on native radios, with an icon and a word in each position. The thumb moves with :has(), with no script.",
    "surface": "#e4e6e9",
    "demo": null,
-   "file": "buttons/toggle/06-theme-switch.html",
-   "css": ".bb-theme {\n  position: relative;\n  display: inline-grid;\n  grid-template-columns: repeat(3, 5.2rem);\n  margin: 0;\n  padding: 3px;\n  background: #cfd3d8;\n  border: 0;\n  border-radius: 8px;\n  box-shadow: inset 0 1px 2px rgb(0 0 0 / .18);\n}\n.bb-theme legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-theme::before { /* the thumb */\n  content: \"\";\n  position: absolute;\n  top: 3px;\n  left: 3px;\n  width: 5.2rem;\n  height: calc(100% - 6px);\n  background: #fff;\n  border-radius: 6px;\n  box-shadow: 0 1px 3px rgb(0 0 0 / .25);\n  transition: translate .25s cubic-bezier(.4, 0, .2, 1);\n}\n.bb-theme:has([value=\"dark\"]:checked)::before { translate: 5.2rem 0; }\n.bb-theme:has([value=\"system\"]:checked)::before { translate: 10.4rem 0; }\n.bb-theme label {\n  position: relative;\n  display: grid;\n  justify-items: center;\n  gap: .25rem;\n  padding: .5rem 0;\n  font: 500 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #4d555f;\n  cursor: pointer;\n}\n.bb-theme input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.bb-theme svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-theme label:has(:checked) { color: #1b2129; font-weight: 700; }\n.bb-theme label:has(:focus-visible) { outline: 2px solid #1b2129; outline-offset: -2px; border-radius: 6px; }\n@media (prefers-reduced-motion: reduce) { .bb-theme::before { transition: none; } }\n@media (forced-colors: active) { .bb-theme label:has(:checked) { outline: 2px solid Highlight; outline-offset: -2px; } }",
-   "html": "<fieldset class=\"bb-theme\">\n  <legend>Theme</legend>\n  <label><input type=\"radio\" name=\"bb-theme\" value=\"light\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4\"/></svg>Light</label>\n  <label><input type=\"radio\" name=\"bb-theme\" value=\"dark\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z\"/></svg>Dark</label>\n  <label><input type=\"radio\" name=\"bb-theme\" value=\"system\" checked><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"12\" rx=\"1.5\"/><path d=\"M8 20h8M12 16v4\"/></svg>System</label>\n</fieldset>"
+   "file": "buttons/toggle/06-theme-switch.html"
   },
   {
    "id": "GR-01",
@@ -1949,9 +1795,7 @@ window.BUTTON_BANK = {
    "note": "A main action with a caret that opens related actions. The menu is a native details element, so it opens with Enter or Space and needs no script.",
    "surface": "#eceff1",
    "demo": null,
-   "file": "buttons/group/01-split.html",
-   "css": ".bb-split { position: relative; display: inline-flex; font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-split > button,\n.bb-split summary {\n  font: inherit;\n  color: #fff;\n  background: #1f5136;\n  border: 0;\n  padding: .8em 1.1em;\n  cursor: pointer;\n}\n.bb-split > button { border-radius: 4px 0 0 4px; }\n.bb-split details { position: relative; display: flex; }\n.bb-split summary {\n  list-style: none;\n  display: flex;\n  align-items: center;\n  border-left: 1px solid #5d8a70;\n  border-radius: 0 4px 4px 0;\n  padding: .8em .75em;\n}\n.bb-split summary::-webkit-details-marker { display: none; }\n.bb-split summary svg { width: .9em; height: .9em; fill: none; stroke: currentColor; stroke-width: 3; transition: transform .2s; vertical-align: -.1em; }\n.bb-split details[open] svg { transform: rotate(180deg); }\n.bb-split > button:hover,\n.bb-split summary:hover { background: #266340; }\n.bb-split ul {\n  position: absolute;\n  right: 0;\n  top: calc(100% + 4px);\n  z-index: 10;\n  min-width: 12rem;\n  margin: 0;\n  padding: 4px;\n  list-style: none;\n  background: #fff;\n  border: 1px solid #c4ccd1;\n  border-radius: 4px;\n  box-shadow: 0 6px 16px rgb(20 30 40 / .15);\n}\n.bb-split ul button {\n  box-sizing: border-box;\n  width: 100%;\n  font: 500 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1c2328;\n  text-align: left;\n  background: none;\n  border: 0;\n  border-radius: 2px;\n  padding: .65em .7em;\n  cursor: pointer;\n}\n.bb-split ul button:hover { background: #e7efe9; }\n.bb-split :focus-visible { outline: 2px solid #1c2328; outline-offset: 2px; position: relative; z-index: 1; }\n@media (prefers-reduced-motion: reduce) { .bb-split summary svg { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-split > button,\n  .bb-split summary { border: 2px solid ButtonText; }\n}",
-   "html": "<div class=\"bb-split\">\n  <button type=\"button\">Merge</button>\n  <details>\n    <summary aria-label=\"More merge options\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 9l6 6 6-6\"/></svg></summary>\n    <ul>\n      <li><button type=\"button\">Squash and merge</button></li>\n      <li><button type=\"button\">Rebase and merge</button></li>\n    </ul>\n  </details>\n</div>"
+   "file": "buttons/group/01-split.html"
   },
   {
    "id": "GR-02",
@@ -1968,9 +1812,7 @@ window.BUTTON_BANK = {
    "note": "Minus and plus around a live number. The buttons are named \"Decrease\" and \"Increase\", and the count is an output element, so changes are announced.",
    "surface": "#f5f3ef",
    "demo": "stepper",
-   "file": "buttons/group/02-stepper.html",
-   "css": ".bb-step {\n  display: inline-flex;\n  align-items: stretch;\n  font: 600 1rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  border: 1.5px solid #2c2a26;\n  border-radius: 4px;\n  background: #fff;\n}\n.bb-step button {\n  width: 2.75rem;\n  display: grid;\n  place-items: center;\n  color: #2c2a26;\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n.bb-step button:hover { background: #efece6; }\n.bb-step button:active { background: #e2ded6; }\n.bb-step button:disabled { color: #b8b4ab; cursor: not-allowed; background: none; }\n.bb-step svg { width: 1rem; height: 1rem; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }\n.bb-step output {\n  min-width: 2.75rem;\n  display: grid;\n  place-items: center;\n  font-variant-numeric: tabular-nums;\n  color: #2c2a26;\n  border-inline: 1.5px solid #2c2a26;\n  padding: .75em .5em;\n}\n.bb-step button:focus-visible { outline: 2px solid #2c2a26; outline-offset: -4px; }",
-   "html": "<div class=\"bb-step\" role=\"group\" aria-label=\"Quantity\">\n  <button type=\"button\" aria-label=\"Decrease\" data-step=\"-1\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button>\n  <output aria-live=\"polite\">1</output>\n  <button type=\"button\" aria-label=\"Increase\" data-step=\"1\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg></button>\n</div>"
+   "file": "buttons/group/02-stepper.html"
   },
   {
    "id": "GR-03",
@@ -1986,9 +1828,7 @@ window.BUTTON_BANK = {
    "note": "Bold, italic and underline toggles in a toolbar. Each letter is set in the style it applies, and a pressed button sinks into the strip.",
    "surface": "#e9e7e2",
    "demo": null,
-   "file": "buttons/group/03-toolbar.html",
-   "css": ".bb-tools { display: inline-flex; gap: 2px; padding: 3px; background: #fff; border: 1px solid #c3c0b8; border-radius: 5px; }\n.bb-tools button {\n  width: 2.25rem;\n  height: 2.25rem;\n  font: 400 1.125rem/1 Georgia, \"Times New Roman\", serif;\n  color: #2d2b27;\n  background: none;\n  border: 0;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-tools button:hover { background: #f0eee9; }\n.bb-tools button[aria-pressed=\"true\"] { background: #dcd8cf; box-shadow: inset 0 1px 2px rgb(0 0 0 / .2); }\n.bb-tools .bb-tools__b { font-weight: 700; }\n.bb-tools .bb-tools__i { font-style: italic; }\n.bb-tools .bb-tools__u { text-decoration: underline; text-underline-offset: 3px; }\n.bb-tools button:focus-visible { outline: 2px solid #2d2b27; outline-offset: 1px; }\n@media (forced-colors: active) {\n  .bb-tools button[aria-pressed=\"true\"] { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n}",
-   "html": "<div class=\"bb-tools\" role=\"toolbar\" aria-label=\"Text formatting\">\n  <button type=\"button\" class=\"bb-tools__b\" aria-pressed=\"true\" aria-label=\"Bold\">B</button>\n  <button type=\"button\" class=\"bb-tools__i\" aria-pressed=\"false\" aria-label=\"Italic\">I</button>\n  <button type=\"button\" class=\"bb-tools__u\" aria-pressed=\"false\" aria-label=\"Underline\">U</button>\n</div>"
+   "file": "buttons/group/03-toolbar.html"
   },
   {
    "id": "GR-04",
@@ -2004,9 +1844,7 @@ window.BUTTON_BANK = {
    "note": "Page numbers set in old-style serif figures. The current page is marked with aria-current and a rule underneath rather than a filled box. It's a nav of links, because pages are places.",
    "surface": "#f6f2e9",
    "demo": null,
-   "file": "buttons/group/04-pager.html",
-   "css": ".bb-pager ol { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .15rem; margin: 0; padding: 0; list-style: none; font: 400 1.0625rem/1 Georgia, \"Times New Roman\", serif; font-variant-numeric: oldstyle-nums; }\n.bb-pager a {\n  display: inline-block;\n  min-width: 1.6rem;\n  padding: .45em .25em;\n  text-align: center;\n  color: #4a3f30;\n  text-decoration: none;\n  border-bottom: 2px solid transparent;\n}\n.bb-pager a:hover { color: #1e1912; border-bottom-color: #c9bda6; }\n.bb-pager a[aria-current=\"page\"] { color: #1e1912; font-weight: 700; border-bottom-color: #1e1912; }\n.bb-pager .bb-pager__step { font-style: italic; padding-inline: .6em; }\n.bb-pager a:focus-visible { outline: 2px solid #1e1912; outline-offset: 2px; }\n@media (forced-colors: active) {\n  .bb-pager a { border-bottom-color: Canvas; }\n  .bb-pager a[aria-current=\"page\"] { forced-color-adjust: none; color: HighlightText; background: Highlight; border-bottom-color: Highlight; }\n}",
-   "html": "<nav class=\"bb-pager\" aria-label=\"Pages\">\n  <ol>\n    <li><a class=\"bb-pager__step\" href=\"#\">Previous</a></li>\n    <li><a href=\"#\">1</a></li>\n    <li><a href=\"#\">2</a></li>\n    <li><a href=\"#\" aria-current=\"page\">3</a></li>\n    <li><a href=\"#\">4</a></li>\n    <li><a class=\"bb-pager__step\" href=\"#\">Next</a></li>\n  </ol>\n</nav>"
+   "file": "buttons/group/04-pager.html"
   },
   {
    "id": "GR-05",
@@ -2023,9 +1861,7 @@ window.BUTTON_BANK = {
    "note": "A disclosure header that says how much is inside (\"4 answers\") before you open it. It is a native details element, so it needs no script. The chevron turns to point at the open content, and the header keeps a hairline under it so the open panel reads as its child.",
    "surface": "#f3f2ee",
    "demo": null,
-   "file": "buttons/group/05-accordion.html",
-   "css": ".bb-acc { width: min(17.5rem, 100%); font: 400 .875rem/1.45 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #3a3832; background: #fff; border: 1px solid #cfcbc1; border-radius: 6px; }\n.bb-acc summary {\n  display: flex;\n  align-items: center;\n  gap: .6rem;\n  padding: .75rem .9rem;\n  list-style: none;\n  font-weight: 600;\n  font-size: .9375rem;\n  color: #22201c;\n  cursor: pointer;\n}\n.bb-acc summary::-webkit-details-marker { display: none; }\n.bb-acc summary span { flex: 1; }\n.bb-acc summary small { font-weight: 400; font-size: .8125rem; color: #6a665d; font-variant-numeric: tabular-nums; }\n.bb-acc svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: rotate .2s; }\n.bb-acc[open] svg { rotate: 90deg; }\n.bb-acc[open] summary { border-bottom: 1px solid #e3e0d8; }\n.bb-acc summary:hover { background: #faf9f6; }\n.bb-acc p { margin: 0; padding: .7rem .9rem .8rem; }\n.bb-acc summary:focus-visible { outline: 2px solid #22201c; outline-offset: -2px; border-radius: 5px; }\n.bb-acc:dir(rtl) svg { scale: -1 1; }\n@media (prefers-reduced-motion: reduce) { .bb-acc svg { transition: none; } }",
-   "html": "<details class=\"bb-acc\">\n  <summary><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg><span>Returns and refunds</span><small>4 answers</small></summary>\n  <p>Return anything within 30 days. Refunds reach your card 3 to 5 working days after we receive the item.</p>\n</details>"
+   "file": "buttons/group/05-accordion.html"
   },
   {
    "id": "DT-01",
@@ -2043,9 +1879,7 @@ window.BUTTON_BANK = {
    "note": "Edit, duplicate and delete for a dense table row. They wait quietly until the row is hovered or anything in it has focus, so a long table stays readable. On touch screens, which have no hover, they are always shown. Each button names its row: \"Delete INV-2041\", not just \"Delete\".",
    "surface": "#f4f5f3",
    "demo": null,
-   "file": "buttons/data/01-row-actions.html",
-   "css": ".bb-rowact {\n  display: flex;\n  align-items: center;\n  gap: 1rem;\n  width: 17.5rem;\n  max-width: 100%; /* a plain width keeps the long cell text from sizing the container */\n  box-sizing: border-box;\n  padding: .45rem .5rem .45rem .8rem;\n  font: 400 .875rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #23272b;\n  background: #fff;\n  border-block: 1px solid #d8dcd6;\n}\n.bb-rowact__cell { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.bb-rowact__cell small { color: #5d646a; }\n.bb-rowact__tools { display: flex; gap: 2px; opacity: 0; }\n.bb-rowact:hover,\n.bb-rowact:focus-within { background: #f1f4f8; }\n.bb-rowact:hover .bb-rowact__tools,\n.bb-rowact:focus-within .bb-rowact__tools { opacity: 1; }\n@media (hover: none) { .bb-rowact__tools { opacity: 1; } }\n.bb-rowact button {\n  width: 1.9rem;\n  height: 1.9rem;\n  display: grid;\n  place-items: center;\n  color: #3a4148;\n  background: none;\n  border: 0;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-rowact button:hover { background: #dfe5ec; color: #12171c; }\n.bb-rowact .bb-rowact__danger:hover { background: #f6dedb; color: #8f1d1d; }\n.bb-rowact svg { width: 1rem; height: 1rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-rowact button:focus-visible { outline: 2px solid #12171c; outline-offset: -2px; }\n@media (forced-colors: active) { .bb-rowact button { border: 1px solid ButtonText; } }",
-   "html": "<div class=\"bb-rowact\">\n  <span class=\"bb-rowact__cell\">INV-2041 <small>Harbour Supply, $1,284.00</small></span>\n  <span class=\"bb-rowact__tools\">\n    <button type=\"button\" aria-label=\"Edit INV-2041\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16z\"/></svg></button>\n    <button type=\"button\" aria-label=\"Duplicate INV-2041\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"1.5\"/><path d=\"M16 8V4H4v12h4\"/></svg></button>\n    <button type=\"button\" class=\"bb-rowact__danger\" aria-label=\"Delete INV-2041\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 6h16M9 6V4h6v2M6 9l1 11h10l1-11\"/></svg></button>\n  </span>\n</div>"
+   "file": "buttons/data/01-row-actions.html"
   },
   {
    "id": "DT-02",
@@ -2062,9 +1896,7 @@ window.BUTTON_BANK = {
    "note": "A column header button for sorting. The arrow points the way the column is sorted, and aria-sort lives on the header cell, where screen readers look for it. Unsorted columns show a faint double arrow, so you can tell they are sortable.",
    "surface": "#f2f3f1",
    "demo": "sort",
-   "file": "buttons/data/02-sort-header.html",
-   "css": ".bb-sort { border-collapse: collapse; font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-sort th { padding: 0; border-bottom: 2px solid #2a2f33; }\n.bb-sort button {\n  display: inline-flex;\n  align-items: center;\n  gap: .35em;\n  padding: .7em .8em;\n  font: inherit;\n  color: #2a2f33;\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n.bb-sort button:hover { background: #e4e7e3; }\n.bb-sort svg { width: .9em; height: 1.1em; fill: currentColor; }\n.bb-sort svg path { opacity: .3; }\n.bb-sort th[aria-sort=\"ascending\"] svg .bb-sort__up,\n.bb-sort th[aria-sort=\"descending\"] svg .bb-sort__down { opacity: 1; }\n.bb-sort th[aria-sort=\"ascending\"] svg .bb-sort__down,\n.bb-sort th[aria-sort=\"descending\"] svg .bb-sort__up { opacity: 0; }\n.bb-sort button:focus-visible { outline: 2px solid #2a2f33; outline-offset: -2px; }\n@media (forced-colors: active) { .bb-sort button { border: 1px solid ButtonText; } }",
-   "html": "<table class=\"bb-sort\">\n  <thead>\n    <tr>\n      <th aria-sort=\"descending\"><button type=\"button\">Amount<svg viewBox=\"0 0 10 14\" aria-hidden=\"true\"><path class=\"bb-sort__up\" d=\"M5 1l4 5H1z\"/><path class=\"bb-sort__down\" d=\"M5 13L1 8h8z\"/></svg></button></th>\n      <th><button type=\"button\">Due date<svg viewBox=\"0 0 10 14\" aria-hidden=\"true\"><path class=\"bb-sort__up\" d=\"M5 1l4 5H1z\"/><path class=\"bb-sort__down\" d=\"M5 13L1 8h8z\"/></svg></button></th>\n    </tr>\n  </thead>\n</table>"
+   "file": "buttons/data/02-sort-header.html"
   },
   {
    "id": "DT-03",
@@ -2081,9 +1913,7 @@ window.BUTTON_BANK = {
    "note": "Tick rows and the action bar counts them. A CSS counter adds up every checked box and :has() wakes the bar, with no script. The buttons ship with aria-disabled=\"true\", drawn with a dashed edge, and wake only when your code clears it. Your code also writes the count into the hidden status, so screen readers hear it.",
    "surface": "#eef0f2",
    "demo": "bulk",
-   "file": "buttons/data/03-bulk-bar.html",
-   "css": ".bb-bulk { counter-reset: bb-bulk; width: min(17rem, 100%); font: 400 .875rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #23282d; }\n.bb-bulk label { display: flex; gap: .6em; align-items: center; padding: .45em .6em; background: #fff; border-bottom: 1px solid #dde1e5; cursor: pointer; }\n.bb-bulk input { width: 1rem; height: 1rem; margin: 0; accent-color: #2a4a7a; }\n.bb-bulk input:checked { counter-increment: bb-bulk; }\n.bb-bulk label:has(:checked) { background: #e8eef7; }\n.bb-bulk input:focus-visible { outline: 2px solid #2a4a7a; outline-offset: 2px; }\n.bb-bulk__bar {\n  display: flex;\n  align-items: center;\n  gap: .4rem;\n  margin-top: .5rem;\n  padding: .45rem .5rem .45rem .8rem;\n  color: #5a636c;\n  background: #dfe3e8;\n  border-radius: 4px;\n}\n.bb-bulk__bar::before { content: counter(bb-bulk) \" selected\"; flex: 1; font-variant-numeric: tabular-nums; }\n.bb-bulk__bar button {\n  padding: .45em .8em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #4f5760;\n  background: none;\n  border: 1px dashed #8a939c;\n  border-radius: 3px;\n}\n.bb-bulk:has(input:checked) .bb-bulk__bar { color: #fff; background: #2a4a7a; }\n.bb-bulk:has(input:checked) .bb-bulk__bar button { color: #fff; border-color: rgb(255 255 255 / .6); }\n.bb-bulk__bar button:not([aria-disabled=\"true\"]) { border-style: solid; cursor: pointer; }\n.bb-bulk__bar button:not([aria-disabled=\"true\"]):hover { background: rgb(255 255 255 / .12); }\n.bb-bulk__bar button:focus-visible { outline: 2px solid #2a4a7a; outline-offset: 2px; }\n.bb-bulk:has(input:checked) .bb-bulk__bar button:focus-visible { outline-color: #fff; }\n.bb-bulk__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }",
-   "html": "<div class=\"bb-bulk\">\n  <label><input type=\"checkbox\" name=\"row\" value=\"1\"> Quarterly report.pdf</label>\n  <label><input type=\"checkbox\" name=\"row\" value=\"2\"> Site photos.zip</label>\n  <label><input type=\"checkbox\" name=\"row\" value=\"3\"> Notes.txt</label>\n  <div class=\"bb-bulk__bar\"><button type=\"button\" aria-disabled=\"true\">Move</button><button type=\"button\" aria-disabled=\"true\">Delete</button></div>\n  <span class=\"bb-bulk__live\" role=\"status\"></span>\n</div>"
+   "file": "buttons/data/03-bulk-bar.html"
   },
   {
    "id": "DT-04",
@@ -2100,9 +1930,7 @@ window.BUTTON_BANK = {
    "note": "Pagination for a data table, where page numbers matter less than where you are: the visible range out of the total, page size, and two compact arrows. The arrows say which range they load next, and the first one disables at the start.",
    "surface": "#f3f4f2",
    "demo": "range",
-   "file": "buttons/data/04-dense-pager.html",
-   "css": ".bb-dense {\n  display: inline-flex;\n  align-items: center;\n  gap: .9rem;\n  font: 400 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #3b4146;\n}\n.bb-dense select {\n  font: inherit;\n  padding: .3em .3em;\n  color: inherit;\n  background: #fff;\n  border: 1px solid #b3b9be;\n  border-radius: 3px;\n}\n.bb-dense__range { min-width: 9.5em; text-align: end; }\n.bb-dense__range b { color: #1d2124; font-weight: 600; }\n.bb-dense__nav { display: inline-flex; }\n.bb-dense__nav button {\n  width: 2rem;\n  height: 2rem;\n  display: grid;\n  place-items: center;\n  color: #1d2124;\n  background: #fff;\n  border: 1px solid #b3b9be;\n  cursor: pointer;\n}\n.bb-dense__nav button:first-child { border-radius: 3px 0 0 3px; }\n.bb-dense__nav button:last-child { border-radius: 0 3px 3px 0; border-left: 0; }\n.bb-dense__nav button:hover { background: #eceeef; }\n.bb-dense__nav button:disabled { color: #b0b5ba; cursor: not-allowed; background: #fff; }\n.bb-dense svg { width: .9rem; height: .9rem; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }\n.bb-dense button:focus-visible, .bb-dense select:focus-visible { outline: 2px solid #1d2124; outline-offset: 1px; position: relative; }",
-   "html": "<div class=\"bb-dense\">\n  <label>Rows <select><option>25</option><option selected>50</option><option>100</option></select></label>\n  <span class=\"bb-dense__range\" aria-live=\"polite\"><b>1–50</b> of 1,284</span>\n  <span class=\"bb-dense__nav\">\n    <button type=\"button\" aria-label=\"Previous 50\" disabled><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg></button>\n    <button type=\"button\" aria-label=\"Next 50\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>\n  </span>\n</div>"
+   "file": "buttons/data/04-dense-pager.html"
   },
   {
    "id": "DT-05",
@@ -2119,9 +1947,7 @@ window.BUTTON_BANK = {
    "note": "A refresh button is only useful if people know how old the numbers are. The age sits beside it and is its description. Past ten minutes your code sets data-state=\"stale\": an amber rule appears and the words \"may be out of date\" are added, so the warning is not colour alone. While loading, the arrows turn and the button reads \"Refreshing\", with aria-disabled set.",
    "surface": "#edeff1",
    "demo": "refresh",
-   "file": "buttons/data/05-refresh-age.html",
-   "css": ".bb-fresh {\n  display: inline-flex;\n  flex-wrap: wrap;\n  align-items: center;\n  gap: .5rem .9rem;\n  padding: .5rem .6rem .5rem .9rem;\n  font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #424a52;\n  background: #fff;\n  border: 1px solid #ccd2d8;\n  border-inline-start: 4px solid #ccd2d8;\n  border-radius: 4px;\n}\n.bb-fresh__age { margin: 0; }\n.bb-fresh__age b { font-weight: 600; color: #1d242b; }\n.bb-fresh__warn { display: none; }\n.bb-fresh button {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  padding: .5em .8em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1d242b;\n  background: #f3f5f7;\n  border: 1px solid #aab3bc;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-fresh button:hover { background: #e7ebef; }\n.bb-fresh svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-fresh[data-state=\"stale\"] { border-inline-start-color: #c98a12; }\n.bb-fresh[data-state=\"stale\"] .bb-fresh__warn { display: inline; color: #7a5208; font-weight: 600; }\n.bb-fresh[data-state=\"loading\"] button { cursor: default; }\n.bb-fresh[data-state=\"loading\"] svg { animation: bb-fresh-turn .9s linear infinite; }\n.bb-fresh button:focus-visible { outline: 2px solid #1d242b; outline-offset: 2px; }\n@keyframes bb-fresh-turn { to { rotate: 1turn; } }\n@media (prefers-reduced-motion: reduce) { .bb-fresh[data-state=\"loading\"] svg { animation: none; opacity: .5; } }\n@media (forced-colors: active) {\n  .bb-fresh button { border-color: ButtonText; }\n  .bb-fresh[data-state=\"stale\"] { border-inline-start-style: double; border-inline-start-width: 6px; }\n}",
-   "html": "<div class=\"bb-fresh\" data-state=\"stale\">\n  <p class=\"bb-fresh__age\" id=\"bb-fresh-age\">Updated <b>14 minutes ago</b><span class=\"bb-fresh__warn\">, may be out of date</span></p>\n  <button type=\"button\" aria-describedby=\"bb-fresh-age\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4\"/></svg><span class=\"bb-fresh__label\">Refresh</span></button>\n</div>"
+   "file": "buttons/data/05-refresh-age.html"
   },
   {
    "id": "NV-01",
@@ -2138,9 +1964,7 @@ window.BUTTON_BANK = {
    "note": "\"Back\" on its own doesn't say where you will land, so this names the parent page. It is a link, the chevron uses logical properties, and it mirrors itself in right-to-left pages with no extra class.",
    "surface": "#eef0ec",
    "demo": null,
-   "file": "buttons/navigation/01-back-to-parent.html",
-   "css": ".bb-back {\n  display: inline-flex;\n  align-items: center;\n  gap: .35em;\n  font: 500 .9375rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #24433a;\n  text-decoration: none;\n  padding-block: .4em;\n  padding-inline: .2em .5em;\n  border-radius: 3px;\n}\n.bb-back svg {\n  flex: none;\n  width: 1.1em;\n  height: 1.1em;\n  fill: none;\n  stroke: currentColor;\n  stroke-width: 2.4;\n  stroke-linecap: round;\n  stroke-linejoin: round;\n  transition: translate .2s cubic-bezier(.3, .7, .2, 1);\n}\n.bb-back:dir(rtl) svg { scale: -1 1; }\n.bb-back span { text-decoration: underline; text-decoration-color: rgb(36 67 58 / .35); text-underline-offset: .2em; }\n.bb-back:hover span { text-decoration-color: currentColor; }\n.bb-back:hover svg { translate: -.2em 0; }\n.bb-back:dir(rtl):hover svg { translate: .2em 0; }\n.bb-back:focus-visible { outline: 2px solid #24433a; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-back svg { transition: none; } }",
-   "html": "<a class=\"bb-back\" href=\"#\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 5l-7 7 7 7\"/></svg><span>Back to Invoices</span></a>"
+   "file": "buttons/navigation/01-back-to-parent.html"
   },
   {
    "id": "NV-02",
@@ -2157,9 +1981,7 @@ window.BUTTON_BANK = {
    "note": "The end-of-page link names what comes next: chapter number in old-style figures, then the title in italic. Readers can decide whether to go on before they click, which a bare \"Next\" can't offer.",
    "surface": "#f5f0e6",
    "demo": null,
-   "file": "buttons/navigation/02-next-chapter.html",
-   "css": ".bb-chapter {\n  display: inline-grid;\n  grid-template-columns: auto 1fr;\n  align-items: baseline;\n  column-gap: .8em;\n  max-width: 18rem;\n  padding: .8em 1.1em .9em;\n  font: 400 1rem/1.3 Georgia, \"Iowan Old Style\", \"Times New Roman\", serif;\n  color: #2e2519;\n  text-decoration: none;\n  border-top: 2px solid #2e2519;\n}\n.bb-chapter b {\n  grid-row: span 2;\n  font-size: 2.25rem;\n  line-height: 1;\n  font-weight: 400;\n  font-variant-numeric: oldstyle-nums;\n  color: #8a6b3f;\n}\n.bb-chapter small { font: 500 .8125rem/1.3 \"Segoe UI\", Arial, sans-serif; color: #6d5d47; }\n.bb-chapter i { font-size: 1.1875rem; }\n.bb-chapter:hover i { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }\n.bb-chapter:focus-visible { outline: 2px solid #2e2519; outline-offset: 3px; }",
-   "html": "<a class=\"bb-chapter\" href=\"#\"><b aria-hidden=\"true\">4</b><small>Next, chapter 4</small><i>The harbour at low tide</i></a>"
+   "file": "buttons/navigation/02-next-chapter.html"
   },
   {
    "id": "NV-03",
@@ -2175,9 +1997,7 @@ window.BUTTON_BANK = {
    "note": "A back-to-top link whose ring fills as you scroll down the page. It uses a CSS scroll-driven animation, with no scroll listener. Browsers without animation-timeline show a plain ring. Scroll this page to watch it.",
    "surface": "#e5e8ec",
    "demo": null,
-   "file": "buttons/navigation/03-back-to-top.html",
-   "css": "@property --bb-top-p {\n  syntax: \"<percentage>\";\n  inherits: true;\n  initial-value: 0%;\n}\n.bb-top {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1f2a37;\n  text-decoration: none;\n  padding: .35em .9em .35em .35em;\n  background: #fff;\n  border: 1px solid #b7c0ca;\n  border-radius: 99px;\n}\n.bb-top__ring {\n  width: 2.2em;\n  height: 2.2em;\n  display: grid;\n  place-items: center;\n  border-radius: 50%;\n  background:\n    radial-gradient(closest-side, #fff calc(100% - 3px), transparent calc(100% - 2px)),\n    conic-gradient(#1f2a37 var(--bb-top-p), #d5dbe2 0);\n}\n.bb-top svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }\n@supports (animation-timeline: scroll()) {\n  .bb-top__ring { animation: bb-top-fill linear both; animation-timeline: scroll(root block); }\n}\n.bb-top:hover { border-color: #1f2a37; }\n.bb-top:focus-visible { outline: 2px solid #1f2a37; outline-offset: 3px; }\n/* The ring tracks the reader's own scrolling rather than playing on its own, so it stays with reduced motion. */\n@media (prefers-reduced-motion: reduce) { .bb-top__ring { animation-timing-function: linear; } }\n@keyframes bb-top-fill { to { --bb-top-p: 100%; } }",
-   "html": "<a class=\"bb-top\" href=\"#top\"><span class=\"bb-top__ring\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 19V5M6 11l6-6 6 6\"/></svg></span>Back to top</a>"
+   "file": "buttons/navigation/03-back-to-top.html"
   },
   {
    "id": "NV-04",
@@ -2194,9 +2014,7 @@ window.BUTTON_BANK = {
    "note": "The first link on the page, for keyboard users who would otherwise tab through the whole header on every page. It stays out of sight until it has focus, then drops from the top edge as a yellow tag that names where it goes. The grey bars stand in for your header: paste the link and its rules, and give your main content the id it points to.",
    "surface": "#e4e6e2",
    "demo": "skip",
-   "file": "buttons/navigation/04-skip-link.html",
-   "css": ".bb-skiphost {\n  position: relative;\n  width: min(17rem, 100%);\n  box-sizing: border-box;\n  padding: 2.4rem .9rem 1rem;\n  background: #fff;\n  border: 1px solid #c3c7c2;\n  border-radius: 4px;\n}\n.bb-skiphost__bars { display: grid; gap: .45rem; } /* stands in for your header */\n.bb-skiphost__bars i { display: block; height: .5rem; background: #dfe2de; border-radius: 2px; }\n.bb-skiphost__bars i:nth-child(1) { width: 40%; background: #b9beb8; }\n.bb-skiphost__bars i:nth-child(2) { width: 85%; }\n.bb-skiphost__bars i:nth-child(3) { width: 65%; }\n.bb-skip {\n  position: absolute;\n  inset-block-start: 0;\n  inset-inline-start: .9rem;\n  z-index: 10;\n  padding: .5em .85em .55em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1b1d1c;\n  text-decoration: underline;\n  text-underline-offset: .2em;\n  background: #f3c623;\n  border: 2px solid #1b1d1c;\n  border-block-start: 0;\n  border-radius: 0 0 4px 4px;\n}\n.bb-skip:not(:focus) { /* out of sight, but still first in the tab order */\n  width: 1px;\n  height: 1px;\n  padding: 0;\n  overflow: hidden;\n  clip-path: inset(50%);\n  white-space: nowrap;\n}\n.bb-skip:focus { animation: bb-skip-drop .16s ease-out; }\n.bb-skip:focus-visible { outline: 3px solid #1b1d1c; outline-offset: 2px; }\n@keyframes bb-skip-drop { from { translate: 0 -100%; } }\n@media (prefers-reduced-motion: reduce) { .bb-skip:focus { animation: none; } }",
-   "html": "<div class=\"bb-skiphost\">\n  <a class=\"bb-skip\" href=\"#bb-main\">Skip to main content</a>\n  <div class=\"bb-skiphost__bars\" aria-hidden=\"true\"><i></i><i></i><i></i></div>\n</div>"
+   "file": "buttons/navigation/04-skip-link.html"
   },
   {
    "id": "OB-01",
@@ -2213,9 +2031,7 @@ window.BUTTON_BANK = {
    "note": "The two choices on an onboarding step, with clear weight between them. Continue is filled and says what comes next. Skip is a plain text button that says the step can be finished later, so skipping doesn't feel like losing something. The step count sits above both.",
    "surface": "#f3f1ec",
    "demo": null,
-   "file": "buttons/onboarding/01-skip-continue.html",
-   "css": ".bb-onstep { display: inline-grid; gap: .7rem; justify-items: start; font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #5a554b; }\n.bb-onstep p { margin: 0; font-variant-numeric: tabular-nums; }\n.bb-onstep__pair { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }\n.bb-onstep button { font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; cursor: pointer; border-radius: 4px; }\n.bb-onstep__next { padding: .75em 1.3em; color: #fff; background: #2c3e66; border: 0; }\n.bb-onstep__next:hover { background: #374d7d; }\n.bb-onstep__skip { padding: .75em .2em; text-align: start; color: #3f3a32; background: none; border: 0; text-decoration: underline; text-decoration-color: #bdb5a7; text-underline-offset: .25em; }\n.bb-onstep__skip:hover { text-decoration-color: currentColor; }\n.bb-onstep__skip small { display: block; font-weight: 400; color: #6a6459; text-decoration: none; }\n.bb-onstep button:focus-visible { outline: 2px solid #2c3e66; outline-offset: 3px; }\n@media (forced-colors: active) {\n  .bb-onstep__next { border: 2px solid ButtonText; }\n}",
-   "html": "<div class=\"bb-onstep\">\n  <p>Step 2 of 4</p>\n  <div class=\"bb-onstep__pair\">\n    <button type=\"button\" class=\"bb-onstep__next\">Continue to invite team</button>\n    <button type=\"button\" class=\"bb-onstep__skip\">Skip <small>you can do this later</small></button>\n  </div>\n</div>"
+   "file": "buttons/onboarding/01-skip-continue.html"
   },
   {
    "id": "OB-02",
@@ -2232,9 +2048,7 @@ window.BUTTON_BANK = {
    "note": "One task in a getting-started list, as a real checkbox row. Ticking it draws the check, fades the line and strikes it through, but doesn't hide it, so people can see what they have done. The time estimate helps them pick a task.",
    "surface": "#eef1ee",
    "demo": null,
-   "file": "buttons/onboarding/02-checklist-task.html",
-   "css": ".bb-task {\n  position: relative;\n  display: flex;\n  align-items: center;\n  gap: .75rem;\n  width: min(18rem, 100%);\n  box-sizing: border-box;\n  padding: .7rem .9rem;\n  font: 500 .9375rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1e2a24;\n  background: #fff;\n  border: 1px solid #c5cfca;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-task input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }\n.bb-task__box {\n  flex: none;\n  width: 1.35rem;\n  height: 1.35rem;\n  display: grid;\n  place-items: center;\n  border: 2px solid #5c6c64;\n  border-radius: 50%;\n}\n.bb-task__box svg { width: .85rem; height: .85rem; fill: none; stroke: #fff; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 20; stroke-dashoffset: 20; transition: stroke-dashoffset .25s ease-out .05s; }\n.bb-task small { display: block; font-weight: 400; font-size: .8125rem; color: #5f6c66; }\n.bb-task:hover { border-color: #1e2a24; }\n.bb-task:has(:checked) .bb-task__box { background: #2d6a4f; border-color: #2d6a4f; }\n.bb-task:has(:checked) .bb-task__box svg { stroke-dashoffset: 0; }\n.bb-task:has(:checked) .bb-task__text { color: #5f6c66; text-decoration: line-through; text-decoration-color: #8a968f; }\n.bb-task:has(:focus-visible) { outline: 2px solid #1e2a24; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-task__box svg { transition: none; } }",
-   "html": "<label class=\"bb-task\">\n  <input type=\"checkbox\" name=\"task\" value=\"domain\">\n  <span class=\"bb-task__box\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg></span>\n  <span><span class=\"bb-task__text\">Connect your domain</span><small>About 5 minutes</small></span>\n</label>"
+   "file": "buttons/onboarding/02-checklist-task.html"
   },
   {
    "id": "OB-03",
@@ -2251,9 +2065,7 @@ window.BUTTON_BANK = {
    "note": "A small beacon pinned to the feature being introduced. It pulses gently to draw the eye, stops once opened, and opens a short tip with a real \"Got it\" button. It is a details element, so it needs no script. With reduced motion it is a still ring.",
    "surface": "#e6e9ee",
    "demo": null,
-   "file": "buttons/onboarding/03-hotspot.html",
-   "css": ".bb-hotspot { position: relative; font: 400 .875rem/1.4 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-hotspot summary {\n  width: 1.6rem;\n  height: 1.6rem;\n  display: grid;\n  place-items: center;\n  list-style: none;\n  border-radius: 50%;\n  background: #f2b33d;\n  box-shadow: 0 0 0 4px rgb(242 179 61 / .35);\n  cursor: pointer;\n  animation: bb-hotspot-beat 2s ease-out infinite;\n}\n.bb-hotspot summary::-webkit-details-marker { display: none; }\n.bb-hotspot summary span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-hotspot summary::after { content: \"\"; width: .5rem; height: .5rem; border-radius: 50%; background: #5a3d05; }\n.bb-hotspot[open] summary { animation: none; }\n.bb-hotspot__tip {\n  position: absolute;\n  top: calc(100% + .7rem);\n  left: 50%;\n  translate: -50% 0; /* centred under the beacon, so it fits on narrow screens */\n  z-index: 10;\n  width: 13rem;\n  padding: .8rem .9rem;\n  color: #f1f3f6;\n  background: #24303d;\n  border-radius: 6px;\n  box-shadow: 0 6px 16px rgb(0 0 0 / .25);\n}\n.bb-hotspot__tip p { margin: 0 0 .6rem; }\n.bb-hotspot__tip button {\n  padding: .45em .9em;\n  font: 600 .8125rem/1 \"Segoe UI\", Arial, sans-serif;\n  color: #24303d;\n  background: #f2b33d;\n  border: 0;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-hotspot summary:focus-visible { outline: 2px solid #24303d; outline-offset: 4px; }\n.bb-hotspot__tip button:focus-visible { outline: 2px solid #f2b33d; outline-offset: 2px; }\n@keyframes bb-hotspot-beat { 0% { box-shadow: 0 0 0 0 rgb(242 179 61 / .6); } 70%, 100% { box-shadow: 0 0 0 12px rgb(242 179 61 / 0); } }\n@media (prefers-reduced-motion: reduce) { .bb-hotspot summary { animation: none; } }\n@media (forced-colors: active) {\n  .bb-hotspot summary { border: 2px solid ButtonText; }\n  .bb-hotspot summary::after { forced-color-adjust: none; background: ButtonText; }\n  .bb-hotspot__tip { border: 1px solid CanvasText; }\n  .bb-hotspot__tip button { border: 2px solid ButtonText; }\n}",
-   "html": "<details class=\"bb-hotspot\">\n  <summary><span>What's new: saved filters</span></summary>\n  <div class=\"bb-hotspot__tip\">\n    <p>Save any search as a filter and it appears here for one-click reuse.</p>\n    <button type=\"button\">Got it</button>\n  </div>\n</details>"
+   "file": "buttons/onboarding/03-hotspot.html"
   },
   {
    "id": "LC-01",
@@ -2270,9 +2082,7 @@ window.BUTTON_BANK = {
    "note": "The map's \"show my location\" control. The crosshair is hollow at rest. While the position is being found (data-state=\"searching\") it pulses slowly, and once found it fills in. A denied permission should get its own message from your code.",
    "surface": "#dfe6dc",
    "demo": "locate",
-   "file": "buttons/location/01-locate-me.html",
-   "css": ".bb-locate {\n  width: 2.75rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #2b3a46;\n  background: #fff;\n  border: 0;\n  border-radius: 4px;\n  box-shadow: 0 1px 3px rgb(0 0 0 / .3);\n  cursor: pointer;\n}\n.bb-locate:hover { background: #f3f5f7; }\n.bb-locate svg { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }\n.bb-locate__dot { fill: none; transition: fill .2s; }\n.bb-locate[data-state=\"searching\"] svg { animation: bb-locate-seek 1.2s ease-in-out infinite; }\n.bb-locate[data-state=\"found\"] { color: #1a6fd1; }\n.bb-locate[data-state=\"found\"] .bb-locate__dot { fill: currentColor; }\n.bb-locate:focus-visible { outline: 2px solid #2b3a46; outline-offset: 3px; }\n@keyframes bb-locate-seek { 50% { opacity: .35; } }\n@media (prefers-reduced-motion: reduce) { .bb-locate[data-state=\"searching\"] svg { animation: none; opacity: .5; } .bb-locate__dot { transition: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-locate { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-locate\" type=\"button\" aria-label=\"Show my location\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"6.5\"/><circle class=\"bb-locate__dot\" cx=\"12\" cy=\"12\" r=\"2.6\"/><path d=\"M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22\"/></svg>\n</button>"
+   "file": "buttons/location/01-locate-me.html"
   },
   {
    "id": "LC-02",
@@ -2289,9 +2099,7 @@ window.BUTTON_BANK = {
    "note": "The zoom pair stacked as one control, with the current level printed between the buttons. You can see how far in you are, and each button disables at its limit instead of silently doing nothing.",
    "surface": "#d9e3e8",
    "demo": "zoom",
-   "file": "buttons/location/02-zoom-stack.html",
-   "css": ".bb-zoom {\n  display: inline-grid;\n  width: 2.75rem;\n  background: #fff;\n  border-radius: 4px;\n  box-shadow: 0 1px 3px rgb(0 0 0 / .3);\n  font: 600 .6875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n}\n.bb-zoom button {\n  height: 2.6rem;\n  display: grid;\n  place-items: center;\n  color: #23303a;\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n.bb-zoom button:first-child { border-radius: 4px 4px 0 0; }\n.bb-zoom button:last-of-type { border-radius: 0 0 4px 4px; }\n.bb-zoom button:hover { background: #eef2f5; }\n.bb-zoom button:disabled { color: #b4bdc4; cursor: not-allowed; background: none; }\n.bb-zoom svg { width: 1.1rem; height: 1.1rem; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }\n.bb-zoom output { padding: .3em 0; text-align: center; color: #53616c; border-block: 1px solid #dde3e8; }\n.bb-zoom button:focus-visible { outline: 2px solid #23303a; outline-offset: -3px; }\n@media (forced-colors: active) { .bb-zoom { border: 1px solid ButtonText; } .bb-zoom output { border-color: ButtonText; } }",
-   "html": "<div class=\"bb-zoom\" role=\"group\" aria-label=\"Zoom\">\n  <button type=\"button\" aria-label=\"Zoom in\" data-zoom=\"1\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M12 5v14\"/></svg></button>\n  <output aria-live=\"polite\" aria-label=\"Zoom level\">14</output>\n  <button type=\"button\" aria-label=\"Zoom out\" data-zoom=\"-1\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14\"/></svg></button>\n</div>"
+   "file": "buttons/location/02-zoom-stack.html"
   },
   {
    "id": "LC-03",
@@ -2308,9 +2116,7 @@ window.BUTTON_BANK = {
    "note": "Before people commit to \"Directions\", they want to know how far it is. The button carries the travel time and distance from where they are, with the mode of travel as its icon.",
    "surface": "#ecefe8",
    "demo": null,
-   "file": "buttons/location/03-directions.html",
-   "css": ".bb-route {\n  display: inline-flex;\n  align-items: center;\n  gap: .75em;\n  padding: .6em 1.1em .6em .7em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  text-align: start;\n  background: #22533f;\n  border: 0;\n  border-radius: 99px 6px 6px 99px;\n  cursor: pointer;\n}\n.bb-route:hover { background: #2a6550; }\n.bb-route__icon { display: grid; place-items: center; width: 2.2em; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .16); }\n.bb-route svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-route small { display: block; font-weight: 400; font-size: .8125rem; color: #cfe3d9; font-variant-numeric: tabular-nums; }\n.bb-route:focus-visible { outline: 2px solid #22533f; outline-offset: 3px; }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-route { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-route\" type=\"button\">\n  <span class=\"bb-route__icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\"><circle cx=\"13\" cy=\"4\" r=\"1.8\"/><path d=\"M9 21l2.5-6.5L14 17v4M11.5 14.5L10 10l4-2 2.5 4H19M10 10l-3 3\"/></svg></span>\n  <span>Walking directions <small>18 min, 1.4 km</small></span>\n</button>"
+   "file": "buttons/location/03-directions.html"
   },
   {
    "id": "LC-04",
@@ -2327,9 +2133,7 @@ window.BUTTON_BANK = {
    "note": "Once a map has been turned, this control shows which way north is, and pressing it turns the map back. The needle follows a --bearing custom property your code sets from the map, and its red half always points north. The bearing is in the name as well (\"Reset to north, map turned 35 degrees\"), so the control tells screen reader users that the map is turned at all.",
    "surface": "#d9e3e8",
    "demo": "compass",
-   "file": "buttons/location/04-compass.html",
-   "css": ".bb-compass {\n  --bearing: 35deg;\n  width: 2.75rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  background: #fff;\n  border: 0;\n  border-radius: 50%;\n  box-shadow: 0 1px 3px rgb(0 0 0 / .3);\n  cursor: pointer;\n}\n.bb-compass:hover { background: #f1f4f6; }\n.bb-compass svg { width: 2.2rem; height: 2.2rem; rotate: calc(var(--bearing) * -1); transition: rotate .45s cubic-bezier(.3, 1.3, .5, 1); }\n.bb-compass__north { fill: #c8372a; }\n.bb-compass__south { fill: #fff; stroke: #7d8a94; stroke-width: 1; }\n.bb-compass__n { fill: #23303a; font: 700 5px/1 \"Segoe UI\", Arial, sans-serif; }\n.bb-compass__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-compass:focus-visible { outline: 2px solid #23303a; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-compass svg { transition: none; } }\n@media (forced-colors: active) {\n  .bb-compass { border: 2px solid ButtonText; }\n  .bb-compass__north, .bb-compass__n { forced-color-adjust: none; fill: ButtonText; }\n  .bb-compass__south { forced-color-adjust: none; fill: Canvas; stroke: ButtonText; }\n}",
-   "html": "<button class=\"bb-compass\" type=\"button\">\n  <span class=\"bb-compass__name\">Reset to north, map turned 35 degrees</span>\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <text class=\"bb-compass__n\" x=\"12\" y=\"5\" text-anchor=\"middle\">N</text>\n    <path class=\"bb-compass__north\" d=\"M12 6.2l4.2 6.8H7.8z\"/>\n    <path class=\"bb-compass__south\" d=\"M7.8 13h8.4L12 19.8z\"/>\n  </svg>\n</button>"
+   "file": "buttons/location/04-compass.html"
   },
   {
    "id": "MD-01",
@@ -2346,9 +2150,7 @@ window.BUTTON_BANK = {
    "note": "Seek buttons with the number of seconds printed inside the arc, so nobody has to guess whether it jumps 10 or 30. The arc spins a quarter turn in its own direction on press.",
    "surface": "#20252b",
    "demo": null,
-   "file": "buttons/media/01-skip-seconds.html",
-   "css": ".bb-seek { display: inline-flex; gap: .75rem; }\n.bb-seek button {\n  position: relative;\n  width: 3.25rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #e9edf1;\n  background: none;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n}\n.bb-seek button:hover { background: rgb(255 255 255 / .08); }\n.bb-seek svg { grid-area: 1 / 1; width: 2.4rem; height: 2.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; transition: rotate .25s cubic-bezier(.3, 1.4, .5, 1); }\n.bb-seek b { grid-area: 1 / 1; padding-top: .15rem; font: 700 .75rem/1 \"Segoe UI\", Arial, sans-serif; font-variant-numeric: tabular-nums; }\n.bb-seek__back:active svg { rotate: -40deg; }\n.bb-seek__fwd:active svg { rotate: 40deg; }\n.bb-seek button:focus-visible { outline: 2px solid #e9edf1; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-seek svg { transition: none; } .bb-seek button:active svg { rotate: none; } }\n@media (forced-colors: active) { .bb-seek button { border: 1px solid ButtonText; } }",
-   "html": "<div class=\"bb-seek\" role=\"group\" aria-label=\"Seek\">\n  <button type=\"button\" class=\"bb-seek__back\" aria-label=\"Back 10 seconds\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M9 9.5A10 10 0 1 1 6 16\"/><path d=\"M9 4v5.5h5.5\"/></svg><b aria-hidden=\"true\">10</b></button>\n  <button type=\"button\" class=\"bb-seek__fwd\" aria-label=\"Forward 30 seconds\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M23 9.5A10 10 0 1 0 26 16\"/><path d=\"M23 4v5.5h-5.5\"/></svg><b aria-hidden=\"true\">30</b></button>\n</div>"
+   "file": "buttons/media/01-skip-seconds.html"
   },
   {
    "id": "MD-02",
@@ -2365,9 +2167,7 @@ window.BUTTON_BANK = {
    "note": "The red dot squares off into a stop shape while recording, and a running time appears beside it, so it's clear that something is being captured and for how long. The pulse ring stops under reduced motion, and the timer stays.",
    "surface": "#f2efea",
    "demo": "record",
-   "file": "buttons/media/02-record.html",
-   "css": ".bb-rec {\n  display: inline-flex;\n  align-items: center;\n  gap: .7rem;\n  padding: .45rem 1rem .45rem .45rem;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #2a2724;\n  background: #fff;\n  border: 1px solid #c9c1b7;\n  border-radius: 99px;\n  cursor: pointer;\n}\n.bb-rec__dot {\n  position: relative;\n  width: 2.25rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  border-radius: 50%;\n  box-shadow: inset 0 0 0 2px #c9c1b7;\n}\n.bb-rec__dot::before {\n  content: \"\";\n  width: 1rem;\n  height: 1rem;\n  background: #d42f1f;\n  border-radius: 50%;\n  transition: border-radius .2s, scale .2s;\n}\n.bb-rec__time { display: none; color: #b3261e; }\n.bb-rec[aria-pressed=\"true\"] { border-color: #d42f1f; }\n.bb-rec[aria-pressed=\"true\"] .bb-rec__dot::before { border-radius: 3px; scale: .8; }\n.bb-rec[aria-pressed=\"true\"] .bb-rec__dot { animation: bb-rec-pulse 1.4s ease-out infinite; }\n.bb-rec[aria-pressed=\"true\"] .bb-rec__time { display: inline; }\n.bb-rec:focus-visible { outline: 2px solid #2a2724; outline-offset: 3px; }\n@keyframes bb-rec-pulse { from { box-shadow: inset 0 0 0 2px #d42f1f, 0 0 0 0 rgb(212 47 31 / .45); } to { box-shadow: inset 0 0 0 2px #d42f1f, 0 0 0 10px rgb(212 47 31 / 0); } }\n@media (prefers-reduced-motion: reduce) { .bb-rec__dot::before { transition: none; } .bb-rec[aria-pressed=\"true\"] .bb-rec__dot { animation: none; box-shadow: inset 0 0 0 2px #d42f1f; } }\n@media (forced-colors: active) {\n  .bb-rec__dot { border: 2px solid ButtonText; }\n  .bb-rec__dot::before { forced-color-adjust: none; background: ButtonText; }\n}",
-   "html": "<button class=\"bb-rec\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-rec__dot\" aria-hidden=\"true\"></span>\n  Record <span class=\"bb-rec__time\">0:00</span>\n</button>"
+   "file": "buttons/media/02-record.html"
   },
   {
    "id": "MD-03",
@@ -2384,9 +2184,7 @@ window.BUTTON_BANK = {
    "note": "The speaker shows its level as three bars. Muting drops the bars flat and crosses the speaker, so the state is in the shape as well as the colour. The bars rise one after another when sound comes back.",
    "surface": "#e6e9ec",
    "demo": null,
-   "file": "buttons/media/03-mute.html",
-   "css": ".bb-mute {\n  width: 3rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #1f262d;\n  background: #fff;\n  border: 1px solid #b5bec7;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-mute:hover { border-color: #1f262d; }\n.bb-mute svg { width: 1.6rem; height: 1.6rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }\n.bb-mute__bar { transform-box: fill-box; transform-origin: 50% 100%; transition: scale .2s ease-out; }\n.bb-mute__bar:nth-of-type(3) { transition-delay: .05s; } /* path 1 is the speaker */\n.bb-mute__bar:nth-of-type(4) { transition-delay: .1s; }\n.bb-mute__x { opacity: 0; transition: opacity .15s; }\n.bb-mute[aria-pressed=\"true\"] { color: #8f2a1f; }\n.bb-mute[aria-pressed=\"true\"] .bb-mute__bar { scale: 1 .08; transition-delay: 0s; }\n.bb-mute[aria-pressed=\"true\"] .bb-mute__x { opacity: 1; }\n.bb-mute:focus-visible { outline: 2px solid #1f262d; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-mute__bar, .bb-mute__x { transition: none; } }",
-   "html": "<button class=\"bb-mute\" type=\"button\" aria-pressed=\"false\" aria-label=\"Mute\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <path d=\"M3 9.5h3.5L11 6v12l-4.5-3.5H3z\"/>\n    <path class=\"bb-mute__bar\" d=\"M14.5 14.5v-5\"/>\n    <path class=\"bb-mute__bar\" d=\"M17.5 16v-8\"/>\n    <path class=\"bb-mute__bar\" d=\"M20.5 17.5v-11\"/>\n    <path class=\"bb-mute__x\" d=\"M2 4l12 16\"/>\n  </svg>\n</button>"
+   "file": "buttons/media/03-mute.html"
   },
   {
    "id": "MD-04",
@@ -2403,9 +2201,7 @@ window.BUTTON_BANK = {
    "note": "One small key, named \"Playback speed\" for screen readers, that cycles 1×, 1.25×, 1.5× and 2× on each press, like the speed control in a podcast player. The figures are tabular, so the key never changes width as the number changes.",
    "surface": "#1b1d21",
    "demo": "speed",
-   "file": "buttons/media/04-speed.html",
-   "css": ".bb-speed {\n  min-width: 4.25rem;\n  padding: .55em .7em;\n  font: 700 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #f1ede4;\n  background: none;\n  border: 1.5px solid #8b8679;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-speed:hover { border-color: #f1ede4; }\n.bb-speed:not([data-speed=\"1\"]) { color: #1b1d21; background: #f1c75b; border-color: #f1c75b; }\n.bb-speed__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-speed:focus-visible { outline: 2px solid #f1ede4; outline-offset: 3px; }",
-   "html": "<button class=\"bb-speed\" type=\"button\" data-speed=\"1\"><span class=\"bb-speed__sr\">Playback speed </span><span class=\"bb-speed__val\">1×</span></button>"
+   "file": "buttons/media/04-speed.html"
   },
   {
    "id": "MD-05",
@@ -2422,9 +2218,7 @@ window.BUTTON_BANK = {
    "note": "The captions key for a video player. The CC box is outlined when captions are off and filled when they are on, with a bar under the key, so the state shows in shape as well as colour. The language is printed beside it, because \"on\" is only half the answer when a video has several caption tracks. Its name is \"Closed captions (CC), English\", which includes the letters on the key for people who use voice control, and aria-pressed carries the state.",
    "surface": "#16181b",
    "demo": null,
-   "file": "buttons/media/05-captions.html",
-   "css": ".bb-cc {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  padding: .45em .6em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #e9eaec;\n  background: none;\n  border: 0;\n  border-radius: 3px;\n  box-shadow: inset 0 -2px 0 transparent;\n  cursor: pointer;\n  transition: box-shadow .15s;\n}\n.bb-cc:hover { background: rgb(255 255 255 / .1); }\n.bb-cc__box {\n  display: grid;\n  place-items: center;\n  min-width: 1.9em;\n  padding: .2em .25em;\n  font-size: .6875rem;\n  letter-spacing: .02em;\n  border: 1.5px solid currentColor;\n  border-radius: 3px;\n}\n.bb-cc__lang { font-size: .75rem; color: #b5b8bd; }\n.bb-cc__name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-cc[aria-pressed=\"true\"] { box-shadow: inset 0 -2px 0 #f2c14b; }\n.bb-cc[aria-pressed=\"true\"] .bb-cc__box { color: #16181b; background: #e9eaec; border-color: #e9eaec; }\n.bb-cc[aria-pressed=\"true\"] .bb-cc__lang { color: #e9eaec; }\n.bb-cc:focus-visible { outline: 2px solid #f2c14b; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-cc { transition: none; } }\n@media (forced-colors: active) {\n  .bb-cc { border: 2px solid ButtonText; }\n  .bb-cc[aria-pressed=\"true\"] .bb-cc__box { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }\n}",
-   "html": "<button class=\"bb-cc\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-cc__box\" aria-hidden=\"true\">CC</span>\n  <span class=\"bb-cc__name\">Closed captions (CC), English</span>\n  <span class=\"bb-cc__lang\" aria-hidden=\"true\">EN</span>\n</button>"
+   "file": "buttons/media/05-captions.html"
   },
   {
    "id": "MD-06",
@@ -2441,9 +2235,7 @@ window.BUTTON_BANK = {
    "note": "The tap-tempo footswitch from a delay pedal. Tap it in time and it works out the beats per minute from the gaps between your taps, and the LED blinks at the new tempo. The reading is printed on the pedal, and once you stop tapping the new tempo is read out once, not after every tap. Its name is \"Tap tempo\", starting with the printed word. With reduced motion the LED stays lit. Your code does the timing.",
    "surface": "#2b2622",
    "demo": "tempo",
-   "file": "buttons/media/06-tap-tempo.html",
-   "css": ".bb-pedal {\n  --beat: .5s;\n  display: inline-grid;\n  justify-items: center;\n  gap: .55rem;\n  width: 8.5rem;\n  padding: .75rem .6rem .85rem;\n  font: 700 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #1f6f78 radial-gradient(rgb(255 255 255 / .07) 1px, transparent 1.5px) 0 0 / 5px 5px;\n  border-radius: 8px;\n  box-shadow: inset 0 2px 0 rgb(255 255 255 / .15), inset 0 -3px 0 rgb(0 0 0 / .3), 0 4px 10px rgb(0 0 0 / .5);\n}\n.bb-pedal__led { width: .6rem; height: .6rem; background: #ff4130; border-radius: 50%; box-shadow: 0 0 0 2px #3a1512, 0 0 8px #ff4130; animation: bb-pedal-blink var(--beat) steps(1) infinite; }\n.bb-pedal__bpm { margin: 0; padding: .3rem .55rem; color: #1f2420; background: #ece6d3; border-radius: 2px; font-variant-numeric: tabular-nums; }\n.bb-pedal__bpm b { font-size: 1.125rem; }\n.bb-pedal button {\n  display: grid;\n  justify-items: center;\n  gap: .45rem;\n  padding: .2rem .5rem .1rem;\n  font: inherit;\n  letter-spacing: .1em;\n  text-transform: uppercase;\n  color: #fff;\n  background: none;\n  border: 0;\n  border-radius: 6px;\n  cursor: pointer;\n}\n.bb-pedal__switch {\n  width: 2.8rem;\n  height: 2.8rem;\n  background: radial-gradient(circle at 40% 35%, #fafafa, #b9bcbf 45%, #7d8185 75%, #5c6064);\n  border-radius: 50%;\n  box-shadow: 0 0 0 4px #2d3134, 0 0 0 6px #9aa0a5, 0 4px 6px rgb(0 0 0 / .45);\n}\n.bb-pedal button:hover .bb-pedal__switch { background: radial-gradient(circle at 40% 35%, #fff, #c9ccce 45%, #8a8e92 75%, #62666a); }\n.bb-pedal button:active .bb-pedal__switch { scale: .94; box-shadow: 0 0 0 4px #2d3134, 0 0 0 6px #9aa0a5, 0 1px 2px rgb(0 0 0 / .45); }\n.bb-pedal button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }\n.bb-pedal__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }\n@keyframes bb-pedal-blink { 50% { background: #5a1a14; box-shadow: 0 0 0 2px #3a1512; } }\n@media (prefers-reduced-motion: reduce) { .bb-pedal__led { animation: none; } }\n@media (forced-colors: active) {\n  .bb-pedal { border: 2px solid CanvasText; }\n  .bb-pedal__led { forced-color-adjust: none; background: Highlight; box-shadow: none; animation: none; }\n  .bb-pedal__bpm { border: 1px solid CanvasText; }\n  .bb-pedal button { border: 2px solid ButtonText; }\n  .bb-pedal__switch { forced-color-adjust: none; background: ButtonText; box-shadow: none; }\n}",
-   "html": "<div class=\"bb-pedal\">\n  <span class=\"bb-pedal__led\" aria-hidden=\"true\"></span>\n  <p class=\"bb-pedal__bpm\"><b>120</b> BPM</p>\n  <button type=\"button\"><span class=\"bb-pedal__switch\" aria-hidden=\"true\"></span><span>Tap<span class=\"bb-pedal__vh\"> tempo</span></span></button>\n  <p class=\"bb-pedal__vh\" role=\"status\"></p>\n</div>"
+   "file": "buttons/media/06-tap-tempo.html"
   },
   {
    "id": "SH-01",
@@ -2460,9 +2252,7 @@ window.BUTTON_BANK = {
    "note": "Shows the actual URL, selectable in a read-only field, with a Copy button fused to it. People can see what they are sharing before they share it. Set data-state=\"done\" on the button after the clipboard write.",
    "surface": "#e8ebe9",
    "demo": "done",
-   "file": "buttons/share/01-copy-field.html",
-   "css": ".bb-linkfield { display: inline-flex; width: min(19rem, 100%); font: 500 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-linkfield input {\n  flex: 1;\n  min-width: 0;\n  font: 400 .8125rem/1 \"Cascadia Mono\", Consolas, monospace;\n  color: #3a403d;\n  background: #fff;\n  border: 1px solid #9aa29e;\n  border-right: 0;\n  border-radius: 4px 0 0 4px;\n  padding: .7em .7em;\n  text-overflow: ellipsis;\n}\n.bb-linkfield input:focus-visible { outline: 2px solid #1f2a26; outline-offset: -2px; }\n.bb-linkfield button {\n  font: inherit;\n  font-weight: 600;\n  color: #fff;\n  background: #1f2a26;\n  border: 1px solid #1f2a26;\n  border-radius: 0 4px 4px 0;\n  padding: 0 1em;\n  min-width: 5rem;\n  cursor: pointer;\n}\n.bb-linkfield button:hover { background: #2d3c36; }\n.bb-linkfield__done { display: none; }\n.bb-linkfield button[data-state=\"done\"] { background: #2d6a4f; border-color: #2d6a4f; }\n.bb-linkfield button[data-state=\"done\"] .bb-linkfield__idle { display: none; }\n.bb-linkfield button[data-state=\"done\"] .bb-linkfield__done { display: inline; }\n.bb-linkfield button:focus-visible { outline: 2px solid #1f2a26; outline-offset: 2px; }",
-   "html": "<div class=\"bb-linkfield\">\n  <input type=\"text\" readonly value=\"https://example.com/notes/field-recording-guide\" aria-label=\"Link to this page\">\n  <button type=\"button\"><span class=\"bb-linkfield__idle\">Copy</span><span class=\"bb-linkfield__done\" role=\"status\">Copied</span></button>\n</div>"
+   "file": "buttons/share/01-copy-field.html"
   },
   {
    "id": "SH-02",
@@ -2479,9 +2269,7 @@ window.BUTTON_BANK = {
    "note": "Sharing by email, shown as the thing it is: a postcard with a perforated stamp and ruled address lines. It is a mailto link, not a button, because it goes somewhere. On hover the card tilts as if it is being picked up.",
    "surface": "#d9dfe3",
    "demo": null,
-   "file": "buttons/share/02-postcard.html",
-   "css": ".bb-postcard {\n  position: relative;\n  display: inline-grid;\n  grid-template-columns: 1fr auto;\n  gap: .4rem 1rem;\n  width: 15rem;\n  padding: .9rem 1rem 1rem;\n  font: 400 1rem/1.2 Georgia, \"Times New Roman\", serif;\n  color: #2a2f35;\n  text-decoration: none;\n  background: #fbf8f1;\n  box-shadow: 0 1px 2px rgb(0 0 0 / .2), 0 6px 12px -6px rgb(0 0 0 / .3);\n  transition: rotate .3s cubic-bezier(.3, 1.4, .5, 1), translate .3s;\n}\n.bb-postcard__stamp {\n  grid-row: span 2;\n  width: 2.4rem;\n  height: 2.8rem;\n  background: #b5483a;\n  /* perforated edge */\n  -webkit-mask: radial-gradient(circle, transparent 1.6px, #000 2px) -3px -3px / 6px 6px, linear-gradient(#000 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat;\n  mask: radial-gradient(circle, transparent 1.6px, #000 2px) -3px -3px / 6px 6px, linear-gradient(#000 0 0) center / calc(100% - 6px) calc(100% - 6px) no-repeat;\n}\n.bb-postcard__lines {\n  grid-column: 1 / -1;\n  height: 1.4rem;\n  background: repeating-linear-gradient(180deg, transparent 0 6px, #b9c0c7 6px 7px);\n}\n.bb-postcard small { font: 400 .75rem/1.3 \"Segoe UI\", Arial, sans-serif; color: #66707a; }\n.bb-postcard:hover,\n.bb-postcard:focus-visible { rotate: -3deg; translate: 0 -3px; }\n.bb-postcard:focus-visible { outline: 2px solid #2a2f35; outline-offset: 4px; }\n@media (prefers-reduced-motion: reduce) { .bb-postcard { transition: none; } .bb-postcard:hover, .bb-postcard:focus-visible { rotate: none; translate: none; } }",
-   "html": "<a class=\"bb-postcard\" href=\"mailto:?subject=Field%20recording%20guide&amp;body=https%3A%2F%2Fexample.com%2Fnotes%2Ffield-recording-guide\">\n  <span>Email this to a friend <small>Opens your mail app</small></span>\n  <span class=\"bb-postcard__stamp\" aria-hidden=\"true\"></span>\n  <span class=\"bb-postcard__lines\" aria-hidden=\"true\"></span>\n</a>"
+   "file": "buttons/share/02-postcard.html"
   },
   {
    "id": "SH-03",
@@ -2498,9 +2286,7 @@ window.BUTTON_BANK = {
    "note": "A share menu that names each destination in plain words instead of a row of brand logos in circles. It is a native details element, so it needs no script, and each destination is a real link.",
    "surface": "#f3efe7",
    "demo": null,
-   "file": "buttons/share/03-share-list.html",
-   "css": ".bb-sharelist { position: relative; display: inline-block; font: 400 .9375rem/1.2 Georgia, \"Times New Roman\", serif; }\n.bb-sharelist summary {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  list-style: none;\n  color: #2c2620;\n  border-bottom: 1.5px solid #2c2620;\n  padding: .25em .1em;\n  cursor: pointer;\n}\n.bb-sharelist summary::-webkit-details-marker { display: none; }\n.bb-sharelist summary svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-sharelist ul {\n  position: absolute;\n  left: 0;\n  top: calc(100% + .5rem);\n  z-index: 10;\n  min-width: 11rem;\n  margin: 0;\n  padding: .5rem 0;\n  list-style: none;\n  background: #fffdf8;\n  border: 1px solid #cfc6b6;\n  box-shadow: 0 6px 14px rgb(40 30 20 / .15);\n}\n.bb-sharelist a {\n  display: block;\n  padding: .45em 1em;\n  color: #2c2620;\n  text-decoration: none;\n}\n.bb-sharelist a:hover { background: #f1eadc; text-decoration: underline; text-underline-offset: 3px; }\n.bb-sharelist summary:focus-visible,\n.bb-sharelist a:focus-visible { outline: 2px solid #2c2620; outline-offset: 2px; }",
-   "html": "<details class=\"bb-sharelist\">\n  <summary><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8\"/></svg>Share this essay</summary>\n  <ul>\n    <li><a href=\"#\">Mastodon</a></li>\n    <li><a href=\"#\">Bluesky</a></li>\n    <li><a href=\"#\">LinkedIn</a></li>\n    <li><a href=\"#\">Email</a></li>\n  </ul>\n</details>"
+   "file": "buttons/share/03-share-list.html"
   },
   {
    "id": "CH-01",
@@ -2517,9 +2303,7 @@ window.BUTTON_BANK = {
    "note": "The send button wakes up as soon as the message box has any text in it, with no script. :placeholder-shown tells the CSS the box is empty. The send arrow tips up to point at the conversation when it is ready.",
    "surface": "#e9ecef",
    "demo": null,
-   "file": "buttons/chat/01-composer-send.html",
-   "css": ".bb-compose {\n  display: flex;\n  align-items: flex-end;\n  gap: .4rem;\n  width: min(18rem, 100%);\n  box-sizing: border-box;\n  padding: .35rem .35rem .35rem .8rem;\n  background: #fff;\n  border: 1px solid #b9c1c9;\n  border-radius: 1.3rem;\n}\n.bb-compose:focus-within { border-color: #2b3b4c; box-shadow: 0 0 0 2px #2b3b4c; } /* the field's focus ring */\n.bb-compose textarea {\n  flex: 1;\n  min-width: 0;\n  height: 1.3em;\n  padding: .55em 0;\n  font: 400 .9375rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1c242c;\n  background: none;\n  border: 0;\n  resize: none;\n  outline: none;\n}\n.bb-compose button {\n  flex: none;\n  width: 2.3rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #8f99a3;\n  background: #e8ecef;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n  transition: background .15s, color .15s;\n}\n.bb-compose svg { width: 1.1rem; height: 1.1rem; fill: currentColor; rotate: 0deg; transition: rotate .2s cubic-bezier(.3, 1.4, .5, 1); }\n.bb-compose:has(textarea:not(:placeholder-shown)) button { color: #fff; background: #2457a6; }\n.bb-compose:has(textarea:not(:placeholder-shown)) svg { rotate: -35deg; }\n.bb-compose button:focus-visible { outline: 2px solid #1c242c; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-compose button, .bb-compose svg { transition: none; } }",
-   "html": "<form class=\"bb-compose\">\n  <textarea name=\"message\" placeholder=\"Message Dana\" aria-label=\"Message Dana\" rows=\"1\"></textarea>\n  <button type=\"submit\" aria-label=\"Send\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 20l18-8L3 4l2 8zM5 12h8\"/></svg></button>\n</form>"
+   "file": "buttons/chat/01-composer-send.html"
   },
   {
    "id": "CH-02",
@@ -2536,9 +2320,7 @@ window.BUTTON_BANK = {
    "note": "A sent message that did not go through stays in the thread with a dashed edge and a plain \"Not delivered\" with Retry beside it, so nobody has to retype it. Your code moves data-state through sending to sent.",
    "surface": "#f1f2ee",
    "demo": "resend",
-   "file": "buttons/chat/02-retry-message.html",
-   "css": ".bb-failed { display: inline-grid; justify-items: end; gap: .35rem; max-width: 16rem; font: 400 .9375rem/1.35 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-failed__bubble {\n  margin: 0;\n  padding: .55em .85em;\n  color: #1d232a;\n  background: #fff;\n  border: 1.5px dashed #b3261e;\n  border-radius: 1em 1em .25em 1em;\n}\n.bb-failed__status { margin: 0; display: flex; align-items: center; gap: .5em; font-size: .8125rem; color: #8c1d18; }\n.bb-failed__status button {\n  padding: .3em .7em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #8c1d18;\n  background: #fff;\n  border: 1px solid #c98c86;\n  border-radius: 99px;\n  cursor: pointer;\n}\n.bb-failed__status button:hover { background: #fbeceb; }\n.bb-failed__ok { display: none; color: #4d5a52; }\n.bb-failed[data-state=\"sending\"] .bb-failed__bubble { border-style: solid; border-color: #c4cbd2; opacity: .7; }\n.bb-failed[data-state=\"sending\"] .bb-failed__msg::after { content: \"Sending…\"; color: #4d5a52; }\n.bb-failed[data-state=\"sending\"] .bb-failed__msg span,\n.bb-failed[data-state=\"sending\"] button,\n.bb-failed[data-state=\"sent\"] .bb-failed__msg,\n.bb-failed[data-state=\"sent\"] button { display: none; }\n.bb-failed[data-state=\"sent\"] .bb-failed__bubble { border-style: solid; border-color: #2457a6; background: #2457a6; color: #fff; }\n.bb-failed[data-state=\"sent\"] .bb-failed__ok { display: inline; }\n.bb-failed button:focus-visible { outline: 2px solid #8c1d18; outline-offset: 2px; }",
-   "html": "<div class=\"bb-failed\">\n  <p class=\"bb-failed__bubble\">Running ten minutes late, start without me.</p>\n  <p class=\"bb-failed__status\" role=\"status\">\n    <span class=\"bb-failed__msg\"><span>Not delivered.</span></span>\n    <span class=\"bb-failed__ok\">Delivered</span>\n    <button type=\"button\">Retry</button>\n  </p>\n</div>"
+   "file": "buttons/chat/02-retry-message.html"
   },
   {
    "id": "CH-03",
@@ -2555,9 +2337,7 @@ window.BUTTON_BANK = {
    "note": "When you have scrolled up and new messages arrive, a pill floats over the bottom of the thread with the count, and pressing it jumps down. It says how many messages and which way the jump goes, not just a lone arrow.",
    "surface": "#dfe3e7",
    "demo": null,
-   "file": "buttons/chat/03-jump-latest.html",
-   "css": ".bb-jump {\n  display: inline-flex;\n  align-items: center;\n  gap: .45em;\n  padding: .55em 1em .55em .8em;\n  font: 600 .875rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #fff;\n  background: #2b3540;\n  border: 0;\n  border-radius: 99px;\n  box-shadow: 0 4px 12px rgb(20 30 40 / .3);\n  cursor: pointer;\n  transition: translate .2s cubic-bezier(.3, 1.4, .5, 1);\n}\n.bb-jump svg { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }\n.bb-jump b { padding: .15em .45em; color: #2b3540; background: #9fd0ff; border-radius: 99px; }\n.bb-jump:hover { translate: 0 2px; }\n.bb-jump:focus-visible { outline: 2px solid #2b3540; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-jump { transition: none; } .bb-jump:hover { translate: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-jump { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-jump\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 5v14M6 13l6 6 6-6\"/></svg><b>4</b> new messages</button>"
+   "file": "buttons/chat/03-jump-latest.html"
   },
   {
    "id": "KB-01",
@@ -2574,9 +2354,7 @@ window.BUTTON_BANK = {
    "note": "The shortcut is printed on the button as small keycaps, so people learn it by using the mouse. aria-keyshortcuts tells assistive tech the same thing, and the hint is aria-hidden so the name stays plain \"Save\".",
    "surface": "#eceef0",
    "demo": null,
-   "file": "buttons/shortcuts/01-key-hint.html",
-   "css": ".bb-keyhint {\n  display: inline-flex;\n  align-items: center;\n  gap: .9em;\n  padding: .6em .7em .6em 1.1em;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  background: #24344a;\n  border: 0;\n  border-radius: 5px;\n  cursor: pointer;\n}\n.bb-keyhint:hover { background: #2e425e; }\n.bb-keyhint__keys { display: inline-flex; gap: .2em; }\n.bb-keyhint kbd {\n  min-width: 1.5em;\n  padding: .25em .35em;\n  font: 600 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #d9e1ec;\n  text-align: center;\n  background: rgb(255 255 255 / .1);\n  border: 1px solid rgb(255 255 255 / .28);\n  border-bottom-width: 2px;\n  border-radius: 3px;\n}\n.bb-keyhint:focus-visible { outline: 2px solid #24344a; outline-offset: 3px; }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-keyhint { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-keyhint\" type=\"button\" aria-keyshortcuts=\"Control+S\">\n  Save\n  <span class=\"bb-keyhint__keys\" aria-hidden=\"true\"><kbd>Ctrl</kbd><kbd>S</kbd></span>\n</button>"
+   "file": "buttons/shortcuts/01-key-hint.html"
   },
   {
    "id": "KB-02",
@@ -2593,9 +2371,7 @@ window.BUTTON_BANK = {
    "note": "Looks like a search field, so people know they can type, but it's a button that opens a palette, with its Ctrl K shortcut set flush right. Clicking anywhere on it, including the \"field\", opens the palette.",
    "surface": "#f3f3f1",
    "demo": null,
-   "file": "buttons/shortcuts/02-command-palette.html",
-   "css": ".bb-palette {\n  display: inline-flex;\n  align-items: center;\n  gap: .6em;\n  box-sizing: border-box;\n  width: min(17rem, 100%);\n  padding: .55em .55em .55em .8em;\n  font: 400 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #5d5f63;\n  text-align: start;\n  background: #fff;\n  border: 1px solid #b9bbbe;\n  border-radius: 6px;\n  box-shadow: inset 0 1px 2px rgb(0 0 0 / .06);\n  cursor: pointer;\n}\n.bb-palette:hover { border-color: #3d3f43; color: #3d3f43; }\n.bb-palette svg { width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }\n.bb-palette__text { flex: 1; }\n.bb-palette kbd {\n  padding: .3em .45em;\n  font: 600 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #3d3f43;\n  background: #f1f1ef;\n  border: 1px solid #c6c8cb;\n  border-bottom-width: 2px;\n  border-radius: 4px;\n}\n.bb-palette:focus-visible { outline: 2px solid #3d3f43; outline-offset: 2px; }",
-   "html": "<button class=\"bb-palette\" type=\"button\" aria-keyshortcuts=\"Control+K\" aria-haspopup=\"dialog\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"10.5\" cy=\"10.5\" r=\"6\"/><path d=\"M15 15l5 5\"/></svg>\n  <span class=\"bb-palette__text\">Search or jump to</span>\n  <kbd aria-hidden=\"true\">Ctrl K</kbd>\n</button>"
+   "file": "buttons/shortcuts/02-command-palette.html"
   },
   {
    "id": "KB-03",
@@ -2612,9 +2388,7 @@ window.BUTTON_BANK = {
    "note": "The old desktop convention of underlining the letter that pairs with Alt. The underline appears while the button has keyboard focus or while hovered, so it doesn't clutter the label at rest. aria-keyshortcuts carries Alt+E.",
    "surface": "#e4e1da",
    "demo": null,
-   "file": "buttons/shortcuts/03-mnemonic.html",
-   "css": ".bb-mnemonic {\n  padding: .65em 1.3em;\n  font: 500 .9375rem/1 \"Segoe UI\", Tahoma, Geneva, sans-serif;\n  color: #232220;\n  background: linear-gradient(#fbfaf7, #ebe8e1);\n  border: 1px solid #8f8b82;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-mnemonic u { text-decoration: none; text-underline-offset: .15em; text-decoration-thickness: 1.5px; }\n.bb-mnemonic:hover u,\n.bb-mnemonic:focus-visible u { text-decoration: underline; }\n.bb-mnemonic:active { background: #e2ded5; }\n.bb-mnemonic:focus-visible { outline: 2px solid #232220; outline-offset: 2px; }",
-   "html": "<button class=\"bb-mnemonic\" type=\"button\" aria-keyshortcuts=\"Alt+E\"><u>E</u>xport as CSV</button>"
+   "file": "buttons/shortcuts/03-mnemonic.html"
   },
   {
    "id": "DV-01",
@@ -2631,9 +2405,7 @@ window.BUTTON_BANK = {
    "note": "An install command shown as it would appear in a terminal, with the $ prompt left out of what gets copied, so the pasted line runs as-is. The copy button sits inside the bar and changes to \"Copied\" once the clipboard write succeeds.",
    "surface": "#e6e8e4",
    "demo": "done",
-   "file": "buttons/dev/01-copy-command.html",
-   "css": ".bb-cmd {\n  display: flex;\n  align-items: center;\n  width: min(17.5rem, 100%);\n  box-sizing: border-box;\n  padding: .35rem .35rem .35rem .8rem;\n  font: 400 .8125rem/1.3 \"Cascadia Mono\", Consolas, \"Courier New\", monospace;\n  color: #e8ece6;\n  background: #1f2420;\n  border-radius: 5px;\n}\n.bb-cmd code { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; font: inherit; }\n.bb-cmd code::before { content: \"$ \"; color: #8fa293; user-select: none; }\n.bb-cmd button {\n  flex: none;\n  margin-inline-start: .5rem;\n  padding: .45em .7em;\n  font: 600 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1f2420;\n  background: #cfe3d3;\n  border: 0;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-cmd button:hover { background: #e2f0e5; }\n.bb-cmd__done { display: none; }\n.bb-cmd button[data-state=\"done\"] { background: #9be3ad; }\n.bb-cmd button[data-state=\"done\"] .bb-cmd__idle { display: none; }\n.bb-cmd button[data-state=\"done\"] .bb-cmd__done { display: inline; }\n.bb-cmd button:focus-visible { outline: 2px solid #cfe3d3; outline-offset: 2px; }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-cmd { border: 2px solid ButtonText; }\n}",
-   "html": "<div class=\"bb-cmd\">\n  <code>npm install field-notes</code>\n  <button type=\"button\" aria-label=\"Copy command: npm install field-notes\"><span class=\"bb-cmd__idle\">Copy</span><span class=\"bb-cmd__done\" role=\"status\">Copied</span></button>\n</div>"
+   "file": "buttons/dev/01-copy-command.html"
   },
   {
    "id": "DV-02",
@@ -2650,9 +2422,7 @@ window.BUTTON_BANK = {
    "note": "The pair for reviewing one suggested change. Each button carries its own sign (+ to keep, − to drop) as well as a colour, and the label names the action. Once decided, the hunk shows the outcome in words, with an Undo.",
    "surface": "#f3f4f2",
    "demo": "hunk",
-   "file": "buttons/dev/02-hunk-review.html",
-   "css": ".bb-hunk { width: min(17.5rem, 100%); font: 400 .8125rem/1.4 \"Cascadia Mono\", Consolas, monospace; border: 1px solid #c9cdc8; border-radius: 5px; overflow: hidden; background: #fff; }\n.bb-hunk pre { margin: 0; padding: .5rem .7rem; font: inherit; white-space: pre-wrap; }\n.bb-hunk del { display: block; text-decoration: none; color: #7a1f1a; background: #fbe9e7; }\n.bb-hunk ins { display: block; text-decoration: none; color: #1d5a32; background: #e5f4ea; }\n.bb-hunk__bar { display: flex; gap: .4rem; align-items: center; padding: .45rem .5rem; background: #f3f4f2; border-top: 1px solid #dfe2de; font-family: \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; }\n.bb-hunk__bar button {\n  display: inline-flex;\n  align-items: center;\n  gap: .35em;\n  padding: .4em .75em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  background: #fff;\n  border: 1px solid;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-hunk__bar b { font: 700 1rem/1 \"Cascadia Mono\", Consolas, monospace; }\n.bb-hunk__yes { color: #1d5a32; border-color: #8cbf9c; }\n.bb-hunk__no { color: #7a1f1a; border-color: #d29a94; }\n.bb-hunk__yes:hover { background: #e5f4ea; }\n.bb-hunk__no:hover { background: #fbe9e7; }\n.bb-hunk__result, .bb-hunk__bar .bb-hunk__undo { display: none; } /* beats .bb-hunk__bar button */\n.bb-hunk__result { flex: 1; color: #3d443f; }\n.bb-hunk[data-state] .bb-hunk__bar .bb-hunk__yes, .bb-hunk[data-state] .bb-hunk__bar .bb-hunk__no { display: none; }\n.bb-hunk[data-state] .bb-hunk__result, .bb-hunk[data-state] .bb-hunk__bar .bb-hunk__undo { display: inline-flex; }\n.bb-hunk[data-state=\"accepted\"] del, .bb-hunk[data-state=\"rejected\"] ins { display: none; }\n.bb-hunk[data-state=\"accepted\"] ins, .bb-hunk[data-state=\"rejected\"] del { color: #2a2f2b; background: none; }\n.bb-hunk__kept, .bb-hunk__dropped { display: none; }\n.bb-hunk[data-state=\"accepted\"] .bb-hunk__kept,\n.bb-hunk[data-state=\"rejected\"] .bb-hunk__dropped { display: inline; }\n.bb-hunk__undo { color: #2a2f2b; border-color: #a9afaa; }\n.bb-hunk__bar button:focus-visible { outline: 2px solid #2a2f2b; outline-offset: 2px; }",
-   "html": "<div class=\"bb-hunk\">\n<pre><del>  timeout: 30,</del><ins>  timeout: 60,</ins></pre>\n  <div class=\"bb-hunk__bar\">\n    <button type=\"button\" class=\"bb-hunk__yes\"><b aria-hidden=\"true\">+</b>Keep</button>\n    <button type=\"button\" class=\"bb-hunk__no\"><b aria-hidden=\"true\">−</b>Drop</button>\n    <span class=\"bb-hunk__result\" role=\"status\"><span class=\"bb-hunk__kept\">Change kept.</span><span class=\"bb-hunk__dropped\">Change dropped.</span></span>\n    <button type=\"button\" class=\"bb-hunk__undo\">Undo</button>\n  </div>\n</div>"
+   "file": "buttons/dev/02-hunk-review.html"
   },
   {
    "id": "DV-03",
@@ -2669,9 +2439,7 @@ window.BUTTON_BANK = {
    "note": "A notebook cell's run control. It shows the execution count in brackets, the way notebooks number their runs, and a spinner square while running. The shortcut, Shift Enter, is printed on the button and declared with aria-keyshortcuts.",
    "surface": "#f4f4f1",
    "demo": "run-cell",
-   "file": "buttons/dev/03-run-cell.html",
-   "css": ".bb-cell {\n  display: inline-flex;\n  align-items: center;\n  gap: .6rem;\n  font: 400 .8125rem/1 \"Cascadia Mono\", Consolas, monospace;\n  font-variant-numeric: tabular-nums;\n  color: #5b5e58;\n}\n.bb-cell__count { min-width: 2.6em; text-align: end; }\n.bb-cell button {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding: .45em .8em .45em .55em;\n  font: 600 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1e211d;\n  background: #fff;\n  border: 1px solid #b3b6ae;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-cell button:hover { border-color: #1e211d; }\n.bb-cell__icon { width: 1rem; height: 1rem; display: grid; place-items: center; }\n.bb-cell__icon::before { content: \"\"; width: 0; height: 0; border-block: .32rem solid transparent; border-inline-start: .55rem solid #2d6a4f; margin-inline-start: .15rem; }\n.bb-cell kbd { padding: .15em .35em; font: 600 .6875rem/1 \"Segoe UI\", Arial, sans-serif; color: #5b5e58; border: 1px solid #c9cbc4; border-radius: 3px; }\n.bb-cell[data-state=\"running\"] .bb-cell__icon::before { margin: 0; border: 2px solid #2d6a4f; border-right-color: transparent; width: .7rem; height: .7rem; border-radius: 50%; animation: bb-cell-spin .7s linear infinite; }\n.bb-cell[data-state=\"running\"] button { cursor: progress; }\n.bb-cell button:focus-visible { outline: 2px solid #1e211d; outline-offset: 2px; }\n@keyframes bb-cell-spin { to { rotate: 1turn; } }\n@media (prefers-reduced-motion: reduce) { .bb-cell[data-state=\"running\"] .bb-cell__icon::before { animation: none; border-right-color: #2d6a4f; opacity: .6; } }",
-   "html": "<div class=\"bb-cell\">\n  <span class=\"bb-cell__count\">[3]</span>\n  <button type=\"button\" aria-keyshortcuts=\"Shift+Enter\"><span class=\"bb-cell__icon\" aria-hidden=\"true\"></span>Run cell <kbd aria-hidden=\"true\">Shift Enter</kbd></button>\n</div>"
+   "file": "buttons/dev/03-run-cell.html"
   },
   {
    "id": "DV-04",
@@ -2688,9 +2456,7 @@ window.BUTTON_BANK = {
    "note": "\"Deploy\" on its own hides the two facts that matter: what is going out and where. This button names both, \"Deploy a1b2c3d to production\", and says how much changes, \"3 commits since the last deploy\", as its description. Production is marked by a red edge and the word itself, so a staging button beside it cannot be mistaken for it.",
    "surface": "#e3e5e8",
    "demo": null,
-   "file": "buttons/dev/04-deploy.html",
-   "css": ".bb-deploy {\n  display: inline-grid;\n  gap: .3em;\n  padding: .7em 1.1em .7em 1em;\n  font: 600 .9375rem/1.25 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #eef0f2;\n  text-align: start;\n  background: #22272d;\n  border: 0;\n  border-inline-start: 6px solid #d9452f;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-deploy:hover { background: #2c333a; }\n.bb-deploy:active { translate: 0 1px; }\n.bb-deploy code { padding: .05em .35em; font: 500 .875em/1 \"Cascadia Mono\", Consolas, \"Courier New\", monospace; background: #3a424b; border-radius: 3px; }\n.bb-deploy__env { padding-inline: .3em; color: #22272d; background: #ff8a76; border-radius: 2px; }\n.bb-deploy__meta { font-size: .75rem; font-weight: 400; color: #b9c0c7; }\n.bb-deploy:focus-visible { outline: 2px solid #22272d; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-deploy:active { translate: none; } }\n@media (forced-colors: active) {\n  .bb-deploy { border: 2px solid ButtonText; border-inline-start-width: 8px; }\n  .bb-deploy__env { border: 1px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-deploy\" type=\"button\" aria-describedby=\"bb-deploy-meta\">\n  <span>Deploy <code>a1b2c3d</code> to <span class=\"bb-deploy__env\">production</span></span>\n  <span class=\"bb-deploy__meta\" id=\"bb-deploy-meta\" aria-hidden=\"true\">3 commits since the last deploy</span>\n</button>"
+   "file": "buttons/dev/04-deploy.html"
   },
   {
    "id": "DV-05",
@@ -2707,9 +2473,7 @@ window.BUTTON_BANK = {
    "note": "The two answers for a git bisect: does the bug happen at this commit or not. The strip above the buttons shows the commits still in play, with the last good one on the left, the known bad one on the right and the one being tested marked, so you can see the range halve with each answer. The question names the commit, and the commits and steps left are read out after each answer. Your code runs the checkout and passes back the next commit.",
    "surface": "#22262b",
    "demo": "bisect",
-   "file": "buttons/dev/05-bisect.html",
-   "css": ".bb-bisect {\n  display: grid;\n  gap: .6rem;\n  max-width: 17rem;\n  font: 400 .875rem/1.4 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #e6e8ea;\n}\n.bb-bisect__range { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; height: 1.6rem; }\n.bb-bisect__range i { background: #4d5560; border-radius: 1px; }\n.bb-bisect__range i[data-out] { background: #30363d; }\n.bb-bisect__range i[data-good] { background: #5fb87a; }\n.bb-bisect__range i[data-bad] { background: #e5675c; }\n.bb-bisect__range i[data-at] { background: #f0c84b; translate: 0 -4px; box-shadow: 0 4px 0 #f0c84b; }\n.bb-bisect__q { margin: 0; }\n.bb-bisect code { font: 600 .875rem/1 Consolas, \"SFMono-Regular\", Menlo, monospace; color: #f0c84b; }\n.bb-bisect__row { display: flex; gap: .5rem; }\n.bb-bisect button {\n  flex: 1;\n  padding: .55em .8em .5em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #e6e8ea;\n  background: #2d333a;\n  border: 1px solid #59626d;\n  border-bottom: 3px solid var(--mark);\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-bisect button:first-child { --mark: #5fb87a; }\n.bb-bisect button:last-child { --mark: #e5675c; }\n.bb-bisect button:hover { background: #363d45; }\n.bb-bisect button:active { translate: 0 1px; }\n.bb-bisect button[aria-disabled=\"true\"] { color: #a4abb3; background: none; border-color: #444b53; cursor: default; translate: none; }\n.bb-bisect button:focus-visible { outline: 2px solid #f0c84b; outline-offset: 2px; }\n.bb-bisect__left { margin: 0; font-size: .8125rem; color: #b3bac2; }\n.bb-bisect__live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n@media (prefers-reduced-motion: no-preference) { .bb-bisect__range i { transition: background .2s, translate .2s; } }\n@media (forced-colors: active) {\n  .bb-bisect__range i { forced-color-adjust: none; background: GrayText; }\n  .bb-bisect__range i[data-out] { background: Canvas; outline: 1px solid GrayText; }\n  .bb-bisect__range i[data-good], .bb-bisect__range i[data-bad] { background: CanvasText; }\n  .bb-bisect__range i[data-at] { background: Highlight; box-shadow: none; }\n  .bb-bisect button { border: 2px solid ButtonText; }\n  .bb-bisect button[aria-disabled=\"true\"] { color: GrayText; border-color: GrayText; }\n}",
-   "html": "<div class=\"bb-bisect\" role=\"group\" aria-labelledby=\"bb-bisect-q\">\n  <div class=\"bb-bisect__range\" aria-hidden=\"true\"><i data-good></i><i></i><i></i><i></i><i></i><i></i><i data-at></i><i></i><i></i><i></i><i></i><i></i><i data-bad></i></div>\n  <p class=\"bb-bisect__q\" id=\"bb-bisect-q\">Does the bug happen at <code>4e81b02</code>?</p>\n  <div class=\"bb-bisect__row\">\n    <button type=\"button\" data-mark=\"good\">Good</button>\n    <button type=\"button\" data-mark=\"bad\">Bad</button>\n  </div>\n  <p class=\"bb-bisect__left\">12 commits left, about 4 steps</p>\n  <p class=\"bb-bisect__live\" role=\"status\"></p>\n</div>"
+   "file": "buttons/dev/05-bisect.html"
   },
   {
    "id": "IC-01",
@@ -2725,9 +2489,7 @@ window.BUTTON_BANK = {
    "note": "Three bars fold into a cross when the menu opens. The motion is tied to aria-expanded, so the icon can never disagree with what screen readers are told.",
    "surface": "#e7e5df",
    "demo": null,
-   "file": "buttons/icon/01-menu.html",
-   "css": ".bb-menu {\n  width: 3rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #1f1d1a;\n  background: none;\n  border: 1.5px solid #1f1d1a;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-menu:hover { background: #fff; }\n.bb-menu__bars { position: relative; width: 1.3rem; height: 2px; background: currentColor; transition: background 0s .15s; }\n.bb-menu__bars::before,\n.bb-menu__bars::after {\n  content: \"\";\n  position: absolute;\n  left: 0;\n  width: 100%;\n  height: 2px;\n  background: currentColor;\n  transition: translate .15s .15s, rotate .15s 0s;\n}\n.bb-menu__bars::before { translate: 0 -6px; }\n.bb-menu__bars::after { translate: 0 6px; }\n.bb-menu[aria-expanded=\"true\"] .bb-menu__bars { background: transparent; transition-delay: 0s; }\n.bb-menu[aria-expanded=\"true\"] .bb-menu__bars::before,\n.bb-menu[aria-expanded=\"true\"] .bb-menu__bars::after { translate: 0 0; transition: translate .15s 0s, rotate .15s .15s; }\n.bb-menu[aria-expanded=\"true\"] .bb-menu__bars::before { rotate: 45deg; }\n.bb-menu[aria-expanded=\"true\"] .bb-menu__bars::after { rotate: -45deg; }\n.bb-menu:focus-visible { outline: 2px solid #1f1d1a; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-menu__bars, .bb-menu__bars::before, .bb-menu__bars::after { transition: none !important; } }\n@media (forced-colors: active) {\n  .bb-menu__bars, .bb-menu__bars::before, .bb-menu__bars::after { forced-color-adjust: none; background: ButtonText; }\n  .bb-menu[aria-expanded=\"true\"] .bb-menu__bars { background: transparent; }\n}",
-   "html": "<button class=\"bb-menu\" type=\"button\" aria-expanded=\"false\" aria-controls=\"site-menu\" aria-label=\"Menu\">\n  <span class=\"bb-menu__bars\" aria-hidden=\"true\"></span>\n</button>"
+   "file": "buttons/icon/01-menu.html"
   },
   {
    "id": "IC-02",
@@ -2743,9 +2505,7 @@ window.BUTTON_BANK = {
    "note": "Two halves morph between a triangle and two bars with clip-path. The name stays \"Play\" and aria-pressed carries the state, which is the pattern WAI-ARIA recommends for toggles.",
    "surface": "#1d1f24",
    "demo": null,
-   "file": "buttons/icon/02-play.html",
-   "css": ".bb-play {\n  width: 3.5rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #1d1f24;\n  background: #f1efe9;\n  border: 0;\n  border-radius: 50%;\n  cursor: pointer;\n  transition: transform .1s;\n}\n.bb-play:active { transform: scale(.94); }\n.bb-play__shape {\n  position: relative;\n  width: 1.125rem;\n  height: 1.25rem;\n  translate: .15rem 0;\n  transition: translate .25s cubic-bezier(.4, 0, .2, 1);\n}\n/* two halves: together a triangle, apart two bars. Each morphs its own clip-path. */\n.bb-play__shape::before,\n.bb-play__shape::after {\n  content: \"\";\n  position: absolute;\n  top: 0;\n  width: 50%;\n  height: 100%;\n  background: currentColor;\n  transition: clip-path .25s cubic-bezier(.4, 0, .2, 1);\n}\n.bb-play__shape::before { left: 0; clip-path: polygon(0 0, 100% 25%, 100% 75%, 0 100%); }\n.bb-play__shape::after { left: 50%; clip-path: polygon(0 25%, 100% 50%, 100% 50%, 0 75%); }\n.bb-play[aria-pressed=\"true\"] .bb-play__shape { translate: 0 0; }\n.bb-play[aria-pressed=\"true\"] .bb-play__shape::before { clip-path: polygon(0 0, 70% 0, 70% 100%, 0 100%); }\n.bb-play[aria-pressed=\"true\"] .bb-play__shape::after { clip-path: polygon(30% 0, 100% 0, 100% 100%, 30% 100%); }\n.bb-play:focus-visible { outline: 2px solid #f1efe9; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-play, .bb-play__shape, .bb-play__shape::before, .bb-play__shape::after { transition: none; } }\n@media (forced-colors: active) {\n  .bb-play { border: 2px solid ButtonText; }\n  .bb-play__shape::before, .bb-play__shape::after { forced-color-adjust: none; background: ButtonText; }\n}",
-   "html": "<button class=\"bb-play\" type=\"button\" aria-pressed=\"false\" aria-label=\"Play\">\n  <span class=\"bb-play__shape\" aria-hidden=\"true\"></span>\n</button>"
+   "file": "buttons/icon/02-play.html"
   },
   {
    "id": "IC-03",
@@ -2762,9 +2522,7 @@ window.BUTTON_BANK = {
    "note": "An icon button whose tooltip is its accessible name, through aria-labelledby. The label appears on hover and on keyboard focus, so sighted keyboard users get it too.",
    "surface": "#e8eaec",
    "demo": null,
-   "file": "buttons/icon/03-tooltip.html",
-   "css": ".bb-tip { position: relative; display: inline-block; }\n.bb-tip button {\n  width: 2.75rem;\n  aspect-ratio: 1;\n  display: grid;\n  place-items: center;\n  color: #22262b;\n  background: #fff;\n  border: 1px solid #b8bec5;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-tip button:hover { border-color: #22262b; }\n.bb-tip svg { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-tip [role=\"tooltip\"] {\n  position: absolute;\n  left: 50%;\n  bottom: calc(100% + 8px);\n  padding: .4em .6em;\n  font: 500 .8125rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  white-space: nowrap;\n  color: #fff;\n  background: #22262b;\n  border-radius: 3px;\n  pointer-events: none;\n  opacity: 0;\n  translate: -50% 4px;\n  transition: opacity .15s, translate .15s;\n}\n.bb-tip [role=\"tooltip\"]::after {\n  content: \"\";\n  position: absolute;\n  left: 50%;\n  top: 100%;\n  border: 5px solid transparent;\n  border-top-color: #22262b;\n  translate: -50% 0;\n}\n.bb-tip button:hover + [role=\"tooltip\"],\n.bb-tip button:focus-visible + [role=\"tooltip\"] { opacity: 1; translate: -50% 0; transition-delay: .2s; }\n.bb-tip button:focus-visible { outline: 2px solid #22262b; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .bb-tip [role=\"tooltip\"] { transition: none; } }",
-   "html": "<span class=\"bb-tip\">\n  <button type=\"button\" aria-labelledby=\"bb-tip-print\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M7 9V3h10v6M7 17H4v-7h16v7h-3\"/><path d=\"M7 14h10v7H7z\"/></svg>\n  </button>\n  <span role=\"tooltip\" id=\"bb-tip-print\">Print invoice</span>\n</span>"
+   "file": "buttons/icon/03-tooltip.html"
   },
   {
    "id": "IC-04",
@@ -2780,9 +2538,7 @@ window.BUTTON_BANK = {
    "note": "The bin lid tips open on hover, as a warning that something is about to go in. It is drawn as two SVG groups so only the lid moves.",
    "surface": "#f3eeee",
    "demo": null,
-   "file": "buttons/icon/04-trash.html",
-   "css": ".bb-trash {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  font: 500 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #8f1d1d;\n  background: #fff;\n  border: 1px solid #e0bcbc;\n  border-radius: 4px;\n  padding: .65em 1em .65em .8em;\n  cursor: pointer;\n}\n.bb-trash:hover { border-color: #8f1d1d; }\n.bb-trash svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; overflow: visible; }\n.bb-trash__lid { transform-origin: 19px 6px; transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }\n.bb-trash:hover .bb-trash__lid,\n.bb-trash:focus-visible .bb-trash__lid { transform: translateY(-1.5px) rotate(18deg); }\n.bb-trash:focus-visible { outline: 2px solid #8f1d1d; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-trash__lid { transition: none; } }",
-   "html": "<button class=\"bb-trash\" type=\"button\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <g class=\"bb-trash__lid\"><path d=\"M4 6h16\"/><path d=\"M9 6V4h6v2\"/></g>\n    <path d=\"M6 9l1 11h10l1-11M10 12v5M14 12v5\"/>\n  </svg>\n  Delete\n</button>"
+   "file": "buttons/icon/04-trash.html"
   },
   {
    "id": "IC-05",
@@ -2798,9 +2554,7 @@ window.BUTTON_BANK = {
    "note": "The arrow drops into the tray and a fresh one comes down from above, one loop per hover. The label says what you get, here a PDF.",
    "surface": "#e5ebe8",
    "demo": null,
-   "file": "buttons/icon/05-download.html",
-   "css": ".bb-dl {\n  display: inline-flex;\n  align-items: center;\n  gap: .55em;\n  font: 600 .9375rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #f2f6f4;\n  background: #24443a;\n  border: 0;\n  border-radius: 4px;\n  padding: .8em 1.2em .8em 1em;\n  cursor: pointer;\n}\n.bb-dl:hover { background: #2c5347; }\n.bb-dl > svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-dl:hover .bb-dl__arrow,\n.bb-dl:focus-visible .bb-dl__arrow { animation: bb-dl-drop .6s cubic-bezier(.5, 0, .5, 1); }\n.bb-dl small { font-weight: 400; opacity: .75; }\n.bb-dl:focus-visible { outline: 2px solid #24443a; outline-offset: 3px; }\n@keyframes bb-dl-drop {\n  49% { transform: translateY(12px); }\n  50% { transform: translateY(-14px); }\n}\n@media (prefers-reduced-motion: reduce) { .bb-dl:hover .bb-dl__arrow, .bb-dl:focus-visible .bb-dl__arrow { animation: none; } }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-dl { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-dl\" type=\"button\">\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\">\n    <svg width=\"24\" height=\"16\" viewBox=\"0 0 24 16\" overflow=\"hidden\"><g class=\"bb-dl__arrow\"><path d=\"M12 3v11M7.5 9.5L12 14l4.5-4.5\"/></g></svg>\n    <path d=\"M4 15v4h16v-4\"/>\n  </svg>\n  Download <small>PDF, 2.4 MB</small>\n</button>"
+   "file": "buttons/icon/05-download.html"
   },
   {
    "id": "RD-01",
@@ -2817,9 +2571,7 @@ window.BUTTON_BANK = {
    "note": "Three sizes of the letter A, each set at the size it will produce, so the choice shows its own result. They are native radios, and :has() resizes the sample paragraph live with no script. In a real page, apply the choice to the root font size.",
    "surface": "#f5f2ea",
    "demo": null,
-   "file": "buttons/reading/01-text-size.html",
-   "css": ".bb-size { display: inline-grid; gap: .7rem; width: min(16rem, 100%); font-family: Georgia, \"Times New Roman\", serif; color: #2b2720; }\n.bb-size fieldset { display: flex; align-items: flex-end; gap: .3rem; margin: 0; padding: 0; border: 0; }\n.bb-size legend { padding: 0 0 .4rem; font: 600 .8125rem/1 \"Segoe UI\", Arial, sans-serif; }\n.bb-size label {\n  position: relative;\n  min-width: 2.6rem;\n  min-height: 2.6rem;\n  display: grid;\n  place-items: end center;\n  padding-bottom: .35rem;\n  line-height: 1;\n  background: #fff;\n  border: 1px solid #c8bfae;\n  border-radius: 4px;\n  cursor: pointer;\n}\n.bb-size input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }\n.bb-size label:nth-of-type(1) { font-size: .875rem; }\n.bb-size label:nth-of-type(2) { font-size: 1.125rem; }\n.bb-size label:nth-of-type(3) { font-size: 1.5rem; }\n.bb-size label:hover { border-color: #2b2720; }\n.bb-size label:has(:checked) { color: #fff; background: #2b2720; border-color: #2b2720; }\n.bb-size label:has(:focus-visible) { outline: 2px solid #2b2720; outline-offset: 2px; }\n.bb-size p { margin: 0; font-size: 1rem; line-height: 1.45; }\n.bb-size:has([value=\"s\"]:checked) p { font-size: .875rem; }\n.bb-size:has([value=\"l\"]:checked) p { font-size: 1.25rem; }\n@media (forced-colors: active) {\n  .bb-size label:has(:checked) { forced-color-adjust: none; color: HighlightText; background: Highlight; border-color: Highlight; }\n}",
-   "html": "<div class=\"bb-size\">\n  <fieldset>\n    <legend>Text size</legend>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"s\" aria-label=\"Small\">A</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"m\" checked aria-label=\"Medium\">A</label>\n    <label><input type=\"radio\" name=\"bb-size\" value=\"l\" aria-label=\"Large\">A</label>\n  </fieldset>\n  <p>The tide was out, and the harbour smelled of rope.</p>\n</div>"
+   "file": "buttons/reading/01-text-size.html"
   },
   {
    "id": "RD-02",
@@ -2837,9 +2589,7 @@ window.BUTTON_BANK = {
    "note": "\"Listen to this article\" with its length in minutes, so people know what they are starting. While playing, the speaker's three bars move like a level meter, and pressing again pauses. With reduced motion the bars stand still at different heights.",
    "surface": "#eceef2",
    "demo": "listen",
-   "file": "buttons/reading/02-read-aloud.html",
-   "css": ".bb-listen {\n  display: inline-flex;\n  align-items: center;\n  gap: .7em;\n  padding: .55em 1.1em .55em .6em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #1f2533;\n  text-align: start;\n  background: #fff;\n  border: 1px solid #b7bdca;\n  border-radius: 99px;\n  cursor: pointer;\n}\n.bb-listen:hover { border-color: #1f2533; }\n.bb-listen__bars { display: flex; align-items: flex-end; gap: 3px; width: 2.2rem; height: 2.2rem; padding: .55rem .6rem; box-sizing: border-box; color: #fff; background: #3a4a7a; border-radius: 50%; }\n.bb-listen__bars i { flex: 1; height: 40%; background: currentColor; border-radius: 1px; }\n.bb-listen__bars i:nth-child(2) { height: 80%; }\n.bb-listen__bars i:nth-child(3) { height: 55%; }\n.bb-listen small { display: block; font-weight: 400; font-size: .8125rem; color: #535b6b; }\n.bb-listen .bb-listen__pause { display: none; } /* beats .bb-listen small */\n.bb-listen[aria-pressed=\"true\"] .bb-listen__bars i { animation: bb-listen-level .9s ease-in-out infinite alternate; }\n.bb-listen[aria-pressed=\"true\"] .bb-listen__bars i:nth-child(2) { animation-delay: -.3s; }\n.bb-listen[aria-pressed=\"true\"] .bb-listen__bars i:nth-child(3) { animation-delay: -.6s; }\n.bb-listen[aria-pressed=\"true\"] .bb-listen__play { display: none; }\n.bb-listen[aria-pressed=\"true\"] .bb-listen__pause { display: block; }\n.bb-listen:focus-visible { outline: 2px solid #1f2533; outline-offset: 3px; }\n@keyframes bb-listen-level { from { height: 25%; } to { height: 95%; } }\n@media (prefers-reduced-motion: reduce) { .bb-listen[aria-pressed=\"true\"] .bb-listen__bars i { animation: none; } }\n@media (forced-colors: active) {\n  .bb-listen__bars i { forced-color-adjust: none; background: ButtonText; }\n}",
-   "html": "<button class=\"bb-listen\" type=\"button\" aria-pressed=\"false\">\n  <span class=\"bb-listen__bars\" aria-hidden=\"true\"><i></i><i></i><i></i></span>\n  <span>Listen to this article <small class=\"bb-listen__play\">7 minutes</small><small class=\"bb-listen__pause\">Playing, press to pause</small></span>\n</button>"
+   "file": "buttons/reading/02-read-aloud.html"
   },
   {
    "id": "RD-03",
@@ -2856,9 +2606,7 @@ window.BUTTON_BANK = {
    "note": "An offer to switch language should be written in the language it offers, since that is the one the reader understands. Each label carries its own lang attribute, so screen readers pronounce it correctly, and the current language is marked with aria-current.",
    "surface": "#eef0ea",
    "demo": null,
-   "file": "buttons/reading/03-translate-offer.html",
-   "css": ".bb-lang { display: inline-flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; font: 500 .875rem/1 \"Segoe UI\", Tahoma, \"Noto Sans\", Arial, sans-serif; }\n.bb-lang a {\n  display: inline-flex;\n  align-items: baseline;\n  gap: .4em;\n  padding: .55em .8em;\n  color: #24302a;\n  text-decoration: none;\n  background: #fff;\n  border: 1px solid #b4bfb8;\n  border-radius: 4px;\n}\n.bb-lang a small { font-size: .6875rem; font-weight: 700; letter-spacing: .04em; color: #5b675f; }\n.bb-lang a:hover { border-color: #24302a; }\n.bb-lang a[aria-current=\"true\"] { color: #fff; background: #24302a; border-color: #24302a; }\n.bb-lang a[aria-current=\"true\"] small { color: #c9d6ce; }\n.bb-lang a:focus-visible { outline: 2px solid #24302a; outline-offset: 2px; }\n@media (forced-colors: active) {\n  .bb-lang a[aria-current=\"true\"], .bb-lang a[aria-current=\"true\"] small { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n}",
-   "html": "<ul class=\"bb-lang\" aria-label=\"Language\">\n  <li><a href=\"#\" lang=\"en\" hreflang=\"en\" aria-current=\"true\">English <small aria-hidden=\"true\">EN</small></a></li>\n  <li><a href=\"#\" lang=\"es\" hreflang=\"es\">Leer en español <small aria-hidden=\"true\">ES</small></a></li>\n  <li><a href=\"#\" lang=\"pl\" hreflang=\"pl\">Czytaj po polsku <small aria-hidden=\"true\">PL</small></a></li>\n</ul>"
+   "file": "buttons/reading/03-translate-offer.html"
   },
   {
    "id": "RD-04",
@@ -2875,9 +2623,7 @@ window.BUTTON_BANK = {
    "note": "A superscript footnote number that opens its note right under the paragraph, so the reader never loses their place by jumping to the foot of the page. It is a real button with aria-expanded and aria-controls, and its name says which note it opens (\"Note 3\"), not just \"3\". The number is drawn larger than a normal superscript so it is a target you can hit. Your code can put the note anywhere; it only has to follow the paragraph in reading order.",
    "surface": "#f7f6f2",
    "demo": null,
-   "file": "buttons/reading/04-footnote.html",
-   "css": ".bb-fn { max-width: 21rem; font: 400 1rem/1.55 Georgia, \"Times New Roman\", serif; color: #2b2925; }\n.bb-fn p { margin: 0; }\n.bb-fn button {\n  display: inline-grid;\n  place-items: center;\n  min-width: 1.35rem;\n  height: 1.5rem;\n  margin-inline: 0 1px;\n  padding: 0 .25rem;\n  font: 700 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  font-variant-numeric: tabular-nums;\n  color: #8a2b16;\n  vertical-align: .45em;\n  background: none;\n  border: 1px solid transparent;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-fn button:hover { border-color: #c9a79c; }\n.bb-fn button[aria-expanded=\"true\"] { color: #fff; background: #8a2b16; }\n.bb-fn button:focus-visible { outline: 2px solid #2b2925; outline-offset: 2px; }\n.bb-fn__note {\n  display: none;\n  margin: .6rem 0 0;\n  padding: .45rem 0 .45rem .75rem;\n  font-size: .875rem;\n  line-height: 1.45;\n  color: #45413a;\n  border-inline-start: 2px solid #8a2b16;\n}\n.bb-fn__note b { font: 700 .75rem/1 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif; color: #8a2b16; margin-inline-end: .35em; }\n.bb-fn__vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }\n.bb-fn:has([aria-expanded=\"true\"]) .bb-fn__note { display: block; }\n@media (forced-colors: active) {\n  .bb-fn button { border-color: ButtonText; }\n  .bb-fn button[aria-expanded=\"true\"] { forced-color-adjust: none; color: HighlightText; background: Highlight; }\n  .bb-fn__note { border-inline-start-color: CanvasText; }\n}",
-   "html": "<div class=\"bb-fn\">\n  <p>The recipe asks for bread flour, but plain flour works if you knead it for longer<button type=\"button\" aria-expanded=\"false\" aria-controls=\"bb-fn-3\"><span class=\"bb-fn__vh\">Note </span>3</button>.</p>\n  <p class=\"bb-fn__note\" id=\"bb-fn-3\"><b>3</b> Plain flour has less protein, so the dough takes longer to turn smooth and stretchy.</p>\n</div>"
+   "file": "buttons/reading/04-footnote.html"
   },
   {
    "id": "RB-01",
@@ -2894,9 +2640,7 @@ window.BUTTON_BANK = {
    "note": "One stylesheet for both directions. Padding, gap and alignment use logical properties, and the chevron flips under :dir(rtl), so the Arabic copy on the right needs no extra class. The arrow keeps pointing the way the reader is going.",
    "surface": "#ecefe9",
    "demo": null,
-   "file": "buttons/robust/01-mirrored.html",
-   "css": ".bb-mirror {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding-block: .75em;\n  padding-inline: 1.2em .9em;\n  font: 600 1rem/1.2 \"Segoe UI\", Tahoma, \"Noto Sans Arabic\", Arial, sans-serif;\n  color: #fff;\n  text-align: start;\n  background: #2c4a3e;\n  border: 0;\n  border-start-start-radius: 4px;\n  border-end-start-radius: 4px;\n  border-start-end-radius: 1.4em;\n  border-end-end-radius: 1.4em;\n  cursor: pointer;\n}\n.bb-mirror + .bb-mirror { margin-inline-start: .75rem; }\n.bb-mirror:hover { background: #36594b; }\n.bb-mirror svg { width: 1.1em; height: 1.1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n.bb-mirror:dir(rtl) svg { scale: -1 1; }\n.bb-mirror:focus-visible { outline: 2px solid #2c4a3e; outline-offset: 3px; }\n@media (forced-colors: active) {\n  .bb-mirror { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-mirror\" type=\"button\">Next step<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>\n<button class=\"bb-mirror\" type=\"button\" dir=\"rtl\" lang=\"ar\">الخطوة التالية<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 5l7 7-7 7\"/></svg></button>"
+   "file": "buttons/robust/01-mirrored.html"
   },
   {
    "id": "RB-02",
@@ -2914,9 +2658,7 @@ window.BUTTON_BANK = {
    "note": "Built for the label that gets translated into German, or the reader at 200% text size. There are no fixed heights, sizes are in em, the label wraps and hyphenates instead of overflowing (a soft hyphen marks the break in the long compound, since not every browser ships a German dictionary), and the icon stays with the first line. The 44px minimum target holds at any size.",
    "surface": "#f4f1eb",
    "demo": null,
-   "file": "buttons/robust/02-long-label.html",
-   "css": ".bb-longlabel {\n  display: inline-flex;\n  align-items: flex-start;\n  gap: .55em;\n  max-inline-size: 14em;\n  min-block-size: 2.75rem;\n  padding: .7em 1em;\n  font: 600 1rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  text-align: start;\n  overflow-wrap: anywhere;\n  hyphens: auto;\n  text-wrap: balance;\n  background: #3d3357;\n  border: 0;\n  border-radius: .35em;\n  cursor: pointer;\n}\n.bb-longlabel:hover { background: #4a3f68; }\n.bb-longlabel svg { flex: none; width: 1.1em; height: 1.3em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }\n.bb-longlabel:focus-visible { outline: 2px solid #3d3357; outline-offset: 3px; }\n@media (forced-colors: active) { /* contrast themes drop shadows and fills, so draw the edge */\n  .bb-longlabel { border: 2px solid ButtonText; }\n}",
-   "html": "<button class=\"bb-longlabel\" type=\"button\" lang=\"de\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7.5\"/></svg>Datenschutz&shy;einstellungen speichern und fortfahren</button>"
+   "file": "buttons/robust/02-long-label.html"
   },
   {
    "id": "RB-05",
@@ -2933,9 +2675,7 @@ window.BUTTON_BANK = {
    "note": "A download link styled as a button on screen. On paper it turns into plain underlined text followed by its full address, because a printed page has no way to follow a click. It uses @media print and attr(href).",
    "surface": "#eceae4",
    "demo": null,
-   "file": "buttons/robust/05-printable-link.html",
-   "css": ".bb-printlink {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding: .7em 1.1em .7em .9em;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  text-decoration: none;\n  background: #33424f;\n  border-radius: 4px;\n}\n.bb-printlink:hover { background: #3f5162; }\n.bb-printlink svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-printlink:focus-visible { outline: 2px solid #33424f; outline-offset: 3px; }\n@media print {\n  .bb-printlink { display: inline; padding: 0; color: #000; background: none; text-decoration: underline; }\n  .bb-printlink svg { display: none; }\n  .bb-printlink::after { content: \" (\" attr(href) \")\"; font-weight: 400; text-decoration: none; }\n}",
-   "html": "<a class=\"bb-printlink\" href=\"https://example.com/reports/2026-annual.pdf\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3v12M7 10l5 5 5-5M5 20h14\"/></svg>Annual report (PDF, 3 MB)</a>"
+   "file": "buttons/robust/05-printable-link.html"
   },
   {
    "id": "RB-06",
@@ -2952,9 +2692,7 @@ window.BUTTON_BANK = {
    "note": "Hazard tape (BR-02) that keeps its warning in contrast themes. The yellow and black stripes are a background, and contrast themes erase them, which takes the warning away from a delete button. This one adds a warning triangle to the label, and under forced colours it draws a thick dashed border in system colours.",
    "surface": "#ececec",
    "demo": null,
-   "file": "buttons/robust/06-hazard-contrast.html",
-   "css": ".bb-hazard2 {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  font: 800 1rem/1 \"Helvetica Neue\", Arial, sans-serif;\n  color: #111;\n  background: linear-gradient(#fff 0 0) padding-box, #111;\n  border: 6px solid transparent;\n  padding: .8em 1.3em;\n  cursor: pointer;\n}\n.bb-hazard2 svg { width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; }\n.bb-hazard2:hover,\n.bb-hazard2:focus-visible {\n  background:\n    linear-gradient(#fff 0 0) padding-box,\n    repeating-linear-gradient(-45deg, #ffcc00 0 10px, #111 10px 20px) border-box;\n}\n.bb-hazard2:active { background: linear-gradient(#ffcc00 0 0) padding-box, #111; }\n.bb-hazard2:focus-visible { outline: 2px solid #111; outline-offset: 3px; }\n@media (forced-colors: active) {\n  .bb-hazard2 { border: 4px dashed ButtonText; }\n  .bb-hazard2:hover { border-color: Highlight; }\n  .bb-hazard2:focus-visible { outline-color: Highlight; }\n}",
-   "html": "<button class=\"bb-hazard2\" type=\"button\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.5L21.5 20h-19z\"/><path d=\"M12 10v4.5M12 17v.01\"/></svg>Delete project</button>"
+   "file": "buttons/robust/06-hazard-contrast.html"
   },
   {
    "id": "RB-07",
@@ -2971,9 +2709,7 @@ window.BUTTON_BANK = {
    "note": "Dense rows want small icons, and fingers want big targets. Each icon here is drawn at 20px, while an invisible 44px circle around it takes the click, so the row stays quiet and every button is easy to hit. The gap is set so neighbouring circles never overlap. Hover shows the circle, and in contrast themes it is drawn as a ring.",
    "surface": "#eceeea",
    "demo": "target",
-   "file": "buttons/robust/07-target-size.html",
-   "css": ".bb-target { display: inline-flex; gap: 1.5rem; padding: .75rem 1.25rem; } /* 20px icon + 24px gap = 44px between centres */\n.bb-target button {\n  position: relative;\n  width: 1.25rem;\n  height: 1.25rem;\n  display: grid;\n  place-items: center;\n  padding: 0;\n  color: #3d4246;\n  background: none;\n  border: 0;\n  cursor: pointer;\n}\n.bb-target button::before { /* the real target, centred on the icon */\n  content: \"\";\n  position: absolute;\n  inset-block-start: 50%;\n  inset-inline-start: 50%;\n  width: 2.75rem;\n  height: 2.75rem;\n  translate: -50% -50%;\n  border-radius: 50%;\n  transition: background .12s;\n}\n.bb-target button:hover { color: #15181a; }\n.bb-target button:hover::before { background: rgb(21 24 26 / .08); }\n.bb-target button:active::before { background: rgb(21 24 26 / .16); }\n.bb-target svg { position: relative; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n.bb-target button:focus-visible { outline: none; }\n.bb-target button:focus-visible::before { outline: 2px solid #15181a; outline-offset: -2px; }\n@media (prefers-reduced-motion: reduce) { .bb-target button::before { transition: none; } }\n@media (forced-colors: active) {\n  .bb-target button::before { border: 1px solid ButtonText; }\n  .bb-target button:focus-visible::before { outline-color: Highlight; }\n}",
-   "html": "<div class=\"bb-target\" role=\"group\" aria-label=\"Comment actions\">\n  <button type=\"button\" aria-label=\"Reply\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 8V4l-7 7 7 7v-4c5 0 8 1.5 11 5-1-6-4-10-11-11z\"/></svg></button>\n  <button type=\"button\" aria-label=\"Edit\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 20h4L19 9l-4-4L4 16zM14 6l4 4\"/></svg></button>\n  <button type=\"button\" aria-label=\"Delete\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6\"/></svg></button>\n</div>"
+   "file": "buttons/robust/07-target-size.html"
   },
   {
    "id": "RB-08",
@@ -2990,9 +2726,7 @@ window.BUTTON_BANK = {
    "note": "One set of rules, used in horizontal English and in vertical Japanese, the way a Japanese menu or book sets its text top to bottom. Every size is a logical property, so the padding and the heavy edge follow the reading direction: the edge sits where reading starts, on the left in English and along the top in Japanese. Images do not turn with the text, so the arrow in the vertical button is rotated to point down the line.",
    "surface": "#efede6",
    "demo": null,
-   "file": "buttons/robust/08-vertical-text.html",
-   "css": ".bb-vert { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem; }\n.bb-vert__btn {\n  display: inline-flex;\n  align-items: center;\n  gap: .5em;\n  padding-block: .7em;\n  padding-inline: 1.1em .9em;\n  font: 600 1rem/1.3 \"Segoe UI\", \"Hiragino Sans\", \"Yu Gothic UI\", Meiryo, \"Noto Sans JP\", sans-serif;\n  color: #1f2622;\n  background: #faf9f5;\n  border: 1.5px solid #1f2622;\n  border-inline-start-width: 6px;\n  border-radius: 3px;\n  cursor: pointer;\n}\n.bb-vert__btn--tate { writing-mode: vertical-rl; letter-spacing: .1em; }\n.bb-vert__btn svg { flex: none; width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; transition: translate .15s; }\n.bb-vert__btn--tate svg { rotate: 90deg; }\n.bb-vert__btn:hover { background: #fff; }\n.bb-vert__btn:hover svg { translate: .15em 0; }\n.bb-vert__btn--tate:hover svg { translate: 0 .15em; } /* down the line, not across it */\n.bb-vert__btn:focus-visible { outline: 2px solid #1f2622; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .bb-vert__btn svg { transition: none; } }",
-   "html": "<div class=\"bb-vert\">\n  <button class=\"bb-vert__btn\" type=\"button\" lang=\"en\">Book a table<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>\n  <button class=\"bb-vert__btn bb-vert__btn--tate\" type=\"button\" lang=\"ja\">席を予約する<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>\n</div>"
+   "file": "buttons/robust/08-vertical-text.html"
   },
   {
    "id": "RB-09",
@@ -3009,9 +2743,7 @@ window.BUTTON_BANK = {
    "note": "People who drive a computer by voice say what they see: \"click Send invoice\". That only works if the button's accessible name starts with its printed label. This one has no aria-label; its name is its text, \"Send invoice\", and the recipient count under it is wired in as a description, so the extra words never get between the label and the voice command. The grey bubble shows what a voice user would say. The icon is hidden from assistive tech.",
    "surface": "#e7e9ec",
    "demo": "done",
-   "file": "buttons/robust/09-label-in-name.html",
-   "css": ".bb-voice { display: inline-grid; justify-items: start; gap: .5rem; }\n.bb-voice button {\n  display: inline-grid;\n  grid-template-columns: auto auto;\n  align-items: center;\n  column-gap: .6rem;\n  padding: .55rem 1rem .55rem .75rem;\n  font: 600 .9375rem/1.2 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #fff;\n  text-align: start;\n  background: #1d4f91;\n  border: 0;\n  border-radius: 4px;\n  box-shadow: inset 0 -2px 0 rgb(0 0 0 / .25);\n  cursor: pointer;\n}\n.bb-voice svg { grid-row: span 2; width: 1.35rem; height: 1.35rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }\n.bb-voice small { font-size: .75rem; font-weight: 400; color: #d6e2f3; }\n.bb-voice__sent { display: none; }\n.bb-voice button:hover { background: #163f75; }\n.bb-voice button[data-state=\"done\"] { background: #1f6a43; }\n.bb-voice button[data-state=\"done\"] .bb-voice__label { display: none; }\n.bb-voice button[data-state=\"done\"] .bb-voice__sent { display: inline; }\n.bb-voice button:focus-visible { outline: 3px solid #1d4f91; outline-offset: 3px; }\n.bb-voice__say {\n  position: relative;\n  margin: 0 0 0 1rem;\n  padding: .35rem .65rem;\n  font: 400 .8125rem/1.3 \"Segoe UI\", \"Helvetica Neue\", Arial, sans-serif;\n  color: #2c3138;\n  background: #fff;\n  border: 1px solid #b8bec6;\n  border-radius: 10px;\n}\n.bb-voice__say::before { content: \"\"; position: absolute; top: -6px; left: 1rem; width: 10px; height: 10px; background: #fff; border: solid #b8bec6; border-width: 1px 0 0 1px; rotate: 45deg; }\n.bb-voice__say q { font-weight: 600; }\n@media (forced-colors: active) {\n  .bb-voice button { border: 2px solid ButtonText; }\n  .bb-voice small { color: inherit; }\n  .bb-voice__say, .bb-voice__say::before { border-color: CanvasText; }\n}",
-   "html": "<div class=\"bb-voice\">\n  <button type=\"button\" aria-describedby=\"bb-voice-to\">\n    <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h9l4 4v14H6z\"/><path d=\"M15 3v4h4M9 12h7M9 16h5\"/></svg>\n    <span class=\"bb-voice__label\">Send invoice</span><span class=\"bb-voice__sent\">Invoice sent</span>\n    <small id=\"bb-voice-to\" aria-hidden=\"true\">to 3 recipients</small>\n  </button>\n  <p class=\"bb-voice__say\" aria-hidden=\"true\">Say <q>click Send invoice</q></p>\n</div>"
+   "file": "buttons/robust/09-label-in-name.html"
   }
  ],
  "retired": [

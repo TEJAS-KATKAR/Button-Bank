@@ -86,6 +86,54 @@ test("routing: closing the sheet clears the hash", { skip }, async () => {
   assert.equal(hash, "");
 });
 
+test("catalog: a category's code loads once, when a button of it is opened", { skip }, async () => {
+  await open("#DV-05");
+  const r = await page.evaluate(() => new Promise((done) => setTimeout(() => {
+    const b = window.BUTTON_BANK.buttons.find((x) => x.id === "DV-05");
+    done({
+      html: document.getElementById("sheet-html").textContent === b.html && b.html.includes("bb-bisect"),
+      css: document.getElementById("sheet-css").textContent.includes(".bb-bisect"),
+      mounted: !!document.getElementById("sheet-stage").shadowRoot?.querySelector(".bb-bisect"),
+      files: performance.getEntriesByType("resource").filter((e) => e.name.includes("/catalog/dev.json")).length,
+    });
+  }, 300)));
+  assert.deepEqual(r, { html: true, css: true, mounted: true, files: 1 });
+});
+
+test("catalog: copying from a tile whose code has not loaded yet still copies it", { skip }, async () => {
+  await open();
+  const r = await page.evaluate(() => new Promise((done) => {
+    let copied = null;
+    navigator.clipboard.writeText = (text) => { copied = text; return Promise.resolve(); };
+    const last = [...document.querySelectorAll('li.item [data-copy="css"]')].pop();
+    const b = window.BUTTON_BANK.buttons.find((x) => x.id === last.dataset.id);
+    const before = b.css === undefined;
+    last.click();
+    setTimeout(() => done({ before, copied: copied === b.css && copied.length > 0, label: last.textContent }), 400);
+  }));
+  assert.deepEqual(r, { before: true, copied: true, label: "Copied" });
+});
+
+test("catalog: scrolling through the page mounts every preview, one code file per category", { skip }, async () => {
+  await open();
+  const r = await page.evaluate(() => new Promise((done) => {
+    const mounted = () => [...document.querySelectorAll("li.item .stage")].filter((s) => s.shadowRoot?.childElementCount).length;
+    const t0 = performance.now();
+    const step = () => {
+      scrollBy(0, innerHeight);
+      const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      if ((end && mounted() === window.BUTTON_BANK.buttons.length) || performance.now() - t0 > 20000) {
+        const files = performance.getEntriesByType("resource").filter((e) => e.name.includes("/catalog/") && e.name.includes(".json")).map((e) => e.name);
+        const { buttons, categories } = window.BUTTON_BANK;
+        done({ mounted: mounted() === buttons.length, files: files.length === categories.length, distinct: new Set(files).size === categories.length });
+      } else setTimeout(step, 100);
+    };
+    step();
+  }));
+  assert.deepEqual(r, { mounted: true, files: true, distinct: true });
+  assert.deepEqual(page.errors, []);
+});
+
 test("page: loads with no uncaught errors and hydrates every tile", { skip }, async () => {
   await open();
   const r = await page.evaluate(() => ({
@@ -148,7 +196,8 @@ const CHROME_ROLES = { DisclosureTriangle: "button", "disclosure triangle": "but
 
 test("readout: matches Chrome's accessibility tree for every button", { skip }, async () => {
   await open();
-  const ours = await page.evaluate(() => {
+  const ours = await page.evaluate(async () => {
+    await Promise.all(window.BUTTON_BANK.buttons.map((b) => window.BBCatalog.loadCode(b)));
     const wrap = document.createElement("div");
     wrap.style.cssText = "position:absolute;left:0;top:0;width:1200px";
     document.body.append(wrap);

@@ -34,6 +34,19 @@ const dirs = new Set(categories.map((c) => c.dir));
 for (const b of buttons) if (!dirs.has(b.category)) errors.push(`${b.id} is in unknown category ${b.category}`);
 for (const r of retired) if (!byId.has(r.see)) errors.push(`retired ${r.id} points to ${r.see}, which does not exist`);
 
+// each category's code file exists and holds the HTML and CSS of every
+// button in that category, and nothing else
+for (const cat of categories) {
+  const file = (cat.codeUrl || "").split("?")[0];
+  if (!file || !existsSync(join(site, file))) { errors.push(`${cat.dir}: code file ${cat.codeUrl} does not exist`); continue; }
+  const code = JSON.parse(read(file));
+  const ids = buttons.filter((b) => b.category === cat.dir).map((b) => b.id);
+  for (const id of ids) {
+    if (typeof code[id]?.html !== "string" || typeof code[id]?.css !== "string") errors.push(`${file} has no HTML and CSS for ${id}`);
+  }
+  for (const id of Object.keys(code)) if (!ids.includes(id)) errors.push(`${file} has code for ${id}, which is not in ${cat.dir}`);
+}
+
 // every source link on the site points at a real file
 for (const b of buttons) if (!existsSync(join(root, b.file))) errors.push(`${b.id} links to ${b.file}, which does not exist`);
 

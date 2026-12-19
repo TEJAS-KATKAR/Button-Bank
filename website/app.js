@@ -9,6 +9,30 @@
   const { categories, buttons } = window.BUTTON_BANK;
   const REPO = "https://github.com/TMHSDigital/Button-Bank/blob/main/";
   const byId = new Map(buttons.map((b) => [b.id, b]));
+
+  // Each button's HTML and CSS live in its category's file (catalog/<dir>.json),
+  // fetched once, the first time a button of that category is needed.
+  const codeFiles = new Map();
+  function loadCode(b) {
+    if (b.html !== undefined) return Promise.resolve(b);
+    const cat = categories.find((c) => c.dir === b.category);
+    if (!codeFiles.has(cat.dir)) {
+      codeFiles.set(cat.dir, fetch(cat.codeUrl)
+        .then((r) => {
+          if (!r.ok) throw new Error(`${cat.codeUrl}: ${r.status}`);
+          return r.json();
+        })
+        .then((code) => {
+          for (const [id, part] of Object.entries(code)) if (byId.has(id)) Object.assign(byId.get(id), part);
+        })
+        .catch((err) => {
+          codeFiles.delete(cat.dir); // try again next time
+          throw err;
+        }));
+    }
+    return codeFiles.get(cat.dir).then(() => b);
+  }
+  window.BBCatalog = { loadCode }; // for scripts/site.test.mjs
   const $ = (sel, el = document) => el.querySelector(sel);
 
   /* ---------- Rendering a button into an isolated stage ---------- */
@@ -931,9 +955,10 @@
 
   /* ---------- Copy ---------- */
 
+  // text is null when the button's code could not be loaded
   async function copy(text, trigger) {
-    let ok = true;
-    try {
+    let ok = text !== null;
+    if (ok) try {
       await navigator.clipboard.writeText(text);
     } catch {
       // While the sheet is open everything outside it is inert, so the
@@ -960,11 +985,13 @@
       // Say so instead of claiming success. In the sheet, select the code so
       // it can be copied by hand; on a tile, point to the sheet.
       trigger.textContent = "Copy failed";
-      const code = !trigger.dataset.id && $(what === "CSS" ? "#sheet-css" : "#sheet-html");
+      const code = text !== null && !trigger.dataset.id && $(what === "CSS" ? "#sheet-css" : "#sheet-html");
       if (code) getSelection().selectAllChildren(code);
       $("#announcer").textContent = code
         ? `Could not copy the ${name}. The code is selected instead.`
-        : `Could not copy the ${name}. Open the button to select the code.`;
+        : text === null
+          ? `Could not load the ${name}. Check the connection and try again.`
+          : `Could not copy the ${name}. Open the button to select the code.`;
     }
     trigger.__t = setTimeout(() => {
       trigger.textContent = label;
@@ -1004,11 +1031,13 @@
     else flushing = false;
   };
   const enqueue = (el) => {
-    queue.push(el);
-    if (!flushing) {
-      flushing = true;
-      requestAnimationFrame(flush);
-    }
+    loadCode(stageOf.get(el)).then(() => {
+      queue.push(el);
+      if (!flushing) {
+        flushing = true;
+        requestAnimationFrame(flush);
+      }
+    }, () => {}); // if the fetch fails the tile stays as static HTML
   };
   if ("IntersectionObserver" in window) {
     const io = new IntersectionObserver(
@@ -1023,7 +1052,7 @@
     );
     stageOf.forEach((_, el) => io.observe(el));
   } else {
-    stageOf.forEach((b, el) => mount(el, b));
+    stageOf.forEach((_, el) => enqueue(el));
   }
 
   /* ---------- Search and filters ---------- */
@@ -1114,15 +1143,26 @@
     $("#sheet-id").textContent = b.id;
     $("#sheet-title").textContent = b.name;
     $("#sheet-note").textContent = b.note;
-    $("#sheet-hint").textContent = hintFor(b);
     $("#sheet-tags").innerHTML = b.tags.map((t) => `<li>${escapeHtml(t)}</li>`).join("");
-    $("#sheet-html").textContent = b.html;
-    $("#sheet-css").textContent = b.css;
     $("#sheet-file").href = REPO + b.file;
     rm.checked = matchMedia("(prefers-reduced-motion: reduce)").matches;
     pr.checked = false;
-    pr.closest("label").hidden = !/@media\s+print/.test(b.css);
-    remount();
+    // the code arrives with its category's file; usually it is already here
+    const fill = () => {
+      $("#sheet-hint").textContent = hintFor(b);
+      $("#sheet-html").textContent = b.html;
+      $("#sheet-css").textContent = b.css;
+      pr.closest("label").hidden = !/@media\s+print/.test(b.css);
+      remount();
+    };
+    if (b.html !== undefined) fill();
+    else {
+      for (const id of ["#sheet-hint", "#sheet-html", "#sheet-css"]) $(id).textContent = "";
+      $("#sheet-stage").shadowRoot?.replaceChildren();
+      loadCode(b).then(() => current === b && fill(), () => {
+        if (current === b) $("#sheet-hint").textContent = "This button's code did not load. Check the connection and open it again.";
+      });
+    }
     if (!sheet.open) sheet.showModal();
     if (updateHash) history.replaceState(null, "", `#${b.id}`);
   }
@@ -1154,7 +1194,7 @@
     const copier = e.target.closest("[data-copy]");
     if (copier) {
       const b = copier.dataset.id ? byId.get(copier.dataset.id) : current;
-      if (b) copy(copier.dataset.copy === "css" ? b.css : b.html, copier);
+      if (b) loadCode(b).then(() => copy(copier.dataset.copy === "css" ? b.css : b.html, copier), () => copy(null, copier));
     }
   });
 
