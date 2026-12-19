@@ -26,9 +26,9 @@
 
   <link rel="preload" href="fonts/atkinson-next.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/atkinson-mono.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=a469924b">
+  <link rel="stylesheet" href="styles.css?v=612fc29e">
   <script src="catalog.js?v=15f299df" defer></script>
-  <script src="app.js?v=0ebc7780" defer></script>
+  <script src="app.js?v=9967d9f7" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -2355,6 +2355,11 @@
       <p class="tag" id="sheet-id"></p>
       <h2 id="sheet-title"></h2>
       <button type="button" class="action action--quiet sheet__close" id="sheet-close">Close</button>
+      <nav class="sheet__nav" aria-label="Neighbouring buttons">
+        <a id="sheet-prev" href="#"></a>
+        <a id="sheet-next" href="#"></a>
+      </nav>
+      <p class="sr-only" id="sheet-status" aria-live="polite"></p>
     </div>
     <div class="sheet__body">
       <div class="sheet__preview">

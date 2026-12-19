@@ -1192,8 +1192,41 @@
         if (current === b) $("#sheet-hint").textContent = "This button's code did not load. Check the connection and open it again.";
       });
     }
+    setSteps(b);
     if (!sheet.open) sheet.showModal();
     if (updateHash) history.replaceState(null, "", `#${b.id}`);
+  }
+
+  // Previous and Next follow the tiles as the catalog shows them, so they keep
+  // to the current search and filter. A button opened by a link from outside the
+  // current view steps through the whole catalog instead.
+  const steps = { prev: $("#sheet-prev"), next: $("#sheet-next") };
+  function setSteps(b) {
+    let list = items.filter((it) => !it.li.hidden);
+    if (!list.some((it) => it.b === b)) list = items;
+    const i = list.findIndex((it) => it.b === b);
+    for (const [dir, link, label] of [[-1, steps.prev, "Previous"], [1, steps.next, "Next"]]) {
+      const to = list[i + dir]?.b;
+      link.hidden = !to;
+      if (!to) continue;
+      link.href = `#${to.id}`;
+      link.dataset.id = to.id;
+      // on a phone the name is only read out, so the sticky head stays one line
+      link.innerHTML = `${label}: ${to.id}<span class="sheet__step-name"> ${escapeHtml(to.name)}</span>`;
+    }
+  }
+  for (const link of Object.values(steps)) {
+    link.addEventListener("click", (e) => {
+      // a new tab or window still gets the plain link
+      if (e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      open(link.dataset.id);
+      sheet.scrollTop = 0;
+      // focus stays on the link pressed; at either end that link goes, so move to the other
+      if (link.hidden) (link === steps.next ? steps.prev : steps.next).focus();
+      // inside the dialog: the page behind a modal is not read out
+      $("#sheet-status").textContent = `${current.id}, ${current.name}`;
+    });
   }
 
   const pr = $("#sheet-print");
@@ -1214,6 +1247,7 @@
   });
   sheet.addEventListener("close", () => {
     current = null;
+    $("#sheet-status").textContent = "";
     history.replaceState(null, "", location.pathname + location.search);
   });
 
