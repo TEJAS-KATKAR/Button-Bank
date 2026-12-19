@@ -26,11 +26,18 @@
     }
   }
 
-  function mount(host, b, { reducedMotion = false, print = false } = {}) {
+  // reducedMotion: undefined follows the visitor's setting (tiles); true or
+  // false forces it (the sheet's checkbox), for both ways a button can write
+  // the query: motion turned off under "reduce", or on under "no-preference".
+  function mount(host, b, { reducedMotion, print = false } = {}) {
     liftProperties(b.css);
     const root = host.shadowRoot || host.attachShadow({ mode: "open" });
     let css = b.css;
-    if (reducedMotion) css = css.replace(/@media\s*\(prefers-reduced-motion:\s*reduce\)/g, "@media all");
+    if (typeof reducedMotion === "boolean") {
+      css = css
+        .replace(/@media\s*\(prefers-reduced-motion:\s*reduce\)/g, reducedMotion ? "@media all" : "@media not all")
+        .replace(/@media\s*\(prefers-reduced-motion:\s*no-preference\)/g, reducedMotion ? "@media not all" : "@media all");
+    }
     if (print) css = css.replace(/@media\s+print\b/g, "@media all");
     root.innerHTML =
       `<style>:host{all:initial;display:grid;place-items:center;font-size:16px;line-height:normal;color:#000}\n${css}</style>` +
