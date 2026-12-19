@@ -66,7 +66,7 @@ To add a category, add a line to `categories` in `scripts/build.mjs` with a new 
 8. **No `inherit` inside a `font` shorthand.** `font: 600 1rem/1 inherit` is invalid CSS, and the browser drops the whole declaration.
 9. **A `demo` has a hint.** Its name must be a key of `DEMO_HINTS` in `website/app.js`.
 
-The build also regenerates `website/catalog.js`, the pre-rendered tiles in `website/index.html`, the README catalog and the count badge. Commit those generated files with your button. CI runs the lint tests and `node scripts/build.mjs --check`, and fails if the generated files are stale.
+The build also regenerates `website/catalog.js`, the pre-rendered tiles in `website/index.html`, the README catalog and the count badge. Commit those generated files with your button. CI runs the lint tests, `node scripts/build.mjs --check` (which fails if the generated files are stale), a syntax check of `website/app.js` and `node scripts/smoke.mjs`, which checks that every tile, its data and the files the site loads agree.
 
 ## Conventions checked in review
 

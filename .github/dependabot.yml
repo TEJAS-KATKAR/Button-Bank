@@ -1,0 +1,8 @@
+# Keeps the SHA-pinned actions in .github/workflows current. The project has
+# no other dependencies.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
