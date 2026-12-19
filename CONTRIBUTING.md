@@ -66,7 +66,7 @@ To add a category, add a line to `categories` in `scripts/build.mjs` with a new 
 8. **No `inherit` inside a `font` shorthand.** `font: 600 1rem/1 inherit` is invalid CSS, and the browser drops the whole declaration.
 9. **A `demo` has a hint.** Its name must be a key of `DEMO_HINTS` in `website/app.js`.
 
-The build also regenerates `website/catalog.js`, the pre-rendered tiles in `website/index.html`, the README catalog and the count badge. Commit those generated files with your button. CI runs the lint tests, `node scripts/build.mjs --check` (which fails if the generated files are stale), a syntax check of `website/app.js` and `node scripts/smoke.mjs`, which checks that every tile, its data and the files the site loads agree.
+The build also regenerates `website/catalog.js`, the pre-rendered tiles in `website/index.html`, the README catalog and the count badge. Commit those generated files with your button. CI runs the lint tests and the site tests (`scripts/site.test.mjs`, in headless Chrome), `node scripts/build.mjs --check` (which fails if the generated files are stale), a syntax check of `website/app.js` and `node scripts/smoke.mjs`, which checks that every tile, its data and the files the site loads agree.
 
 ## Conventions checked in review
 
@@ -85,7 +85,7 @@ These are not automated, but a pull request will be asked to meet them:
 
 ```sh
 node scripts/build.mjs          # lint and regenerate
-node --test "scripts/*.test.mjs"  # if you changed the lint rules
+node --test "scripts/*.test.mjs"  # lint rules, plus site tests in headless Chrome if it is installed
 python -m http.server 8000      # from the repo root, then open http://localhost:8000/website/
 ```
 

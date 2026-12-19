@@ -27,8 +27,10 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-      - name: Test the lint rules
+      - name: Test the lint rules and the site (headless Chrome)
         run: node --test "scripts/*.test.mjs"
+        env:
+          REQUIRE_BROWSER: "1"
       - name: Lint buttons and check the generated catalog is current
         run: node scripts/build.mjs --check
       - name: Check the site script parses

@@ -1141,7 +1141,9 @@
   });
 
   const fromHash = () => {
-    const id = decodeURIComponent(location.hash.slice(1)).toUpperCase();
+    // part numbers are plain ASCII; a mangled escape such as "#%E0" is no part number
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)).toUpperCase(); } catch { return; }
     if (byId.has(id)) return open(id, { updateHash: false });
     // a cut button keeps its number: send its old links to the closest one left
     const gone = (window.BUTTON_BANK.retired || []).find((r) => r.id === id);
