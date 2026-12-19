@@ -8,6 +8,7 @@
 
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -238,6 +239,20 @@ page = between(page, "filters", filterHtml, "index.html");
 page = between(page, "count", `${buttons.length} buttons`, "index.html");
 page = between(page, "catalog", drawers + "\n  ", "index.html");
 page = page.replace(/<span id="total-count">\d+<\/span>/, `<span id="total-count">${buttons.length}</span>`);
+// Version each asset URL by its content. Pages caches every file for ten
+// minutes on its own, so without this a visitor can get a new index.html with
+// an old catalog.js, whose missing entries stop the whole page hydrating.
+const hash = (text) => createHash("sha1").update(text).digest("hex").slice(0, 8);
+const assets = {
+  "catalog.js": catalog,
+  "app.js": readFileSync(join(root, "website", "app.js"), "utf8").replace(/\r\n/g, "\n"),
+  "styles.css": readFileSync(join(root, "website", "styles.css"), "utf8").replace(/\r\n/g, "\n"),
+};
+for (const [name, body] of Object.entries(assets)) {
+  const re = new RegExp(`((?:src|href)=")${name.replace(".", "\\.")}(?:\\?v=[0-9a-f]+)?"`);
+  if (!re.test(page)) { console.error(`index.html does not reference ${name}`); process.exit(1); }
+  page = page.replace(re, `$1${name}?v=${hash(body)}"`);
+}
 
 const outputs = [
   [join(root, "website", "catalog.js"), catalog],

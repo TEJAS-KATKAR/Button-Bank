@@ -917,10 +917,13 @@
   // The tiles are pre-rendered into index.html by scripts/build.mjs, so the page
   // has its full layout and content before any script runs. Here we only hydrate.
   const catalog = $("#catalog");
-  const items = [...catalog.querySelectorAll(".item")].map((li) => {
+  // A tile with no catalog entry (an HTML/data mismatch) stays static HTML
+  // rather than stopping every other tile from hydrating.
+  const items = [...catalog.querySelectorAll(".item")].flatMap((li) => {
     const b = byId.get(li.dataset.id);
+    if (!b) return [];
     const cat = categories.find((c) => c.dir === b.category);
-    return { b, li, hay: [b.id, b.name, b.note, b.tags.join(" "), cat.title, cat.dir].join(" ").toLowerCase() };
+    return [{ b, li, hay: [b.id, b.name, b.note, b.tags.join(" "), cat.title, cat.dir].join(" ").toLowerCase() }];
   });
 
   // Previews are the heaviest part of the page (a shadow root and live CSS each),
