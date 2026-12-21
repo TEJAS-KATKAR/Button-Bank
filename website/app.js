@@ -973,7 +973,7 @@
       ta.remove();
     }
     const label = trigger.dataset.label || (trigger.dataset.label = trigger.textContent);
-    const what = trigger.dataset.copy === "both" ? "HTML and CSS" : trigger.dataset.copy === "css" ? "CSS" : "HTML";
+    const what = trigger.dataset.copy === "both" ? "CSS and HTML" : trigger.dataset.copy === "css" ? "CSS" : "HTML";
     const b = trigger.dataset.id ? byId.get(trigger.dataset.id) : current;
     const name = b ? `${what} for ${b.name}` : what;
     clearTimeout(trigger.__t);
@@ -985,22 +985,16 @@
       // Say so instead of claiming success. In the sheet, select the code so
       // it can be copied by hand; on a tile, point to the sheet.
       trigger.textContent = "Copy failed";
-      const code = text !== null && !trigger.dataset.id && (trigger.dataset.copy === "both"
-        ? [$("#sheet-css"), $("#sheet-html")]
-        : [$(what === "CSS" ? "#sheet-css" : "#sheet-html")]);
-      if (code) {
-        const selection = getSelection();
-        selection.removeAllRanges();
-        code.forEach((node) => {
-          const range = document.createRange();
-          range.selectNodeContents(node);
-          selection.addRange(range);
-        });
-      }
+      const code = text !== null && !trigger.dataset.id && trigger.dataset.copy !== "both"
+        ? $(what === "CSS" ? "#sheet-css" : "#sheet-html")
+        : null;
+      if (code) getSelection().selectAllChildren(code);
       $("#announcer").textContent = code
         ? `Could not copy the ${name}. The code is selected instead.`
         : text === null
           ? `Could not load the ${name}. Check the connection and try again.`
+          : trigger.dataset.copy === "both"
+            ? `Could not copy ${name}. Use Copy CSS and Copy HTML instead.`
           : `Could not copy the ${name}. Open the button to select the code.`;
     }
     trigger.__t = setTimeout(() => {

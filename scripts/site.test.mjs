@@ -307,6 +307,24 @@ test("catalog: copying from a tile whose code has not loaded yet still copies it
   assert.deepEqual(r, { before: true, copied: true, label: "Copied" });
 });
 
+test("sheet: Copy both copies CSS in a style tag followed by HTML and announces it", { skip }, async () => {
+  await open("#MT-01");
+  const r = await page.evaluate(async () => {
+    let copied = null;
+    navigator.clipboard.writeText = (text) => { copied = text; return Promise.resolve(); };
+    const b = window.BUTTON_BANK.buttons.find((x) => x.id === "MT-01");
+    await window.BBCatalog.loadCode(b);
+    const expected = `<style>\n${b.css}\n</style>\n\n${b.html}`;
+    document.querySelector('#sheet [data-copy="both"]').click();
+    await new Promise((done) => setTimeout(done, 0));
+    return {
+      copied: copied === expected,
+      announced: document.getElementById("announcer").textContent,
+    };
+  });
+  assert.deepEqual(r, { copied: true, announced: "CSS and HTML for Arcade push copied" });
+});
+
 test("catalog: scrolling through the page mounts every preview, one code file per category", { skip }, async () => {
   await open();
   const r = await page.evaluate(() => new Promise((done) => {
